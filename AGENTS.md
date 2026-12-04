@@ -43,9 +43,9 @@ flake inputs `code-playgrounds` and `languages`, not from this repository.
    days old (`.npmrc`). Temporary exception: until 2027-01-15, any version released before
    2027 may be taken (`before=` in `.npmrc`). On or after 2027-01-15 remove the `before=`
    line, the dev shell's reminder and these notes.
-7. **Flake inputs:** `languages` and `code-playgrounds` take no `follows`; this flake's
-   `nixpkgs` and `flake-parts` follow the languages', so the engines are the cached ones
-   (`.claude/rules/flake.md`).
+7. **Flake inputs:** `languages` takes no `follows`; this flake's `nixpkgs`, `flake-parts`
+   and `code-playgrounds` follow the languages', so the engines are the cached ones and the
+   framework is one version (`.claude/rules/flake.md`).
 8. **Licence:** GPL-3.0-or-later. A new dependency or vendored file must be compatible (MIT,
    BSD, Apache-2.0, LGPL, GPL-3.0, MPL-2.0, ISC and the like; fonts also OFL-1.1). Ask first
    about any other.

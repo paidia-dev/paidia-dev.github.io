@@ -39,10 +39,11 @@ Pages cannot send custom headers. It overrides §4.1.
 
 ### 5.3 Inputs, engines and the cache: decided 2026-12-04
 
-- `languages` and `code-playgrounds` are inputs with no `follows`. This flake's `nixpkgs` and
-  `flake-parts` follow the languages', so every engine is the derivation the languages'
-  CI pushed to the public Cachix cache `playgroundkit`. The reverse would change every
-  engine's hash and rebuild them for hours.
+- `languages` is an input with no `follows`. This flake's `nixpkgs`, `flake-parts` and
+  `code-playgrounds` follow the languages', so every engine, the frame and the element are the
+  derivations the languages' `cache-push` puts in the public Cachix cache `playgroundkit`
+  (their L7), and the page's element is the framework version the frame was built with. The
+  reverse would change every engine's hash and rebuild them for hours.
 - CI reads the cache with `skipPush: true` and no token; the cache is public.
 - Systems: `x86_64-linux` only. **Why:** the engines are built for it; the site is static.
 

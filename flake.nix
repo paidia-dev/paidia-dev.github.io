@@ -15,9 +15,10 @@
     languages.url = "github:playgroundkit/languages";
 
     # The framework: its documentation, which the site renders, and its npm
-    # package (`code-playgrounds'). Not made to follow anything, for the
-    # same reason.
-    code-playgrounds.url = "github:playgroundkit/code-playgrounds";
+    # package (`code-playgrounds'). The languages' own, so the page's
+    # element and the frame and engines the languages build are one version
+    # of the framework, and the frame comes from the cache too.
+    code-playgrounds.follows = "languages/code-playgrounds";
 
     # The engines are built with the pkgs of this flake, so its nixpkgs is the
     # languages' own, locked there: the same revision, the same derivations,

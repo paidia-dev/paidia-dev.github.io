@@ -12,11 +12,12 @@ paths:
   concern per file, opening with a header comment that says what it builds and why. A path
   segment starting with `_` is skipped (`modules/_checks/` holds the Python checks).
 - **The engines come from `languages`:** `modules/playgrounds.nix` imports its flake module
-  and enables each language. `nixpkgs` and `flake-parts` follow `languages/nixpkgs` and
-  `languages/flake-parts`, so each engine is the derivation its CI pushed to the Cachix cache
-  `playgroundkit`. Never the reverse (`languages.inputs.nixpkgs.follows`), and never a
-  `follows` on `languages` or `code-playgrounds` themselves. A language with extra libraries
-  is a new derivation, built here.
+  and enables each language. `nixpkgs`, `flake-parts` and `code-playgrounds` follow the
+  languages' own, so each engine, the frame and the element are the derivations the
+  languages' `cache-push` puts in the Cachix cache `playgroundkit`, and the page's element is
+  the framework the frame was built with. Never the reverse (`languages.inputs.nixpkgs.follows`),
+  and never a `follows` on `languages` itself. A language with extra libraries is a new
+  derivation, built here.
 - **npm resolves, Nix installs** (`modules/node-modules.nix`). `npm install <pkg>` only
   rewrites `package.json` and `package-lock.json`. Never `npm ci` or `npx`. The age gate is in
   `.npmrc`: `min-release-age=14`, and until 2027-01-15 `before=2027-01-01T00:00:00Z`
