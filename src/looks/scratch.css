@@ -1,0 +1,44 @@
+/* From nothing. The element carries the `unstyled` attribute, which drops the
+   default look, and this sheet is added to the playground's shadow roots with
+   addStyleSheet(). Everything below is written against the .pg-* classes. */
+.pg {
+  font: 15px / 1.6 var(--font-code);
+  color: CanvasText;
+  background: Canvas;
+  border: 2px solid CanvasText;
+}
+.pg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 2px solid CanvasText;
+}
+.pg button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 2px solid CanvasText;
+  padding: 2px 12px;
+  cursor: pointer;
+}
+.pg button:hover {
+  background: CanvasText;
+  color: Canvas;
+}
+.pg :focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 2px;
+}
+.pg-tab[aria-selected="true"] {
+  text-decoration: underline;
+}
+.pg-output {
+  padding: 8px 12px;
+}
+.pg-t-keyword {
+  font-weight: 700;
+}
+.pg-t-string {
+  font-style: italic;
+}

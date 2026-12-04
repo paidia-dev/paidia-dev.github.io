@@ -6,9 +6,11 @@ import Base from "./Base.astro";
 
 interface Props {
   slug: string;
+  /** Load the page's playground elements from the built directory (a page that bundles its own passes false). */
+  elements?: boolean;
 }
 
-const { slug } = Astro.props;
+const { slug, elements = true } = Astro.props;
 const at = DEMOS.findIndex((d) => d.slug === slug);
 const demo = DEMOS[at];
 if (!demo) throw new Error(`no demo ${slug} in src/lib/site.ts`);
@@ -16,7 +18,7 @@ const previous = DEMOS[at - 1];
 const next = DEMOS[at + 1];
 ---
 
-<Base title={demo.title} description={demo.summary} elements section="/demos/">
+<Base title={demo.title} description={demo.summary} {elements} section="/demos/">
   <div class="wrap">
     <header class="pagehead">
       <h1>{demo.title}</h1>

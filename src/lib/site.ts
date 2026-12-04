@@ -31,6 +31,13 @@ export const DEMOS: readonly Demo[] = [
     decisions: "D33, D34",
   },
   {
+    slug: "styling",
+    title: "Styling",
+    summary:
+      "One playground in six complete looks, each with the CSS that makes it: custom properties, parts, and a start from nothing.",
+    decisions: "D76",
+  },
+  {
     slug: "frameworks",
     title: "Plain HTML, Markdown or Solid",
     summary: "One playground three ways, with the source of each beside it.",
@@ -100,7 +107,7 @@ export const DEMOS: readonly Demo[] = [
 export const DEMO_GROUPS: readonly { title: string; slugs: readonly string[] }[] = [
   {
     title: "On a page",
-    slugs: ["shapes", "any-width", "frameworks", "languages", "bring-your-language"],
+    slugs: ["shapes", "any-width", "styling", "frameworks", "languages", "bring-your-language"],
   },
   { title: "Outputs", slugs: ["editor-knows", "beyond-text", "linked", "build-time"] },
   { title: "Teaching", slugs: ["notebook", "exercises"] },

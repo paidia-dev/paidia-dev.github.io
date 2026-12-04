@@ -1,0 +1,17 @@
+/* Square and flat: tokens only. Every colour, size and corner of the
+   playground is a custom property; this sets six of them. */
+code-playground {
+  --pg-radius: 0;
+  --pg-radius-control: 0;
+  --pg-border-width: 2px;
+  --pg-accent: #0b6e4f;
+  --pg-accent-fg: #ffffff;
+  --pg-code-bg: #f4f1ea;
+  --pg-bg: #fffdf8;
+  --pg-fg: #1b1b1b;
+  --pg-muted: #4a4a4a;
+  --pg-border: #1b1b1b;
+  --pg-gutter: #4a4a4a;
+  --pg-token-comment: #4a4a4a;
+  color-scheme: light;
+}

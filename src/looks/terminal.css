@@ -1,0 +1,21 @@
+/* A terminal: tokens again, with the dark scheme forced and the code
+   font used for the interface too. */
+code-playground {
+  color-scheme: dark;
+  --pg-font: var(--font-code);
+  --pg-font-size-ui: 14px;
+  --pg-radius: 0;
+  --pg-radius-control: 0;
+  --pg-bg: #0c0c0c;
+  --pg-fg: #c8f7c8;
+  --pg-muted: #8fbf8f;
+  --pg-border: #2f5f2f;
+  --pg-code-bg: #101810;
+  --pg-gutter: #8fbf8f;
+  --pg-accent: #7cff7c;
+  --pg-accent-fg: #0c0c0c;
+  --pg-token-keyword: #ffd27a;
+  --pg-token-string: #9be3b0;
+  --pg-token-function: #8fc2ff;
+  --pg-token-comment: #8fbf8f;
+}

@@ -19,6 +19,7 @@ const PAGES = [
   "/frameworks/",
   "/safety/",
   "/any-width/",
+  "/styling/",
   "/editor-knows/",
   "/bring-your-language/",
   "/docs/",
@@ -49,6 +50,26 @@ for (const scheme of ["light", "dark"] as const) {
     }
   });
 }
+
+// The styling demo's looks are the site's own choices of colour, so each is
+// held to the same contrast rules.
+test.describe("styling looks", () => {
+  for (const look of ["Flat", "Terminal", "Side by side", "Soft", "From nothing"]) {
+    test(`${look} has no axe violation`, async ({ page }) => {
+      await page.goto("/styling/");
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("button", { name: look, exact: true }).click();
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      expect(
+        results.violations.map(
+          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`,
+        ),
+      ).toEqual([]);
+    });
+  }
+});
 
 test.describe("structure", () => {
   for (const path of PAGES) {

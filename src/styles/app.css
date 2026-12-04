@@ -885,3 +885,11 @@ code-playground:not(:defined) {
     animation: none;
   }
 }
+/* The styling demo: the playground, then the CSS that dresses it. */
+.look-demo {
+  display: grid;
+  gap: var(--u);
+  & > * {
+    min-width: 0;
+  }
+}

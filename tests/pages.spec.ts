@@ -129,6 +129,30 @@ test.describe("any width", () => {
   });
 });
 
+test.describe("styling", () => {
+  test("a look applies, shows its CSS, and the playground keeps running", async ({ page }) => {
+    await page.goto("/styling/");
+    await ready(page, "#styled");
+    const group = page.getByRole("group", { name: "Look" });
+    const code = page.locator("#look-code");
+    await expect(code).toContainText("Nothing");
+    await group.getByRole("button", { name: "Terminal" }).click();
+    await expect(group.getByRole("button", { name: "Terminal" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(code).toContainText("--pg-accent: #7cff7c");
+    const bg = await page
+      .locator("#styled")
+      .evaluate((el) => getComputedStyle(el).getPropertyValue("--pg-bg").trim());
+    expect(bg).toBe("#0c0c0c");
+    await group.getByRole("button", { name: "From nothing" }).click();
+    await expect(page.locator("#styled")).toHaveAttribute("unstyled", "");
+    await group.getByRole("button", { name: "Default" }).click();
+    await expect(page.locator("#styled")).not.toHaveAttribute("unstyled", "");
+  });
+});
+
 test.describe("home", () => {
   test("the HTML under the hero is the hero's markup, and Copy copies it", async ({
     page,

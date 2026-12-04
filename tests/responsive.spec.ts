@@ -21,6 +21,7 @@ const PAGES = [
   "/editor-knows/",
   "/bring-your-language/",
   "/any-width/",
+  "/styling/",
   "/docs/",
   "/docs/guide/",
   "/docs/elements/",

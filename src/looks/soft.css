@@ -1,0 +1,19 @@
+/* Soft and round: tokens for the shape, a part for the Run button. */
+code-playground {
+  --pg-radius: 24px;
+  --pg-radius-control: 999px;
+  --pg-pad: 24px;
+  --pg-bg: #f6f0fa;
+  --pg-code-bg: #ffffff;
+  --pg-fg: #2a1b3d;
+  --pg-muted: #5e4b75;
+  --pg-border: #c9b4e0;
+  --pg-accent: #6b2fa0;
+  --pg-accent-fg: #ffffff;
+  --pg-gutter: #5e4b75;
+  --pg-token-comment: #5e4b75;
+  color-scheme: light;
+}
+code-playground::part(run) {
+  padding-inline: 1.25rem;
+}
