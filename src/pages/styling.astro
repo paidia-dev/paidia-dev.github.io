@@ -20,7 +20,7 @@ const looks = [
 <DemoPage slug="styling" elements={false}>
   <p class="lede section">
     A playground takes its look from the page. By default it is quiet: your text colour, your font, no
-    ground of its own. Below it wears six complete looks. The CSS of each is shown beside it, and is the CSS
+    ground of its own. Below it wears six complete looks. The CSS of each is shown below it, and is the CSS
     that applies.
   </p>
 
@@ -50,15 +50,14 @@ const looks = [
     <h2>How a look is made</h2>
     <p>
       Colours, sizes and corners are custom properties that start with <code>--pg-</code>. They cross the
-      shadow boundary, so a rule on <code>code-playground</code> sets them. Every part has a name for
+      shadow boundary, so a rule on <code>code-playground</code> sets them. Every part has a name for{" "}
       <code>::part()</code>, which reaches it from outside. Default styles sit in a cascade layer, so an
       ordinary rule of yours wins without <code>!important</code>.
     </p>
     <p>
       The playground sets no container of its own. Give it <code>container-type: inline-size</code> and a
-      container query answers its width, not the screen's, as in the side by side look. The last look sets the
-      <code>unstyled</code> attribute, which drops the defaults, and adds a sheet of its own with
-      <code>addStyleSheet()</code>.
+      container query answers its width, not the screen's, as in the side by side look. The last look sets the <code>unstyled</code>{" "}
+      attribute, which drops the defaults, and adds a sheet of its own with <code>addStyleSheet()</code>.
     </p>
   </section>
 
