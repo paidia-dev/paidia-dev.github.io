@@ -18,18 +18,15 @@
     color-scheme: dark;
   }
 
-  /* The playgrounds sit in the page's palette and type. */
-  --pg-font: var(--font-text);
+  /* The playgrounds' default look is native to the page (the framework's D76): transparent, the
+     page's text colour and font. These are the only overrides: the code font, the accent (the Run
+     button), the linked highlight, and two colours the default draws below 4.5:1 (comments and
+     the line numbers). */
   --pg-font-mono: var(--font-code);
-  --pg-bg: var(--color-paper);
-  --pg-fg: var(--color-ink);
-  --pg-muted: var(--color-soft);
-  --pg-border: var(--color-edge);
-  --pg-code-bg: var(--color-tint);
   --pg-accent: var(--color-ink);
   --pg-accent-fg: var(--color-paper);
-  --pg-radius: 4px;
   --pg-token-comment: var(--color-soft);
+  --pg-gutter: var(--color-soft);
   --pg-linked: light-dark(rgba(198, 244, 50, 0.6), rgba(198, 244, 50, 0.28));
 }
 
