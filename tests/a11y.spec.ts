@@ -59,6 +59,8 @@ test.describe("styling looks", () => {
       await page.goto("/styling/");
       await page.waitForLoadState("networkidle");
       await page.getByRole("button", { name: look, exact: true }).click();
+      // The playground fades colours between looks; measure the settled ones.
+      await page.waitForTimeout(500);
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         .analyze();

@@ -160,13 +160,13 @@ test.describe("home", () => {
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
     await page.goto("/");
+    await page.waitForLoadState("networkidle");
     const block = page.locator(".hero pre.src");
     await expect(block).toContainText('<code-playground language="lua"');
     await expect(block).toContainText('print("Hello from " .. _VERSION)');
     const copy = page.locator(".hero").getByRole("button", { name: "Copy" });
-    await copy.focus();
-    await page.keyboard.press("Enter");
-    await expect(copy).toHaveText("Copied");
+    await copy.press("Enter");
+    await expect(page.locator(".hero button.copy")).toHaveText("Copied");
   });
 
   test("the demos and the languages are in named groups, and a language opens its example", async ({
@@ -189,10 +189,9 @@ test.describe("home", () => {
       ).toBeVisible();
     await page.locator(".names").getByRole("link", { name: "Lua", exact: true }).click();
     await expect(page).toHaveURL(/language=lua/);
-    await expect(page.locator("#switch").getByRole("button", { name: "Lua" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await expect(
+      page.locator("#switch").getByRole("button", { name: "Lua", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });
 
