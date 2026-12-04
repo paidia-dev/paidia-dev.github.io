@@ -1,0 +1,146 @@
+import { expect, test } from "./fixtures.ts";
+import { ready } from "./helpers.ts";
+
+test.describe("linked outputs", () => {
+  test("the proof and the verdict are panes placed by the page", async ({ page }) => {
+    await page.goto("/linked/");
+    await ready(page, "#linked-code");
+    await page.locator(".verdict").getByRole("button", { name: /^Run/ }).click();
+    await page.locator(".linked-side").getByRole("button", { name: /^Run/ }).click();
+    await expect(page.locator(".linked-side .pg-item").first()).toBeVisible({ timeout: 90_000 });
+  });
+
+  test("buttons mark a place in the code and a dialog holds a pane", async ({ page }) => {
+    await page.goto("/linked/");
+    await ready(page, "#linked-code");
+    const premises = page.getByRole("button", { name: "Mark the premises" });
+    await premises.click();
+    await expect(premises).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Open the drawing" }).click();
+    await expect(page.locator("#drawing")).toBeVisible();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(page.locator("#drawing")).toBeHidden();
+  });
+});
+
+test.describe("notebook", () => {
+  test("a later cell sees what an earlier cell defined", async ({ page }) => {
+    await page.goto("/notebook/");
+    await ready(page, "#nb-1");
+    await ready(page, "#nb-2");
+    await page.locator("#nb .cell").first().getByRole("button", { name: /^Run/ }).click();
+    await expect(page.locator("#nb .cell").first()).toContainText("cube(3): 27", {
+      timeout: 90_000,
+    });
+    await page.locator("#nb .cell").nth(1).getByRole("button", { name: /^Run/ }).click();
+    await expect(page.locator("#nb .cell").nth(1)).toContainText("512", { timeout: 90_000 });
+  });
+});
+
+test.describe("build time", () => {
+  test("outputs are in the page before the engine is downloaded", async ({ page }) => {
+    const engine: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/playgrounds/") && request.url().includes("/blobs/"))
+        engine.push(request.url());
+    });
+    await page.goto("/build-time/");
+    await expect(page.locator("#pre-js")).toContainText("1 < 2 < 3", { timeout: 30_000 });
+    await expect(page.locator("#pre-lua")).toContainText("9", { timeout: 30_000 });
+    await expect(page.locator("#pre-sql")).toContainText("42", { timeout: 30_000 });
+    expect(engine, "engine files fetched before any Run").toEqual([]);
+  });
+});
+
+test.describe("exercises", () => {
+  test("hidden tests fail a stub, and edits are kept across a reload", async ({ page }) => {
+    await page.goto("/exercises/");
+    const exercise = await ready(page, "#fact");
+    await page.locator("#exercise").getByRole("button", { name: /^Run/ }).click();
+    await expect(page.locator("#exercise")).toContainText(/Failed|fail/i, { timeout: 120_000 });
+    await exercise.call("insertText", "(* kept *)\n");
+    await page.waitForTimeout(1500);
+    await page.reload();
+    await ready(page, "#fact");
+    await expect(page.locator("#fact")).toContainText("(* kept *)");
+  });
+
+  test("the toolbar has a Vim keys checkbox", async ({ page }) => {
+    await page.goto("/exercises/");
+    await ready(page, "#fact");
+    await expect(page.locator("#fact").getByLabel("Vim keys")).toBeVisible();
+  });
+});
+
+test.describe("frameworks", () => {
+  test("the three ways each draw a playground", async ({ page }) => {
+    await page.goto("/frameworks/");
+    await expect(page.locator("#html code-playground")).toHaveCount(1);
+    await expect(page.locator("#markdown code-playground")).toHaveCount(1);
+    await expect(page.locator("#solid").getByRole("button", { name: /^Run/ })).toBeVisible();
+  });
+
+  test("the Markdown fence runs Python", async ({ page }) => {
+    await page.goto("/frameworks/");
+    const fence = await ready(page, "#markdown code-playground");
+    const run = await fence.run("run");
+    expect(JSON.stringify(run.items)).toContain("165");
+  });
+});
+
+test.describe("safety", () => {
+  test("every attempt to escape is blocked", async ({ page }) => {
+    await page.goto("/safety/");
+    const probe = await ready(page, "#probe");
+    const run = await probe.run("run");
+    const text = JSON.stringify(run.items);
+    expect(text).toContain("blocked");
+    expect(text).not.toContain("reachable");
+  });
+
+  test("a run that never ends is stopped", async ({ page }) => {
+    await page.goto("/safety/");
+    await ready(page, "#forever");
+    await page.locator("#timeout").getByRole("button", { name: /^Run/ }).click();
+    await expect(page.locator("#timeout .pg-output")).toContainText(/time|stopped/i, {
+      timeout: 30_000,
+    });
+  });
+});
+
+test.describe("docs and agents", () => {
+  test("the docs are rendered with links to this site", async ({ page }) => {
+    await page.goto("/docs/guide/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".doc pre.code").first()).toBeVisible();
+    await page.goto("/docs/overview/");
+    await expect(page.locator(".doc a[href='/docs/elements/']").first()).toBeVisible();
+    await expect(page.locator(".doc a[href*='github.com']").first()).toBeVisible();
+  });
+
+  test("llms.txt and a Markdown copy are served", async ({ request }) => {
+    const index = await request.get("/llms.txt");
+    expect(index.ok()).toBe(true);
+    expect(await index.text()).toMatch(/^# playgroundkit/);
+    const copy = await request.get("/docs/guide.md");
+    expect(copy.ok()).toBe(true);
+    expect(await copy.text()).toContain("#");
+  });
+});
+
+test.describe("pages", () => {
+  test("the footer states the hosting", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("footer")).toContainText(
+      "GitHub Pages, which cannot send custom headers",
+    );
+    await page.goto("/about/");
+    await expect(page.locator("main")).toContainText("frame-ancestors");
+  });
+
+  test("an unknown path shows the 404 page", async ({ page }) => {
+    // Pages serves /404.html for a path the site does not have.
+    await page.goto("/404.html");
+    await expect(page.locator("h1")).toHaveText("Page not found");
+  });
+});
