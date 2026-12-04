@@ -1,0 +1,87 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const program = `// A long line scrolls inside the editor. It is not wrapped, so indentation stays readable, and it never widens the page.
+const squares = Array.from({ length: 24 }, (_, i) => (i + 1) ** 2);
+console.log(squares.join(", "));
+`;
+
+const widths = [
+  { id: "280", label: "280" },
+  { id: "375", label: "375" },
+  { id: "768", label: "768" },
+  { id: "full", label: "Full" },
+];
+---
+
+<DemoPage slug="any-width">
+  <p class="lede section">
+    A playground works at any width. Its toolbar and tabs wrap, long code scrolls inside the editor, and
+    wide outputs scroll in their own box. The page itself never scrolls sideways.
+  </p>
+
+  <section class="section" id="frame">
+    <h2>A frame you resize</h2>
+    <p>
+      Drag the frame's bottom-right corner, or pick a width. The playground follows the frame, not the screen.
+      Widths are in CSS pixels.
+    </p>
+    <div class="demo">
+      <div class="frame-bar">
+        <fieldset class="buttons" id="widths">
+          <legend class="sr-only">Width of the frame</legend>
+          {widths.map((w) => (
+            <button type="button" class="chip" data-width={w.id} aria-pressed={w.id === "full" ? "true" : "false"}>
+              {w.label}
+            </button>
+          ))}
+        </fieldset>
+        <p class="note" aria-live="polite">Frame width: <output id="frame-width">full</output> px</p>
+      </div>
+      <div class="frame w-full" id="resizable">
+        <Pg language="javascript" code={program} label="A program in a frame you resize" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="beside">
+    <h2>In a narrow column</h2>
+    <p>
+      On a wide screen, the same playground can sit beside text. It follows its own width, so it is as tidy in
+      a 288 pixel column as in a full page. On a narrow screen the column drops below the text.
+    </p>
+    <div class="beside demo">
+      <div>
+        <p>
+          A sidebar, a chat panel and a documentation margin are all narrow places for code. The toolbar wraps
+          onto a second line, the tabs wrap, and the editor scrolls along its long lines.
+        </p>
+      </div>
+      <div class="beside-side">
+        <Pg language="javascript" code={program} label="A program in a narrow column" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="touch">
+    <h2>Touch</h2>
+    <p>
+      With a coarse pointer, such as a finger, every control is 44 pixels tall and code is 16 pixels or larger,
+      so that iOS does not zoom in when you focus the editor. Open this page on a phone to see it.
+    </p>
+  </section>
+
+  <section class="section" id="page">
+    <h2>The page's part</h2>
+    <p>
+      A page needs <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. A
+      flex or grid item that holds a playground needs <code>min-width: 0</code>, or the item grows to the width
+      of the longest line and the page scrolls sideways.
+    </p>
+  </section>
+
+  <script>
+    import "../lib/any-width.ts";
+  </script>
+</DemoPage>
