@@ -1,0 +1,75 @@
+/*
+ * The design tokens: the palette Navy lime of the logo (navy #0b1f4b, lime
+ * #c6f432, orange #ff7a45, white), type, space and corners. Nothing else names
+ * a raw colour or size; app.css and docs.css read these variables.
+ *
+ * `@theme static` makes each token a CSS variable on :root and a Tailwind
+ * utility, and emits every variable even where no utility uses it. Tailwind's
+ * own palette, fonts and type scale are switched off (`--color-*: initial`,
+ * ...), so a utility can only name a token.
+ *
+ * Colours are `light-dark(<light>, <dark>)`. Which half applies follows
+ * `color-scheme` (app.css): the reader's system. In the dark half the page is
+ * navy; in the light half it is near white, and the lime stays the colour of
+ * the slabs in both.
+ */
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* The logo's three colours and white, whichever scheme. */
+  --color-navy: #0b1f4b;
+  --color-lime: #c6f432;
+  --color-orange: #ff7a45;
+  --color-white: #ffffff;
+
+  /* The page. */
+  --color-paper: light-dark(#f8faf1, #0b1f4b);
+  /* A band, a code block's ground, a panel. */
+  --color-band: light-dark(#ecf1dc, #0f2a63);
+  /* A step deeper than the band: the editor's ground in the dark scheme. */
+  --color-deep: light-dark(#e1e8cb, #071636);
+  /* Text. */
+  --color-ink: light-dark(#0b1f4b, #f4f7ff);
+  /* Second-rank text. */
+  --color-soft: light-dark(#3a4a76, #b6c2e6);
+  /* Hairlines and the edge of a panel. */
+  --color-hair: light-dark(#c5cfaa, #29437f);
+  /* Strong edges: a field, a panel's frame. */
+  --color-edge: light-dark(#0b1f4b, #8fa3d6);
+  /* Links, and what is chosen. */
+  --color-link: light-dark(#0b1f4b, #c6f432);
+  /* The focus ring. */
+  --color-focus: light-dark(#c2410c, #ff9b73);
+  /* A good and a bad verdict, as text. */
+  --color-good: light-dark(#0b6b2b, #8fe3a3);
+  --color-bad: light-dark(#a3260d, #ffa58f);
+
+  --font-display: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* A scale of 1.25 from 1rem, with the display steps stepping faster. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: clamp(2.25rem, 1.2rem + 4.6vw, 4.25rem);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  /* The quarter pipe: the one big curve, on a slab's bottom corner. */
+  --radius-ramp: 4.5rem;
+}
+
+:root {
+  --w-prose: 42rem;
+  --w-wide: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4rem;
+}

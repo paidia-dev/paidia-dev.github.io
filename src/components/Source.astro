@@ -1,0 +1,14 @@
+---
+// Source shown as text, beside the thing it makes.
+interface Props {
+  code: string;
+  label: string;
+}
+const { code, label } = Astro.props;
+---
+
+<figure class="panel">
+  <figcaption class="panel-title">{label}</figcaption>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable block must be reachable by keyboard -->
+  <pre class="src" tabindex="0"><code>{code}</code></pre>
+</figure>

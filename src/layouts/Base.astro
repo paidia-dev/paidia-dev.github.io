@@ -1,0 +1,94 @@
+---
+// The page's frame: the head, the fonts (Fontsource's packages, which Vite
+// copies into /_astro/ under hashed names), the stylesheet, the mark's icons,
+// the header and the footer with the note on hosting. The
+// Content-Security-Policy's <meta> is Astro's (astro.config.ts). `elements`
+// loads the playgrounds' custom elements on pages that use them.
+import "@fontsource/jetbrains-mono/latin-300.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
+import "@fontsource/atkinson-hyperlegible-next/latin-400-italic.css";
+import "@fontsource/atkinson-hyperlegible-next/latin-700.css";
+import "../styles/global.css";
+import { HOSTING_NOTE, NAV, ORG, SITE } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  elements?: boolean;
+  /** The section of the header to mark current, by its href. */
+  section?: string;
+}
+
+const { title, description, elements = false, section } = Astro.props;
+const path = Astro.url.pathname;
+const full = path === "/" ? "playgroundkit" : `${title} | playgroundkit`;
+const [before = "", after = ""] = HOSTING_NOTE.split("Hosts");
+const preview = `${SITE}/logo/playgroundkit-512.png`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/logo/playgroundkit.svg" type="image/svg+xml" />
+    <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
+    <link rel="canonical" href={new URL(path, SITE).href} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="playgroundkit" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={preview} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#c6f432" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1f4b" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="bar-logo" href="/" aria-label="playgroundkit, home">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/logo/playgroundkit-horizontal-dark.svg" />
+            <img src="/logo/playgroundkit-horizontal.svg" alt="playgroundkit" width="320" height="64" />
+          </picture>
+        </a>
+        <nav class="bar-nav" aria-label="Main">
+          {NAV.map((link) => (
+            <a href={link.href} aria-current={(section ?? path).startsWith(link.href) ? "page" : undefined}>{link.label}</a>
+          ))}
+          <a href={ORG}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <div>
+          <h2>About this site</h2>
+          <p>
+            {before}<a href="/docs/hosts/">Hosts</a>{after}{" "}
+            <a href="/about/">More on this site</a>.
+          </p>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/playgroundkit/code-playgrounds">code-playgrounds</a></li>
+            <li><a href="https://github.com/playgroundkit/languages">languages</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    {elements && <script type="module" src="/playgrounds/element/define.js" />}
+  </body>
+</html>

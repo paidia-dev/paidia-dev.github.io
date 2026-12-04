@@ -1,0 +1,21 @@
+---
+// A <code-playground> with its code as text (escaped, so `<` and `&` are
+// safe) and its hidden parts as child templates (the framework's D49). Every
+// other prop is an attribute of the element.
+interface Props {
+  language: string;
+  code: string;
+  setup?: string;
+  prelude?: string;
+  tests?: string;
+  [attribute: string]: unknown;
+}
+
+const { language, code, setup, prelude, tests, ...rest } = Astro.props;
+---
+
+<code-playground language={language} {...rest}>
+  {setup !== undefined && <template data-setup set:text={setup} />}
+  {prelude !== undefined && <template data-prelude set:text={prelude} />}
+  {tests !== undefined && <template data-tests set:text={tests} />}<Fragment set:text={code} />
+</code-playground>

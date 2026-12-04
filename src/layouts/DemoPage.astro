@@ -1,0 +1,36 @@
+---
+// A demonstration page: the title band, the page's content, and the way to the
+// previous and next demonstrations.
+import { DEMOS, FRAMEWORK_REPO } from "../lib/site";
+import Base from "./Base.astro";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const at = DEMOS.findIndex((d) => d.slug === slug);
+const demo = DEMOS[at];
+if (!demo) throw new Error(`no demo ${slug} in src/lib/site.ts`);
+const previous = DEMOS[at - 1];
+const next = DEMOS[at + 1];
+---
+
+<Base title={demo.title} description={demo.summary} elements section="/demos/">
+  <section class="slab pagehead">
+    <div class="wrap">
+      <h1>{demo.title}</h1>
+      <p>{demo.summary}</p>
+      <p class="note">
+        Framework decisions behind it: <a href={`${FRAMEWORK_REPO}/blob/main/docs/plan.md`}>{demo.decisions}</a>.
+      </p>
+    </div>
+  </section>
+  <div class="wrap">
+    <slot />
+    <nav class="pager" aria-label="Demos">
+      {previous ? <a href={`/${previous.slug}/`}>Previous: {previous.title}</a> : <a href="/demos/">All demos</a>}
+      {next ? <a href={`/${next.slug}/`}>Next: {next.title}</a> : <a href="/demos/">All demos</a>}
+    </nav>
+  </div>
+</Base>
