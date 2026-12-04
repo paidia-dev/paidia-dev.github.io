@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
+---
+
+<Base title="About this site" description="How this site is hosted, what that changes for the playgrounds, and what it is made of." section="/about/">
+  <section class="slab pagehead">
+    <div class="wrap">
+      <h1>About this site</h1>
+      <p>It is built with the framework it shows.</p>
+    </div>
+  </section>
+  <div class="wrap prose section">
+    <h2>Hosting</h2>
+    <p>
+      This site is hosted on GitHub Pages, which cannot send custom headers. The playgrounds still run
+      sandboxed, without network access. A host that sends headers adds a few protections; the
+      <a href="/docs/hosts/">Hosts</a> page lists them.
+    </p>
+    <h3>What still holds</h3>
+    <ul>
+      <li>Every sandbox frame carries its policy in a <code>meta</code> tag as well.</li>
+      <li>
+        The frame's <code>sandbox</code> attribute keeps it on an opaque origin. A playground's code has no
+        network and cannot reach this page. Escape tests in Chromium, Firefox and WebKit cover this.
+      </li>
+      <li>This page's own policy is a <code>meta</code> tag too, and it forbids inline styles and scripts, other than by hash.</li>
+    </ul>
+    <h3>What is missing</h3>
+    <ul>
+      <li>
+        <code>frame-ancestors</code> and <code>sandbox</code> as headers. Another site could embed the frame
+        documents and run code in them under <code>playgroundkit.github.io</code>. That code would still have no
+        network. It could read only that origin's IndexedDB, where saved programs are kept.
+      </li>
+      <li>A <code>meta</code> policy cannot carry <code>frame-ancestors</code>.</li>
+      <li>GitHub Pages caches every file for 10 minutes, so a new version can take that long to appear.</li>
+    </ul>
+
+    <h2>Saved code</h2>
+    <p>
+      Some playgrounds keep your edits in this browser (<code>localStorage</code>), so they are still there
+      after a reload. Nothing is sent anywhere. Clear the site's data to remove them.
+    </p>
+
+    <h2>Made of</h2>
+    <ul>
+      <li><a href={FRAMEWORK_REPO}>code-playgrounds</a> and <a href={LANGUAGES_REPO}>languages</a>, built with Nix.</li>
+      <li>Astro, Solid and Tailwind. The pages are static; the interactive parts are Solid islands.</li>
+      <li>
+        Fonts: JetBrains Mono and Atkinson Hyperlegible Next, under the SIL Open Font License 1.1.
+      </li>
+      <li>This site's source is free software under the GPL-3.0-or-later.</li>
+    </ul>
+  </div>
+</Base>
