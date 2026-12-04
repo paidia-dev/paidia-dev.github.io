@@ -1,17 +1,16 @@
 ---
-// The page's frame: the head, the fonts (Fontsource's packages, which Vite
-// copies into /_astro/ under hashed names), the stylesheet, the mark's icons,
-// the header and the footer with the note on hosting. The
-// Content-Security-Policy's <meta> is Astro's (astro.config.ts). `elements`
-// loads the playgrounds' custom elements on pages that use them.
-import "@fontsource/jetbrains-mono/latin-300.css";
+// The page's frame: the head, the fonts (Fontsource's packages and
+// styles/fonts.css, which Vite copies into /_astro/ under hashed names), the
+// stylesheet, the mark's icons, the header with its colour scheme switch and
+// the footer with the note on hosting. The Content-Security-Policy's <meta> is
+// Astro's (astro.config.ts) and comes first in the head. `elements` loads the
+// playgrounds' custom elements on pages that use them.
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
-import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
-import "@fontsource/atkinson-hyperlegible-next/latin-400-italic.css";
-import "@fontsource/atkinson-hyperlegible-next/latin-700.css";
 import "../styles/global.css";
+import literata from "../../node_modules/@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url";
 import { HOSTING_NOTE, NAV, ORG, SITE } from "../lib/site";
+import { THEME_COLORS, THEME_INIT } from "../lib/theme";
 
 interface Props {
   title: string;
@@ -46,49 +45,73 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={preview} />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#c6f432" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1f4b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={THEME_COLORS.dark} media="(prefers-color-scheme: dark)" />
   </head>
   <body>
+    <!-- First in the body, not in the head: the policy's <meta> is added after what the head holds, and
+         it must come before any script or preload (the `csp` check). Nothing paints before it runs. -->
+    <link rel="preload" href={literata} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={THEME_INIT} />
     <a class="skip" href="#main">Skip to the content</a>
     <header class="bar">
-      <div class="bar-inner">
-        <a class="bar-logo" href="/" aria-label="playgroundkit, home">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/logo/playgroundkit-horizontal-dark.svg" />
-            <img src="/logo/playgroundkit-horizontal.svg" alt="playgroundkit" width="320" height="64" />
-          </picture>
+      <div class="wrap bar-inner">
+        <a class="bar-logo" href="/">
+          <img src="/logo/playgroundkit.svg" alt="" width="32" height="32" />
+          <span>playgroundkit</span>
         </a>
         <nav class="bar-nav" aria-label="Main">
-          {NAV.map((link) => (
-            <a href={link.href} aria-current={(section ?? path).startsWith(link.href) ? "page" : undefined}>{link.label}</a>
-          ))}
-          <a href={ORG}>GitHub</a>
+          <ul>
+            {NAV.map((link) => (
+              <li>
+                <a href={link.href} aria-current={(section ?? path).startsWith(link.href) ? "page" : undefined}>{link.label}</a>
+              </li>
+            ))}
+            <li><a href={ORG}>GitHub</a></li>
+          </ul>
         </nav>
+        <fieldset class="scheme" data-scheme-group hidden>
+          <legend class="sr-only">Colour scheme</legend>
+          <button type="button" data-scheme="system" aria-pressed="true" aria-label="Follow the system colours" title="Follow the system colours">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button type="button" data-scheme="light" aria-pressed="false" aria-label="Use light colours" title="Use light colours">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Use dark colours" title="Use dark colours">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="currentColor" />
+            </svg>
+          </button>
+        </fieldset>
       </div>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="foot">
-      <div class="wrap foot-inner">
-        <div>
-          <h2>About this site</h2>
-          <p>
-            {before}<a href="/docs/hosts/">Hosts</a>{after}{" "}
-            <a href="/about/">More on this site</a>.
-          </p>
-        </div>
-        <div>
-          <h2>Elsewhere</h2>
-          <ul>
-            <li><a href="https://github.com/playgroundkit/code-playgrounds">code-playgrounds</a></li>
-            <li><a href="https://github.com/playgroundkit/languages">languages</a></li>
-            <li><a href="/llms.txt">llms.txt</a></li>
-          </ul>
-        </div>
+      <div class="wrap">
+        <p>
+          {before}<a href="/docs/hosts/">Hosts</a>{after}{" "}
+          <a href="/about/">More on this site</a>.
+        </p>
+        <ul>
+          <li><a href="https://github.com/playgroundkit/code-playgrounds">code-playgrounds</a></li>
+          <li><a href="https://github.com/playgroundkit/languages">languages</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
       </div>
     </footer>
+    <script>
+      import "../lib/theme-switch.ts";
+      import "../lib/copy-code.ts";
+    </script>
     {elements && <script type="module" src="/playgrounds/element/define.js" />}
   </body>
 </html>

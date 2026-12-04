@@ -61,8 +61,8 @@ flake inputs `code-playgrounds` and `languages`, not from this repository.
 | `src/islands/` | Solid 2 islands (`client:only`) |
 | `src/layouts/`, `src/components/`, `src/styles/` | the frame, `Pg.astro`, tokens and CSS |
 | `public/logo/` | the logo files; `docs/logo/make.py` writes them |
-| `tests/`, `playwright.config.ts` | Playwright specs against the built site |
-| `scripts/screenshot.ts` | screenshots of pages, desktop and narrow, into `.cache/screenshots/` |
+| `tests/`, `playwright.config.ts` | Playwright specs against the built site: the demos, `a11y.spec.ts` (axe in both schemes, structure, keyboard), `responsive.spec.ts` (every page at 12 sizes) |
+| `scripts/screenshot.ts` | screenshots of every page, desktop and narrow, light and dark, into `.cache/screenshots/` (`OUT=<dir>` changes it) |
 | `docs/stack-spec.md` | this site's decisions |
 | `.github/workflows/ci.yml` | checks, then deploy to Pages |
 

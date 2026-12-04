@@ -38,5 +38,5 @@ nix build        # the site, in ./result
 
 ## Licence
 
-GPL-3.0-or-later, see `LICENSE`. The fonts, JetBrains Mono and Atkinson Hyperlegible Next, are
+GPL-3.0-or-later, see `LICENSE`. The fonts, Literata and JetBrains Mono, are
 under the SIL Open Font License 1.1.

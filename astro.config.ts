@@ -7,8 +7,10 @@
 // Solid, rendered in the browser alone (`client:only`).
 import solidJs from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
+import { createHash } from "node:crypto";
 import { defineConfig } from "astro/config";
 import playgrounds from "code-playgrounds/astro";
+import { THEME_INIT } from "./src/lib/theme.ts";
 
 const dir = process.env["PLAYGROUNDS_DIR"];
 if (!dir)
@@ -41,7 +43,12 @@ export default defineConfig({
         "base-uri 'none'",
         "form-action 'none'",
       ],
-      scriptDirective: { resources: ["'self'"] },
+      scriptDirective: {
+        resources: ["'self'"],
+        // The inline script in every head that sets the colour scheme before
+        // the first paint (src/lib/theme.ts).
+        hashes: [`sha256-${createHash("sha256").update(THEME_INIT).digest("base64")}`],
+      },
       styleDirective: { resources: ["'self'"] },
     },
   },

@@ -4,13 +4,12 @@ import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
 ---
 
 <Base title="About this site" description="How this site is hosted, what that changes for the playgrounds, and what it is made of." section="/about/">
-  <section class="slab pagehead">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="pagehead">
       <h1>About this site</h1>
       <p>It is built with the framework it shows.</p>
-    </div>
-  </section>
-  <div class="wrap prose section">
+    </header>
+    <div class="section prose">
     <h2>Hosting</h2>
     <p>
       This site is hosted on GitHub Pages, which cannot send custom headers. The playgrounds still run
@@ -48,9 +47,10 @@ import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
       <li><a href={FRAMEWORK_REPO}>code-playgrounds</a> and <a href={LANGUAGES_REPO}>languages</a>, built with Nix.</li>
       <li>Astro, Solid and Tailwind. The pages are static; the interactive parts are Solid islands.</li>
       <li>
-        Fonts: JetBrains Mono and Atkinson Hyperlegible Next, under the SIL Open Font License 1.1.
+        Fonts: Literata and JetBrains Mono, under the SIL Open Font License 1.1.
       </li>
       <li>This site's source is free software under the GPL-3.0-or-later.</li>
     </ul>
+    </div>
   </div>
 </Base>

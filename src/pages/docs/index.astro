@@ -10,31 +10,27 @@ const groups = [
 ---
 
 <Base title="Docs" description="The documentation of code-playgrounds, for people and for agents." section="/docs/">
-  <section class="slab pagehead">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="pagehead">
       <h1>Docs</h1>
       <p>The framework's own documentation, rendered here from its source.</p>
-    </div>
-  </section>
-  <div class="wrap">
+    </header>
     {groups.map((group) => (
-      <section class="section">
-        <h2>{group.title}</h2>
-        <ul class="cards">
+      <section class="section" aria-labelledby={`g-${group.id}`}>
+        <h2 id={`g-${group.id}`}>{group.title}</h2>
+        <dl class="index">
           {DOCS.filter((doc) => doc.audience === group.id).map((doc) => (
-            <li>
-              <a href={`/docs/${doc.slug}/`}>
-                <strong>{doc.title}</strong>
-                <span>{doc.summary}</span>
-              </a>
-            </li>
+            <div>
+              <dt><a href={`/docs/${doc.slug}/`}>{doc.title}</a></dt>
+              <dd>{doc.summary}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
     ))}
     <section class="section" id="agents">
       <h2>For agents</h2>
-      <p class="lede">
+      <p>
         <a href="/llms.txt">/llms.txt</a> lists every page of this site and every document below, following
         <a href="https://llmstxt.org/">llmstxt.org</a>. Each document is also served as Markdown: add
         <code>.md</code> in place of the trailing slash, for example <a href="/docs/guide.md">/docs/guide.md</a>.

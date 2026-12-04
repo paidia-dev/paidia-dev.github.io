@@ -13,14 +13,16 @@ const sections = headings.filter((h) => h.depth === 2);
 ---
 
 <Base title={doc.title} description={doc.summary} section="/docs/">
-  <section class="slab pagehead">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="pagehead">
       <h1>{titleOf(doc)}</h1>
       <p>{doc.summary}</p>
-    </div>
-  </section>
+    </header>
+  </div>
   <div class="wrap docs-layout">
+    <article class="doc" set:html={html} />
     <nav class="docs-nav" aria-label="Docs">
+      <h2>Documents</h2>
       <ul>
         {DOCS.map((other) => (
           <li><a href={`/docs/${other.slug}/`} aria-current={other.slug === doc.slug ? "page" : undefined}>{other.title}</a></li>
@@ -28,14 +30,13 @@ const sections = headings.filter((h) => h.depth === 2);
       </ul>
       {sections.length > 0 && (
         <>
-          <h2 class="docs-nav-title">On this page</h2>
+          <h2>On this page</h2>
           <ul>
             {sections.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}
           </ul>
         </>
       )}
     </nav>
-    <article class="doc" set:html={html} />
   </div>
   <div class="wrap docs-copy">
     <p>

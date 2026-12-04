@@ -79,17 +79,41 @@ code with Shiki's CSS-variables theme mapped to classes.
 - **Why from the input:** the documents are never copied, so they cannot go stale; a lock update
   moves them.
 
-### 5.7 Design: decided 2026-12-04
+### 5.7 Design: decided 2026-12-04, restated the same day
 
-The logo's palette (navy `#0b1f4b`, lime `#c6f432`, orange `#ff7a45`, white) is the site's.
+The site is set like a well-made technical book: one text column with a firm left edge,
+generous margins, quiet type, and the playgrounds as the only objects with chrome. `src/styles/tokens.css`
+holds the tokens.
 
-- **A lime slab** with a quarter-pipe curve heads each page, as the skateboard's ramp; the
-  orange brace marks each demo.
-- **JetBrains Mono** for headings and code, **Atkinson Hyperlegible Next** for text, both
-  from Fontsource (OFL-1.1), served from the site (`font-src 'self'`).
-- **Dark and light** follow the reader (`light-dark()`); text is left-aligned, lines under 80
-  characters.
-- **The playground** is styled only through its `--pg-*` properties.
+- **Palette**, from the logo, in a light and a dark scheme (`light-dark()`): paper white |
+  navy `#0b1f4b`; ink navy | `#eef2fb`; soft ink `#4b587a` | `#aab6d6`; hairlines `#dfe3ec` |
+  `#243a73`. **Lime `#c6f432` is a highlighter only**: text selection, the current item, the
+  chosen button, the code linked to an output; text on it is navy. **Orange is the focus ring**
+  (`#c2410c` | `#ff9b73`) and the logo. Contrast is AA in both schemes.
+- **Type:** Literata (variable, with its optical-size axis; text and headings) and JetBrains
+  Mono (code), from Fontsource (OFL-1.1), served from the site (`font-src 'self'`). Only the
+  Latin and Greek files of Literata are used, the Latin upright one preloaded. Headings are
+  semibold at their own optical size; no monospace headings. Body 18px on a 1.6 line; sizes
+  follow Bringhurst's scale (14, 18, 21, 24, 36, 48, 60 px). The measure is 38rem (about 66
+  characters).
+- **Layout:** one block of at most 64rem, centred in the window, its text left-aligned; every
+  heading, paragraph, list and playground starts at its left edge, and playgrounds, code and
+  tables fill its width. Space is a multiple of one line (`--u`); a heading has more space
+  above than below. No cards, pills, eyebrows, capitals, monospace labels or arrows. Links are
+  ink and underlined; links alone in a list show the underline on hover and focus. Layouts are
+  intrinsic (`minmax`, `flex-wrap`); the one breakpoint is the docs' rail (64rem).
+- **A colour scheme switch** in the header: system, light or dark, three buttons with
+  `aria-pressed`. A choice is kept in `localStorage`; an inline script at the start of the body
+  (`src/lib/theme.ts`, allowed by its hash in the policy, which must come first in the head)
+  sets `data-theme` on `<html>` before the first paint. With scripts off the page follows the
+  system and the group stays hidden. **Why three:** two states could not return to "follow the
+  system".
+- **Accessibility:** `tests/a11y.spec.ts` runs axe (WCAG 2.2 AA) over every page in both
+  schemes, checks the structure (language, landmarks, one `h1`, no skipped level, the current
+  item) and the keyboard path; `tests/responsive.spec.ts` sweeps every page over widths from
+  320 to 2560 and a landscape phone, and requires that nothing scrolls the page sideways.
+- **The playground** is styled only through its `--pg-*` properties: fonts, the palette, the
+  accent (ink), the linked highlight (lime) and the comment colour (for contrast).
 
 ### 5.8 Checks beyond the spec: decided 2026-12-04
 

@@ -1,7 +1,17 @@
 /*
- * The design tokens: the palette Navy lime of the logo (navy #0b1f4b, lime
- * #c6f432, orange #ff7a45, white), type, space and corners. Nothing else names
- * a raw colour or size; app.css and docs.css read these variables.
+ * The design tokens: a palette of the logo's navy and white, type, and space.
+ * Nothing else names a raw colour or size; app.css and docs.css read these
+ * variables.
+ *
+ * The site is set like a book: one text column with a firm left edge, serif
+ * text, and the playgrounds as the only objects with chrome.
+ *   - Colour: navy ink on white, pale ink on navy. Lime is a highlighter (text
+ *     selection, the current item, code linked to an output), never a ground
+ *     and never text. Orange is the focus ring.
+ *   - Type: Literata (text and headings, at the optical size of each size)
+ *     and JetBrains Mono (code). Sizes follow Bringhurst's scale: 14, 18, 21,
+ *     24, 36, 48, 60 px.
+ *   - Space: one unit, the body's line (1.6 x 18px), and multiples of it.
  *
  * `@theme static` makes each token a CSS variable on :root and a Tailwind
  * utility, and emits every variable even where no utility uses it. Tailwind's
@@ -9,9 +19,8 @@
  * ...), so a utility can only name a token.
  *
  * Colours are `light-dark(<light>, <dark>)`. Which half applies follows
- * `color-scheme` (app.css): the reader's system. In the dark half the page is
- * navy; in the light half it is near white, and the lime stays the colour of
- * the slabs in both.
+ * `color-scheme` (app.css): the reader's system, or the choice they made with
+ * the header's switch (`data-theme` on <html>).
  */
 @theme static {
   --color-*: initial;
@@ -20,56 +29,53 @@
   --radius-*: initial;
   --shadow-*: initial;
 
-  /* The logo's three colours and white, whichever scheme. */
+  /* The logo's colours, whichever scheme. */
   --color-navy: #0b1f4b;
   --color-lime: #c6f432;
-  --color-orange: #ff7a45;
   --color-white: #ffffff;
 
   /* The page. */
-  --color-paper: light-dark(#f8faf1, #0b1f4b);
-  /* A band, a code block's ground, a panel. */
-  --color-band: light-dark(#ecf1dc, #0f2a63);
-  /* A step deeper than the band: the editor's ground in the dark scheme. */
-  --color-deep: light-dark(#e1e8cb, #071636);
+  --color-paper: light-dark(#ffffff, #0b1f4b);
   /* Text. */
-  --color-ink: light-dark(#0b1f4b, #f4f7ff);
-  /* Second-rank text. */
-  --color-soft: light-dark(#3a4a76, #b6c2e6);
-  /* Hairlines and the edge of a panel. */
-  --color-hair: light-dark(#c5cfaa, #29437f);
-  /* Strong edges: a field, a panel's frame. */
-  --color-edge: light-dark(#0b1f4b, #8fa3d6);
-  /* Links, and what is chosen. */
-  --color-link: light-dark(#0b1f4b, #c6f432);
-  /* The focus ring. */
+  --color-ink: light-dark(#0b1f4b, #eef2fb);
+  /* Second-rank text: 4.5:1 or more on the paper and on the tint. */
+  --color-soft: light-dark(#4b587a, #aab6d6);
+  /* Hairlines between things; they carry no information of their own. */
+  --color-rule: light-dark(#dfe3ec, #243a73);
+  /* The edge of a control or a playground: 3:1 against the paper. */
+  --color-edge: light-dark(#7a85a3, #6f86bf);
+  /* A tint under code and quoted text. */
+  --color-tint: light-dark(#f3f5fa, #08183d);
+  /* The highlighter: text on it is always navy. */
+  --color-mark: var(--color-lime);
+  --color-on-mark: var(--color-navy);
+  /* The focus ring: 3:1 or more against the paper. */
   --color-focus: light-dark(#c2410c, #ff9b73);
-  /* A good and a bad verdict, as text. */
-  --color-good: light-dark(#0b6b2b, #8fe3a3);
-  --color-bad: light-dark(#a3260d, #ffa58f);
 
-  --font-display: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-text: "Literata Variable", Georgia, "Times New Roman", serif;
   --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* A scale of 1.25 from 1rem, with the display steps stepping faster. */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.3125rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.5rem;
-  --text-3xl: clamp(2.25rem, 1.2rem + 4.6vw, 4.25rem);
+  /* Bringhurst's scale. */
+  --text-xs: 0.875rem; /* 14: notes, code */
+  --text-base: 1.125rem; /* 18: text */
+  --text-md: 1.3125rem; /* 21: the lead paragraph, a third-level heading */
+  --text-lg: 1.5rem; /* 24: a heading in the docs */
+  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); /* 24 to 36: a section's heading */
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3rem); /* 36 to 48: a page's title */
+  --text-3xl: clamp(2.25rem, 1rem + 5vw, 3.75rem); /* 36 to 60: the home page's */
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  /* The quarter pipe: the one big curve, on a slab's bottom corner. */
-  --radius-ramp: 4.5rem;
+  --radius-sm: 3px;
+  --radius-md: 6px;
 }
 
 :root {
-  --w-prose: 42rem;
-  --w-wide: 76rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --header-h: 4rem;
+  /* The unit of space: one line of text (1.6 x 18px). */
+  --u: 1.8rem;
+  /* The measure: about 66 characters of Literata at 18px. */
+  --w-prose: 38rem;
+  /* Playgrounds, code and tables fill the page's block, from the same left edge. */
+  --w-demo: 100%;
+  /* The block, centred in the viewport; its text stays left-aligned. */
+  --w-page: 64rem;
+  --gutter: clamp(1rem, 5vw, 2rem);
 }

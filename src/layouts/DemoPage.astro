@@ -17,16 +17,14 @@ const next = DEMOS[at + 1];
 ---
 
 <Base title={demo.title} description={demo.summary} elements section="/demos/">
-  <section class="slab pagehead">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="pagehead">
       <h1>{demo.title}</h1>
       <p>{demo.summary}</p>
       <p class="note">
         Framework decisions behind it: <a href={`${FRAMEWORK_REPO}/blob/main/docs/plan.md`}>{demo.decisions}</a>.
       </p>
-    </div>
-  </section>
-  <div class="wrap">
+    </header>
     <slot />
     <nav class="pager" aria-label="Demos">
       {previous ? <a href={`/${previous.slug}/`}>Previous: {previous.title}</a> : <a href="/demos/">All demos</a>}

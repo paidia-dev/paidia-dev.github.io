@@ -186,7 +186,7 @@ export interface Rendered {
   headings: { depth: number; id: string; text: string }[];
 }
 
-/** A document as HTML: headings with ids, code highlighted, tables wrapped. */
+/** A document as HTML: headings with ids, code highlighted, tables wrapped, checklist boxes named. */
 export async function render(doc: Doc): Promise<Rendered> {
   const { html: raw } = markdownToHtml(markdownOf(doc, false));
   const headings: Rendered["headings"] = [];
@@ -200,7 +200,12 @@ export async function render(doc: Doc): Promise<Rendered> {
   html = html.replace(/<h1[^>]*>.*?<\/h1>\n?/, "");
   html = html
     .replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>')
-    .replace(/<\/table>/g, "</table></div>");
+    .replace(/<\/table>/g, "</table></div>")
+    // A checklist's box is named by its item's text.
+    .replace(
+      /<li class="task-list-item">(<input type="checkbox"[^>]*>)([\s\S]*?)<\/li>/g,
+      '<li class="task-list-item"><label>$1$2</label></li>',
+    );
   const blocks = [
     ...html.matchAll(/<pre><code(?: class="language-([^"]+)")?>([\s\S]*?)<\/code><\/pre>/g),
   ];
