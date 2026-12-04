@@ -555,26 +555,6 @@ code-playground-items {
   display: block;
 }
 
-/* A playground that is not yet defined (scripts off, or still loading) shows its code as plain
-   text: the box scrolls, so a reader can reach the ends of long lines (below). Once defined,
-   until its editor is drawn it shows the code as a <pre> that does not wrap a long word and can
-   be wider than a narrow screen: there the element, and a Solid island's wrapper, clip
-   sideways (not vertically, so popups still show) for that moment, and the editor, which scrolls
-   inside itself, replaces it. */
-code-playground,
-main astro-island {
-  min-width: 0;
-  max-width: 100%;
-}
-code-playground:defined,
-main astro-island {
-  overflow-x: clip;
-}
-/* Astro's own rule makes the wrapper `display: contents`, which cannot clip. */
-main astro-island {
-  display: block;
-}
-
 [hidden] {
   /* biome-ignore lint/complexity/noImportantStyles: a class that sets display must not show a hidden element */
   display: none !important;
