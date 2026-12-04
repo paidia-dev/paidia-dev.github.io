@@ -1,0 +1,58 @@
+---
+import DemoPage from "../layouts/DemoPage.astro";
+import LanguageSwitcher from "../islands/LanguageSwitcher.tsx";
+import { languages } from "../lib/languages";
+import { SUM_OF_ODD_SQUARES } from "../lib/sum-of-odd-squares";
+import { LANGUAGES_REPO } from "../lib/site";
+
+const all = languages();
+---
+
+<DemoPage slug="languages">
+  <section class="section" id="switch">
+    <h2>One idea, fifteen languages</h2>
+    <p class="lede">
+      Every program adds up the squares of the odd numbers from 1 to 10, which is 165. The element, the toolbar
+      and the way a run is shown are the same; each language brings its own compiler or interpreter, as
+      WebAssembly or JavaScript, and its own language server. A language downloads only when you press Run.
+    </p>
+    <div class="demo">
+      <LanguageSwitcher client:only="solid-js" entries={SUM_OF_ODD_SQUARES}>
+        <div slot="fallback" class="pending">The language switcher needs JavaScript.</div>
+      </LanguageSwitcher>
+    </div>
+  </section>
+
+  <section class="section" id="all">
+    <h2>Every language on this site</h2>
+    <p class="lede">
+      Ready-made packages from <a href={LANGUAGES_REPO}>playgroundkit/languages</a>, read from the directory
+      this site serves. Use a name or an alias as the element's <code>language</code>.
+    </p>
+    <div class="table-wrap">
+      <table class="langs">
+        <thead>
+          <tr>
+            <th scope="col">Language</th>
+            <th scope="col">Version</th>
+            <th scope="col">What it does</th>
+            <th scope="col">Outputs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {all.map((lang) => (
+            <tr id={lang.id}>
+              <th scope="row">
+                <code>{lang.id}</code>
+                <span class="note">{lang.aliases.length > 0 ? `also ${lang.aliases.join(", ")}` : ""}</span>
+              </th>
+              <td>{lang.version.split("-")[0]}</td>
+              <td>{lang.description}</td>
+              <td>{lang.outputs.join(", ")}<span class="note">{lang.kinds.join(", ")}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</DemoPage>

@@ -1,0 +1,49 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+---
+
+<DemoPage slug="build-time">
+  <p class="lede section">
+    These playgrounds carry their output in the page: it was computed once, when this site was built, with the
+    same engine that runs in the browser. It shows as soon as the element loads, before the engine is
+    downloaded. The language is fetched only when you press Run.
+  </p>
+
+  <section class="section" id="precomputed">
+    <h2>Three languages, three outputs</h2>
+    <div class="cols">
+      <div class="demo">
+        <Pg
+          id="pre-js"
+          language="javascript"
+          precompute
+          code={"console.log([3, 1, 2].sort().join(' < '));\n"}
+          label="JavaScript"
+        />
+      </div>
+      <div class="demo">
+        <Pg
+          id="pre-lua"
+          language="lua"
+          precompute
+          code={"for i = 1, 3 do print(i, i * i) end\n"}
+          label="Lua"
+        />
+      </div>
+      <div class="demo">
+        <Pg
+          id="pre-sql"
+          language="sql"
+          precompute
+          code={"select 6 * 7 as answer;\n"}
+          label="SQL"
+        />
+      </div>
+    </div>
+    <p class="note">
+      The sizes beside each Run button are what the engine costs to start. A reader who never presses Run
+      downloads none of it.
+    </p>
+  </section>
+</DemoPage>

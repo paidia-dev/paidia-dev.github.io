@@ -1,0 +1,75 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const setup = `-- Hidden: this runs before every cell.
+function show(label, value) print(label .. ": " .. tostring(value)) end
+`;
+const prelude = `-- Folded: part of the cell, out of the way.
+local function twice(f, x) return f(f(x)) end
+`;
+// Cell 1's definition, which cell 2 carries as part of its own prelude.
+// Both cells name one scope, so they share one engine.
+const scoped = { scope: "nb" };
+const cube = "function cube(x) return x * x * x end\n";
+---
+
+<DemoPage slug="notebook">
+  <p class="lede section">
+    Each run is a fresh program. A cell gets what it needs from a hidden setup and a folded prelude, and a later
+    cell carries an earlier cell's code in its prelude, so it can use it. Both cells have the same
+    <code>scope</code>, so they share one engine: Lua starts once. A pane under a cell shows the Lua bytecode of
+    its code, and updates as you type.
+  </p>
+
+  <section class="section" id="nb">
+    <h2>Two cells, one engine</h2>
+    <ol class="steps">
+      <li>Run the first cell. It defines and calls <code>cube</code>.</li>
+      <li>Run the second cell. Its folded prelude holds <code>cube</code>, so it can call it.</li>
+      <li>Edit the first cell. The bytecode pane changes without a run.</li>
+    </ol>
+    <div class="demo">
+      <div class="cell">
+        <div class="cell-gutter" aria-hidden="true">In [1]</div>
+        <div class="cell-main">
+          <Pg
+            id="nb-1"
+            language="lua"
+            {...scoped}
+            chrome="none"
+            setup={setup}
+            prelude={prelude}
+            code={`${cube}show("cube(3)", cube(3))\n`}
+            label="Cell 1"
+          />
+          <div class="cell-out">
+            <code-playground-output for="nb-1" output="run" controls></code-playground-output>
+          </div>
+          <details class="cell-more">
+            <summary>Bytecode of this cell</summary>
+            <code-playground-output for="nb-1" output="bytecode"></code-playground-output>
+          </details>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="cell-gutter" aria-hidden="true">In [2]</div>
+        <div class="cell-main">
+          <Pg
+            id="nb-2"
+            language="lua"
+            {...scoped}
+            chrome="none"
+            setup={setup}
+            prelude={`${prelude}${cube}`}
+            code={"show(\"cube(cube(2))\", twice(cube, 2))\n"}
+            label="Cell 2"
+          />
+          <div class="cell-out">
+            <code-playground-output for="nb-2" output="run" controls></code-playground-output>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DemoPage>

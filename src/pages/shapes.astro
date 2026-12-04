@@ -1,0 +1,134 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+import Slides from "../islands/Slides.tsx";
+
+const CLAMP = `function clamp(x: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, x));
+}
+`;
+const call = "console.log(clamp(15, 0, 10));\n";
+
+const ocamlTests = `let () =
+  Check.equal "below the range" ~expected:0 (fun () -> clamp 0 10 (-5));
+  Check.equal "inside the range" ~expected:7 (fun () -> clamp 0 10 7);
+  Check.equal "above the range" ~expected:10 (fun () -> clamp 0 10 15)
+`;
+
+const slides = [
+  { title: "Keep a number in a range", text: "clamp(15, 0, 10) is 10: the range ends there.", code: call },
+  { title: "From below", text: "A number under the range becomes its lower end.", code: "console.log(clamp(-4, 0, 10));\n" },
+  { title: "Many at once", text: "Edit a number and press Run.", code: "console.log([-4, 3, 15].map((x) => clamp(x, 0, 10)));\n" },
+];
+---
+
+<DemoPage slug="shapes">
+  <p class="lede section">
+    One idea, <code>clamp</code>, keeps a number between two bounds. Below it appears as six things a page
+    might need. Each is the same element or the same model, set up differently.
+  </p>
+
+  <section class="section" id="editor">
+    <h2>An editor</h2>
+    <p class="lede">The whole playground: editor, toolbar and outputs. The JavaScript tab shows the transpiled program.</p>
+    <div class="demo">
+      <Pg language="typescript" code={`${CLAMP}\n${call}`} label="Editor demo" />
+    </div>
+  </section>
+
+  <section class="section" id="cell">
+    <h2>A notebook cell</h2>
+    <p class="lede">The editor alone, and its output as a separate pane under it, placed by this page.</p>
+    <div class="demo">
+      <div class="cell">
+        <div class="cell-gutter" aria-hidden="true">In [1]</div>
+        <div class="cell-main">
+          <Pg id="cell-code" language="typescript" chrome="none" code={`${CLAMP}\n${call}`} label="Cell code" />
+          <div class="cell-out">
+            <code-playground-output for="cell-code" output="run" controls></code-playground-output>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chat">
+    <h2>A chat message</h2>
+    <p class="lede">
+      The editor alone inside a message, one button outside it, and the items drawn by the page's own
+      element. The buttons are <code>commandfor</code> buttons; there is no script on this part.
+    </p>
+    <div class="demo">
+      <div class="chat" role="log" aria-label="A chat">
+        <div class="bubble bubble-user">
+          <p>How do I keep a number between 0 and 10?</p>
+        </div>
+        <div class="bubble bubble-bot">
+          <p>Clamp it. This runs here:</p>
+          <Pg id="chat-code" language="typescript" chrome="none" code={`${CLAMP}\n${call}`} label="Code in the message" />
+          <div class="chat-actions">
+            <button type="button" class="chip" commandfor="chat-code" command="--run">Run</button>
+            <button type="button" class="chip" commandfor="chat-code" command="--reset">Reset</button>
+          </div>
+          <code-playground-items for="chat-code" output="run"></code-playground-items>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <h2>An exercise</h2>
+    <p class="lede">
+      Hidden tests judge your code. The program here is OCaml, because its package has the check output; the
+      tests are not shown. Write <code>clamp</code> and press Check.
+    </p>
+    <div class="demo">
+      <Pg
+        id="exercise-code"
+        language="ocaml"
+        tabs="check"
+        code={"(* clamp lo hi x keeps x between lo and hi. *)\nlet clamp lo hi x = x\n"}
+        tests={ocamlTests}
+        label="Exercise"
+      />
+    </div>
+  </section>
+
+  <section class="section" id="slide">
+    <h2>A slide</h2>
+    <p class="lede">
+      Slides that run. Focus the slide, then use the left and right arrow keys, or the buttons. The prelude
+      with <code>clamp</code> is folded into each editor.
+    </p>
+    <div class="demo">
+      <Slides client:only="solid-js" language="typescript" prelude={CLAMP} slides={slides}>
+        <div slot="fallback" class="pending">The slide deck needs JavaScript.</div>
+      </Slides>
+    </div>
+  </section>
+
+  <section class="section" id="tooltip">
+    <h2>A tooltip</h2>
+    <p class="lede">
+      The code is not on screen at all. A hidden playground holds it, and its language server tells each word's
+      type. Press a word.
+    </p>
+    <div class="demo hover-demo">
+      <Pg id="hover-source" language="typescript" hidden code={CLAMP} label="Hidden source" />
+      <p class="hover-prose">
+        In <button type="button" class="word" data-find="clamp" data-delta="1">clamp</button>, the{" "}
+        <button type="button" class="word" data-find="lo: number" data-delta="1">lower bound</button>{" "}
+        and the{" "}
+        <button type="button" class="word" data-find="Math.min" data-delta="5">smaller of two numbers</button>{" "}
+        meet in one expression.
+      </p>
+      <div id="hover-tip" class="tip" role="status" hidden></div>
+      <p id="hover-status" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <script>
+    import "../lib/commands.ts";
+    import "../lib/hover-demo.ts";
+  </script>
+</DemoPage>

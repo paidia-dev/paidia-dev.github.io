@@ -1,0 +1,60 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const tests = `let () =
+  Check.equal "zero" ~expected:0 (fun () -> fact 0);
+  Check.equal "one" ~expected:1 (fun () -> fact 1);
+  Check.equal "five" ~expected:120 (fun () -> fact 5)
+`;
+---
+
+<DemoPage slug="exercises">
+  <p class="lede section">
+    An exercise is a playground with tests the reader does not see. Write <code>fact</code>, the factorial, and
+    press Run: the Checks tab names what failed.
+  </p>
+
+  <section class="section" id="exercise">
+    <div class="demo">
+      <Pg
+        id="fact"
+        language="ocaml"
+        tabs="check"
+        toolbar="run stop reset keymap"
+        storage="local"
+        storage-key="demo-fact"
+        share="fact"
+        code={"(* fact n is n * (n - 1) * ... * 1, and fact 0 is 1. *)\nlet rec fact n = ignore n; 0\n"}
+        tests={tests}
+        label="Factorial"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What this gives a reader</h2>
+    <ul class="plain">
+      <li>
+        <strong>Vim keys.</strong> The toolbar has a Vim keys checkbox; <code>keymap="vim"</code> turns it on from
+        the start.
+      </li>
+      <li>
+        <strong>Saved code.</strong> Edits are kept in this browser (<code>storage="local"</code>). Reload the page
+        and the code is still yours; Reset brings back the original.
+      </li>
+      <li>
+        <strong>A link to your code.</strong> <code>share="fact"</code> lets an address with
+        <code>#fact=…</code> fill the playground, so a reader can send a solution.
+      </li>
+      <li>
+        <strong>Keyboard and screen readers.</strong> Everything above works without a mouse; Escape leaves the
+        editor, and results are announced.
+      </li>
+      <li>
+        <strong>Narrow screens and touch.</strong> The layout stacks, and the toolbar buttons are large enough
+        for a finger.
+      </li>
+    </ul>
+  </section>
+</DemoPage>

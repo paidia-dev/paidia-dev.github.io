@@ -1,0 +1,145 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const peirce = `((a -> b) -> a) -> a
+`;
+const peirceIntuitionistic = `% fragment: intuitionistic
+((a -> b) -> a) -> a
+`;
+const prolog = `parent(tom, bob).
+parent(tom, liz).
+parent(bob, ann).
+parent(bob, pat).
+parent(pat, jim).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Z) :- parent(X, Y), ancestor(Y, Z).
+
+?- ancestor(tom, Who).
+`;
+const gleam = `import gleam/io
+
+pub type Shape {
+  Circle(radius: Int)
+  Square(side: Int)
+}
+
+pub fn area(shape: Shape) -> Int {
+  case shape {
+    Circle(r) -> 3 * r * r
+    Square(s) -> s * s
+  }
+}
+
+pub fn main() {
+  io.debug(area(Square(4)))
+}
+`;
+const rocq = `Lemma and_swap : forall P Q : Prop, P /\\ Q -> Q /\\ P.
+Proof.
+  intros P Q [p q].
+  split.
+  - exact q.
+  - exact p.
+Qed.
+`;
+const typst = `#set page(width: 12cm, height: auto, margin: 1cm)
+= The sum of the odd numbers
+
+The first n odd numbers add up to a square:
+
+$ sum_(k=1)^n (2k - 1) = n^2 $
+`;
+const sql = `CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE books (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  author_id INTEGER REFERENCES authors (id),
+  year INTEGER
+);
+INSERT INTO authors (name) VALUES ('Ursula K. Le Guin'), ('Stanisław Lem');
+INSERT INTO books (title, author_id, year) VALUES
+  ('The Dispossessed', 1, 1974),
+  ('Solaris', 2, 1961),
+  ('The Left Hand of Darkness', 1, 1969);
+
+SELECT authors.name, books.title, books.year
+FROM authors JOIN books ON books.author_id = authors.id
+ORDER BY books.year;
+`;
+---
+
+<DemoPage slug="beyond-text">
+  <p class="lede section">
+    A package declares what its outputs show: lines of text, but also trees, graphs, tables, drawings and code.
+    The page draws each kind the same way, in the page's colours. Press Run, then look at the tabs.
+  </p>
+
+  <section class="section" id="proof">
+    <h2>A proof as a tree</h2>
+    <p class="lede">Peirce's law is provable in classical logic. The Proof tab is the derivation, drawn as a tree.</p>
+    <div class="demo">
+      <Pg id="logic-classical" language="logic" code={peirce} label="Classical sequent" />
+    </div>
+  </section>
+
+  <section class="section" id="countermodel">
+    <h2>A countermodel as a graph</h2>
+    <p class="lede">
+      The same law is not provable intuitionistically. The Countermodel tab shows a Kripke model as a graph and
+      a table.
+    </p>
+    <div class="demo">
+      <Pg id="logic-intuitionistic" language="logic" code={peirceIntuitionistic} label="Intuitionistic sequent" />
+    </div>
+  </section>
+
+  <section class="section" id="proof-state">
+    <h2>A proof state</h2>
+    <p class="lede">
+      Rocq checks the file in the page. Put the cursor in the proof and open Goals to see what is left to prove
+      at that point.
+    </p>
+    <div class="demo">
+      <Pg id="rocq" language="rocq" code={rocq} label="Rocq proof" />
+    </div>
+  </section>
+
+  <section class="section" id="intermediate">
+    <h2>Intermediate forms</h2>
+    <p class="lede">
+      Gleam compiles in the page, so the JavaScript and the Erlang it produces are outputs, kept current as you
+      type.
+    </p>
+    <div class="demo">
+      <Pg id="gleam" language="gleam" code={gleam} label="Gleam program" />
+    </div>
+  </section>
+
+  <section class="section" id="search">
+    <h2>Answers, and the search behind them</h2>
+    <p class="lede">
+      Prolog answers each query as a table. The Proof tab, asked for on demand, shows the search as a tree.
+    </p>
+    <div class="demo">
+      <Pg id="prolog" language="prolog" code={prolog} label="Prolog program" />
+    </div>
+  </section>
+
+  <section class="section" id="table">
+    <h2>A table, and a schema as a tree</h2>
+    <p class="lede">SQLite runs the script; every query is a table, and the Schema tab lists what the script made.</p>
+    <div class="demo">
+      <Pg id="sql" language="sql" code={sql} label="SQL script" />
+    </div>
+  </section>
+
+  <section class="section" id="document">
+    <h2>A typeset page</h2>
+    <p class="lede">Typst compiles to pages, drawn as SVG, and re-compiles while you type.</p>
+    <div class="demo">
+      <Pg id="typst" language="typst" code={typst} label="Typst document" />
+    </div>
+  </section>
+</DemoPage>

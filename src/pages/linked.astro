@@ -1,0 +1,62 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const sequent = "a -> b, b -> c |- a -> c\n";
+---
+
+<DemoPage slug="linked">
+  <p class="lede section">
+    A playground's outputs are not locked into its box. This page puts the editor on the left and the outputs
+    where it likes: a verdict above the editor, the proof in a column that stays in view, and a drawing in a
+    dialog. They are all one playground, and they point at each other.
+  </p>
+
+  <div class="linked-grid">
+    <div class="linked-main">
+      <h2>Try it</h2>
+      <ol class="steps">
+        <li>Press Run in the Verdict pane above the editor.</li>
+        <li>Press Run in the Proof pane. Its steps appear in the column on the right.</li>
+        <li>Hover a step of the proof. The part of the sequent it is about is marked in the editor.</li>
+        <li>Hover the sequent in the editor. The steps that mention that place are marked in the proof.</li>
+        <li>Use the buttons below to mark a place from the page.</li>
+      </ol>
+
+      <div class="verdict">
+        <code-playground-output for="linked-code" output="run" controls></code-playground-output>
+      </div>
+
+      <Pg id="linked-code" language="logic" chrome="none" code={sequent} label="Sequent" />
+
+      <fieldset class="buttons">
+        <legend class="sr-only">Mark a place in the code</legend>
+        <button type="button" class="chip" data-mark="premises" aria-pressed="false">Mark the premises</button>
+        <button type="button" class="chip" data-mark="conclusion" aria-pressed="false">Mark the conclusion</button>
+        <button type="button" class="chip" data-mark="none" aria-pressed="false">Clear</button>
+        <button type="button" class="chip" commandfor="drawing" command="show-modal">Open the drawing</button>
+      </fieldset>
+
+      <p class="note">
+        Change the sequent, for example to <code>a |- b</code>, and run both panes again: the verdict changes, and
+        the drawing in the dialog follows the code without a run.
+      </p>
+    </div>
+
+    <aside class="linked-side" aria-label="Proof">
+      <code-playground-output for="linked-code" output="proof" controls></code-playground-output>
+    </aside>
+  </div>
+
+  <dialog id="drawing" class="drawing" aria-label="The proof as a drawing">
+    <div class="buttons">
+      <button type="button" class="chip" commandfor="drawing" command="close">Close</button>
+    </div>
+    <code-playground-output for="linked-code" output="drawing" controls></code-playground-output>
+  </dialog>
+
+  <script>
+    import "../lib/commands.ts";
+    import "../lib/linked-demo.ts";
+  </script>
+</DemoPage>

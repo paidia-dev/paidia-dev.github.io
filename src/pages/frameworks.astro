@@ -1,0 +1,53 @@
+---
+import Pg from "../components/Pg.astro";
+import Source from "../components/Source.astro";
+import SolidExample from "../islands/SolidExample.tsx";
+import DemoPage from "../layouts/DemoPage.astro";
+import * as Fence from "../content/fence.md";
+import fenceSource from "../content/fence.md?raw";
+import solidSource from "../islands/SolidExample.tsx?raw";
+
+const html = `<code-playground language="javascript">
+console.log("Hello");
+</code-playground>`;
+---
+
+<DemoPage slug="frameworks">
+  <p class="lede section">
+    The same playground, written three ways. They differ only in how they are placed on the page: a custom
+    element in HTML, a fenced block in Markdown, a component in Solid.
+  </p>
+
+  <section class="section" id="html">
+    <h2>Plain HTML</h2>
+    <p class="lede">Load the element's script once, then write the tag. No framework needed.</p>
+    <div class="cols">
+      <Source label="HTML" code={html} />
+      <div class="demo"><Pg language="javascript" code={'console.log("Hello");\n'} label="HTML example" /></div>
+    </div>
+  </section>
+
+  <section class="section" id="markdown">
+    <h2>Markdown</h2>
+    <p class="lede">
+      With the Astro integration, a fence marked <code>playground</code> becomes the element.
+    </p>
+    <div class="cols">
+      <Source label="Markdown" code={fenceSource} />
+      <div class="demo md-demo"><Fence.Content /></div>
+    </div>
+  </section>
+
+  <section class="section" id="solid">
+    <h2>Solid</h2>
+    <p class="lede">The Solid front end exports a component; this one is an island of this page.</p>
+    <div class="cols">
+      <Source label="Solid component" code={solidSource} />
+      <div class="demo">
+        <SolidExample client:only="solid-js">
+          <div slot="fallback" class="pending">This example needs JavaScript.</div>
+        </SolidExample>
+      </div>
+    </div>
+  </section>
+</DemoPage>

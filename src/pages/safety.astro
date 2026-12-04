@@ -1,0 +1,58 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const probe = `// Each line tries to reach out of the sandbox.
+const attempts = {
+  "network (fetch)": () => fetch("/"),
+  "network (WebSocket)": () =>
+    new Promise((resolve, reject) => {
+      const socket = new WebSocket("wss://example.com/");
+      socket.onopen = () => resolve(socket);
+      socket.onerror = () => reject(new Error("connection refused"));
+    }),
+  "the page's document": () => document.title,
+  "the page's cookies": () => document.cookie,
+  "the parent page": () => parent.location.href,
+};
+for (const [name, attempt] of Object.entries(attempts)) {
+  try {
+    await attempt();
+    console.log(name + ": reachable");
+  } catch (error) {
+    console.log(name + ": blocked (" + error.name + ")");
+  }
+}
+`;
+---
+
+<DemoPage slug="safety">
+  <p class="lede section">
+    Code in a playground runs in a sandboxed frame on an opaque origin, in a worker with no network. Nothing
+    runs until the reader acts.
+  </p>
+
+  <section class="section" id="containment">
+    <h2>Try to escape</h2>
+    <p class="lede">Press Run. Every attempt should say blocked.</p>
+    <div class="demo">
+      <Pg id="probe" language="javascript" code={probe} label="Escape attempts" />
+    </div>
+  </section>
+
+  <section class="section" id="timeout">
+    <h2>A run that never ends</h2>
+    <p class="lede">
+      This loop has no end. The playground sets <code>run-timeout="2000"</code>, so the run is stopped after two
+      seconds, the worker is replaced, and the page stays responsive.
+    </p>
+    <div class="demo">
+      <Pg id="forever" language="javascript" run-timeout="2000" code={"while (true) {}\n"} label="Endless loop" />
+    </div>
+  </section>
+
+  <p class="note">
+    This site is hosted on GitHub Pages, which cannot send custom headers; <a href="/about/">About</a> says what
+    that changes.
+  </p>
+</DemoPage>
