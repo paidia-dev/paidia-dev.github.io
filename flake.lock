@@ -12,11 +12,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796411724,
-        "narHash": "sha256-IfV7O1OS8FS+zQquriVOVYEjeHjx7r0Ezx25sMlWYMo=",
+        "lastModified": 1796416395,
+        "narHash": "sha256-/KPFlrhZhsqcX3AnsvIfd3dYCegkiS0M3XAGeAClHxU=",
         "owner": "playgroundkit",
         "repo": "code-playgrounds",
-        "rev": "57b1a954b28d8e54b7595136e1b237d2ca22dfbd",
+        "rev": "ac4b598dcd544e19a50068c06bc2606d68018edf",
         "type": "github"
       },
       "original": {
@@ -88,11 +88,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796412916,
-        "narHash": "sha256-JzSheH0qlMeL26icXqBQCb1eugIqEwbUDBi+szMsGOo=",
+        "lastModified": 1796417024,
+        "narHash": "sha256-C0AIxBhDZxIoD9PBHYBCqLsK2qK+PKccWag1G6DSAFU=",
         "owner": "playgroundkit",
         "repo": "languages",
-        "rev": "ca47b5478d94f3ae673b1bf9126e4e7336ba0d71",
+        "rev": "ee4d7e9a044c2d03aeb599ee2b73fd23c80fdd1f",
         "type": "github"
       },
       "original": {
