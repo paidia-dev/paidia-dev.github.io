@@ -893,10 +893,11 @@ code-playground:not(:defined) {
     min-width: 0;
   }
 }
-/* The code a playground ships before it runs (the build's static copy) sits in
-   the page's light DOM, so the page's own rules reach it: wrap it like the
-   editor's, and scroll what still does not fit inside its own box. */
-code-playground > pre.pg-static {
+/* The code a playground shows before it runs (the build's static copy, or the
+   Solid island's) sits in the page's light DOM, so the page's own rules reach
+   it: wrap it like the editor's, and scroll what still does not fit inside its
+   own box. */
+pre.pg-static {
   margin: 0;
   white-space: pre-wrap;
   overflow-x: auto;
