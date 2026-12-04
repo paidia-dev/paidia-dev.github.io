@@ -1,0 +1,63 @@
+// Astro builds the site into dist/ as static files; nothing of Astro's runs on
+// a server. The playgrounds directory (the language packages, the sandbox
+// frames and the elements, built by Nix: modules/playgrounds.nix) is copied
+// into the build at /playgrounds/ by the framework's integration, which also
+// turns ```<language> playground fences into <code-playground> elements and
+// computes the outputs of marked playgrounds at build time. The islands are
+// Solid, rendered in the browser alone (`client:only`).
+import solidJs from "@astrojs/solid-js";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import playgrounds from "code-playgrounds/astro";
+
+const dir = process.env["PLAYGROUNDS_DIR"];
+if (!dir)
+  throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory (the dev shell sets it)");
+
+export default defineConfig({
+  site: "https://playgroundkit.github.io",
+  output: "static",
+  build: {
+    format: "directory",
+    // All CSS from files, so that a style-src policy needs no exception for
+    // stylesheets Astro would otherwise inline.
+    inlineStylesheets: "never",
+  },
+  // The Content-Security-Policy, as a <meta> element first in every page's
+  // head: GitHub Pages sends no header a site sets (docs/stack-spec.md, 5.2).
+  // Astro adds script-src and style-src with the hash of each inline script and
+  // style it writes; the framework's integration adds the hash of Solid's
+  // hydration script. `frame-src` is for the sandbox frames, `connect-src`
+  // for the language packages' files, `img-src blob:` for images the
+  // playgrounds make. The `csp` flake check recomputes the hashes.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'none'",
+        "img-src 'self' blob:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "frame-src 'self'",
+        "base-uri 'none'",
+        "form-action 'none'",
+      ],
+      scriptDirective: { resources: ["'self'"] },
+      styleDirective: { resources: ["'self'"] },
+    },
+  },
+  // Code is highlighted by the playgrounds' grammars (fences) or by
+  // src/lib/highlight.ts (the docs): Shiki's own output uses style
+  // attributes, which the policy makes browsers ignore.
+  markdown: { syntaxHighlight: false },
+  // The dev toolbar floats over the page and into every screenshot.
+  devToolbar: { enabled: false },
+  integrations: [solidJs(), playgrounds({ dir, base: "/playgrounds/" })],
+  vite: {
+    plugins: [tailwindcss()],
+    build: {
+      // Nothing is inlined as a data: URI: every asset is a file of its own.
+      assetsInlineLimit: 0,
+    },
+    server: { fs: { allow: [".", ".cache"] } },
+  },
+});

@@ -1,0 +1,28 @@
+# Claude Code: personal, per-machine overrides
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+
+# npm: node_modules is a directory of links into the Nix store, made by the
+# dev shell (modules/devshell.nix); Vite and Astro add their caches.
+/node_modules/
+
+# The dev shell's links into the store and the build's scratch space
+# (modules/devshell.nix), and the screenshots of the pages.
+/.cache/
+# The framework's npm package, linked for the lock only (README, Development).
+/.playgrounds
+
+# Astro: the local build, generated types
+/dist/
+/.astro/
+
+# Playwright: reports, traces and screenshots
+/playwright-report/
+/test-results/
+
+# nix
+result*
+.direnv/
+# The repo ships its .envrc: track it even under a global *.envrc ignore
+!.envrc

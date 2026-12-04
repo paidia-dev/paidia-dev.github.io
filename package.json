@@ -1,0 +1,39 @@
+{
+  "name": "playgroundkit-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The website of playgroundkit: code-playgrounds and its languages, served at playgroundkit.github.io",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/solid-js": "8.0.0",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@solidjs/web": "2.0.4",
+    "astro": "7.4.14",
+    "code-playgrounds": "file:.playgrounds",
+    "shiki": "4.6.0",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.2",
+    "playwright-core": "1.64.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
