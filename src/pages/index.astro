@@ -31,7 +31,12 @@ const getScript = `<script type="module" src="/playgrounds/element/define.js"></
 print(sum(n * n for n in range(1, 11) if n % 2))
 </code-playground>
 `;
-const getNpm = `npm install code-playgrounds
+const getNpm = `# in a checkout of code-playgrounds
+nix build .#npm --out-link /path/to/your-site/.playgrounds
+
+# in your site
+echo "install-links=true" >> .npmrc
+npm install file:.playgrounds
 `;
 const getNpmUse = `import "code-playgrounds/element/define";
 `;
@@ -128,7 +133,12 @@ const getNix = `{
       <p>For any site: serve the playgrounds directory, load the script, write the tag.</p>
       <Source label="HTML" code={getScript} />
       <h3>npm</h3>
-      <p>For a site with a bundler. The package is the framework; the languages come from the next step.</p>
+      <p>
+        For a site with a bundler. The package is the framework; the languages come from the next step. It is
+        not on the npm registry: the flake builds it as <code>packages.npm</code>. A site built with
+        nixpkgs' <code>importNpmLock</code> installs it from the store, as the framework's README shows. Any
+        other npm site installs the built package from a path:
+      </p>
       <Source label="Shell" code={getNpm} />
       <Source label="JavaScript" code={getNpmUse} />
       <h3>A Nix flake</h3>
