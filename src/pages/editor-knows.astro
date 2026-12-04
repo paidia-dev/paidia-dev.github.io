@@ -1,0 +1,81 @@
+---
+import Pg from "../components/Pg.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+
+const base = `function clamp(x: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, x));
+}
+`;
+
+const diagnostics = `${base}
+const wide: number = clamp(15, 0, 10, 5);
+`;
+const hover = `${base}
+const inside = clamp(7, 0, 10);
+`;
+const completion = `${base}
+const biggest = Math.
+`;
+const signature = `${base}
+const low = clamp(
+`;
+const rocq = `Lemma and_swap : forall A B : Prop, A /\\ B -> B /\\ A.
+Proof.
+  intros A B [a b].
+  split.
+  - exact b.
+  - exact a.
+Qed.
+`;
+---
+
+<DemoPage slug="editor-knows">
+  <p class="lede section">
+    The language's own server runs in the page, as a worker. It tells the editor about errors, types and
+    completions as you type. Nothing starts until you click into an editor, and none of it needs a server
+    of yours.
+  </p>
+
+  <section class="section" id="diagnostics">
+    <h2>Errors as you type</h2>
+    <p>Fix the red line: <code>clamp</code> takes three arguments, and this call gives four.</p>
+    <div class="demo">
+      <Pg language="typescript" start="focus" code={diagnostics} label="A TypeScript program with one error" />
+    </div>
+  </section>
+
+  <section class="section" id="hover">
+    <h2>Types on hover</h2>
+    <p>Hover <code>clamp</code> in the last line to see its type.</p>
+    <div class="demo">
+      <Pg language="typescript" start="focus" code={hover} label="A TypeScript program to hover over" />
+    </div>
+  </section>
+
+  <section class="section" id="completion">
+    <h2>Completion</h2>
+    <p>Put the cursor after <code>Math.</code>, delete the dot and type it again to see the completions.</p>
+    <div class="demo">
+      <Pg language="typescript" start="focus" code={completion} label="A TypeScript program to complete" />
+    </div>
+  </section>
+
+  <section class="section" id="signature">
+    <h2>Signature help</h2>
+    <p>Type <code>7, </code> after the bracket: the parameter you are filling in is marked.</p>
+    <div class="demo">
+      <Pg language="typescript" start="focus" code={signature} label="A TypeScript call to finish" />
+    </div>
+  </section>
+
+  <section class="section" id="proof">
+    <h2>A proof assistant's goals</h2>
+    <p>
+      Rocq runs in the page. Put the cursor after <code>split.</code> and open the Goals tab: it lists what is
+      left to prove there. Edit the proof, and the goals follow.
+    </p>
+    <div class="demo">
+      <Pg language="rocq" start="focus" live="all" code={rocq} label="A Rocq proof" />
+    </div>
+  </section>
+</DemoPage>

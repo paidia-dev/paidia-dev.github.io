@@ -1,5 +1,6 @@
 // One idea in many languages: chips choose the language, and the playground
-// below is made again for it. The choice is kept in the address's fragment.
+// below is made again for it. A language can be preselected by `?language=` and the choice is
+// kept in the address's fragment.
 // Rendered in the browser alone (`client:only="solid-js"`).
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { Playground } from "code-playgrounds/solid";
@@ -20,7 +21,11 @@ export default function LanguageSwitcher(props: LanguageSwitcherProps) {
   const current = () => props.entries.find((e) => e.id === chosen()) ?? props.entries[0];
 
   onSettled(() => {
-    const wanted = decodeURIComponent(location.hash.slice(1));
+    // `?language=id` preselects a language (the home page's links); so does `#id`.
+    // Preselecting only picks the example: nothing runs.
+    const wanted =
+      new URLSearchParams(location.search).get("language") ??
+      decodeURIComponent(location.hash.slice(1));
     if (props.entries.some((e) => e.id === wanted)) setChosen(wanted);
   });
 

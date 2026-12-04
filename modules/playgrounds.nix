@@ -11,38 +11,46 @@
 #                          and the site derivation then drops: GitHub Pages
 #                          sends no custom header (docs/stack-spec.md, 5.3).
 #   checks.playgrounds     the framework's check of that directory
+#
+# One more package is not a ready-made language: the framework's own
+# `lambda-template` (templates/typescript, a small λ-calculus), which the
+# "Bring your language" demo runs beside its source. The site's pages leave it
+# out of every list of languages (src/lib/languages.ts).
 { inputs, ... }:
 {
   imports = [ inputs.languages.flakeModules.default ];
 
-  perSystem = {
-    playgrounds = {
-      base = "/playgrounds/";
-      languages = {
-        ocaml.enable = true;
-        oxcaml.enable = true;
-        koka.enable = true;
-        effekt.enable = true;
-        haskell.enable = true;
-        javascript.enable = true;
-        typescript.enable = true;
-        python.enable = true;
-        lua.enable = true;
-        prolog.enable = true;
-        scheme.enable = true;
-        rocq.enable = true;
-        agda.enable = true;
-        rust.enable = true;
-        gleam.enable = true;
-        sql.enable = true;
-        sml.enable = true;
-        typst.enable = true;
-        logic.enable = true;
-        linear-logic.enable = true;
-        modal-logic.enable = true;
-        lambda.enable = true;
-        calculus.enable = true;
+  perSystem =
+    { inputs', ... }:
+    {
+      playgrounds = {
+        base = "/playgrounds/";
+        languages = {
+          ocaml.enable = true;
+          oxcaml.enable = true;
+          koka.enable = true;
+          effekt.enable = true;
+          haskell.enable = true;
+          javascript.enable = true;
+          typescript.enable = true;
+          python.enable = true;
+          lua.enable = true;
+          prolog.enable = true;
+          scheme.enable = true;
+          rocq.enable = true;
+          agda.enable = true;
+          rust.enable = true;
+          gleam.enable = true;
+          sql.enable = true;
+          sml.enable = true;
+          typst.enable = true;
+          logic.enable = true;
+          linear-logic.enable = true;
+          modal-logic.enable = true;
+          lambda.enable = true;
+          calculus.enable = true;
+          lambda-template.package = inputs'.code-playgrounds.packages.lambda-template;
+        };
       };
     };
-  };
 }

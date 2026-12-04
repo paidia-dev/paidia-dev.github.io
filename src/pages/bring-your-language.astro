@@ -1,0 +1,59 @@
+---
+import Pg from "../components/Pg.astro";
+import Source from "../components/Source.astro";
+import DemoPage from "../layouts/DemoPage.astro";
+import { FRAMEWORK_REPO } from "../lib/site";
+import { TEMPLATE_EXAMPLE, templateFiles } from "../lib/template";
+
+const files = templateFiles();
+---
+
+<DemoPage slug="bring-your-language">
+  <p class="lede section">
+    A small λ-calculus runs in the page, and the files that make it follow. They are read from the
+    framework's template when this site is built, so they are the files of the package you are running.
+  </p>
+
+  <section class="section" id="running">
+    <h2>The language, running</h2>
+    <p>
+      Edit the term and press Run. The editor colours it with the grammar, shows errors from the worker's
+      language server, and the tabs are the outputs the manifest declares.
+    </p>
+    <div class="demo">
+      <Pg language="lambda-template" code={TEMPLATE_EXAMPLE} label="A λ-term in the template language" />
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <h2>Its files</h2>
+    {files.map((file) => (
+      <section class="group">
+        <h3><code>{file.path}</code></h3>
+        <p>{file.role}</p>
+        <details class="file">
+          <summary>Show the file</summary>
+          <Source label={file.path} code={file.text} />
+        </details>
+      </section>
+    ))}
+  </section>
+
+  <section class="section" id="next">
+    <h2>Make your own</h2>
+    <ul class="plain">
+      <li>
+        <a href="/docs/guide/">Adding a language</a>: the guide, from a runtime to a site.
+      </li>
+      <li>
+        The templates to copy: <a href={`${FRAMEWORK_REPO}/tree/main/templates/typescript`}>TypeScript</a> (the
+        one above) and <a href={`${FRAMEWORK_REPO}/tree/main/templates/rust`}>Rust</a>, as WebAssembly.
+      </li>
+      <li>
+        <a href={`${FRAMEWORK_REPO}/tree/main/packages/conformance`}>The conformance kit</a> checks a package
+        against the protocol.
+      </li>
+      <li><a href="/docs/protocol/">The package protocol</a>, for implementers.</li>
+    </ul>
+  </section>
+</DemoPage>

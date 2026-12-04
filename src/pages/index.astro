@@ -1,91 +1,143 @@
 ---
 import Pg from "../components/Pg.astro";
+import Index from "../components/Index.astro";
+import Source from "../components/Source.astro";
 import Base from "../layouts/Base.astro";
-import { languages } from "../lib/languages";
-import { DEMOS, FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
+import { embedHtml } from "../lib/embed";
+import { languageGroups, languageHref, languages } from "../lib/languages";
+import { SUM_OF_ODD_SQUARES } from "../lib/sum-of-odd-squares";
+import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
 
 const all = languages();
+const switcher = new Set(SUM_OF_ODD_SQUARES.map((e) => e.id));
+
+// The hero playground and the HTML shown under it come from one description.
+const hero = {
+  attributes: { language: "lua", label: "Lua, running on this page" },
+  code: '-- Press Run: Lua starts in your browser.\nprint("Hello from " .. _VERSION)\n',
+};
+
+const typed = `function clamp(x: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, x));
+}
+
+const wide: number = clamp(15, 0, 10, 5);
+`;
+
+const sequent = "a -> b, b -> c |- a -> c\n";
+
+const getScript = `<script type="module" src="/playgrounds/element/define.js"></script>
+<code-playground language="python">
+print(sum(n * n for n in range(1, 11) if n % 2))
+</code-playground>
+`;
+const getNpm = `npm install code-playgrounds
+`;
+const getNpmUse = `import "code-playgrounds/element/define";
+`;
+const getNix = `{
+  imports = [ inputs.playgrounds.flakeModules.default ];
+  perSystem.playgrounds = {
+    engines = inputs'.languages.engines;
+    languages.python.enable = true;
+  };
+}
+`;
 ---
 
 <Base title="playgroundkit" description="Code playgrounds that run in the reader's browser: a framework and the languages built on it." elements>
-  <section class="slab hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Code that runs on the page</h1>
-        <p>
-          Put an editor and a Run button in any page, for any of {all.length} languages. The code runs in the
-          reader's browser, in a sandbox, with no server.
-        </p>
-        <div class="buttons">
-          <a class="button" href="/demos/">See what it does</a>
-          <a class="button" data-quiet href="/docs/">Read the docs</a>
-        </div>
-      </div>
-      <div>
-        <Pg
-          id="hero"
-          language="lua"
-          precompute
-          code={"-- Press Run: Lua starts in your browser.\nprint(\"Hello from \" .. _VERSION)\n"}
-          label="Lua, running on this page"
-        />
-      </div>
-    </div>
-  </section>
-
   <div class="wrap">
-    <section class="section">
-      <h2>Two projects</h2>
-      <ul class="cards">
-        <li>
-          <a href={FRAMEWORK_REPO}>
-            <strong>code-playgrounds</strong>
-            <span>
-              The framework. A language is a package: a manifest, a grammar and a worker that speaks the Language
-              Server Protocol. Elements for any page, a Solid front end, an Astro integration.
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href={LANGUAGES_REPO}>
-            <strong>languages</strong>
-            <span>
-              Ready-made packages for {all.length} languages, from Python and Rust to Rocq and Agda, with their
-              outputs: proofs, intermediate forms, types.
-            </span>
-          </a>
-        </li>
-      </ul>
+    <section class="hero">
+      <h1>Code that runs on the page</h1>
+      <p class="lead">
+        Put an editor and a Run button in any page, for any of {all.length} languages. The code runs in the
+        reader's browser, in a sandbox, with no server.
+      </p>
+      <div class="demo">
+        <Pg id="hero" language="lua" precompute code={hero.code} label={hero.attributes.label} />
+        <Source label="The HTML that makes it" code={embedHtml(hero.attributes, hero.code)} />
+      </div>
     </section>
 
-    <section class="section">
-      <h2>What one playground can be</h2>
-      <p class="lede">Each demo is a page built with the framework. Open one and run it.</p>
-      <ul class="cards">
-        {DEMOS.map((demo) => (
-          <li>
-            <a href={`/${demo.slug}/`}>
-              <strong>{demo.title}</strong>
-              <span>{demo.summary}</span>
-            </a>
-          </li>
-        ))}
+    <section class="section" aria-labelledby="understands">
+      <h2 id="understands">The editor understands the code</h2>
+      <p>
+        The language's own server runs in the page: errors as you type, types on hover, completion. Nothing
+        starts until you click into the editor.
+      </p>
+      <ul class="prompts">
+        <li>Hover <code>clamp</code> to see its type.</li>
+        <li>Type <code>Math.</code> for completions.</li>
+        <li>Fix the red line: <code>clamp</code> takes three arguments.</li>
       </ul>
+      <div class="demo">
+        <Pg language="typescript" start="focus" code={typed} label="A TypeScript program with one error" />
+      </div>
+      <p><a href="/editor-knows/">More on what the editor knows</a></p>
     </section>
 
-    <section class="section">
-      <h2>Languages</h2>
-      <ul class="chips">
-        {all.map((language) => <li class="chip">{language.name}</li>)}
-      </ul>
-      <p class="note"><a href="/languages/">Every language, its outputs and its version</a></p>
+    <section class="section" aria-labelledby="linked">
+      <h2 id="linked">Outputs beyond text, linked to the code</h2>
+      <p>
+        A proof is a tree, drawn as one. Press Run on the Proof tab, then hover a step: the part of the
+        sequent it is about lights up in the editor.
+      </p>
+      <div class="demo">
+        <Pg id="home-proof" language="logic" code={sequent} label="A sequent and its proof" />
+      </div>
+      <p><a href="/linked/">Outputs placed anywhere on the page</a></p>
     </section>
 
-    <section class="section">
-      <h2>For people and for agents</h2>
-      <p class="lede">
-        The <a href="/docs/">documentation</a> is on this site for reading. <a href="/llms.txt">/llms.txt</a> and a
-        Markdown copy of every page (<a href="/docs/guide.md">for example</a>) are there for agents.
+    <section class="section" aria-labelledby="safe">
+      <h2 id="safe">Safe for code you did not write</h2>
+      <p>
+        Code runs in a sandboxed frame with no network, and cannot reach the page. Nothing runs until the
+        reader presses Run. <a href="/safety/">Try to escape it</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="demos">
+      <h2 id="demos">What a playground can be</h2>
+      <p>Each demo is a page built with the framework. Open one and run it.</p>
+      <Index level={3} />
+    </section>
+
+    <section class="section" aria-labelledby="languages">
+      <h2 id="languages">Languages</h2>
+      <p>
+        {all.length} ready-made packages, from Python and Rust to Rocq and Agda, with their outputs: proofs,
+        intermediate forms, types. Each name opens a runnable example.
+      </p>
+      {languageGroups().map((group) => (
+        <section class="group">
+          <h3>{group.title}</h3>
+          <ul class="names">
+            {group.languages.map((language) => (
+              <li><a href={languageHref(language.id, switcher)}>{language.name}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p><a href="/languages/">Every language, its outputs and its version</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="start">
+      <h2 id="start">Get started</h2>
+      <p>The playgrounds are a framework and a set of languages. There are three ways to put one on a page.</p>
+      <h3>An element and a script</h3>
+      <p>For any site: serve the playgrounds directory, load the script, write the tag.</p>
+      <Source label="HTML" code={getScript} />
+      <h3>npm</h3>
+      <p>For a site with a bundler. The package is the framework; the languages come from the next step.</p>
+      <Source label="Shell" code={getNpm} />
+      <Source label="JavaScript" code={getNpmUse} />
+      <h3>A Nix flake</h3>
+      <p>Builds the directory of languages to serve, with the headers for your host.</p>
+      <Source label="Nix" code={getNix} />
+      <p>
+        The <a href="/docs/">documentation</a> has the rest, and <a href="/llms.txt">/llms.txt</a> with a
+        Markdown copy of every page is there for agents. The sources are{" "}
+        <a href={FRAMEWORK_REPO}>code-playgrounds</a> and <a href={LANGUAGES_REPO}>languages</a>.
       </p>
     </section>
   </div>

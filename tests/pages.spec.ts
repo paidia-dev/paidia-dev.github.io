@@ -108,6 +108,100 @@ test.describe("safety", () => {
   });
 });
 
+test.describe("any width", () => {
+  test("the buttons set the frame's width, and the width is announced", async ({ page }) => {
+    await page.goto("/any-width/");
+    await ready(page, "#resizable code-playground");
+    const group = page.getByRole("group", { name: "Width of the frame" });
+    await group.getByRole("button", { name: "280" }).click();
+    await expect(group.getByRole("button", { name: "280" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(group.getByRole("button", { name: "Full" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await expect(page.locator("#frame-width")).toHaveText("280");
+    expect((await page.locator("#resizable").boundingBox())?.width).toBeCloseTo(280, 0);
+    await group.getByRole("button", { name: "375" }).click();
+    await expect(page.locator("#frame-width")).toHaveText("375");
+  });
+});
+
+test.describe("home", () => {
+  test("the HTML under the hero is the hero's markup, and Copy copies it", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
+    await page.goto("/");
+    const block = page.locator(".hero pre.src");
+    await expect(block).toContainText('<code-playground language="lua"');
+    await expect(block).toContainText('print("Hello from " .. _VERSION)');
+    const copy = page.locator(".hero").getByRole("button", { name: "Copy" });
+    await copy.focus();
+    await page.keyboard.press("Enter");
+    await expect(copy).toHaveText("Copied");
+  });
+
+  test("the demos and the languages are in named groups, and a language opens its example", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    for (const name of ["On a page", "Outputs", "Teaching", "Trust"])
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    for (const name of [
+      "General purpose",
+      "Functional",
+      "Proofs and logic",
+      "Data and typesetting",
+    ])
+      await expect(
+        page.getByRole("heading", {
+          name: name.replace("Proofs and logic", "Proof assistants and logics"),
+          exact: true,
+        }),
+      ).toBeVisible();
+    await page.locator(".names").getByRole("link", { name: "Lua", exact: true }).click();
+    await expect(page).toHaveURL(/language=lua/);
+    await expect(page.locator("#switch").getByRole("button", { name: "Lua" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+});
+
+test.describe("new demos", () => {
+  test("the template runs beside its own files", async ({ page }) => {
+    await page.goto("/bring-your-language/");
+    await expect(
+      page.getByRole("heading", { name: "templates/typescript/source.json" }),
+    ).toBeVisible();
+    await page.getByText("Show the file").first().click();
+    await expect(page.locator(".file[open] pre.src").first()).toContainText(
+      '"id": "lambda-template"',
+    );
+    const run = await (await ready(page, "#running code-playground")).run("run");
+    expect(JSON.stringify(run.items)).toContain("λx. x");
+  });
+
+  test("the editor's server reports the planted error", async ({ page }) => {
+    await page.goto("/editor-knows/");
+    const editor = await ready(page, "#diagnostics code-playground");
+    await editor.call("focus");
+    await expect
+      .poll(
+        async () =>
+          await page
+            .locator("#diagnostics code-playground")
+            .evaluate((el) => (el as unknown as { diagnostics: unknown[] }).diagnostics.length),
+        { timeout: 60_000 },
+      )
+      .toBeGreaterThan(0);
+  });
+});
+
 test.describe("docs and agents", () => {
   test("the docs are rendered with links to this site", async ({ page }) => {
     await page.goto("/docs/guide/");

@@ -1,25 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import { DEMOS } from "../lib/site";
+import Index from "../components/Index.astro";
 ---
 
 <Base title="Demos" description="What code-playgrounds can do, each shown live." section="/demos/">
-  <section class="slab pagehead">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="pagehead">
       <h1>Demos</h1>
       <p>Each page is built with the framework and runs in your browser. Nothing starts until you press a button.</p>
+    </header>
+    <div class="section">
+      <Index level={2} />
     </div>
-  </section>
-  <div class="wrap section">
-    <ul class="cards">
-      {DEMOS.map((demo) => (
-        <li>
-          <a href={`/${demo.slug}/`}>
-            <strong>{demo.title}</strong>
-            <span>{demo.summary}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
   </div>
 </Base>

@@ -1,0 +1,30 @@
+---
+// The demos as a list of titles with a sentence each, in the named groups of
+// src/lib/site.ts. `level` is the heading level of a group's title.
+import { DEMO_GROUPS, DEMOS } from "../lib/site";
+
+interface Props {
+  level: 2 | 3;
+}
+const { level } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+---
+
+{
+  DEMO_GROUPS.map((group) => (
+    <section class="group">
+      <Heading>{group.title}</Heading>
+      <dl class="index">
+        {group.slugs.map((slug) => {
+          const demo = DEMOS.find((d) => d.slug === slug);
+          return demo ? (
+            <div>
+              <dt><a href={`/${demo.slug}/`}>{demo.title}</a></dt>
+              <dd>{demo.summary}</dd>
+            </div>
+          ) : null;
+        })}
+      </dl>
+    </section>
+  ))
+}
