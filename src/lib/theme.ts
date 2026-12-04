@@ -1,8 +1,8 @@
 /**
  * The colour scheme choice: "system" (no stored value), "light" or "dark",
- * kept in localStorage under KEY. `THEME_INIT` runs inline at the start of the body (the
- * policy's <meta> must come before any script), before the first paint, and puts a stored choice on <html> as `data-theme`, which
- * app.css turns into `color-scheme`; with scripts off, or no choice, the page
+ * kept in localStorage under KEY. `THEME_INIT` runs inline in the head, after the policy's
+ * <meta> (moved first after the build), before the first paint, and puts a stored choice on
+ * <html> as `data-theme`, which app.css turns into `color-scheme`; with scripts off, or no choice, the page
  * follows the system. Its hash is allowed in the page's policy
  * (astro.config.ts hashes this string); the `csp` check recomputes it.
  */

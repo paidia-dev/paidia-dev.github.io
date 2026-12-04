@@ -20,8 +20,9 @@ and §3.10 (no CI).
 
 Pages cannot send custom headers. It overrides §4.1.
 
-- **The pages' policy** is a `<meta>` written by Astro's `security.csp`, first in the head
-  (the `csp` check recomputes every hash and requires that order). A `<meta>` policy cannot
+- **The pages' policy** is a `<meta>` written by Astro's `security.csp`, moved
+  first in the head after the build (`src/lib/csp-first.ts`; the framework's check for a host
+  without headers and the `csp` check, which recomputes every hash, require that order). A `<meta>` policy cannot
   carry `frame-ancestors`.
 - **The framework's frames** keep their policy in a `<meta>` too; the `sandbox` attribute on the
   frame keeps it on an opaque origin: no network, no reach into the page (the framework's
@@ -33,9 +34,10 @@ Pages cannot send custom headers. It overrides §4.1.
 - **The footer and `/about/` say this** in plain words (`HOSTING_NOTE` in `src/lib/site.ts`).
 - **Tests serve the built site with no headers** (`code-playgrounds/testing`, mode `none`), so
   they see what Pages serves.
-- **The framework's integration** writes a `_headers` file and verifies the build for a host
-  with headers; the site removes `_headers` from its output (`modules/site.nix`). A mode for
-  hosts without headers would let the framework do both.
+- **The framework's integration runs with `host: "none"`** (D75; `playgrounds.host = "none"` in
+  the flake): it writes no `_headers` and verifies each page that holds a playground instead: its
+  policy `<meta>` first in the head, with no `frame-ancestors`, `report-to`, `report-uri` or
+  `sandbox`.
 
 ### 5.3 Inputs, engines and the cache: decided 2026-12-04
 
@@ -103,9 +105,9 @@ holds the tokens.
   ink and underlined; links alone in a list show the underline on hover and focus. Layouts are
   intrinsic (`minmax`, `flex-wrap`); the one breakpoint is the docs' rail (64rem).
 - **A colour scheme switch** in the header: system, light or dark, three buttons with
-  `aria-pressed`. A choice is kept in `localStorage`; an inline script at the start of the body
-  (`src/lib/theme.ts`, allowed by its hash in the policy, which must come first in the head)
-  sets `data-theme` on `<html>` before the first paint. With scripts off the page follows the
+  `aria-pressed`. A choice is kept in `localStorage`; an inline script in the head
+  (`src/lib/theme.ts`, allowed by its hash in the policy) sets `data-theme` on `<html>` before
+  the first paint. With scripts off the page follows the
   system and the group stays hidden. **Why three:** two states could not return to "follow the
   system".
 - **Accessibility:** `tests/a11y.spec.ts` runs axe (WCAG 2.2 AA) over every page in both

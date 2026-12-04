@@ -3,12 +3,12 @@
 #   packages.site      the built site (also packages.default): Astro's output
 #                      with the playgrounds directory at /playgrounds/.
 #
-# The framework's Astro integration copies the playgrounds in, appends the
-# frames' header rules to `_headers' and verifies the result as a host that
-# reads `_headers' would serve it (a failure fails the build). Pages reads no
-# `_headers', so once the build is verified the file is deleted: a published
-# copy would say something no host does. `.nojekyll' keeps Pages from running
-# Jekyll over files that start with an underscore (Astro's /_astro/).
+# The framework's Astro integration copies the playgrounds in and verifies the
+# result as a host without headers (`host: "none"', D75): no `_headers' is
+# written, and each page that holds a playground must carry its policy as the
+# first element of its head (a failure fails the build). `.nojekyll' keeps
+# Pages from running Jekyll over files that start with an underscore (Astro's
+# /_astro/).
 {
   perSystem =
     { config, ... }:
@@ -21,7 +21,6 @@
         installPhase = ''
           cp -r dist $out
           chmod -R u+w $out
-          rm -f $out/_headers
           rm -rf $out/.vite
           touch $out/.nojekyll
         '';

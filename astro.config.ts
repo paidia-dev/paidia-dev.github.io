@@ -10,6 +10,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
 import { defineConfig } from "astro/config";
 import playgrounds from "code-playgrounds/astro";
+import { policyFirst } from "./src/lib/csp-first.ts";
 import { THEME_INIT } from "./src/lib/theme.ts";
 
 const dir = process.env["PLAYGROUNDS_DIR"];
@@ -58,7 +59,11 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   // The dev toolbar floats over the page and into every screenshot.
   devToolbar: { enabled: false },
-  integrations: [solidJs(), playgrounds({ dir, base: "/playgrounds/" })],
+  integrations: [
+    solidJs(),
+    policyFirst(),
+    playgrounds({ dir, base: "/playgrounds/", host: "none" }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {

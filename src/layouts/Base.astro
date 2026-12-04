@@ -47,12 +47,10 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={THEME_COLORS.dark} media="(prefers-color-scheme: dark)" />
-  </head>
-  <body>
-    <!-- First in the body, not in the head: the policy's <meta> is added after what the head holds, and
-         it must come before any script or preload (the `csp` check). Nothing paints before it runs. -->
     <link rel="preload" href={literata} as="font" type="font/woff2" crossorigin />
     <script is:inline set:html={THEME_INIT} />
+  </head>
+  <body>
     <a class="skip" href="#main">Skip to the content</a>
     <header class="bar">
       <div class="wrap bar-inner">

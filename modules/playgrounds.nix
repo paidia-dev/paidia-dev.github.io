@@ -25,6 +25,8 @@
     {
       playgrounds = {
         base = "/playgrounds/";
+        # GitHub Pages sends no header (docs/stack-spec.md, 5.2).
+        host = "none";
         languages = {
           ocaml.enable = true;
           oxcaml.enable = true;
