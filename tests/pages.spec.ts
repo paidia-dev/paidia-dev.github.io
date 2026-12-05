@@ -41,7 +41,7 @@ test.describe("build time", () => {
   test("outputs are in the page before the engine is downloaded", async ({ page }) => {
     const engine: string[] = [];
     page.on("request", (request) => {
-      if (request.url().includes("/playgrounds/") && request.url().includes("/blobs/"))
+      if (request.url().includes("/paidia/") && request.url().includes("/blobs/"))
         engine.push(request.url());
     });
     await page.goto("/build-time/");
@@ -75,14 +75,14 @@ test.describe("exercises", () => {
 test.describe("frameworks", () => {
   test("the three ways each draw a playground", async ({ page }) => {
     await page.goto("/frameworks/");
-    await expect(page.locator("#html code-playground")).toHaveCount(1);
-    await expect(page.locator("#markdown code-playground")).toHaveCount(1);
+    await expect(page.locator("#html paidia-playground")).toHaveCount(1);
+    await expect(page.locator("#markdown paidia-playground")).toHaveCount(1);
     await expect(page.locator("#solid").getByRole("button", { name: /^Run/ })).toBeVisible();
   });
 
   test("the Markdown fence runs Python", async ({ page }) => {
     await page.goto("/frameworks/");
-    const fence = await ready(page, "#markdown code-playground");
+    const fence = await ready(page, "#markdown paidia-playground");
     const run = await fence.run("run");
     expect(JSON.stringify(run.items)).toContain("165");
   });
@@ -111,7 +111,7 @@ test.describe("safety", () => {
 test.describe("any width", () => {
   test("the buttons set the frame's width, and the width is announced", async ({ page }) => {
     await page.goto("/any-width/");
-    await ready(page, "#resizable code-playground");
+    await ready(page, "#resizable paidia-playground");
     const group = page.getByRole("group", { name: "Width of the frame" });
     await group.getByRole("button", { name: "280" }).click();
     await expect(group.getByRole("button", { name: "280" })).toHaveAttribute(
@@ -162,7 +162,7 @@ test.describe("home", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const block = page.locator(".hero pre.src");
-    await expect(block).toContainText('<code-playground language="lua"');
+    await expect(block).toContainText('<paidia-playground language="lua"');
     await expect(block).toContainText('print("Hello from " .. _VERSION)');
     const copy = page.locator(".hero").getByRole("button", { name: "Copy" });
     await copy.press("Enter");
@@ -205,19 +205,19 @@ test.describe("new demos", () => {
     await expect(page.locator(".file[open] pre.src").first()).toContainText(
       '"id": "lambda-template"',
     );
-    const run = await (await ready(page, "#running code-playground")).run("run");
+    const run = await (await ready(page, "#running paidia-playground")).run("run");
     expect(JSON.stringify(run.items)).toContain("λx. x");
   });
 
   test("the editor's server reports the planted error", async ({ page }) => {
     await page.goto("/editor-knows/");
-    const editor = await ready(page, "#diagnostics code-playground");
+    const editor = await ready(page, "#diagnostics paidia-playground");
     await editor.call("focus");
     await expect
       .poll(
         async () =>
           await page
-            .locator("#diagnostics code-playground")
+            .locator("#diagnostics paidia-playground")
             .evaluate((el) => (el as unknown as { diagnostics: unknown[] }).diagnostics.length),
         { timeout: 60_000 },
       )
@@ -238,7 +238,7 @@ test.describe("docs and agents", () => {
   test("llms.txt and a Markdown copy are served", async ({ request }) => {
     const index = await request.get("/llms.txt");
     expect(index.ok()).toBe(true);
-    expect(await index.text()).toMatch(/^# playgroundkit/);
+    expect(await index.text()).toMatch(/^# Paidia/);
     const copy = await request.get("/docs/guide.md");
     expect(copy.ok()).toBe(true);
     expect(await copy.text()).toContain("#");

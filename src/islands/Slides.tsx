@@ -2,8 +2,8 @@
 // alone) with its output beside it, a status line for screen readers, and the
 // arrow keys. Rendered in the browser alone (`client:only="solid-js"`).
 import { createSignal, For, untrack } from "solid-js";
-import { createPlayground, Playground, PlaygroundOutput } from "code-playgrounds/solid";
-import "code-playgrounds/solid/playground.css";
+import { createPlayground, Playground, PlaygroundOutput } from "paidia/solid";
+import "paidia/solid/playground.css";
 
 export interface Slide {
   title: string;
@@ -54,7 +54,7 @@ export default function Slides(props: SlidesProps) {
   const go = (to: number) => setIndex(Math.max(0, Math.min(props.slides.length - 1, to)));
   const onKey = (event: KeyboardEvent) => {
     // Inside an editor the arrow keys move the cursor.
-    if ((event.target as HTMLElement).closest("code-playground, .cm-editor, .pg")) return;
+    if ((event.target as HTMLElement).closest("paidia-playground, .cm-editor, .pg")) return;
     if (event.key === "ArrowRight") go(index() + 1);
     else if (event.key === "ArrowLeft") go(index() - 1);
     else return;

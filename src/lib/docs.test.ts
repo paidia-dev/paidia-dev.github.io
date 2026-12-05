@@ -11,7 +11,7 @@ describe("docs", () => {
     expect(local).toContain("](/docs/elements/");
     expect(local).not.toMatch(/\]\(docs\/[a-z]+\.md/);
     const absolute = markdownOf(readme, true);
-    expect(absolute).toContain("](https://playgroundkit.github.io/docs/elements.md");
+    expect(absolute).toContain("](https://paidia-dev.github.io/docs/elements.md");
   });
 
   it("points other repository paths at GitHub", () => {

@@ -9,7 +9,7 @@ holds for this site.
 ### 5.1 Hosting on GitHub Pages, deployed from Actions: decided 2026-12-04
 
 The author's decision: the site is the organization's page, at the root of
-`https://playgroundkit.github.io/`. It overrides the spec's hosting and deploy rows (§1.5, §2)
+`https://paidia-dev.github.io/`. It overrides the spec's hosting and deploy rows (§1.5, §2)
 and §3.10 (no CI).
 
 - **Why:** the address belongs to the organization, and Pages costs nothing to operate.
@@ -28,11 +28,11 @@ Pages cannot send custom headers. It overrides §4.1.
   frame keeps it on an opaque origin: no network, no reach into the page (the framework's
   Playwright escape tests cover Chromium, Firefox and WebKit).
 - **Missing without headers:** `frame-ancestors` and `sandbox` as headers, so another site
-  could embed the frame documents and run code in them under `playgroundkit.github.io`: still no
+  could embed the frame documents and run code in them under `paidia-dev.github.io`: still no
   network, able to read only that origin's IndexedDB (saved programs). Pages caches each file
   for 10 minutes.
 - **The footer and `/about/` say this** in plain words (`HOSTING_NOTE` in `src/lib/site.ts`).
-- **Tests serve the built site with no headers** (`code-playgrounds/testing`, mode `none`), so
+- **Tests serve the built site with no headers** (`paidia/testing`, mode `none`), so
   they see what Pages serves.
 - **The framework's integration runs with `host: "none"`** (D75; `playgrounds.host = "none"` in
   the flake): it writes no `_headers` and verifies each page that holds a playground instead: its
@@ -42,8 +42,8 @@ Pages cannot send custom headers. It overrides §4.1.
 ### 5.3 Inputs, engines and the cache: decided 2026-12-04
 
 - `languages` is an input with no `follows`. This flake's `nixpkgs`, `flake-parts` and
-  `code-playgrounds` follow the languages', so every engine, the frame and the element are the
-  derivations the languages' `cache-push` puts in the public Cachix cache `playgroundkit`
+  `paidia` follow the languages', so every engine, the frame and the element are the
+  derivations the languages' `cache-push` puts in the public Cachix cache `paidia`
   (their L7), and the page's element is the framework version the frame was built with. The
   reverse would change every engine's hash and rebuild them for hours.
 - CI reads the cache with `skipPush: true` and no token; the cache is public.
@@ -69,7 +69,7 @@ ships (`.claude/rules/islands.md`).
 
 ### 5.6 Docs rendered from the flake input: decided 2026-12-04
 
-`src/lib/docs.ts` reads the README and `docs/*.md` of the `code-playgrounds` input (linked at
+`src/lib/docs.ts` reads the README and `docs/*.md` of the `paidia` input (linked at
 `.cache/framework`), renders them with `satteri` (Astro's own Markdown processor), rewrites
 links between documents to this site and other repository paths to GitHub, and highlights
 code with Shiki's CSS-variables theme mapped to classes.
@@ -122,4 +122,4 @@ holds the tokens.
 `modules/checks.nix` adds to the spec's: `links` (every internal reference and every `llms.txt`
 entry exists), `pages-paths` (`404.html`, `.nojekyll`, no `_headers`), and an `e2e` check that
 runs the browser tests in Chromium, Firefox and WebKit, with the languages really running. The
-`csp` check skips `/playgrounds/`, whose frames have their own, looser policy by design.
+`csp` check skips `/paidia/`, whose frames have their own, looser policy by design.

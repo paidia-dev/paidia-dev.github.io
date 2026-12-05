@@ -1,35 +1,35 @@
 /* Side by side: the playground sets no container, so make it one, and
    re-lay out its parts when it is wide. This answers the playground's own
    width, not the screen's. */
-code-playground {
+paidia-playground {
   container-type: inline-size;
 }
-code-playground::part(root) {
+paidia-playground::part(root) {
   border-radius: 0;
 }
 @container (min-width: 44rem) {
-  code-playground::part(root) {
+  paidia-playground::part(root) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
     column-gap: 1.5rem;
   }
-  code-playground::part(toolbar),
-  code-playground::part(status) {
+  paidia-playground::part(toolbar),
+  paidia-playground::part(status) {
     grid-column: 1 / -1;
   }
-  code-playground::part(editor) {
+  paidia-playground::part(editor) {
     grid-row: 3;
   }
-  code-playground::part(tabs),
-  code-playground::part(output) {
+  paidia-playground::part(tabs),
+  paidia-playground::part(output) {
     grid-column: 2;
   }
-  code-playground::part(tabs) {
+  paidia-playground::part(tabs) {
     grid-row: 3;
     align-self: start;
   }
-  code-playground::part(output) {
+  paidia-playground::part(output) {
     grid-row: 3;
     margin-top: 2.5rem;
   }

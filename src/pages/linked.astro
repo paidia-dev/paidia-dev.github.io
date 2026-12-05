@@ -24,7 +24,7 @@ const sequent = "a -> b, b -> c |- a -> c\n";
       </ol>
 
       <div class="verdict">
-        <code-playground-output for="linked-code" output="run" controls></code-playground-output>
+        <paidia-output for="linked-code" output="run" controls></paidia-output>
       </div>
 
       <Pg id="linked-code" language="logic" chrome="none" code={sequent} label="Sequent" />
@@ -44,7 +44,7 @@ const sequent = "a -> b, b -> c |- a -> c\n";
     </div>
 
     <aside class="linked-side" aria-label="Proof">
-      <code-playground-output for="linked-code" output="proof" controls></code-playground-output>
+      <paidia-output for="linked-code" output="proof" controls></paidia-output>
     </aside>
   </div>
 
@@ -52,7 +52,7 @@ const sequent = "a -> b, b -> c |- a -> c\n";
     <div class="buttons">
       <button type="button" class="chip" commandfor="drawing" command="close">Close</button>
     </div>
-    <code-playground-output for="linked-code" output="drawing" controls></code-playground-output>
+    <paidia-output for="linked-code" output="drawing" controls></paidia-output>
   </dialog>
 
   <script>

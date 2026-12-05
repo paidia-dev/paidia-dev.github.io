@@ -11,7 +11,9 @@ CLAUDE.local.md
 # (modules/devshell.nix), and the screenshots of the pages.
 /.cache/
 # The framework's npm package, linked for the lock only (README, Development).
-/.playgrounds
+/.paidia
+/.paidia-protocol
+/.paidia-worker
 
 # Astro: the local build, generated types
 /dist/

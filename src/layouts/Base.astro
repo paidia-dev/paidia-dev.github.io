@@ -22,9 +22,9 @@ interface Props {
 
 const { title, description, elements = false, section } = Astro.props;
 const path = Astro.url.pathname;
-const full = path === "/" ? "playgroundkit" : `${title} | playgroundkit`;
+const full = path === "/" ? "Paidia" : `${title} | Paidia`;
 const [before = "", after = ""] = HOSTING_NOTE.split("Hosts");
-const preview = `${SITE}/logo/playgroundkit-512.png`;
+const preview = `${SITE}/logo/paidia-dev-512.png`;
 ---
 
 <!doctype html>
@@ -34,13 +34,13 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/logo/playgroundkit.svg" type="image/svg+xml" />
+    <link rel="icon" href="/logo/paidia-dev.svg" type="image/svg+xml" />
     <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(path, SITE).href} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="playgroundkit" />
+    <meta property="og:site_name" content="Paidia" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={preview} />
@@ -55,8 +55,8 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
     <header class="bar">
       <div class="wrap bar-inner">
         <a class="bar-logo" href="/">
-          <img src="/logo/playgroundkit.svg" alt="" width="32" height="32" />
-          <span>playgroundkit</span>
+          <img src="/logo/paidia-dev.svg" alt="" width="32" height="32" />
+          <span>Paidia</span>
         </a>
         <nav class="bar-nav" aria-label="Main">
           <ul>
@@ -100,8 +100,8 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
           <a href="/about/">More on this site</a>.
         </p>
         <ul>
-          <li><a href="https://github.com/playgroundkit/code-playgrounds">code-playgrounds</a></li>
-          <li><a href="https://github.com/playgroundkit/languages">languages</a></li>
+          <li><a href="https://github.com/paidia-dev/paidia">Paidia</a></li>
+          <li><a href="https://github.com/paidia-dev/languages">languages</a></li>
           <li><a href="/llms.txt">llms.txt</a></li>
         </ul>
       </div>
@@ -110,6 +110,6 @@ const preview = `${SITE}/logo/playgroundkit-512.png`;
       import "../lib/theme-switch.ts";
       import "../lib/copy-code.ts";
     </script>
-    {elements && <script type="module" src="/playgrounds/element/define.js" />}
+    {elements && <script type="module" src="/paidia/element/define.js" />}
   </body>
 </html>

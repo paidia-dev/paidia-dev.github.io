@@ -1,6 +1,6 @@
 /* Square and flat: tokens only. Every colour, size and corner of the
    playground is a custom property; this sets six of them. */
-code-playground {
+paidia-playground {
   --pg-radius: 0;
   --pg-radius-control: 0;
   --pg-border-width: 2px;

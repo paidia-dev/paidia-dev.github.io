@@ -4,13 +4,13 @@ Instructions for coding agents working in this repository. People start with `RE
 
 ## What this is
 
-The website of **playgroundkit**, served by GitHub Pages at https://playgroundkit.github.io/.
+The website of **Paidia**, served by GitHub Pages at https://paidia-dev.github.io/.
 It shows two public projects working:
 
-- **code-playgrounds** (github.com/playgroundkit/code-playgrounds): a framework for
+- **Paidia** (github.com/paidia-dev/paidia): a framework for
   in-browser code playgrounds. A language is a package (manifest, grammar, workers) that runs
   in a sandboxed frame.
-- **languages** (github.com/playgroundkit/languages): the ready-made language packages.
+- **languages** (github.com/paidia-dev/languages): the ready-made language packages.
 
 The site does three things: demonstrates the framework live (`src/pages/`, one page per
 demo, listed in `src/lib/site.ts`), hosts the framework's documentation for people
@@ -18,7 +18,7 @@ demo, listed in `src/lib/site.ts`), hosts the framework's documentation for peop
 organization's logo (`public/logo/`, made by `docs/logo/make.py`).
 
 It is built with the framework: the playgrounds, their engines and the docs come from the
-flake inputs `code-playgrounds` and `languages`, not from this repository.
+flake inputs `paidia` and `languages`, not from this repository.
 
 - `docs/stack-spec.md`: this site's decisions (5.x), each with its reason. They override the
   shared stack spec where they say so.
@@ -44,7 +44,7 @@ flake inputs `code-playgrounds` and `languages`, not from this repository.
    2027 may be taken (`before=` in `.npmrc`). On or after 2027-01-15 remove the `before=`
    line, the dev shell's reminder and these notes.
 7. **Flake inputs:** `languages` takes no `follows`; this flake's `nixpkgs`, `flake-parts`
-   and `code-playgrounds` follow the languages', so the engines are the cached ones and the
+   and `paidia` follow the languages', so the engines are the cached ones and the
    framework is one version (`.claude/rules/flake.md`).
 8. **Licence:** GPL-3.0-or-later. A new dependency or vendored file must be compatible (MIT,
    BSD, Apache-2.0, LGPL, GPL-3.0, MPL-2.0, ISC and the like; fonts also OFL-1.1). Ask first

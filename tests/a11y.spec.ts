@@ -125,7 +125,7 @@ test.describe("keyboard", () => {
     await expect(skip).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeVisible();
-    for (const name of ["playgroundkit", "Demos", "Languages", "Docs", "About", "GitHub"])
+    for (const name of ["Paidia", "Demos", "Languages", "Docs", "About", "GitHub"])
       await expect(page.locator("header").getByRole("link", { name, exact: true })).toBeVisible();
     for (const name of ["Follow the system colours", "Use light colours", "Use dark colours"])
       await expect(page.locator("header").getByRole("button", { name })).toBeVisible();

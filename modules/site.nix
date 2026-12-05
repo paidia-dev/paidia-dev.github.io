@@ -1,7 +1,7 @@
 # The site, as GitHub Pages serves it.
 #
 #   packages.site      the built site (also packages.default): Astro's output
-#                      with the playgrounds directory at /playgrounds/.
+#                      with the playgrounds directory at /paidia/.
 #
 # The framework's Astro integration copies the playgrounds in and verifies the
 # result as a host without headers (`host: "none"', D75): no `_headers' is

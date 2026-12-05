@@ -1,6 +1,6 @@
 /* A terminal: tokens again, with the dark scheme forced and the code
    font used for the interface too. */
-code-playground {
+paidia-playground {
   color-scheme: dark;
   --pg-font: var(--font-code);
   --pg-font-size-ui: 14px;

@@ -1,8 +1,8 @@
 /** What the pages and the generated files (llms.txt, the indexes) share. */
 
-export const SITE = "https://playgroundkit.github.io";
-export const ORG = "https://github.com/playgroundkit";
-export const FRAMEWORK_REPO = `${ORG}/code-playgrounds`;
+export const SITE = "https://paidia-dev.github.io";
+export const ORG = "https://github.com/paidia-dev";
+export const FRAMEWORK_REPO = `${ORG}/paidia`;
 export const LANGUAGES_REPO = `${ORG}/languages`;
 
 export interface Demo {

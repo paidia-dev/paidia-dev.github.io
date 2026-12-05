@@ -45,7 +45,7 @@ const slides = [
         <div class="cell-main">
           <Pg id="cell-code" language="typescript" chrome="none" code={`${CLAMP}\n${call}`} label="Cell code" />
           <div class="cell-out">
-            <code-playground-output for="cell-code" output="run" controls></code-playground-output>
+            <paidia-output for="cell-code" output="run" controls></paidia-output>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ const slides = [
             <button type="button" class="chip" commandfor="chat-code" command="--run">Run</button>
             <button type="button" class="chip" commandfor="chat-code" command="--reset">Reset</button>
           </div>
-          <code-playground-items for="chat-code" output="run"></code-playground-items>
+          <paidia-items for="chat-code" output="run"></paidia-items>
         </div>
       </div>
     </div>

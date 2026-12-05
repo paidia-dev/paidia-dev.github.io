@@ -93,7 +93,7 @@
         devshell.startup.links.deps = [ "prj-root" ];
         devshell.startup.links.text = ''
           mkdir -p "$PRJ_ROOT/.cache"
-          nix-store --add-root "$PRJ_ROOT/.cache/framework" --realise ${inputs.code-playgrounds} >/dev/null \
+          nix-store --add-root "$PRJ_ROOT/.cache/framework" --realise ${inputs.paidia} >/dev/null \
             || echo "could not link the framework's source at .cache/framework" >&2
           nix-store --add-root "$PRJ_ROOT/.cache/playgrounds" --realise ${config.packages.playgrounds} >/dev/null \
             || echo "could not link the playgrounds directory at .cache/playgrounds" >&2

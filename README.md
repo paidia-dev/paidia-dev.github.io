@@ -1,9 +1,9 @@
-# playgroundkit.github.io
+# paidia-dev.github.io
 
-The website of [playgroundkit](https://github.com/playgroundkit): live demonstrations of
-[code-playgrounds](https://github.com/playgroundkit/code-playgrounds) and
-[languages](https://github.com/playgroundkit/languages), the framework's documentation, and
-`/llms.txt` for agents. Served by GitHub Pages at https://playgroundkit.github.io/.
+The website of [Paidia](https://github.com/paidia-dev): live demonstrations of
+[Paidia](https://github.com/paidia-dev/paidia) and
+[languages](https://github.com/paidia-dev/languages), the framework's documentation, and
+`/llms.txt` for agents. Served by GitHub Pages at https://paidia-dev.github.io/.
 
 ## What is on it
 
@@ -24,7 +24,7 @@ The website of [playgroundkit](https://github.com/playgroundkit): live demonstra
 ## Development
 
 Needs Nix with flakes. The first build fetches the languages' engines; they come from the
-public Cachix cache `playgroundkit`.
+public Cachix cache `paidia`.
 
 ```sh
 nix develop      # or direnv allow

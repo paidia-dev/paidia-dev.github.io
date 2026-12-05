@@ -6,9 +6,9 @@ import { DEMOS, FRAMEWORK_REPO, LANGUAGES_REPO, SITE } from "../lib/site";
 
 export const GET: APIRoute = () => {
   const lines = [
-    "# playgroundkit",
+    "# Paidia",
     "",
-    "> Code playgrounds that run in the reader's browser, as a framework (code-playgrounds) and the ready-made language packages built on it (languages). This site shows both running and hosts the framework's documentation.",
+    "> Code playgrounds that run in the reader's browser, as a framework (Paidia) and the ready-made language packages built on it (languages). This site shows both running and hosts the framework's documentation.",
     "",
     "## Documentation (Markdown)",
     "",
@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     "",
     "## Source",
     "",
-    `- [code-playgrounds](${FRAMEWORK_REPO}): the framework; its docs/plan.md holds every design decision.`,
+    `- [Paidia](${FRAMEWORK_REPO}): the framework; its docs/plan.md holds every design decision.`,
     `- [languages](${LANGUAGES_REPO}): the ready-made language packages.`,
     "",
     "## Optional",

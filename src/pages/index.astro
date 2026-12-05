@@ -26,23 +26,23 @@ const wide: number = clamp(15, 0, 10, 5);
 
 const sequent = "a -> b, b -> c |- a -> c\n";
 
-const getScript = `<script type="module" src="/playgrounds/element/define.js"></script>
-<code-playground language="python">
+const getScript = `<script type="module" src="/paidia/element/define.js"></script>
+<paidia-playground language="python">
 print(sum(n * n for n in range(1, 11) if n % 2))
-</code-playground>
+</paidia-playground>
 `;
-const getNpm = `# in a checkout of code-playgrounds
-nix build .#npm --out-link /path/to/your-site/.playgrounds
+const getNpm = `# in a checkout of paidia
+nix build .#npm --out-link /path/to/your-site/.paidia
 
 # in your site
 echo "install-links=true" >> .npmrc
-npm install file:.playgrounds
+npm install file:.paidia
 `;
-const getNpmUse = `import "code-playgrounds/element/define";
+const getNpmUse = `import "paidia/element/define";
 `;
 const getNix = `{
-  imports = [ inputs.playgrounds.flakeModules.default ];
-  perSystem.playgrounds = {
+  imports = [ inputs.paidia.flakeModules.default ];
+  perSystem.paidia = {
     engines = inputs'.languages.engines;
     languages.python.enable = true;
   };
@@ -50,7 +50,7 @@ const getNix = `{
 `;
 ---
 
-<Base title="playgroundkit" description="Code playgrounds that run in the reader's browser: a framework and the languages built on it." elements>
+<Base title="Paidia" description="Code playgrounds that run in the reader's browser: a framework and the languages built on it." elements>
   <div class="wrap">
     <section class="hero">
       <h1>Code that runs on the page</h1>
@@ -147,7 +147,7 @@ const getNix = `{
       <p>
         The <a href="/docs/">documentation</a> has the rest, and <a href="/llms.txt">/llms.txt</a> with a
         Markdown copy of every page is there for agents. The sources are{" "}
-        <a href={FRAMEWORK_REPO}>code-playgrounds</a> and <a href={LANGUAGES_REPO}>languages</a>.
+        <a href={FRAMEWORK_REPO}>Paidia</a> and <a href={LANGUAGES_REPO}>languages</a>.
       </p>
     </section>
   </div>

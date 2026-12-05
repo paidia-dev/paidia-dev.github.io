@@ -34,7 +34,7 @@ export function templateFiles(): TemplateFile[] {
     },
     {
       path: "templates/typescript/src/server.ts",
-      role: "The worker: a language server and the outputs, on serve() from code-playgrounds/worker.",
+      role: "The worker: a language server and the outputs, on serve() from paidia/worker.",
       text: read("src/server.ts"),
     },
   ];

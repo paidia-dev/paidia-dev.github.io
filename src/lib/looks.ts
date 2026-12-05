@@ -5,15 +5,15 @@
 // the playground from outside) or, for the last, `unstyled` plus a sheet added
 // inside the playground with addStyleSheet(). Constructed stylesheets are not
 // blocked by the page's policy.
-import "code-playgrounds/element/define";
-import { addStyleSheet, configure } from "code-playgrounds/element";
+import "paidia/element/define";
+import { addStyleSheet, configure } from "paidia/element";
 import flat from "../looks/flat.css?raw";
 import scratch from "../looks/scratch.css?raw";
 import soft from "../looks/soft.css?raw";
 import split from "../looks/split.css?raw";
 import terminal from "../looks/terminal.css?raw";
 
-configure({ base: "/playgrounds/" });
+configure({ base: "/paidia/" });
 
 const NATIVE =
   "/* Nothing. The default look follows the page: its text colour, its font, a\n   transparent ground. */\n";

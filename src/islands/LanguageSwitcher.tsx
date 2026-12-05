@@ -3,8 +3,8 @@
 // kept in the address's fragment.
 // Rendered in the browser alone (`client:only="solid-js"`).
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { Playground } from "code-playgrounds/solid";
-import "code-playgrounds/solid/playground.css";
+import { Playground } from "paidia/solid";
+import "paidia/solid/playground.css";
 
 export interface Entry {
   id: string;

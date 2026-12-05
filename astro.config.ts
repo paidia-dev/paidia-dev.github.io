@@ -1,15 +1,15 @@
 // Astro builds the site into dist/ as static files; nothing of Astro's runs on
 // a server. The playgrounds directory (the language packages, the sandbox
 // frames and the elements, built by Nix: modules/playgrounds.nix) is copied
-// into the build at /playgrounds/ by the framework's integration, which also
-// turns ```<language> playground fences into <code-playground> elements and
+// into the build at /paidia/ by the framework's integration, which also
+// turns ```<language> playground fences into <paidia-playground> elements and
 // computes the outputs of marked playgrounds at build time. The islands are
 // Solid, rendered in the browser alone (`client:only`).
 import solidJs from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
 import { defineConfig } from "astro/config";
-import playgrounds from "code-playgrounds/astro";
+import playgrounds from "paidia/astro";
 import { policyFirst } from "./src/lib/csp-first.ts";
 import { THEME_INIT } from "./src/lib/theme.ts";
 
@@ -18,7 +18,7 @@ if (!dir)
   throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory (the dev shell sets it)");
 
 export default defineConfig({
-  site: "https://playgroundkit.github.io",
+  site: "https://paidia-dev.github.io",
   output: "static",
   build: {
     format: "directory",
@@ -59,11 +59,7 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   // The dev toolbar floats over the page and into every screenshot.
   devToolbar: { enabled: false },
-  integrations: [
-    solidJs(),
-    policyFirst(),
-    playgrounds({ dir, base: "/playgrounds/", host: "none" }),
-  ],
+  integrations: [solidJs(), policyFirst(), playgrounds({ dir, base: "/paidia/", host: "none" })],
   vite: {
     plugins: [tailwindcss()],
     build: {

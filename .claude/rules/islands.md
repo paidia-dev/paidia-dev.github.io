@@ -101,7 +101,7 @@ ever.**
 - **Every island is `client:only="solid-js"`.** It never renders on the server and never
   hydrates, so browser APIs may be read in a handler or `onSettled`, and the build needs no
   Node-side rendering. Give each one a `slot="fallback"` child: what shows before it loads
-  and with scripts off. Only the framework's `code-playgrounds/solid` components may draw a
+  and with scripts off. Only the framework's `paidia/solid` components may draw a
   playground inside it.
 - **The framework's models are made once from the page's values.** `createPlayground(...)`
   in a body reads nothing reactive when the values are fixed by the page; say so in an

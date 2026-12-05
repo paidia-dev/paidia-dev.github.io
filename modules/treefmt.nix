@@ -74,7 +74,7 @@
           "dist/**"
           ".astro/**"
           ".cache/**"
-          ".playgrounds/**"
+          ".paidia/**"
           "playwright-report/**"
           "test-results/**"
           "package-lock.json"

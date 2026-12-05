@@ -1,7 +1,7 @@
 # The browser tests (tests/*.spec.ts) in Chromium, Firefox and WebKit from
 # nixpkgs (playwright.nix), against `packages.default', the site exactly as
 # Pages serves it: tests/ and playwright.config.ts serve it with no headers
-# through `code-playgrounds/testing'. The tests start real engines (Lua,
+# through `paidia/testing'. The tests start real engines (Lua,
 # OCaml, Python, ...) from the built playgrounds directory inside the site.
 #
 # The dev shell's `e2e' runs the same against the site it builds first, unless

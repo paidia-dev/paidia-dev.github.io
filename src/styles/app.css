@@ -549,9 +549,9 @@ fieldset.buttons {
 }
 
 /* The playgrounds sit on the page: the only objects with chrome. */
-code-playground,
-code-playground-output,
-code-playground-items {
+paidia-playground,
+paidia-output,
+paidia-items {
   display: block;
 }
 
@@ -561,7 +561,7 @@ code-playground-items {
 }
 
 /* A playground before its element is defined: its code, as plain text. */
-code-playground:not(:defined) {
+paidia-playground:not(:defined) {
   white-space: pre;
   font-family: var(--font-code);
   font-size: var(--text-xs);

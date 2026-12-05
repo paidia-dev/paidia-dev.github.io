@@ -8,8 +8,8 @@
 # the whole of a dependency change. The dev shell links the result into
 # ./node_modules (devshell.nix); direnv rebuilds it when the lock moves.
 #
-# The framework is an npm package of the lock (`code-playgrounds' as
-# `file:.playgrounds'), which nix installs from the framework flake's
+# The framework is an npm package of the lock (`paidia' as
+# `file:.paidia'), which nix installs from the framework flake's
 # `packages.npm' (`lib.npmOverrides').
 #
 # Packages for another platform are dropped before fetching. The lock lists
@@ -35,7 +35,7 @@
     }:
     let
       inherit (pkgs.stdenv) hostPlatform;
-      cp = inputs.code-playgrounds.lib;
+      cp = inputs.paidia.lib;
 
       package = lib.importJSON ../package.json;
       lock = lib.importJSON ../package-lock.json;
@@ -212,7 +212,7 @@
             buildPhase = ''
               runHook preBuild
               mkdir -p .cache
-              ln -s ${inputs.code-playgrounds} .cache/framework
+              ln -s ${inputs.paidia} .cache/framework
               ${script}
               runHook postBuild
             '';

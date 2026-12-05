@@ -4,7 +4,7 @@ import { ready } from "./helpers.ts";
 test.describe("shapes", () => {
   test("the editor runs TypeScript", async ({ page }) => {
     await page.goto("/shapes/");
-    const editor = await ready(page, "#editor code-playground");
+    const editor = await ready(page, "#editor paidia-playground");
     const run = await editor.run("run");
     expect(JSON.stringify(run.items)).toContain("10");
   });
@@ -12,18 +12,15 @@ test.describe("shapes", () => {
   test("a notebook cell's output is a pane placed by the page", async ({ page }) => {
     await page.goto("/shapes/");
     await ready(page, "#cell-code");
-    await page
-      .locator("#cell code-playground-output")
-      .getByRole("button", { name: /run/i })
-      .click();
-    await expect(page.locator("#cell code-playground-output")).toContainText("10");
+    await page.locator("#cell paidia-output").getByRole("button", { name: /run/i }).click();
+    await expect(page.locator("#cell paidia-output")).toContainText("10");
   });
 
   test("a chat message runs from a button outside the editor", async ({ page }) => {
     await page.goto("/shapes/");
     await ready(page, "#chat-code");
     await page.locator("#chat").getByRole("button", { name: "Run", exact: true }).click();
-    await expect(page.locator("#chat code-playground-items")).toContainText("10");
+    await expect(page.locator("#chat paidia-items")).toContainText("10");
   });
 
   test("an exercise is judged by hidden tests", async ({ page }) => {

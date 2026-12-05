@@ -1,7 +1,7 @@
 // The browser tests (tests/*.spec.ts) in Chromium, Firefox and WebKit from
 // nixpkgs (modules/playwright.nix), against the built site, served with no
 // header at all, as GitHub Pages serves it: the framework's test server in its
-// `none` mode, with the playgrounds directory at /playgrounds/. The site's own
+// `none` mode, with the playgrounds directory at /paidia/. The site's own
 // Content-Security-Policy is the <meta> element of each page; tests/fixtures.ts
 // fails a test that something refused.
 import { defineConfig, devices } from "@playwright/test";
@@ -24,8 +24,8 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
   webServer: {
-    command: `node node_modules/code-playgrounds/testing/serve.js ${site} ${port} none /playgrounds/`,
-    url: `http://127.0.0.1:${port}/playgrounds/index.json`,
+    command: `node node_modules/paidia/testing/serve.js ${site} ${port} none /paidia/`,
+    url: `http://127.0.0.1:${port}/paidia/index.json`,
     reuseExistingServer: !process.env["CI"],
   },
 });

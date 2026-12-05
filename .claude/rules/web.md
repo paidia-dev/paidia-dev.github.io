@@ -18,7 +18,7 @@ their API are in `.cache/framework/docs/elements.md`.
 ## Pages
 
 - **Static, `client:only="solid-js"` islands.** The playgrounds themselves are the
-  framework's custom elements (`<code-playground>`), written as HTML (`components/Pg.astro`).
+  framework's custom elements (`<paidia-playground>`), written as HTML (`components/Pg.astro`).
   `layouts/Base.astro` loads the element script at the end of the body: the policy's `<meta>`
   must come first in the head (the `csp` check).
 - **No `style` attribute, no inline script or style that Astro does not hash.** Page scripts

@@ -1,5 +1,5 @@
 # The `csp' check: every page of the built site (the framework's own
-# directory, /playgrounds/, apart: its frames have their own, looser policy)
+# directory, /paidia/, apart: its frames have their own, looser policy)
 # carries the Content-Security-Policy as a <meta> element, first in its head,
 # before any script, style or stylesheet (a <meta> policy covers only what
 # follows it); the policy allows each executable inline <script> and each
@@ -124,7 +124,7 @@ def governing(found, kind):
 site = pathlib.Path(sys.argv[1])
 problems = []
 pages = sorted(
-    p for p in site.rglob("*.html") if p.relative_to(site).parts[0] != "playgrounds"
+    p for p in site.rglob("*.html") if p.relative_to(site).parts[0] != "paidia"
 )
 if not pages:
     problems.append("the site has no page")
@@ -178,7 +178,7 @@ data_url = re.compile(r"url\(\s*[\"']?data:|(?:src|href)=[\"']?data:", re.I)
 for path in sorted(
     p
     for p in [*site.rglob("*.css"), *site.rglob("*.html")]
-    if p.relative_to(site).parts[0] != "playgrounds"
+    if p.relative_to(site).parts[0] != "paidia"
 ):
     if data_url.search(path.read_text()):
         problems.append(

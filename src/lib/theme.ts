@@ -6,7 +6,7 @@
  * follows the system. Its hash is allowed in the page's policy
  * (astro.config.ts hashes this string); the `csp` check recomputes it.
  */
-export const THEME_KEY = "playgroundkit-theme";
+export const THEME_KEY = "paidia-theme";
 
 /** The page's ground in each scheme, for the `theme-color` meta element. */
 export const THEME_COLORS = { light: "#ffffff", dark: "#0b1f4b" } as const;

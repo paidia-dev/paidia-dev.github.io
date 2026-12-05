@@ -24,7 +24,7 @@ export const DOCS: readonly Doc[] = [
   {
     slug: "overview",
     file: "README.md",
-    title: "code-playgrounds",
+    title: "Paidia",
     summary: "What the framework is and how to put a playground on a site.",
     audience: "start",
   },

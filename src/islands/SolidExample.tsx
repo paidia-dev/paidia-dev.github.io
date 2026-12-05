@@ -1,5 +1,5 @@
 // The smallest Solid use: one playground component with a language and code.
-import { Playground } from "code-playgrounds/solid";
+import { Playground } from "paidia/solid";
 
 export default function SolidExample() {
   return (

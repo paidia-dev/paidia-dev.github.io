@@ -4,7 +4,7 @@
 # named here; its package is the one the organization's binary cache holds,
 # because the site's nixpkgs is the languages' own (flake.nix).
 #
-#   packages.playgrounds   the directory the site serves at /playgrounds/:
+#   packages.playgrounds   the directory the site serves at /paidia/:
 #                          the sandbox frames, the elements, each language
 #                          package by content, and the frames' header rules,
 #                          which the Astro integration verifies at build time
@@ -23,8 +23,8 @@
   perSystem =
     { inputs', ... }:
     {
-      playgrounds = {
-        base = "/playgrounds/";
+      paidia = {
+        base = "/paidia/";
         # GitHub Pages sends no header (docs/stack-spec.md, 5.2).
         host = "none";
         languages = {
@@ -51,7 +51,7 @@
           modal-logic.enable = true;
           lambda.enable = true;
           calculus.enable = true;
-          lambda-template.package = inputs'.code-playgrounds.packages.lambda-template;
+          lambda-template.package = inputs'.paidia.packages.lambda-template;
         };
       };
     };

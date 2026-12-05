@@ -7,7 +7,7 @@
 // another directory. Each page is shot once its playgrounds' editors are drawn.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { startTestServer } from "code-playgrounds/testing";
+import { startTestServer } from "paidia/testing";
 
 const [dir = "dist", ...given] = process.argv.slice(2);
 const out = process.env["OUT"] ?? ".cache/screenshots";
@@ -44,7 +44,7 @@ const sizes = [
 const schemes = ["light", "dark"] as const;
 
 mkdirSync(out, { recursive: true });
-const server = await startTestServer({ dir, mode: "none", base: "/playgrounds/" });
+const server = await startTestServer({ dir, mode: "none", base: "/paidia/" });
 const browser = await chromium.launch();
 try {
   for (const size of sizes) {
@@ -60,7 +60,7 @@ try {
         await page
           .waitForFunction(
             () =>
-              [...document.querySelectorAll("code-playground")].every(
+              [...document.querySelectorAll("paidia-playground")].every(
                 (el) =>
                   (el as unknown as { state?: { editor?: string } }).state?.editor !== "loading",
               ),

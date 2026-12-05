@@ -55,7 +55,7 @@ async function settle(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page
     .waitForFunction(() =>
-      [...document.querySelectorAll("code-playground")].every(
+      [...document.querySelectorAll("paidia-playground")].every(
         (el) => (el as unknown as { state?: { editor?: string } }).state?.editor !== "loading",
       ),
     )

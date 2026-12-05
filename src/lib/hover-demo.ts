@@ -1,4 +1,4 @@
-// Tooltips from a language server nobody sees: a hidden <code-playground>
+// Tooltips from a language server nobody sees: a hidden <paidia-playground>
 // holds the program, and each word of the prose below is a button that asks it
 // for the type at that place (the element's `hover(offset)`). The first press
 // starts the language server, as any reader's action may.

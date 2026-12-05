@@ -1,9 +1,9 @@
 {
-  "name": "playgroundkit-site",
+  "name": "paidia-site",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The website of playgroundkit: code-playgrounds and its languages, served at playgroundkit.github.io",
+  "description": "The website of Paidia: the framework and its languages, served at paidia-dev.github.io",
   "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=24"
@@ -22,7 +22,7 @@
     "@fontsource/jetbrains-mono": "5.3.0",
     "@solidjs/web": "2.0.4",
     "astro": "7.4.14",
-    "code-playgrounds": "file:.playgrounds",
+    "paidia": "file:.paidia",
     "shiki": "4.6.0",
     "solid-js": "2.0.4"
   },

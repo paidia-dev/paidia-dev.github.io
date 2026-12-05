@@ -1,5 +1,5 @@
 # The `links' check: every root-relative link, script, stylesheet and image of
-# a built page (the framework's /playgrounds/ directory apart) names a file
+# a built page (the framework's /paidia/ directory apart) names a file
 # the site has, and every document in llms.txt exists.
 # Usage: python3 links.py SITE
 import html.parser
@@ -35,7 +35,7 @@ def exists(path):
 
 problems = []
 pages = sorted(
-    p for p in site.rglob("*.html") if p.relative_to(site).parts[0] != "playgrounds"
+    p for p in site.rglob("*.html") if p.relative_to(site).parts[0] != "paidia"
 )
 for page in pages:
     refs = Refs()
@@ -50,9 +50,9 @@ for page in pages:
             problems.append(f"{page.relative_to(site)}: {ref} is not in the site")
 
 llms = (site / "llms.txt").read_text()
-if not llms.startswith("# playgroundkit"):
+if not llms.startswith("# Paidia"):
     problems.append("llms.txt does not start with the site's name as its H1")
-for url in re.findall(r"\]\(https://playgroundkit\.github\.io(/[^)]*)\)", llms):
+for url in re.findall(r"\]\(https://paidia-dev\.github\.io(/[^)]*)\)", llms):
     if not exists(url):
         problems.append(f"llms.txt lists {url}, which is not in the site")
 

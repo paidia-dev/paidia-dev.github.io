@@ -94,7 +94,7 @@
         # The framework's own directory has frames with their own policy.
         files = sorted(
             p for p in [*site.rglob("*.html"), *site.rglob("*.svg")]
-            if p.relative_to(site).parts[0] != "playgrounds"
+            if p.relative_to(site).parts[0] != "paidia"
         )
         bad = []
         for path in files:
