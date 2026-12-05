@@ -1,7 +1,8 @@
 # Everything runs through the flake, so CI checks exactly what `nix flake
 # check` checks locally, with the tools flake.lock pins. The language packages
-# (the engines) come from the public Cachix cache `playgroundkit`, read only:
-# they take hours to build. The rest (node_modules, browsers, formatters, each
+# (the engines) come from the public Cachix cache `paidia`: they take hours to
+# build. A pull request only reads it; a push to main also pushes what CI
+# built, with the organization's token. The rest (node_modules, browsers, formatters, each
 # check's result) is kept between runs in GitHub's Actions cache, private to
 # this repository: a run restores the newest store and saves it under the hash
 # of `ci-cache`'s store path when that changed. A pull request restores main's
@@ -42,11 +43,21 @@ jobs:
         with:
           # Fetching the `github:` inputs anonymously runs into rate limits.
           github_access_token: ${{ github.token }}
-      # The organization's public cache, read only and without a token.
-      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+      # The organization's public cache: read only on a pull request (no
+      # token), and on a push to main also written with the organization's
+      # secret.
+      - name: Cachix (read only)
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
-          name: playgroundkit
+          name: paidia
           skipPush: true
+      - name: Cachix (read and push)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: paidia
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       # Everything else a run needs (node_modules, Chromium, the formatters,
       # every check's result) is kept between runs in GitHub's Actions cache,
       # private to this repository: the run
