@@ -1,30 +1,5 @@
 {
   "nodes": {
-    "code-playgrounds": {
-      "inputs": {
-        "flake-parts": [
-          "languages",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "languages",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796423443,
-        "narHash": "sha256-stB/NIpCQ1laLV4MBeu4y2FwXsfmNZZ9h1jS9lnt3To=",
-        "owner": "playgroundkit",
-        "repo": "code-playgrounds",
-        "rev": "05715be81ec252b13b6a8f6db6cba3a9306117ad",
-        "type": "github"
-      },
-      "original": {
-        "owner": "playgroundkit",
-        "repo": "code-playgrounds",
-        "type": "github"
-      }
-    },
     "devshell": {
       "inputs": {
         "nixpkgs": [
@@ -83,20 +58,20 @@
     },
     "languages": {
       "inputs": {
-        "code-playgrounds": "code-playgrounds",
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "paidia": "paidia"
       },
       "locked": {
-        "lastModified": 1796424888,
-        "narHash": "sha256-tKT5THn1sPUFbS8eNOdxMUSELsUBFHM8qQfOf3w4Umg=",
-        "owner": "playgroundkit",
+        "lastModified": 1796476030,
+        "narHash": "sha256-aijdfuCfBuM8ek4h+N+/tWxfqoDbNBimecxLlfN7IbU=",
+        "owner": "paidia-dev",
         "repo": "languages",
-        "rev": "780e9e1a6c5af53885bcbfa54605b49ec3e5cc8f",
+        "rev": "50e1286931233dbdfc8168d8cdc6ea7341e6392e",
         "type": "github"
       },
       "original": {
-        "owner": "playgroundkit",
+        "owner": "paidia-dev",
         "repo": "languages",
         "type": "github"
       }
@@ -114,12 +89,33 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "paidia": {
+      "inputs": {
+        "flake-parts": [
+          "languages",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "languages",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796472565,
+        "narHash": "sha256-SGGsI012cE2kDiUlIeTmF7tWKA5p0s3LIJgqC7CHUb4=",
+        "owner": "paidia-dev",
+        "repo": "paidia",
+        "rev": "c8ac03866396bc656d89d1a0ea4d368ff3d20eeb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "paidia-dev",
+        "repo": "paidia",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "code-playgrounds": [
-          "languages",
-          "code-playgrounds"
-        ],
         "devshell": "devshell",
         "flake-parts": [
           "languages",
@@ -130,6 +126,10 @@
         "nixpkgs": [
           "languages",
           "nixpkgs"
+        ],
+        "paidia": [
+          "languages",
+          "paidia"
         ],
         "treefmt-nix": "treefmt-nix"
       }
