@@ -24,7 +24,7 @@ const { title, description, elements = false, section } = Astro.props;
 const path = Astro.url.pathname;
 const full = path === "/" ? "Paidia" : `${title} | Paidia`;
 const [before = "", after = ""] = HOSTING_NOTE.split("Hosts");
-const preview = `${SITE}/logo/paidia-dev-512.png`;
+const preview = `${SITE}/logo/paidia-512.png`;
 ---
 
 <!doctype html>
@@ -34,7 +34,7 @@ const preview = `${SITE}/logo/paidia-dev-512.png`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/logo/paidia-dev.svg" type="image/svg+xml" />
+    <link rel="icon" href="/logo/paidia.svg" type="image/svg+xml" />
     <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(path, SITE).href} />
@@ -55,7 +55,7 @@ const preview = `${SITE}/logo/paidia-dev-512.png`;
     <header class="bar">
       <div class="wrap bar-inner">
         <a class="bar-logo" href="/">
-          <img src="/logo/paidia-dev.svg" alt="" width="32" height="32" />
+          <img src="/logo/paidia.svg" alt="" width="32" height="32" />
           <span>Paidia</span>
         </a>
         <nav class="bar-nav" aria-label="Main">
