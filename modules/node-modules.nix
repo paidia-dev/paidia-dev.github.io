@@ -106,13 +106,12 @@
           ../package-lock.json
           ../tsconfig.json
         ];
-        # What the site build reads: the sources but their tests, and the
-        # LICENSE the site serves. The tests, the CI workflow, .claude/ and
-        # the notes stay out, so editing them rebuilds nothing.
+        # What the site build reads: the sources but their tests. The tests,
+        # the CI workflow, .claude/ and the notes stay out, so editing them
+        # rebuilds nothing.
         sources = lib.fileset.unions [
           npm
           ../astro.config.ts
-          ../LICENSE
           ../public
           (lib.fileset.difference ../src (lib.fileset.fileFilter (f: lib.hasSuffix ".test.ts" f.name) ../src))
         ];

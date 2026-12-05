@@ -38,5 +38,5 @@ nix build        # the site, in ./result
 
 ## Licence
 
-GPL-3.0-or-later, see `LICENSE`. The fonts, Literata and JetBrains Mono, are
-under the SIL Open Font License 1.1.
+MIT OR Apache-2.0, see `LICENSE-MIT` and `LICENSE-APACHE`. The fonts, Literata and JetBrains
+Mono, are under the SIL Open Font License 1.1.

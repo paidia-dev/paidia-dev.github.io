@@ -46,9 +46,9 @@ flake inputs `paidia` and `languages`, not from this repository.
 7. **Flake inputs:** `languages` takes no `follows`; this flake's `nixpkgs`, `flake-parts`
    and `paidia` follow the languages', so the engines are the cached ones and the
    framework is one version (`.claude/rules/flake.md`).
-8. **Licence:** GPL-3.0-or-later. A new dependency or vendored file must be compatible (MIT,
-   BSD, Apache-2.0, LGPL, GPL-3.0, MPL-2.0, ISC and the like; fonts also OFL-1.1). Ask first
-   about any other.
+8. **Licence:** MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). A new dependency or
+   vendored file must be permissive (MIT, BSD, Apache-2.0, ISC, Zlib, 0BSD and the like; fonts
+   also OFL-1.1). Ask first about any other.
 9. **Docs stay current:** a change fixes every text it makes wrong in the same commit.
 
 ## Layout
