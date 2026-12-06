@@ -77,6 +77,8 @@ test.describe("frameworks", () => {
     await page.goto("/frameworks/");
     await expect(page.locator("#html paidia-playground")).toHaveCount(1);
     await expect(page.locator("#markdown paidia-playground")).toHaveCount(1);
+    // A playground loads when it is near the viewport.
+    await page.locator("#solid paidia-playground").scrollIntoViewIfNeeded();
     await expect(page.locator("#solid").getByRole("button", { name: /^Run/ })).toBeVisible();
   });
 

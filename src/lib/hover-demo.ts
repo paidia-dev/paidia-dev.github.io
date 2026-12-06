@@ -6,7 +6,7 @@ interface Hover {
   text: string;
 }
 interface HoverSource extends HTMLElement {
-  code: string;
+  value: string;
   activate(): Promise<void>;
   hover(offset: number): Promise<Hover | null>;
 }
@@ -19,7 +19,7 @@ async function show(button: HTMLButtonElement) {
   if (!source || !tip) return;
   const find = button.dataset["find"] ?? "";
   const delta = Number(button.dataset["delta"] ?? "0");
-  const at = source.code.indexOf(find);
+  const at = source.value.indexOf(find);
   if (statusLine) statusLine.textContent = "Asking the language server";
   await source.activate();
   const answer = at < 0 ? null : await source.hover(at + delta);

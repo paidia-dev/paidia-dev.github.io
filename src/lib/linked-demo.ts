@@ -3,7 +3,7 @@
 // output pane. The outputs link to the code by themselves; this is the page's
 // own say in what is marked.
 interface Marker extends HTMLElement {
-  code: string;
+  value: string;
   mark(ranges: { from: number; to: number }[] | null, options?: { scroll?: boolean }): void;
 }
 
@@ -11,7 +11,7 @@ const editor = document.querySelector<Marker>("#linked-code");
 
 function rangesFor(what: string): { from: number; to: number }[] | null {
   if (!editor) return null;
-  const code = editor.code;
+  const code = editor.value;
   const turnstile = code.indexOf("|-");
   if (turnstile < 0) return null;
   if (what === "premises") return [{ from: 0, to: code.slice(0, turnstile).trimEnd().length }];
