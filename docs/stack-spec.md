@@ -136,5 +136,22 @@ wrapper generated around the element (docs/migrating.md of the framework, D127).
   no island. **Why:** an island that only wraps the element is weight for nothing.
 - **Bound by id, not by a shared model:** a slide's output is `<PlaygroundOutput htmlFor>` of its
   code's id. The program is `defaultValue`; nothing here writes it back.
-- **No stylesheet import:** the element adopts its own sheet; the site restyles it through
-  `--pg-*` properties only.
+- **One stylesheet import, the static view's** (`paidia/static.css`): the element adopts its own
+  sheet; the site restyles it through `--pg-*` properties only.
+
+### 5.10 Nothing moves when a playground loads: decided 2026-12-06
+
+A playground's box has its loaded height from the first paint, in every browser. **Why:** a
+playground near the viewport loads as the reader scrolls (the framework's D110); a box that grew
+then moved the text under the reader, and in WebKit a press in the same frame missed its button.
+
+- **The static view is drawn:** `components/Pg.astro` writes the code as a `<pre><code>` child,
+  which the framework's `static.css` draws in the editor's box (plain text it leaves undrawn).
+  `styles/global.css` declares the layers' order, `paidia` after Tailwind's `base`, so the reset
+  leaves that sheet's frame and padding alone.
+- **The outputs' place is kept:** every playground here has outputs, and the framework leaves
+  their place to the page (D80). `styles/app.css` keeps the tabs row and the empty pane until
+  they are drawn, from the default sheet's tokens; a playground with no outputs says
+  `tabs="none"`. A slide's output area has the loaded output's least height.
+- **Not covered:** a tabs row that wraps on a narrow screen, and the home page's precomputed
+  output, which is taller than an empty pane (28 px).

@@ -560,16 +560,30 @@ paidia-items {
   display: none !important;
 }
 
-/* A playground before its element is defined: its code, as plain text. */
-paidia-playground:not(:defined) {
-  white-space: pre;
-  font-family: var(--font-code);
-  font-size: var(--text-xs);
-  background: var(--color-tint);
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-edge);
-  border-radius: var(--radius-sm);
-  overflow-x: auto;
+/* Every playground on this site has outputs: it keeps the place of its tabs row and empty output
+   pane until they are drawn (before it mounts, and while its package loads), so nothing below it
+   moves (the framework's D80 leaves this to the page). One with no outputs says `tabs="none"`.
+   The heights are the default sheet's: a tab is a control tall, plus the row's hairline; the
+   pane is its least height between its padding. */
+paidia-playground:not([tabs="none"], [chrome="none"], :has(> .pg-static-output)):is(
+  :not(:state(mounted)),
+  :state(loading)
+)::after {
+  --tab: var(--pg-control-height, 28px);
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  block-size: calc(
+    var(--tab) +
+    var(--pg-border-width, 1px) +
+    2 *
+    var(--pg-space-3, 12px) +
+    var(--pg-space-6, 32px)
+  );
+  border-top: var(--pg-border-width, 1px) solid var(--pg-border, var(--color-edge));
+  @media (pointer: coarse) {
+    --tab: 44px;
+  }
 }
 
 /* ---- the shapes ---- */
@@ -659,8 +673,14 @@ paidia-playground:not(:defined) {
 }
 .slide-out {
   min-width: 0;
+  /* The loaded output's place from the first paint (its toolbar and one line), so the slide does
+     not grow when it loads or when the output arrives. */
+  min-block-size: 6rem;
   background: var(--color-paper);
   border-radius: var(--radius-sm);
+  @media (pointer: coarse) {
+    min-block-size: 7rem;
+  }
 }
 .deck-bar {
   display: flex;

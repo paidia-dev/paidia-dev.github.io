@@ -16,9 +16,9 @@ const ocamlTests = `let () =
 `;
 
 const slides = [
-  { title: "Keep a number in a range", text: "clamp(15, 0, 10) is 10: the range ends there.", code: call },
-  { title: "From below", text: "A number under the range becomes its lower end.", code: "console.log(clamp(-4, 0, 10));\n" },
-  { title: "Many at once", text: "Edit a number and press Run.", code: "console.log([-4, 3, 15].map((x) => clamp(x, 0, 10)));\n" },
+  { title: "Keep a number in a range", text: "clamp(15, 0, 10) is 10: the range ends there.", code: call.trimEnd() },
+  { title: "From below", text: "A number under the range becomes its lower end.", code: "console.log(clamp(-4, 0, 10));" },
+  { title: "Many at once", text: "Edit a number and press Run.", code: "console.log([-4, 3, 15].map((x) => clamp(x, 0, 10)));" },
 ];
 ---
 

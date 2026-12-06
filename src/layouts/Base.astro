@@ -1,14 +1,15 @@
 ---
 // The page's frame: the head, the fonts (Fontsource's packages and
 // styles/fonts.css, which Vite copies into /_astro/ under hashed names), the
-// stylesheet, the mark's icons, the header with its colour scheme switch and
+// stylesheet (first: it sets the cascade layers' order), the framework's
+// static view sheet, the mark's icons, the header with its colour scheme switch and
 // the footer with the note on hosting. The Content-Security-Policy's <meta> is
 // Astro's (astro.config.ts) and comes first in the head. `elements` loads the
 // playgrounds' custom elements on pages that use them.
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
-import "paidia/static.css";
 import "../styles/global.css";
+import "paidia/static.css";
 import literata from "../../node_modules/@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url";
 import { HOSTING_NOTE, NAV, ORG, SITE } from "../lib/site";
 import { THEME_COLORS, THEME_INIT } from "../lib/theme";
