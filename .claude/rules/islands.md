@@ -103,11 +103,12 @@ ever.**
   Node-side rendering. Give each one a `slot="fallback"` child: what shows before it loads
   and with scripts off. Only the framework's `paidia/solid` components may draw a
   playground inside it.
-- **The framework's models are made once from the page's values.** `createPlayground(...)`
-  in a body reads nothing reactive when the values are fixed by the page; say so in an
-  `untrack` comment (see `src/islands/Slides.tsx`). A `ref` that writes a signal in an
-  owned scope throws; use `createPlayground` and pass the model to `<Playground>` and
-  `<PlaygroundOutput>`.
+- **The framework's components are wrappers of its elements.** `Playground` takes `value`
+  (or `defaultValue`, for a program the reader then edits) and `onChange(value, detail)`.
+  Two views of one playground bind by id: `<PlaygroundOutput htmlFor="id">` (see
+  `src/islands/Slides.tsx`); to read its model, `const [model, ref] = createElementPlayground()`
+  and `ref={ref}`. A page that only shows a playground needs no island: write the element
+  (`components/Pg.astro`).
 - **No JSX at module scope.** Make elements in the component's body, or in a function the
   render calls.
 - **No `style` prop.** The page's policy forbids `style` attributes and the

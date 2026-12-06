@@ -4,7 +4,6 @@
 // Rendered in the browser alone (`client:only="solid-js"`).
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { Playground } from "paidia/solid";
-import "paidia/solid/playground.css";
 
 export interface Entry {
   id: string;
@@ -54,7 +53,11 @@ export default function LanguageSwitcher(props: LanguageSwitcherProps) {
       </ul>
       <Show when={current()} keyed>
         {(entry) => (
-          <Playground language={entry.id} code={entry.code} label={`${entry.label} program`} />
+          <Playground
+            language={entry.id}
+            defaultValue={entry.code}
+            label={`${entry.label} program`}
+          />
         )}
       </Show>
     </div>

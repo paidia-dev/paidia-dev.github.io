@@ -1,9 +1,8 @@
 // A slide deck whose slides run code: each slide is a playground (the editor
 // alone) with its output beside it, a status line for screen readers, and the
 // arrow keys. Rendered in the browser alone (`client:only="solid-js"`).
-import { createSignal, For, untrack } from "solid-js";
-import { createPlayground, Playground, PlaygroundOutput } from "paidia/solid";
-import "paidia/solid/playground.css";
+import { createSignal, For } from "solid-js";
+import { Playground, PlaygroundOutput } from "paidia/solid";
 
 export interface Slide {
   title: string;
@@ -25,11 +24,8 @@ function SlideView(props: {
   prelude: string;
   slide: Slide;
 }) {
-  // The page fixes a slide's language and code, and the slides never change,
-  // so the model is made once from them: a read that must not follow its source.
-  const model = untrack(() =>
-    createPlayground({ language: props.language, code: props.slide.code, prelude: props.prelude }),
-  );
+  // The code and its output are two elements bound by the code's id.
+  const id = () => `slide-code-${props.index}`;
   return (
     <section
       class="slide"
@@ -40,9 +36,21 @@ function SlideView(props: {
       <h3>{props.slide.title}</h3>
       <p>{props.slide.text}</p>
       <div class="slide-body">
-        <Playground playground={model} chrome="none" label={`Code of slide ${props.index + 1}`} />
+        <Playground
+          id={id()}
+          language={props.language}
+          defaultValue={props.slide.code}
+          prelude={props.prelude}
+          chrome="none"
+          label={`Code of slide ${props.index + 1}`}
+        />
         <div class="slide-out">
-          <PlaygroundOutput playground={model} output="run" controls />
+          <PlaygroundOutput
+            // biome-ignore lint/suspicious/noReactSpecificProps: the wrapper's prop for `for` is `htmlFor`
+            htmlFor={id()}
+            output="run"
+            controls
+          />
         </div>
       </div>
     </section>
@@ -54,7 +62,7 @@ export default function Slides(props: SlidesProps) {
   const go = (to: number) => setIndex(Math.max(0, Math.min(props.slides.length - 1, to)));
   const onKey = (event: KeyboardEvent) => {
     // Inside an editor the arrow keys move the cursor.
-    if ((event.target as HTMLElement).closest("paidia-playground, .cm-editor, .pg")) return;
+    if ((event.target as HTMLElement).closest("paidia-playground")) return;
     if (event.key === "ArrowRight") go(index() + 1);
     else if (event.key === "ArrowLeft") go(index() - 1);
     else return;

@@ -123,3 +123,18 @@ holds the tokens.
 entry exists), `pages-paths` (`404.html`, `.nojekyll`, no `_headers`), and an `e2e` check that
 runs the browser tests in Chromium, Firefox and WebKit, with the languages really running. The
 `csp` check skips `/paidia/`, whose frames have their own, looser policy by design.
+
+### 5.9 The islands on the framework's wrappers: decided 2026-12-06
+
+The languages moved to `7023df7` and the framework to `c0a025d`, where `paidia/solid` is a
+wrapper generated around the element (docs/migrating.md of the framework, D127).
+
+- **An island keeps Solid only for logic of its own:** the slides (the current slide, the arrow
+  keys) and the language switcher (chips, the address) stay islands; each draws its playgrounds
+  with `Playground` and `PlaygroundOutput`. The example on `/frameworks/` shows the same
+  wrapper. A page that only shows a playground is the element (`components/Pg.astro`), with
+  no island. **Why:** an island that only wraps the element is weight for nothing.
+- **Bound by id, not by a shared model:** a slide's output is `<PlaygroundOutput htmlFor>` of its
+  code's id. The program is `defaultValue`; nothing here writes it back.
+- **No stylesheet import:** the element adopts its own sheet; the site restyles it through
+  `--pg-*` properties only.
