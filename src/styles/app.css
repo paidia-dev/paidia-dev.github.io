@@ -586,6 +586,17 @@ paidia-playground:not([tabs="none"], [chrome="none"], :has(> .pg-static-output))
   }
 }
 
+/* An output with its toolbar is at least as tall as a loaded one with nothing in it (its toolbar
+   and one line), from the first paint: nothing below it moves when it loads. Before it loads it
+   is empty; WebKit does not see an empty element at the edge of a clipping box come into view,
+   so it would never load there. */
+paidia-output[controls] {
+  min-block-size: 6rem;
+  @media (pointer: coarse) {
+    min-block-size: 7rem;
+  }
+}
+
 /* ---- the shapes ---- */
 
 .cell {
@@ -673,14 +684,8 @@ paidia-playground:not([tabs="none"], [chrome="none"], :has(> .pg-static-output))
 }
 .slide-out {
   min-width: 0;
-  /* The loaded output's place from the first paint (its toolbar and one line), so the slide does
-     not grow when it loads or when the output arrives. */
-  min-block-size: 6rem;
   background: var(--color-paper);
   border-radius: var(--radius-sm);
-  @media (pointer: coarse) {
-    min-block-size: 7rem;
-  }
 }
 .deck-bar {
   display: flex;

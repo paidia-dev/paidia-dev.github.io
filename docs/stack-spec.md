@@ -152,6 +152,8 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
 - **The outputs' place is kept:** every playground here has outputs, and the framework leaves
   their place to the page (D80). `styles/app.css` keeps the tabs row and the empty pane until
   they are drawn, from the default sheet's tokens; a playground with no outputs says
-  `tabs="none"`. A slide's output area has the loaded output's least height.
+  `tabs="none"`. An output with its toolbar (`paidia-output[controls]`) has a loaded one's
+  least height, 6rem (7rem on a coarse pointer); WebKit also never wakes an empty output at the
+  edge of a clipping box.
 - **Not covered:** a tabs row that wraps on a narrow screen, and the home page's precomputed
   output, which is taller than an empty pane (28 px).
