@@ -75,7 +75,7 @@ Run inside the dev shell (direnv loads it; otherwise `nix develop -c <cmd>`). `m
 | `dev` | Astro's dev server (the built playgrounds directory is `PLAYGROUNDS_DIR`) |
 | `tests [file]` | Vitest unit tests |
 | `lint` | Biome lint, then `astro check` |
-| `e2e [file]` | Playwright in three browsers against the built site |
+| `e2e [file]` | Playwright in three browsers against the built site (`E2E_PORT` sets its port, default 8791) |
 | `check` | every flake check: the gate before a commit |
 | `up` | update `flake.lock` and commit it with jj |
 | `nix build` | the site, as Pages serves it |

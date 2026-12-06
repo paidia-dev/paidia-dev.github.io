@@ -7,7 +7,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const site = process.env["SITE_DIR"] ?? "dist";
-const port = 8791;
+const port = Number(process.env["E2E_PORT"] ?? 8791);
 
 export default defineConfig({
   testDir: "tests",

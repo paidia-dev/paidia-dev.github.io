@@ -4,7 +4,8 @@
 //   node scripts/screenshot.ts [SITE_DIR] [path ...]
 //
 // A path is a page of the site (`/shapes/`); none means every page. OUT names
-// another directory. Each page is shot once its playgrounds' editors are drawn.
+// another directory. Each page is shot once its playgrounds' editors are drawn
+// (each is scrolled to first, as a playground loads near the viewport).
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { startTestServer } from "paidia/testing";
@@ -57,6 +58,21 @@ try {
       for (const path of pages) {
         const res = await page.goto(server.url + path, { waitUntil: "load" });
         if (!res?.ok() && path !== "/404.html") console.error(`${path}: ${res?.status()}`);
+        // A playground loads when it is near the viewport (D110): visit each, then
+        // wait for it, so the shot shows the drawn editor and not the static view.
+        // An island makes its playgrounds once it has loaded: its fallback is gone then.
+        await page
+          .waitForFunction(() => document.querySelector(".pending") === null, undefined, {
+            timeout: 15_000,
+          })
+          .catch(() => undefined);
+        await page.evaluate(async () => {
+          for (const el of document.querySelectorAll("paidia-playground")) {
+            el.scrollIntoView({ block: "center" });
+            await (el as unknown as { ready: Promise<void> }).ready.catch(() => undefined);
+          }
+          window.scrollTo(0, 0);
+        });
         await page
           .waitForFunction(
             () =>
