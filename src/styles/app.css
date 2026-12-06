@@ -586,8 +586,9 @@ paidia-playground:not([tabs="none"], [chrome="none"], :has(> .pg-static-output))
   }
 }
 
-/* An output with its toolbar is at least as tall as a loaded one with nothing in it (its toolbar
-   and one line), from the first paint: nothing below it moves when it loads. Before it loads it
+/* An output with its toolbar, and an items element, is at least as tall as a loaded one with
+   nothing in it (an output: its toolbar and one line), from the first paint: nothing below it
+   moves when it loads. Before it loads it
    is empty; WebKit does not see an empty element at the edge of a clipping box come into view,
    so it would never load there. */
 paidia-output[controls] {
@@ -595,6 +596,10 @@ paidia-output[controls] {
   @media (pointer: coarse) {
     min-block-size: 7rem;
   }
+}
+/* An items element, loaded and empty, is its padding between two hairlines. */
+paidia-items {
+  min-block-size: calc(2 * var(--pg-space-3, 12px) + 2 * var(--pg-border-width, 1px));
 }
 
 /* ---- the shapes ---- */
