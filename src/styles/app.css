@@ -560,18 +560,6 @@ paidia-items {
   display: none !important;
 }
 
-/* The editor does not wrap a long line; the static view's code (pre-wrap in the framework's sheet)
-   does not either, and scrolls inside its box, so the box has the loaded height. */
-paidia-playground:not(:state(mounted)) > pre {
-  white-space: pre;
-}
-
-/* A playground with several precomputed outputs draws one pane, the first output's: the static
-   copies of the others wait, as the tabs will. */
-paidia-playground:not(:state(mounted)) > .pg-static-output ~ .pg-static-output {
-  display: none;
-}
-
 /* Every playground on this site has outputs: it keeps the place of its tabs row and empty output
    pane until they are drawn (before it mounts, and while its package loads), so nothing below it
    moves (the framework's D80 leaves this to the page). One with no outputs says `tabs="none"`.
