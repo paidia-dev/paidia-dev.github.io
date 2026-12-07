@@ -1,7 +1,8 @@
 ---
 // A <paidia-playground> with its code as a <pre><code> child (escaped, so `<`
-// and `&` are safe): the static view, which the framework's static.css draws in
-// the loaded editor's box, so nothing moves when the element loads. The hidden
+// and `&` are safe), ending with one line feed as the framework's generators write it
+// (the element drops it when it reads the <pre>): the static view, which the framework's
+// static.css draws in the loaded editor's box, so nothing moves when the element loads. The hidden
 // parts are child templates (the framework's D49). Every other prop is an
 // attribute of the element.
 interface Props {
@@ -19,5 +20,5 @@ const { language, code, setup, prelude, tests, ...rest } = Astro.props;
 <paidia-playground language={language} {...rest}>
   {setup !== undefined && <template data-setup set:text={setup} />}
   {prelude !== undefined && <template data-prelude set:text={prelude} />}
-  {tests !== undefined && <template data-tests set:text={tests} />}<pre><code set:text={code} /></pre>
+  {tests !== undefined && <template data-tests set:text={tests} />}<pre><code set:text={code.replace(/\n$/, "") + "\n"} /></pre>
 </paidia-playground>
