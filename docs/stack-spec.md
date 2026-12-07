@@ -156,17 +156,18 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
   least height, 6rem (7rem on a coarse pointer), and `paidia-items` its padding and hairlines; WebKit also never wakes an empty output at the
   edge of a clipping box.
 - **Written as the framework writes it:** `Pg.astro` ends the code with exactly one line feed
-  (the element drops one when it reads the `<pre>`). The static view's code does not wrap
-  (`white-space: pre`, as the editor), and only the first precomputed output's static copy is
-  drawn, as the pane will draw one. The layers' order declaration in `global.css` stays: the framework's
-  `docs/styling.md` asks it of a Tailwind site, and without it the order follows the load order
-  of the sheets, so `paidia` could land after `utilities`.
+  (the element drops one when it reads the `<pre>`). The layers' order declaration in
+  `global.css` stays: the framework's `docs/styling.md` asks it of a Tailwind site, and without
+  it the order follows the load order of the sheets, so `paidia` could land after `utilities`.
+- **The framework's fix-up 8 (2026-12-07) covers what the site first added:** the static code
+  does not wrap (as the editor), a static item that is only a line feed keeps its line, with
+  scripts off only the first precomputed output's copy is drawn, and the default toolbar keeps
+  one row down to 240 px. The two rules in `app.css` that did this are gone.
 - **Proved by `tests/stability.spec.ts`:** each playground's box is the same height in the
   static HTML (no script) and after its element has loaded, in three browsers.
-- **Not covered:** a tabs row that wraps on a narrow screen (the playground in `/any-width/`'s
-  narrow column), and the home page's hero, whose precomputed second item is a bare line feed:
-  a static `<pre>` cannot hold it, so the static copy is one line shorter than the loaded
-  pane. `tests/pages.spec.ts` therefore waits for the hero's output before it presses anything.
+- **Not covered:** a tabs row that wraps on a narrow screen, and the home page's hero, whose
+  static copy is 2px taller than the loaded pane (233 then 231; the test skips it).
+  `tests/pages.spec.ts` therefore still waits for the hero's output before it presses anything.
 
 ### 5.11 The move to wave 3 of the framework: decided 2026-12-07
 
