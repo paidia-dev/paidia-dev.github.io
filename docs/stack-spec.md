@@ -155,5 +155,31 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
   `tabs="none"`. An output with its toolbar (`paidia-output[controls]`) has a loaded one's
   least height, 6rem (7rem on a coarse pointer), and `paidia-items` its padding and hairlines; WebKit also never wakes an empty output at the
   edge of a clipping box.
-- **Not covered:** a tabs row that wraps on a narrow screen, and the home page's precomputed
-  output, which is taller than an empty pane (28 px).
+- **Written as the framework writes it:** `Pg.astro` ends the code with exactly one line feed
+  (the element drops one when it reads the `<pre>`). The static view's code does not wrap
+  (`white-space: pre`, as the editor), and only the first precomputed output's static copy is
+  drawn, as the pane will draw one. The layers' order needs no declaration here: `paidia.static`
+  comes after Tailwind's `base` by itself.
+- **Proved by `tests/stability.spec.ts`:** each playground's box is the same height in the
+  static HTML (no script) and after its element has loaded, in three browsers.
+- **Not covered:** a tabs row that wraps on a narrow screen (the playground in `/any-width/`'s
+  narrow column), and the home page's hero, whose precomputed second item is a bare line feed:
+  a static `<pre>` cannot hold it, so the static copy is one line shorter than the loaded
+  pane. `tests/pages.spec.ts` therefore waits for the hero's output before it presses anything.
+
+### 5.11 The move to wave 3 of the framework: decided 2026-12-07
+
+The framework moved past `c0a025d` (its waves 1 to 3, fix-ups 6 and 7 and the size trim) and the
+languages with it.
+
+- **Trusted Types off:** the framework runs under `require-trusted-types-for 'script';
+  trusted-types paidia paidia-loader` (D122), but the pages with Solid islands (`/shapes/`,
+  `/languages/`, `/frameworks/`) report `require-trusted-types-for
+  trusted-types-sink` violations: Solid's DOM templates write `innerHTML` and register no policy.
+  The policy stays as it was; `tests/fixtures.ts` would fail every test that hits one. Revisit
+  when the islands' Solid, or Astro's island script, names a policy.
+- **The site's workarounds** (5.10) were checked against the framework: the static output copy
+  of a precomputed playground and the line feed now come from it; what the layout tests still
+  need stays, and is listed there.
+- **API:** the site's pages use `paidia-output controls` and no input fields; nothing else of
+  the wave's changes shows on a page.
