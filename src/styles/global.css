@@ -4,6 +4,11 @@
  * rules. Astro writes it to a hashed file under /_astro/ (build.inlineStylesheets
  * is "never").
  */
+/* The layers' order, as the framework's docs/styling.md asks of a Tailwind site: the framework's
+   (`paidia`, with the static view's `paidia.static`) after Tailwind's reset, so the reset leaves
+   the static view's frame and padding alone, and before the utilities, so a utility class on a
+   playground wins whichever sheet loads first. */
+@layer properties, theme, base, paidia, components, utilities;
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./fonts.css";

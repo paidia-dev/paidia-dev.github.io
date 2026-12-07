@@ -158,8 +158,9 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
 - **Written as the framework writes it:** `Pg.astro` ends the code with exactly one line feed
   (the element drops one when it reads the `<pre>`). The static view's code does not wrap
   (`white-space: pre`, as the editor), and only the first precomputed output's static copy is
-  drawn, as the pane will draw one. The layers' order needs no declaration here: `paidia.static`
-  comes after Tailwind's `base` by itself.
+  drawn, as the pane will draw one. The layers' order declaration in `global.css` stays: the framework's
+  `docs/styling.md` asks it of a Tailwind site, and without it the order follows the load order
+  of the sheets, so `paidia` could land after `utilities`.
 - **Proved by `tests/stability.spec.ts`:** each playground's box is the same height in the
   static HTML (no script) and after its element has loaded, in three browsers.
 - **Not covered:** a tabs row that wraps on a narrow screen (the playground in `/any-width/`'s
