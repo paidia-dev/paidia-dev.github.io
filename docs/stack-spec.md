@@ -177,13 +177,42 @@ and the size trim).
 
 - **Trusted Types off:** the framework runs under `require-trusted-types-for 'script';
   trusted-types paidia paidia-loader` (D122), but the pages with Solid islands (`/shapes/`,
-  `/languages/`, `/frameworks/`) report `require-trusted-types-for
-  trusted-types-sink` violations: Solid's DOM templates write `innerHTML` through no policy.
-  The policy stays as it was; `tests/fixtures.ts` would fail every test that hits one. Solid 2
-  exports `setTrustedTypesPolicy(policy)` (the framework's D122 lists what each framework needs):
-  the islands would call it before their first render, and the site's policy would name it.
+  `/languages/`, `/frameworks/`) do not. The policy stays as it was; `tests/fixtures.ts` would
+  fail every test on those pages.
+  - **Tried on 2026-12-07:** the islands called Solid's `setTrustedTypesPolicy` with a policy
+    `solid`, listed beside the framework's two. Every island still failed to render, in
+    Chromium, Firefox and WebKit (`[astro-island] Error hydrating`, a
+    `require-trusted-types-for` violation, the fallback left in place).
+  - **The sinks are Astro's Solid renderer's**, not Solid's: the client of `@astrojs/solid-js`
+    8.0.0 (`@astrojs/solid-js-renderer` 0.2.0, both the newest on npm that day) copies each slot
+    the island hands it into an `<astro-slot>` by `innerHTML` (a `client:only` island's
+    `fallback` comes as a `<template data-astro-template>`), and clears a `client:only` island
+    with `innerHTML = ""` before it renders. Both assign a plain string, which only a `default`
+    policy passes; the three browsers refuse the empty string too.
+  - **Astro itself needs no policy:** its island element (`astro-island`, `@astrojs/runtime`
+    0.1.3 in `astro` 7.4.14) and its client directives assign no sink (`import()` is not one).
+    Astro's configuration reference (read 2026-12-07) accepts both directives in
+    `security.csp.directives` and says nothing more of Trusted Types.
+  - **What would turn it on:** a renderer that clears with `replaceChildren()` and passes the
+    fallback as nodes, then Solid's call and `trusted-types paidia paidia-loader solid`. A
+    `default` policy is not added: it would be asked about every string any script on the page
+    assigns to a sink.
 - **The site's workarounds** (5.10) were checked against the framework: the static output copy
   of a precomputed playground and the line feed now come from it; what the layout tests still
   need stays, and is listed there.
 - **API:** the site's pages use `paidia-output controls` and no input fields; nothing else of
   the wave's changes shows on a page.
+
+### 5.12 The move to the framework's b6875bd: decided 2026-12-07
+
+The languages move to `8abf746` (change `zlwvkqxu`), which locks the framework at `b6875bd`: the
+later rounds of its fix-up 8, with no API change. The static view's tab row and output pane follow
+the loaded view's tokens, the static code and the editor agree for any `--pg-line-height`, and the
+shipped sheets are minified. The site is built and tested on it with an input override;
+`flake.lock` moves once the languages are pushed.
+
+- **Nothing broke:** the site builds, and every check and browser test passes without a change.
+- **The hero is measured** (5.10): its static copy and its loaded pane are one height, so
+  `tests/stability.spec.ts` no longer skips it.
+- **Trusted Types stay off** (5.11): Astro's Solid renderer, not Solid, assigns strings that only
+  a `default` policy would pass.
