@@ -171,15 +171,16 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
 
 ### 5.11 The move to wave 3 of the framework: decided 2026-12-07
 
-The framework moved past `c0a025d` (its waves 1 to 3, fix-ups 6 and 7 and the size trim) and the
-languages with it.
+The languages moved to `11c9f93` and the framework to `2e29ede` (its waves 1 to 3, fix-ups 6 to 8
+and the size trim).
 
 - **Trusted Types off:** the framework runs under `require-trusted-types-for 'script';
   trusted-types paidia paidia-loader` (D122), but the pages with Solid islands (`/shapes/`,
   `/languages/`, `/frameworks/`) report `require-trusted-types-for
-  trusted-types-sink` violations: Solid's DOM templates write `innerHTML` and register no policy.
-  The policy stays as it was; `tests/fixtures.ts` would fail every test that hits one. Revisit
-  when the islands' Solid, or Astro's island script, names a policy.
+  trusted-types-sink` violations: Solid's DOM templates write `innerHTML` through no policy.
+  The policy stays as it was; `tests/fixtures.ts` would fail every test that hits one. Solid 2
+  exports `setTrustedTypesPolicy(policy)` (the framework's D122 lists what each framework needs):
+  the islands would call it before their first render, and the site's policy would name it.
 - **The site's workarounds** (5.10) were checked against the framework: the static output copy
   of a precomputed playground and the line feed now come from it; what the layout tests still
   need stays, and is listed there.
