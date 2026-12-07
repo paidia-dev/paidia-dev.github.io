@@ -175,9 +175,6 @@ test.describe("home", () => {
     page,
   }) => {
     await page.goto("/");
-    // The hero's precomputed output appears when the hero loads and moves what follows it; a
-    // press in that frame misses its link in WebKit.
-    await expect(page.locator("#hero .pg-output .pg-item").first()).toBeVisible();
     for (const name of ["On a page", "Outputs", "Teaching", "Trust"])
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     for (const name of [

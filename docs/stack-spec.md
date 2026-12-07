@@ -164,10 +164,11 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
   scripts off only the first precomputed output's copy is drawn, and the default toolbar keeps
   one row down to 240 px. The two rules in `app.css` that did this are gone.
 - **Proved by `tests/stability.spec.ts`:** each playground's box is the same height in the
-  static HTML (no script) and after its element has loaded, in three browsers.
-- **Not covered:** a tabs row that wraps on a narrow screen, and the home page's hero, whose
-  static copy is 2px taller than the loaded pane (233 then 231; the test skips it).
-  `tests/pages.spec.ts` therefore still waits for the hero's output before it presses anything.
+  static HTML (no script) and after its element has loaded, in three browsers. The home page's
+  hero is measured too since the framework's `b6875bd`, whose static output copy has the loaded
+  pane's height (230.5 px before and after in Chromium, Firefox and WebKit; it was 233 then 231),
+  so `tests/pages.spec.ts` presses on the home page without waiting for the hero.
+- **Not covered:** a tabs row that wraps on a narrow screen.
 
 ### 5.11 The move to wave 3 of the framework: decided 2026-12-07
 

@@ -4,10 +4,8 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 
-// Playgrounds an island draws are loaded with it, so only the page's own are measured. Not
-// covered (docs/stack-spec.md 5.10): the home page's hero, whose precomputed static copy is 2px
-// taller than the loaded pane (233 then 231).
-const PLAYGROUNDS = "main paidia-playground:not(astro-island paidia-playground, #hero)";
+// Playgrounds an island draws are loaded with it, so only the page's own are measured.
+const PLAYGROUNDS = "main paidia-playground:not(astro-island paidia-playground)";
 
 const PAGES = [
   "/",
