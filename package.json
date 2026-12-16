@@ -16,23 +16,23 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/solid-js": "8.0.0",
-    "@fontsource-variable/literata": "5.3.0",
-    "@fontsource/jetbrains-mono": "5.3.0",
+    "@astrojs/solid-js": "8.0.1",
+    "@fontsource-variable/literata": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
     "@paidia/protocol": "file:.paidia-protocol",
     "@paidia/worker": "file:.paidia-worker",
-    "@solidjs/web": "2.0.4",
-    "astro": "7.4.14",
+    "@solidjs/web": "2.0.5",
+    "astro": "7.5.2",
     "paidia": "file:.paidia",
-    "shiki": "4.6.0",
-    "solid-js": "2.0.4"
+    "shiki": "4.6.1",
+    "solid-js": "2.0.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.64.1",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.5",
     "playwright-core": "1.64.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",

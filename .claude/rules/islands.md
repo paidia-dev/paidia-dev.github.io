@@ -5,7 +5,7 @@ paths:
 
 # Islands: Solid 2
 
-Islands are Solid 2 (`solid-js` and `@solidjs/web` 2.0.4, `@astrojs/solid-js` 8.0.0, which
+Islands are Solid 2 (`solid-js` and `@solidjs/web` 2.0.5, `@astrojs/solid-js` 8.0.1, which
 compiles through `@solidjs/vite-plugin`), the only JSX framework. Taken from the
 stack spec's §3.4 (*Moving to Solid 2.0*) on 2026-12-04. Written from the skills Solid ships for
 agents, which are the reference to read before writing Solid and to check a name against:

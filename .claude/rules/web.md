@@ -10,7 +10,7 @@ paths:
 
 # The site's code
 
-Versions are newer than most training data: Astro 7.4, TypeScript 6, Tailwind 4.3, Solid 2.0
+Versions are newer than most training data: Astro 7.5, TypeScript 6, Tailwind 4.3, Solid 2.0
 (`islands.md`), Vitest 5, Playwright 1.64 (`package-lock.json`). Check an API in
 `node_modules/<pkg>/**/*.d.ts` before using it from memory. The framework's elements and
 their API are in `.cache/framework/docs/elements.md`.
