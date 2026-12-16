@@ -216,3 +216,47 @@ shipped sheets are minified. The site is built and tested on it with an input ov
   `tests/stability.spec.ts` no longer skips it.
 - **Trusted Types stay off** (5.11): Astro's Solid renderer, not Solid, assigns strings that only
   a `default` policy would pass.
+
+### 5.13 The move to the framework's next API: decided 2026-12-16
+
+The site moves to the framework's `f3d0386`, whose decisions D132 to D142 changed its API
+(`docs/migrating.md` of the framework) and whose docs are regrouped by reader, and to the
+languages' `0a1c701`, built on it. It is built and tested through two input overrides, the
+languages at `0a1c701` and their framework at `f3d0386`, until both are pushed; `flake.lock`
+moves after them.
+
+- **The element's small surface** (D139): a page reaches the model through `await element.ready`.
+  The linked demo marks through `feature("marks")`, the tooltip demo asks `feature("lsp")` for a
+  hover, and the tests read the model's diagnostics and state. `activate()` stays the element's.
+  The pages' scripts take the element's type from `paidia/element`, a type-only import.
+- **One copy of Paidia per page** (D135): a second copy does not start (`two-copies`), and its
+  elements go unused. A page whose bundle loads the elements (the Solid islands' `paidia/solid`,
+  the styling demo's `looks.ts`) passes `elements={false}` and has no script tag; shapes and
+  frameworks import `paidia/element/define` in a page script for the playgrounds outside the
+  island. The integration runs with `script: false`, so the frameworks demo's Markdown fence
+  writes no tag either. Every other page with playgrounds keeps the layout's tag.
+  `tests/pages.spec.ts` walks the home page and every demo: no console error, no second copy's
+  warning.
+- **No inline script for the framework to hash:** the integration adds a hash only for a script
+  named in `inlineScripts` (D139), and the site names none. Every island is `client:only`, so
+  Astro never writes Solid's hydration script into a page. The policy lost the one hash no page
+  used.
+- **Trusted Types stay off** (5.11): Astro's Solid renderer (`@astrojs/solid-js-renderer` 0.2.2)
+  still writes strings to `innerHTML`, which only a `default` policy would pass, and neither the
+  site nor the framework makes one.
+- **The npm package's files are under `dist/`:** the browser tests' server is `tests/serve.ts`,
+  on the export `paidia/testing`. The lock names the framework's three packages as `file:` links
+  (README, Development).
+- **The docs follow the framework's readers' table** (its README): start (the README, "Paidia on
+  a site"), a site's author (`playgrounds.md`, `model.md`, `frameworks.md`, `building.md`), a
+  language's author, an operator (with `sandbox.md`), a contributor (`architecture.md`), and the
+  reference pages. Left out and linked on GitHub: the generated `modules.md` and `sizes.md`, the
+  decisions and their index `plan.md`, and `CONTRIBUTING.md`. A demo's decisions each link to
+  their file, `docs/decisions/D<n>.md`. The home page's npm steps install the two scoped packages
+  the framework depends on, which are not on the registry either.
+- **Not demonstrated, still:** engines on a server (the framework's D71, D93), which GitHub Pages
+  cannot run.
+- **Dependencies:** Astro 7.5, `@astrojs/solid-js` 8.0.1, Solid 2.0.5, Shiki 4.6.1, the fonts
+  5.3.1, `treefmt-nix` moved; the unused Atkinson Hyperlegible Next dropped. Held back:
+  TypeScript 7 (`@astrojs/check` takes 5 or 6) and Playwright 1.66 (it must equal nixpkgs'
+  `playwright-driver`, which follows the languages').
