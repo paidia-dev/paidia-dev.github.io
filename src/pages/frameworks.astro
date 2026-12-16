@@ -12,7 +12,7 @@ console.log("Hello");
 </paidia-playground>`;
 ---
 
-<DemoPage slug="frameworks">
+<DemoPage slug="frameworks" elements={false}>
   <p class="lede section">
     The same playground, written three ways. They differ only in how they are placed on the page: a custom
     element in HTML, a fenced block in Markdown, a component in Solid.
@@ -50,4 +50,10 @@ console.log("Hello");
       </div>
     </div>
   </section>
+
+  <script>
+    // The elements from this page's bundle, which the island's paidia/solid shares; the
+    // Markdown fence writes no script tag (astro.config.ts).
+    import "paidia/element/define";
+  </script>
 </DemoPage>

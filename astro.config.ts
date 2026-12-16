@@ -59,7 +59,14 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   // The dev toolbar floats over the page and into every screenshot.
   devToolbar: { enabled: false },
-  integrations: [solidJs(), policyFirst(), playgrounds({ dir, base: "/paidia/", host: "none" })],
+  integrations: [
+    solidJs(),
+    policyFirst(),
+    // `script: false`: a fence writes no script tag for the elements. The
+    // page that holds one (frameworks) loads them in its bundle, and one copy
+    // of Paidia per page is all that starts (layouts/Base.astro).
+    playgrounds({ dir, base: "/paidia/", host: "none", script: false }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {

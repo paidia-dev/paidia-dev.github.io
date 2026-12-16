@@ -1,3 +1,5 @@
+import type { Playground } from "paidia/core";
+import { DEMOS } from "../src/lib/site.ts";
 import { expect, test } from "./fixtures.ts";
 import { ready } from "./helpers.ts";
 
@@ -256,4 +258,35 @@ test.describe("pages", () => {
     await page.goto("/404.html");
     await expect(page.locator("h1")).toHaveText("Page not found");
   });
+});
+
+test.describe("one copy of Paidia", () => {
+  // A page loads the elements once: by the layout's script tag, or in its bundle (an island's
+  // paidia/solid, a page script), never both. A second copy does not start (`two-copies`).
+  for (const path of ["/", ...DEMOS.map((demo) => `/${demo.slug}/`)]) {
+    test(`${path} runs one copy`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const errors: string[] = [];
+      page.on("console", (message) => {
+        // A second copy also warns, when it finds the elements defined by the first.
+        if (message.type() === "error" || message.text().startsWith("paidia:"))
+          errors.push(message.text());
+      });
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto(path);
+      // An island makes its playgrounds once it has loaded: its fallback is gone then.
+      await expect(page.locator(".pending")).toHaveCount(0);
+      const failed = await page.evaluate(async () => {
+        const out: string[] = [];
+        for (const el of document.querySelectorAll("paidia-playground")) {
+          const model = await (el as unknown as { ready: Promise<Playground> }).ready;
+          while (model.state.package === "loading") await new Promise((r) => setTimeout(r, 50));
+          if (model.state.error) out.push(`${el.id}: ${model.state.error.code}`);
+        }
+        return out;
+      });
+      expect(failed, "playgrounds that failed").toEqual([]);
+      expect(errors, "errors in the console, and a second copy's warning").toEqual([]);
+    });
+  }
 });

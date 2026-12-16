@@ -6,7 +6,7 @@ import Base from "./Base.astro";
 
 interface Props {
   slug: string;
-  /** Load the page's playground elements from the built directory (a page that bundles its own passes false). */
+  /** Load the elements by the layout's script tag; a page whose bundle loads them passes false. */
   elements?: boolean;
 }
 

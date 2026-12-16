@@ -5,7 +5,9 @@
 // static view sheet, the mark's icons, the header with its colour scheme switch and
 // the footer with the note on hosting. The Content-Security-Policy's <meta> is
 // Astro's (astro.config.ts) and comes first in the head. `elements` loads the
-// playgrounds' custom elements on pages that use them.
+// playgrounds' custom elements by a script tag from the built directory. A page
+// whose bundle loads them (an island's paidia/solid, a page script) leaves it
+// off: a second copy on one page does not start (`two-copies`).
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "../styles/global.css";

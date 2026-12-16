@@ -22,7 +22,7 @@ const slides = [
 ];
 ---
 
-<DemoPage slug="shapes">
+<DemoPage slug="shapes" elements={false}>
   <p class="lede section">
     One idea, <code>clamp</code>, keeps a number between two bounds. Below it appears as six things a page
     might need. Each is the same element or the same model, set up differently.
@@ -128,6 +128,8 @@ const slides = [
   </section>
 
   <script>
+    // The elements from this page's bundle, which the island's paidia/solid shares.
+    import "paidia/element/define";
     import "../lib/commands.ts";
     import "../lib/hover-demo.ts";
   </script>

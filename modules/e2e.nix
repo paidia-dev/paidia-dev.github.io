@@ -51,6 +51,8 @@
           config.fileSets.npm
           ../playwright.config.ts
           ../tests
+          # The demos' list, which the specs walk.
+          ../src/lib/site.ts
         ];
         script = ''
           export HOME=$TMPDIR
