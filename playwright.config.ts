@@ -24,7 +24,7 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
   webServer: {
-    command: `node node_modules/paidia/testing/serve.js ${site} ${port} none /paidia/`,
+    command: `node tests/serve.ts ${site} ${port}`,
     url: `http://127.0.0.1:${port}/paidia/index.json`,
     reuseExistingServer: !process.env["CI"],
   },
