@@ -4,6 +4,7 @@
 // stays centred. Widths 1023 and 1025 sit either side of the docs' rail
 // (64rem); 640 is a 1280 window at 200% zoom.
 import type { Page } from "@playwright/test";
+import type { Playground } from "paidia/core";
 import { expect, test } from "./fixtures.ts";
 
 const PAGES = [
@@ -54,10 +55,15 @@ async function settle(page: Page) {
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page
-    .waitForFunction(() =>
-      [...document.querySelectorAll("paidia-playground")].every(
-        (el) => (el as unknown as { state?: { editor?: string } }).state?.editor !== "loading",
-      ),
+    .waitForFunction(
+      () =>
+        [...document.querySelectorAll("paidia-playground")].every((el) => {
+          // A model that is there has drawn its editor, or its package failed.
+          const state = (el as unknown as { playground?: Playground }).playground?.state;
+          return state === undefined || state.editor === "ready" || state.package === "failed";
+        }),
+      undefined,
+      { timeout: 10_000 },
     )
     .catch(() => undefined);
   await page.waitForTimeout(200);

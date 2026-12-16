@@ -216,13 +216,7 @@ test.describe("new demos", () => {
     const editor = await ready(page, "#diagnostics paidia-playground");
     await editor.call("focus");
     await expect
-      .poll(
-        async () =>
-          await page
-            .locator("#diagnostics paidia-playground")
-            .evaluate((el) => (el as unknown as { diagnostics: unknown[] }).diagnostics.length),
-        { timeout: 60_000 },
-      )
+      .poll(async () => (await editor.diagnostics()).length, { timeout: 60_000 })
       .toBeGreaterThan(0);
   });
 });

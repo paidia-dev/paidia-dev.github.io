@@ -1,13 +1,10 @@
-// Buttons that mark parts of the code from outside the playground
-// (`element.mark(ranges)`, offsets into the code), and a dialog that holds an
-// output pane. The outputs link to the code by themselves; this is the page's
-// own say in what is marked.
-interface Marker extends HTMLElement {
-  value: string;
-  mark(ranges: { from: number; to: number }[] | null, options?: { scroll?: boolean }): void;
-}
+// Buttons that mark parts of the code from outside the playground (the
+// `marks` feature of its model: `mark(ranges)`, offsets into the code), and a
+// dialog that holds an output pane. The outputs link to the code by
+// themselves; this is the page's own say in what is marked.
+import type { PaidiaPlaygroundElement } from "paidia/element";
 
-const editor = document.querySelector<Marker>("#linked-code");
+const editor = document.querySelector<PaidiaPlaygroundElement>("#linked-code");
 
 function rangesFor(what: string): { from: number; to: number }[] | null {
   if (!editor) return null;
@@ -28,11 +25,17 @@ function rangesFor(what: string): { from: number; to: number }[] | null {
   return null;
 }
 
+async function mark(what: string) {
+  if (!editor) return;
+  const marks = await (await editor.ready).feature("marks");
+  marks.mark(rangesFor(what), { scroll: false });
+}
+
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-mark]")) {
   button.addEventListener("click", () => {
     const what = button.dataset["mark"] ?? "";
-    editor?.mark(rangesFor(what), { scroll: false });
     for (const other of document.querySelectorAll<HTMLButtonElement>("[data-mark]"))
       other.setAttribute("aria-pressed", other === button && what !== "none" ? "true" : "false");
+    void mark(what);
   });
 }

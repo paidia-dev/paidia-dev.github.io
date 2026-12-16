@@ -8,6 +8,7 @@
 // (each is scrolled to first, as a playground loads near the viewport).
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
+import type { Playground } from "paidia/core";
 import { startTestServer } from "paidia/testing";
 
 const [dir = "dist", ...given] = process.argv.slice(2);
@@ -69,17 +70,20 @@ try {
         await page.evaluate(async () => {
           for (const el of document.querySelectorAll("paidia-playground")) {
             el.scrollIntoView({ block: "center" });
-            await (el as unknown as { ready: Promise<void> }).ready.catch(() => undefined);
+            await (el as unknown as { ready: Promise<Playground> }).ready.catch(() => undefined);
           }
           window.scrollTo(0, 0);
         });
         await page
           .waitForFunction(
             () =>
-              [...document.querySelectorAll("paidia-playground")].every(
-                (el) =>
-                  (el as unknown as { state?: { editor?: string } }).state?.editor !== "loading",
-              ),
+              [...document.querySelectorAll("paidia-playground")].every((el) => {
+                // A model that is there has drawn its editor, or its package failed.
+                const state = (el as unknown as { playground?: Playground }).playground?.state;
+                return (
+                  state === undefined || state.editor === "ready" || state.package === "failed"
+                );
+              }),
             undefined,
             { timeout: 15_000 },
           )
