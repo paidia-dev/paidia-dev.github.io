@@ -29,10 +29,13 @@ export default defineConfig({
   // The Content-Security-Policy, as a <meta> element first in every page's
   // head: GitHub Pages sends no header a site sets (docs/stack-spec.md, 5.2).
   // Astro adds script-src and style-src with the hash of each inline script and
-  // style it writes; the framework's integration adds the hash of Solid's
-  // hydration script. `frame-src` is for the sandbox frames, `connect-src`
-  // for the language packages' files, `img-src blob:` for images the
-  // playgrounds make. The `csp` flake check recomputes the hashes.
+  // style it writes. The framework's integration adds the hash of each script
+  // named in its `inlineScripts`, and none is: the islands are `client:only`,
+  // so no page holds Solid's hydration script, the one inline script Astro
+  // would write without hashing it (docs/stack-spec.md, 5.13). `frame-src` is
+  // for the sandbox frames, `connect-src` for the language packages' files,
+  // `img-src blob:` for images the playgrounds make. The `csp` flake check
+  // recomputes the hashes.
   security: {
     csp: {
       directives: [
