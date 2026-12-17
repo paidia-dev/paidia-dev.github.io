@@ -22,7 +22,7 @@ flake inputs `paidia` and `languages`, not from this repository.
 
 - `docs/stack-spec.md`: this site's decisions (5.x), each with its reason. They override the
   shared stack spec where they say so.
-- Not demonstrated: engines on a server (the framework's D71; the page side is not built).
+- Not demonstrated: engines on a server (the framework's D71, D93): GitHub Pages runs no server.
 
 ## Hard rules
 
@@ -57,7 +57,7 @@ flake inputs `paidia` and `languages`, not from this repository.
 |---|---|
 | `flake.nix`, `modules/` | the flake, one concern per module (dendritic): `site.nix` (the package), `playgrounds.nix` (the engines), `node-modules.nix`, `checks.nix`, `e2e.nix`, `ci.nix`, `devshell.nix`, `playwright.nix`, `treefmt.nix`; `_checks/` holds the Python checks |
 | `src/pages/` | the demos, `docs/`, `languages`, `about`, `404`, `llms.txt.ts` |
-| `src/lib/` | `site.ts` (demos, nav, hosting note), `docs.ts` (renders the framework's docs), `languages.ts`, the page scripts |
+| `src/lib/` | `site.ts` (demos, nav, hosting note), `docs.ts` (the framework's docs the site renders, grouped by reader), `languages.ts`, the page scripts; `csp-first.ts`, a build plugin |
 | `src/islands/` | Solid 2 islands (`client:only`) |
 | `src/layouts/`, `src/components/`, `src/styles/` | the frame, `Pg.astro`, tokens and CSS |
 | `public/logo/` | the logo files; `docs/logo/make.py` writes them |
