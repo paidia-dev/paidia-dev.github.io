@@ -45,12 +45,7 @@ function SlideView(props: {
           label={`Code of slide ${props.index + 1}`}
         />
         <div class="slide-out">
-          <PlaygroundOutput
-            // biome-ignore lint/suspicious/noReactSpecificProps: the wrapper's prop for `for` is `htmlFor`
-            htmlFor={id()}
-            output="run"
-            controls
-          />
+          <PlaygroundOutput for={id()} output="run" controls />
         </div>
       </div>
     </section>

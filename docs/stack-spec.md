@@ -134,7 +134,7 @@ wrapper generated around the element (docs/migrating.md of the framework, D127).
   with `Playground` and `PlaygroundOutput`. The example on `/frameworks/` shows the same
   wrapper. A page that only shows a playground is the element (`components/Pg.astro`), with
   no island. **Why:** an island that only wraps the element is weight for nothing.
-- **Bound by id, not by a shared model:** a slide's output is `<PlaygroundOutput htmlFor>` of its
+- **Bound by id, not by a shared model:** a slide's output is `<PlaygroundOutput for>` of its
   code's id. The program is `defaultValue`; nothing here writes it back.
 - **One stylesheet import, the static view's** (`@paidia/core/static.css`): the element adopts its
   own sheet; the site restyles it through `--pg-*` properties only.
