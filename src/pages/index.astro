@@ -31,19 +31,19 @@ const getScript = `<script type="module" src="/paidia/element/define.js"></scrip
 print(sum(n * n for n in range(1, 11) if n % 2))
 </paidia-playground>
 `;
-const getNpm = `# in a checkout of paidia: the package and the two it depends on
-nix build .#npm --out-link /path/to/your-site/.paidia
+const getNpm = `# in a checkout of paidia: the core and the two packages it depends on
+nix build .#npm-core --out-link /path/to/your-site/.paidia-core
 nix build .#npm-protocol --out-link /path/to/your-site/.paidia-protocol
 nix build .#npm-worker --out-link /path/to/your-site/.paidia-worker
 
 # in your site
 echo "install-links=true" >> .npmrc
-npm pkg set dependencies.paidia=file:.paidia \\
+npm pkg set dependencies.@paidia/core=file:.paidia-core \\
   dependencies.@paidia/protocol=file:.paidia-protocol \\
   dependencies.@paidia/worker=file:.paidia-worker
 npm install
 `;
-const getNpmUse = `import "paidia/element/define";
+const getNpmUse = `import "@paidia/core/element/define";
 `;
 const getNix = `{
   imports = [ inputs.paidia.flakeModules.default ];
@@ -139,9 +139,11 @@ const getNix = `{
       <Source label="HTML" code={getScript} />
       <h3>npm</h3>
       <p>
-        For a site with a bundler. The package is the framework; the languages come from the next step. It is
-        not on the npm registry: the flake builds it as <code>packages.npm</code>. A site built with
-        nixpkgs' <code>importNpmLock</code> installs it from the store, as{" "}
+        For a site with a bundler. The framework is <code>@paidia/core</code>, and a site on React, Vue, Solid
+        or another framework adds that framework's components, <code>@paidia/solid</code> for this one; the
+        languages come from the next step. The packages are not on the npm registry: the flake builds them as
+        <code>packages.npm-core</code> and <code>packages.npm-solid</code>, one per framework. A site built with
+        nixpkgs' <code>importNpmLock</code> installs them from the store, as{" "}
         <a href="/docs/frameworks/#installing-from-the-nix-store">the framework's docs</a> show. Any other npm
         site installs the built packages from a path:
       </p>
