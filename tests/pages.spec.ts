@@ -278,6 +278,8 @@ test.describe("one copy of Paidia", () => {
       await expect(page.locator(".pending")).toHaveCount(0);
       const failed = await page.evaluate(async () => {
         const out: string[] = [];
+        // The layout's script may define the element after the load event.
+        await customElements.whenDefined("paidia-playground");
         for (const el of document.querySelectorAll("paidia-playground")) {
           const model = await (el as unknown as { ready: Promise<Playground> }).ready;
           while (model.state.package === "loading") await new Promise((r) => setTimeout(r, 50));
