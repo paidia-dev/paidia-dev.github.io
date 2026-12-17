@@ -74,7 +74,7 @@ export default function Slides(props: SlidesProps) {
       aria-roledescription="slide deck"
       aria-label="A slide deck that runs code"
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: the stage takes the arrow keys, as a slide deck does */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/noNoninteractiveTabindex: the stage takes the arrow keys, as a slide deck does */}
       <div class="deck-stage" tabindex="0" onKeyDown={onKey}>
         <For each={props.slides}>
           {(slide, i) => (
