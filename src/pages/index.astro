@@ -31,12 +31,17 @@ const getScript = `<script type="module" src="/paidia/element/define.js"></scrip
 print(sum(n * n for n in range(1, 11) if n % 2))
 </paidia-playground>
 `;
-const getNpm = `# in a checkout of paidia
+const getNpm = `# in a checkout of paidia: the package and the two it depends on
 nix build .#npm --out-link /path/to/your-site/.paidia
+nix build .#npm-protocol --out-link /path/to/your-site/.paidia-protocol
+nix build .#npm-worker --out-link /path/to/your-site/.paidia-worker
 
 # in your site
 echo "install-links=true" >> .npmrc
-npm install file:.paidia
+npm pkg set dependencies.paidia=file:.paidia \\
+  dependencies.@paidia/protocol=file:.paidia-protocol \\
+  dependencies.@paidia/worker=file:.paidia-worker
+npm install
 `;
 const getNpmUse = `import "paidia/element/define";
 `;
@@ -136,8 +141,9 @@ const getNix = `{
       <p>
         For a site with a bundler. The package is the framework; the languages come from the next step. It is
         not on the npm registry: the flake builds it as <code>packages.npm</code>. A site built with
-        nixpkgs' <code>importNpmLock</code> installs it from the store, as the framework's README shows. Any
-        other npm site installs the built package from a path:
+        nixpkgs' <code>importNpmLock</code> installs it from the store, as{" "}
+        <a href="/docs/frameworks/#installing-from-the-nix-store">the framework's docs</a> show. Any other npm
+        site installs the built packages from a path:
       </p>
       <Source label="Shell" code={getNpm} />
       <Source label="JavaScript" code={getNpmUse} />
