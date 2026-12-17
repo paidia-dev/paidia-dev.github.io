@@ -4,8 +4,11 @@ import { DOCS } from "../../lib/docs";
 
 const groups = [
   { id: "start", title: "Start here" },
-  { id: "use", title: "Using the framework on a site" },
-  { id: "build", title: "Building languages and servers" },
+  { id: "site", title: "Putting playgrounds on a site" },
+  { id: "language", title: "Adding a language" },
+  { id: "operator", title: "Serving the playgrounds" },
+  { id: "contributor", title: "Working on the framework" },
+  { id: "reference", title: "Reference" },
 ] as const;
 ---
 
@@ -34,7 +37,7 @@ const groups = [
         <a href="/llms.txt">/llms.txt</a> lists every page of this site and every document below, following{" "}
         <a href="https://llmstxt.org/">llmstxt.org</a>. Each document is also served as Markdown: add{" "}
         <code>.md</code> in place of the trailing slash, for example <a href="/docs/guide.md">/docs/guide.md</a>.
-        The decisions behind the framework are in its{" "}
+        The decisions behind the framework are each a file of its <code>docs/decisions/</code>, listed in its{" "}
         <a href="https://github.com/paidia-dev/paidia/blob/main/docs/plan.md">plan</a>.
       </p>
     </section>

@@ -10,7 +10,7 @@ export interface Demo {
   title: string;
   /** One sentence: what it shows. */
   summary: string;
-  /** The framework's decisions behind it (docs/plan.md). */
+  /** The framework's decisions behind it, `D49, D60` or `D22 to D31`; each links to its `docs/decisions/D<n>.md`. */
   decisions: string;
 }
 

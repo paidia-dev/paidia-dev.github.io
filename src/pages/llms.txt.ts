@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     "",
     "## Source",
     "",
-    `- [Paidia](${FRAMEWORK_REPO}): the framework; its docs/plan.md holds every design decision.`,
+    `- [Paidia](${FRAMEWORK_REPO}): the framework; its docs/plan.md lists every design decision, each a file in docs/decisions/.`,
     `- [languages](${LANGUAGES_REPO}): the ready-made language packages.`,
     "",
     "## Optional",

@@ -17,65 +17,141 @@ export interface Doc {
   title: string;
   /** One sentence: who needs it and what it holds. */
   summary: string;
-  audience: "start" | "use" | "build";
+  /** The reader it is for, as the framework's README groups them; `reference` for lookups. */
+  audience: "start" | "site" | "language" | "operator" | "contributor" | "reference";
 }
 
+/** The framework's pages for people, in the order of its README's readers' table. Left out,
+ *  and linked on GitHub: the generated `modules.md` and `sizes.md`, the decisions and their
+ *  index `plan.md`, and `CONTRIBUTING.md`. */
 export const DOCS: readonly Doc[] = [
   {
     slug: "overview",
     file: "README.md",
     title: "Paidia",
-    summary: "What the framework is and how to put a playground on a site.",
+    summary:
+      "What the framework is, the smallest page with a playground, and where each reader starts.",
     audience: "start",
+  },
+  {
+    slug: "sites",
+    file: "docs/sites.md",
+    title: "Paidia on a site",
+    summary:
+      "A site author's start: installing it, the four elements, buttons and commands, the look, security settings, and recipes by kind of site.",
+    audience: "start",
+  },
+  {
+    slug: "playgrounds",
+    file: "docs/playgrounds.md",
+    title: "What a playground can do",
+    summary:
+      "Feature by feature: the static view, the editor, hidden code, cells, exercises, input, outputs placed apart and marks.",
+    audience: "site",
+  },
+  {
+    slug: "model",
+    file: "docs/model.md",
+    title: "Playgrounds from a script",
+    summary:
+      "The model with no element, its features, language-server queries without a view, and a site's own item views, controls and features.",
+    audience: "site",
+  },
+  {
+    slug: "frameworks",
+    file: "docs/frameworks.md",
+    title: "Wrappers, Astro and the npm package",
+    summary:
+      "The components for React, Preact, Vue, Svelte, Solid and Angular, the Astro integration, the Markdown plugins, and the npm package.",
+    audience: "site",
+  },
+  {
+    slug: "building",
+    file: "docs/building.md",
+    title: "Building the playgrounds directory",
+    summary:
+      "Build the directory a page's playgrounds come from, with Nix or the paidia command, and outputs computed at build time.",
+    audience: "site",
   },
   {
     slug: "guide",
     file: "docs/guide.md",
     title: "Adding a language",
     summary: "Make a language playable: the manifest, a grammar and a worker.",
-    audience: "build",
-  },
-  {
-    slug: "elements",
-    file: "docs/elements.md",
-    title: "The elements",
-    summary: "The three custom elements: attributes, properties, methods and events.",
-    audience: "use",
-  },
-  {
-    slug: "styling",
-    file: "docs/styling.md",
-    title: "Styling",
-    summary: "Every custom property and part a site can style.",
-    audience: "use",
-  },
-  {
-    slug: "hosts",
-    file: "docs/hosts.md",
-    title: "Hosts",
-    summary: "Serve a built directory: the headers, and what a host without them gives up.",
-    audience: "use",
-  },
-  {
-    slug: "remote",
-    file: "docs/remote.md",
-    title: "Engines on a server",
-    summary: "Run an engine on a server the site operates.",
-    audience: "build",
-  },
-  {
-    slug: "migrating",
-    file: "docs/migrating.md",
-    title: "Migrating",
-    summary: "Moving a site from an earlier layout of the framework.",
-    audience: "use",
+    audience: "language",
   },
   {
     slug: "protocol",
     file: "docs/protocol.md",
     title: "The package protocol",
     summary: "The manifest, JSON-RPC and the playground methods, for implementers.",
-    audience: "build",
+    audience: "language",
+  },
+  {
+    slug: "hosts",
+    file: "docs/hosts.md",
+    title: "Hosts",
+    summary: "Serve a built directory: the headers, and what a host without them gives up.",
+    audience: "operator",
+  },
+  {
+    slug: "remote",
+    file: "docs/remote.md",
+    title: "Running a remote",
+    summary: "Run a language's engines on a server the site operates, for browsers that cannot.",
+    audience: "operator",
+  },
+  {
+    slug: "sandbox",
+    file: "docs/sandbox.md",
+    title: "The sandbox",
+    summary: "What a reader's program can and cannot do on a page, and the sandbox setting.",
+    audience: "operator",
+  },
+  {
+    slug: "architecture",
+    file: "docs/architecture.md",
+    title: "Architecture",
+    summary:
+      "For contributors and agents: the layers and what each may import, the walls, the tables a feature adds rows to, and how a page loads.",
+    audience: "contributor",
+  },
+  {
+    slug: "elements",
+    file: "docs/elements.md",
+    title: "The elements",
+    summary: "The four custom elements: attributes, properties, methods, events, parts and slots.",
+    audience: "reference",
+  },
+  {
+    slug: "styling",
+    file: "docs/styling.md",
+    title: "Styling",
+    summary:
+      "The look: its tokens, theme presets and parts, the toolbar, a site's own stylesheet, and the strings in each language.",
+    audience: "reference",
+  },
+  {
+    slug: "fences",
+    file: "docs/fences.md",
+    title: "Fences",
+    summary:
+      "How a fenced code block in Markdown says it is a playground, and what a plugin writes.",
+    audience: "reference",
+  },
+  {
+    slug: "migrating",
+    file: "docs/migrating.md",
+    title: "Migrating",
+    summary: "Every renamed or removed name of the framework, and what replaces it.",
+    audience: "reference",
+  },
+  {
+    slug: "browsers",
+    file: "docs/browsers.md",
+    title: "Browsers",
+    summary: "What degrades in which browser, what the reader loses, and what was measured.",
+    audience: "reference",
   },
 ];
 

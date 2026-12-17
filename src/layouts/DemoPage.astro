@@ -16,6 +16,8 @@ const demo = DEMOS[at];
 if (!demo) throw new Error(`no demo ${slug} in src/lib/site.ts`);
 const previous = DEMOS[at - 1];
 const next = DEMOS[at + 1];
+// "D49, D60" or "D22 to D31": each decision links to its file in the framework.
+const decisions = demo.decisions.split(/(D\d+)/).filter((part) => part !== "");
 ---
 
 <Base title={demo.title} description={demo.summary} {elements} section="/demos/">
@@ -24,7 +26,10 @@ const next = DEMOS[at + 1];
       <h1>{demo.title}</h1>
       <p>{demo.summary}</p>
       <p class="note">
-        Framework decisions behind it: <a href={`${FRAMEWORK_REPO}/blob/main/docs/plan.md`}>{demo.decisions}</a>.
+        Framework decisions behind it:{" "}
+        {decisions.map((part) =>
+          /^D\d+$/.test(part) ? <a href={`${FRAMEWORK_REPO}/blob/main/docs/decisions/${part}.md`}>{part}</a> : part,
+        )}.
       </p>
     </header>
     <slot />
