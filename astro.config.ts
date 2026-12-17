@@ -9,7 +9,7 @@ import solidJs from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
 import { defineConfig } from "astro/config";
-import playgrounds from "paidia/astro";
+import playgrounds from "@paidia/astro";
 import { policyFirst } from "./src/lib/csp-first.ts";
 import { THEME_INIT } from "./src/lib/theme.ts";
 

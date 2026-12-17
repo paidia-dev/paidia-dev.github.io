@@ -36,20 +36,20 @@ nix build        # the site, in ./result
 
 `AGENTS.md` has the layout and the rules; `docs/stack-spec.md` the decisions.
 
-The framework is three npm dependencies, `file:` links for the lock only: `.paidia`,
-`.paidia-protocol` and `.paidia-worker` (git-ignored); Nix installs the same packages from the
-store (`modules/node-modules.nix`). After `flake.lock` moves the framework, write their entries
-in `package-lock.json` again (npm keeps a `file:` entry as it was):
+The framework is five npm dependencies: `@paidia/core`, `@paidia/astro` (the integration),
+`@paidia/solid` (the islands' components), and `@paidia/protocol` and `@paidia/worker`, which
+the core depends on. Each is a `file:` link for the lock only, `.paidia-<name>` (git-ignored);
+Nix installs the same packages from the store (`modules/node-modules.nix`). After `flake.lock`
+moves the framework, write their entries in `package-lock.json` again (npm keeps a `file:`
+entry as it was):
 
 ```sh
-for p in npm:.paidia npm-protocol:.paidia-protocol npm-worker:.paidia-worker; do
-  nix build --inputs-from . "paidia#${p%%:*}" --out-link "${p#*:}"
+for p in core astro solid protocol worker; do
+  nix build --inputs-from . "paidia#npm-$p" --out-link ".paidia-$p"
 done
-npm uninstall paidia @paidia/protocol @paidia/worker      # drops their entries
-npm pkg set dependencies.paidia=file:.paidia \
-  dependencies.@paidia/protocol=file:.paidia-protocol \
-  dependencies.@paidia/worker=file:.paidia-worker
-npm install                                               # writes them again
+npm install --install-links=false   # reads the linked packages again
+npm install --install-links=true    # writes each back as `file:.paidia-<name>`
+rm .paidia-*
 ```
 
 ## Licence

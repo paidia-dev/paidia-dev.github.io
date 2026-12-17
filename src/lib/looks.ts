@@ -6,7 +6,7 @@
 // inside the playground with addStyleSheet(). Constructed stylesheets are not
 // blocked by the page's policy.
 // The elements from this page's bundle (the page passes elements={false}).
-import { addStyleSheet } from "paidia/element/define";
+import { addStyleSheet } from "@paidia/core/element/define";
 import flat from "../looks/flat.css?raw";
 import scratch from "../looks/scratch.css?raw";
 import soft from "../looks/soft.css?raw";

@@ -14,8 +14,9 @@
     # produces.
     languages.url = "github:paidia-dev/languages";
 
-    # The framework: its documentation, which the site renders, and its npm
-    # package (`paidia'). The languages' own, so the page's
+    # The framework: its documentation, which the site renders, and the npm
+    # packages the lock names (`@paidia/core', `/astro', `/solid', `/protocol',
+    # `/worker'). The languages' own, so the page's
     # element and the frame and engines the languages build are one version
     # of the framework, and the frame comes from the cache too.
     paidia.follows = "languages/paidia";

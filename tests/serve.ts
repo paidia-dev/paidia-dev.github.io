@@ -3,7 +3,7 @@
 // playgrounds directory at /paidia/. Playwright starts it (playwright.config.ts):
 //
 //   node tests/serve.ts <site-dir> <port>
-import { startTestServer } from "paidia/testing";
+import { startTestServer } from "@paidia/core/testing";
 
 const [dir = "dist", port = "8791"] = process.argv.slice(2);
 const server = await startTestServer({ dir, port: Number(port), mode: "none", base: "/paidia/" });

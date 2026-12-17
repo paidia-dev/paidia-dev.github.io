@@ -8,9 +8,10 @@
 # the whole of a dependency change. The dev shell links the result into
 # ./node_modules (devshell.nix); direnv rebuilds it when the lock moves.
 #
-# The framework is an npm package of the lock (`paidia' as
-# `file:.paidia'), which nix installs from the framework flake's
-# `packages.npm' (`lib.npmOverrides').
+# The framework is five npm packages of the lock (`@paidia/core', `/astro',
+# `/solid', `/protocol' and `/worker', each as `file:.paidia-<name>'), which
+# nix installs from the framework flake's `packages.npm-<name>'
+# (`lib.npmOverrides').
 #
 # Packages for another platform are dropped before fetching. The lock lists
 # every prebuilt binary of esbuild, rolldown, lightningcss and Tailwind's

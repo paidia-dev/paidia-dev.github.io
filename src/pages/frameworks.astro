@@ -40,7 +40,7 @@ console.log("Hello");
 
   <section class="section" id="solid">
     <h2>Solid</h2>
-    <p class="lede"><code>paidia/solid</code> wraps the element as Solid components; this one is an island of this page.</p>
+    <p class="lede"><code>@paidia/solid</code> wraps the element as Solid components; this one is an island of this page.</p>
     <div class="cols">
       <Source label="Solid component" code={solidSource} />
       <div class="demo">
@@ -52,8 +52,8 @@ console.log("Hello");
   </section>
 
   <script>
-    // The elements from this page's bundle, which the island's paidia/solid shares; the
+    // The elements from this page's bundle, which the island's @paidia/solid shares; the
     // Markdown fence writes no script tag (astro.config.ts).
-    import "paidia/element/define";
+    import "@paidia/core/element/define";
   </script>
 </DemoPage>

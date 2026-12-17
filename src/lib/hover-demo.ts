@@ -3,7 +3,7 @@
 // for the type at that place (the `lsp` feature of its model:
 // `hover(offset)`). The first press starts the language server, as any
 // reader's action may.
-import type { PaidiaPlaygroundElement } from "paidia/element";
+import type { PaidiaPlaygroundElement } from "@paidia/core/element";
 
 const source = document.querySelector<PaidiaPlaygroundElement>("#hover-source");
 const tip = document.querySelector<HTMLElement>("#hover-tip");

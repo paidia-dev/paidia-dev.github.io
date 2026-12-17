@@ -1,4 +1,4 @@
-import type { Playground } from "paidia/core";
+import type { Playground } from "@paidia/core";
 import { DEMOS } from "../src/lib/site.ts";
 import { expect, test } from "./fixtures.ts";
 import { ready } from "./helpers.ts";
@@ -262,7 +262,7 @@ test.describe("pages", () => {
 
 test.describe("one copy of Paidia", () => {
   // A page loads the elements once: by the layout's script tag, or in its bundle (an island's
-  // paidia/solid, a page script), never both. A second copy does not start (`two-copies`).
+  // @paidia/solid, a page script), never both. A second copy does not start (`two-copies`).
   for (const path of ["/", ...DEMOS.map((demo) => `/${demo.slug}/`)]) {
     test(`${path} runs one copy`, async ({ page }) => {
       test.setTimeout(120_000);

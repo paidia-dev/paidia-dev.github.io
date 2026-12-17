@@ -8,9 +8,7 @@
       "!!**/.direnv",
       "!!**/.astro",
       "!!**/.cache",
-      "!!**/.paidia",
-      "!!**/.paidia-protocol",
-      "!!**/.paidia-worker",
+      "!!**/.paidia-*",
       "!!**/playwright-report",
       "!!**/test-results",
       "!!**/package-lock.json"

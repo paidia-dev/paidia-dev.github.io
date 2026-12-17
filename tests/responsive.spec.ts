@@ -4,7 +4,7 @@
 // stays centred. Widths 1023 and 1025 sit either side of the docs' rail
 // (64rem); 640 is a 1280 window at 200% zoom.
 import type { Page } from "@playwright/test";
-import type { Playground } from "paidia/core";
+import type { Playground } from "@paidia/core";
 import { expect, test } from "./fixtures.ts";
 
 const PAGES = [

@@ -32,7 +32,7 @@ Pages cannot send custom headers. It overrides §4.1.
   network, able to read only that origin's IndexedDB (saved programs). Pages caches each file
   for 10 minutes.
 - **The footer and `/about/` say this** in plain words (`HOSTING_NOTE` in `src/lib/site.ts`).
-- **Tests serve the built site with no headers** (`paidia/testing`, mode `none`), so
+- **Tests serve the built site with no headers** (`@paidia/core/testing`, mode `none`), so
   they see what Pages serves.
 - **The framework's integration runs with `host: "none"`** (D75; `playgrounds.host = "none"` in
   the flake): it writes no `_headers` and verifies each page that holds a playground instead: its
@@ -136,8 +136,8 @@ wrapper generated around the element (docs/migrating.md of the framework, D127).
   no island. **Why:** an island that only wraps the element is weight for nothing.
 - **Bound by id, not by a shared model:** a slide's output is `<PlaygroundOutput htmlFor>` of its
   code's id. The program is `defaultValue`; nothing here writes it back.
-- **One stylesheet import, the static view's** (`paidia/static.css`): the element adopts its own
-  sheet; the site restyles it through `--pg-*` properties only.
+- **One stylesheet import, the static view's** (`@paidia/core/static.css`): the element adopts its
+  own sheet; the site restyles it through `--pg-*` properties only.
 
 ### 5.10 Nothing moves when a playground loads: decided 2026-12-06
 
@@ -228,11 +228,11 @@ moves after them.
 - **The element's small surface** (D139): a page reaches the model through `await element.ready`.
   The linked demo marks through `feature("marks")`, the tooltip demo asks `feature("lsp")` for a
   hover, and the tests read the model's diagnostics and state. `activate()` stays the element's.
-  The pages' scripts take the element's type from `paidia/element`, a type-only import.
+  The pages' scripts take the element's type from `@paidia/core/element`, a type-only import.
 - **One copy of Paidia per page** (D135): a second copy does not start (`two-copies`), and its
-  elements go unused. A page whose bundle loads the elements (the Solid islands' `paidia/solid`,
+  elements go unused. A page whose bundle loads the elements (the Solid islands' `@paidia/solid`,
   the styling demo's `looks.ts`) passes `elements={false}` and has no script tag; shapes and
-  frameworks import `paidia/element/define` in a page script for the playgrounds outside the
+  frameworks import `@paidia/core/element/define` in a page script for the playgrounds outside the
   island. The integration runs with `script: false`, so the frameworks demo's Markdown fence
   writes no tag either. Every other page with playgrounds keeps the layout's tag.
   `tests/pages.spec.ts` walks the home page and every demo: no console error, no second copy's
@@ -245,8 +245,8 @@ moves after them.
   still writes strings to `innerHTML`, which only a `default` policy would pass, and neither the
   site nor the framework makes one.
 - **The npm package's files are under `dist/`:** the browser tests' server is `tests/serve.ts`,
-  on the export `paidia/testing`. The lock names the framework's three packages as `file:` links
-  (README, Development).
+  on the export `@paidia/core/testing`. The lock names the framework's packages as `file:` links
+  (5.14).
 - **The docs follow the framework's readers' table** (its README): start (the README, "Paidia on
   a site"), a site's author (`playgrounds.md`, `model.md`, `frameworks.md`, `building.md`), a
   language's author, an operator (with `sandbox.md`), a contributor (`architecture.md`), and the
@@ -260,3 +260,22 @@ moves after them.
   5.3.1, `treefmt-nix` moved; the unused Atkinson Hyperlegible Next dropped. Held back:
   TypeScript 7 (`@astrojs/check` takes 5 or 6) and Playwright 1.66 (it must equal nixpkgs'
   `playwright-driver`, which follows the languages').
+
+### 5.14 The framework's scoped npm packages: decided 2026-12-17
+
+npm refused the unscoped name `paidia`, so the framework publishes `@paidia/core` and one package
+per framework (its D148). The site moves to those names with no other change. It is built and
+tested through two input overrides, the languages at `a43dc86`, on the same names, and their
+framework at `7cd5eec`, until both are pushed; `flake.lock` moves after them.
+
+- **Five packages in the lock,** each a `file:.paidia-<name>` link (README, Development):
+  `@paidia/core`; `@paidia/astro`, the integration; `@paidia/solid`, the islands' components; and
+  `@paidia/protocol` and `@paidia/worker`, which the core depends on and which are not on the
+  registry either. Nix installs all five from the framework's `packages.npm-<name>`
+  (`lib.npmOverrides`). The lock holds one `@paidia/core`, the peer of the other two: one copy of
+  the kernel per page (D135).
+- **Imports:** `paidia/<x>` is `@paidia/core/<x>`, and the model's types (`paidia/core`) come from
+  `@paidia/core` itself. The ignore lists (`.gitignore`, `tsconfig.json`, `biome.json`, the
+  formatter's) name `.paidia-*`.
+- **The home page's npm steps** install `@paidia/core` and the two it depends on, and name a
+  framework's package (`@paidia/solid` for this site) for a site on a framework.

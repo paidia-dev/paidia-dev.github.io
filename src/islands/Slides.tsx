@@ -2,7 +2,7 @@
 // alone) with its output beside it, a status line for screen readers, and the
 // arrow keys. Rendered in the browser alone (`client:only="solid-js"`).
 import { createSignal, For } from "solid-js";
-import { Playground, PlaygroundOutput } from "paidia/solid";
+import { Playground, PlaygroundOutput } from "@paidia/solid";
 
 export interface Slide {
   title: string;

@@ -22,8 +22,8 @@ their API are in `.cache/framework/docs/elements.md`.
   `layouts/Base.astro` loads the element script at the end of the body: the policy's `<meta>`
   must come first in the head (the `csp` check).
 - **One copy of Paidia per page**: a second copy does not start (`two-copies`). A page whose
-  bundle loads the elements (an island's `paidia/solid`, `paidia/element/define` in a page
-  script) passes `elements={false}`; every other page with playgrounds keeps the layout's
+  bundle loads the elements (an island's `@paidia/solid`, `@paidia/core/element/define` in a
+  page script) passes `elements={false}`; every other page with playgrounds keeps the layout's
   script tag and imports nothing of Paidia but types. A Markdown fence writes no tag
   (`script: false` in `astro.config.ts`): its page loads the elements itself.
 - **No `style` attribute, no inline script or style that Astro does not hash.** Page scripts

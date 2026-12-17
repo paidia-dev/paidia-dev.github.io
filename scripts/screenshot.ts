@@ -8,8 +8,8 @@
 // (each is scrolled to first, as a playground loads near the viewport).
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import type { Playground } from "paidia/core";
-import { startTestServer } from "paidia/testing";
+import type { Playground } from "@paidia/core";
+import { startTestServer } from "@paidia/core/testing";
 
 const [dir = "dist", ...given] = process.argv.slice(2);
 const out = process.env["OUT"] ?? ".cache/screenshots";

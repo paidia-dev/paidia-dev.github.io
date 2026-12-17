@@ -2,7 +2,7 @@
 // `marks` feature of its model: `mark(ranges)`, offsets into the code), and a
 // dialog that holds an output pane. The outputs link to the code by
 // themselves; this is the page's own say in what is marked.
-import type { PaidiaPlaygroundElement } from "paidia/element";
+import type { PaidiaPlaygroundElement } from "@paidia/core/element";
 
 const editor = document.querySelector<PaidiaPlaygroundElement>("#linked-code");
 
