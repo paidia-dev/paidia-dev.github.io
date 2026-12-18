@@ -19,8 +19,15 @@ const PAGES = [
   "/styling/",
 ];
 
-/** The height of each playground on the page, in document order. */
+/**
+ * The height of each playground on the page, in document order, once the page's fonts have
+ * loaded: Literata swaps in late (`font-display: swap`), and a toolbar set in it can wrap
+ * where the fallback font's did not.
+ */
 async function boxes(page: Page): Promise<number[]> {
+  // Polled, not `await document.fonts.ready`: with scripts off, Firefox never settles a
+  // promise awaited in the page.
+  await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
   return page.evaluate(
     (sel) =>
       [...document.querySelectorAll(sel)].map((el) =>
