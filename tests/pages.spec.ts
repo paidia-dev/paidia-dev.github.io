@@ -221,6 +221,30 @@ test.describe("new demos", () => {
       .poll(async () => (await editor.diagnostics()).length, { timeout: 60_000 })
       .toBeGreaterThan(0);
   });
+
+  test("Rocq steps through the proof, and a name in a goal has its detail", async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.goto("/editor-knows/");
+    await ready(page, "#proof paidia-playground");
+    const proof = page.locator("#proof paidia-playground");
+    const step = proof.getByRole("button", { name: "Step", exact: true });
+    const checked = proof.locator(".cm-line .pg-checked");
+    await step.click();
+    await expect(checked.last()).toHaveText(/^Lemma and_swap/, { timeout: 240_000 });
+    await step.click();
+    await expect(checked.last()).toHaveText("Proof.");
+    await step.click();
+    await expect(checked.last()).toHaveText("intros A B [a b].");
+    const goals = proof.locator(".pg-item-goals");
+    await expect(goals).toContainText("B /\\ A");
+    await proof
+      .getByRole("group", { name: "Terms with details" })
+      .first()
+      .getByRole("button", { name: "A", exact: true })
+      .first()
+      .click();
+    await expect(proof.locator(".pg-item-goals + .pg-tag-detail")).toContainText("Prop");
+  });
 });
 
 test.describe("docs and agents", () => {

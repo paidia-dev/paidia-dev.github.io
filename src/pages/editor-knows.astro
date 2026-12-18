@@ -72,10 +72,18 @@ Qed.
     <h2>A proof assistant's goals</h2>
     <p>
       Rocq runs in the page. Put the cursor after <code>split.</code> and open the Goals tab: it lists what is
-      left to prove there. Edit the proof, and the goals follow.
+      left to prove there. Edit the proof, and the goals follow. Or step through it: Step checks one sentence
+      more, Step back one less, and Step to cursor up to the cursor; the goals follow the step.
     </p>
     <div class="demo">
-      <Pg language="rocq" start="focus" live="all" code={rocq} label="A Rocq proof" />
+      <Pg
+        language="rocq"
+        start="focus"
+        live="all"
+        toolbar="run stop reset step-back step step-to"
+        code={rocq}
+        label="A Rocq proof"
+      />
     </div>
   </section>
 </DemoPage>

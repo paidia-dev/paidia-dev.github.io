@@ -33,6 +33,7 @@ const KINDS: Record<string, string> = {
   "application/vnd.playground.graph+json": "graph",
   "application/vnd.playground.table+json": "table",
   "application/vnd.playground.code+json": "code",
+  "application/vnd.playground.goals+json": "goals",
   "application/vnd.playground.verdicts+json": "verdicts",
   "image/svg+xml": "drawing",
 };

@@ -60,14 +60,14 @@ export const DEMOS: readonly Demo[] = [
     slug: "editor-knows",
     title: "The editor knows the language",
     summary:
-      "Errors, types on hover, completion and signature help from the language's own server, and a proof assistant's goals as you edit.",
-    decisions: "D22 to D31",
+      "Errors, types on hover, completion and signature help from the language's own server, and a proof assistant's goals as you edit or step.",
+    decisions: "D22 to D31, D95",
   },
   {
     slug: "beyond-text",
     title: "Outputs beyond text",
     summary: "Proof trees, countermodels, intermediate forms, tables, a typeset page.",
-    decisions: "D37, D47, D56",
+    decisions: "D37, D47, D56, D95",
   },
   {
     slug: "linked",
