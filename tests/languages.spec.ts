@@ -12,6 +12,7 @@ const LANGUAGES: readonly [label: string, answer: RegExp][] = [
   ["Haskell", /165/],
   ["Scheme", /165/],
   ["Standard ML", /165/],
+  ["Scala", /165/],
   ["Gleam", /165/],
   ["Koka", /165/],
   ["Effekt", /165/],
@@ -23,7 +24,11 @@ const LANGUAGES: readonly [label: string, answer: RegExp][] = [
 test.describe("languages", () => {
   test.describe.configure({ timeout: 240_000 });
   for (const [label, answer] of LANGUAGES) {
-    test(`${label} runs the program`, async ({ page }) => {
+    test(`${label} runs the program`, async ({ page, browserName }) => {
+      test.skip(
+        label === "Scala" && browserName === "webkit",
+        "WebKit takes minutes to start Scala's compiler (the page says so)",
+      );
       await page.goto("/languages/");
       await page.getByRole("button", { name: label, exact: true }).click();
       await page.getByRole("button", { name: /^Run/ }).first().click();

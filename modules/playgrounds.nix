@@ -43,6 +43,7 @@
           agda.enable = true;
           rust.enable = true;
           gleam.enable = true;
+          scala.enable = true;
           sql.enable = true;
           sml.enable = true;
           typst.enable = true;

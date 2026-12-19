@@ -10,11 +10,12 @@ const all = languages();
 
 <DemoPage slug="languages" elements={false}>
   <section class="section" id="switch">
-    <h2>One idea, fifteen languages</h2>
+    <h2>One idea, sixteen languages</h2>
     <p class="lede">
       Every program adds up the squares of the odd numbers from 1 to 10, which is 165. The element, the toolbar
       and the way a run is shown are the same; each language brings its own compiler or interpreter, as
       WebAssembly or JavaScript, and its own language server. A language downloads only when you press Run.
+      Scala's compiler is a large download and too slow in Safari: try it in Chrome, Edge or Firefox.
     </p>
     <div class="demo">
       <LanguageSwitcher client:only="solid-js" entries={SUM_OF_ODD_SQUARES}>

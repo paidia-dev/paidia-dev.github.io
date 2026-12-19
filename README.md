@@ -10,7 +10,7 @@ The website of [Paidia](https://github.com/paidia-dev): live demonstrations of
 | Page | Shows |
 |---|---|
 | `/shapes/` | one idea as an editor, a notebook cell, a chat, an exercise, a slide, a tooltip |
-| `/languages/` | one program in 15 languages behind the same element |
+| `/languages/` | one program in 16 languages behind the same element |
 | `/beyond-text/` | proof trees, countermodels, intermediate forms, tables, a typeset page |
 | `/linked/` | output panes placed anywhere, linked to the code |
 | `/notebook/` | cells sharing a scope, a hidden setup, a folded prelude, change outputs |

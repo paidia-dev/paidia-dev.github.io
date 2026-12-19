@@ -79,7 +79,7 @@ export const LANGUAGE_GROUPS: readonly { title: string; ids: readonly string[] }
   { title: "General purpose", ids: ["javascript", "typescript", "python", "lua", "rust"] },
   {
     title: "Functional",
-    ids: ["haskell", "ocaml", "oxcaml", "sml", "scheme", "gleam", "koka", "effekt"],
+    ids: ["haskell", "ocaml", "oxcaml", "sml", "scheme", "scala", "gleam", "koka", "effekt"],
   },
   {
     title: "Proof assistants and logics",

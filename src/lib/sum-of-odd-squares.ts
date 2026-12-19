@@ -93,6 +93,15 @@ val answer = sumOddSquares 10;
 `,
   },
   {
+    id: "scala",
+    label: "Scala",
+    code: `// Add up the squares of the odd numbers from 1 to 10.
+@main def sumOfOddSquares(): Unit =
+  val odd = (1 to 10).filter(_ % 2 == 1)
+  println(odd.map(n => n * n).sum)
+`,
+  },
+  {
     id: "gleam",
     label: "Gleam",
     code: `import gleam/int
