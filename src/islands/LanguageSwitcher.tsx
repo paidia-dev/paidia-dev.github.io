@@ -9,8 +9,6 @@ export interface Entry {
   id: string;
   label: string;
   code: string;
-  /** Milliseconds before a run is stopped, where the package's own limit is too short. */
-  runTimeout?: number;
 }
 
 export interface LanguageSwitcherProps {
@@ -59,7 +57,6 @@ export default function LanguageSwitcher(props: LanguageSwitcherProps) {
             language={entry.id}
             defaultValue={entry.code}
             label={`${entry.label} program`}
-            {...(entry.runTimeout === undefined ? {} : { runTimeout: entry.runTimeout })}
           />
         )}
       </Show>
