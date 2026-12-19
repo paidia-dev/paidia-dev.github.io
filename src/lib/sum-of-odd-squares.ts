@@ -95,6 +95,8 @@ val answer = sumOddSquares 10;
   {
     id: "scala",
     label: "Scala",
+    // Its compiler needs half a minute in Firefox on a fast machine; the package stops it after one.
+    runTimeout: 180_000,
     code: `// Add up the squares of the odd numbers from 1 to 10.
 @main def sumOfOddSquares(): Unit =
   val odd = (1 to 10).filter(_ % 2 == 1)
