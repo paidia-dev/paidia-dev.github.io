@@ -68,7 +68,8 @@ async function load(page: Page) {
 }
 
 for (const path of PAGES) {
-  test(`${path} keeps every playground's height when it loads`, async ({ browser, baseURL }) => {
+  const title = `${path} keeps every playground's height when it loads`;
+  test(title, { tag: "@first" }, async ({ browser, baseURL }) => {
     test.setTimeout(180_000);
     const base = baseURL === undefined ? {} : { baseURL };
     const still = await browser.newContext({ ...base, javaScriptEnabled: false });

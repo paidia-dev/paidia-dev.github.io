@@ -56,7 +56,13 @@
         ];
         script = ''
           export HOME=$TMPDIR
-          npm run e2e -- --reporter=line --workers=$(( NIX_BUILD_CORES > 4 ? 4 : NIX_BUILD_CORES )) || {
+          run() {
+            npm run e2e -- --reporter=line \
+              --workers=$(( NIX_BUILD_CORES > 4 ? 4 : NIX_BUILD_CORES )) "$@"
+          }
+          # What a slow machine or a new framework breaks most often runs first, in every browser;
+          # the rest starts only once that has passed.
+          { run --grep @first && run --grep-invert @first; } || {
             for f in test-results/*/error-context.md; do
               [ -e "$f" ] && { echo "== $f"; cat "$f"; }
             done

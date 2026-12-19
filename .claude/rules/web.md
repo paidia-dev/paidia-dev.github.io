@@ -51,5 +51,7 @@ Markdown. Code is highlighted into classes (`sh-*` in `docs.css`).
   language for real.
 - **Playgrounds draw their editors when scrolled into view:** `tests/helpers.ts` `ready()`
   scrolls first.
+- The check runs the tests tagged `@first` before the others, which start only once those pass:
+  tag what a slow machine or a new framework breaks most often.
 - Run the browser tests in the background (`e2e`, minutes), never in a pipe that hides the
   exit status.
