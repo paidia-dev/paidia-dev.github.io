@@ -37,6 +37,21 @@ async function boxes(page: Page): Promise<number[]> {
   );
 }
 
+/**
+ * Pages whose height is compared once the editors are there. The framework this site is built
+ * with wraps a long line between the static code and the editor, for about a second, so the box is
+ * a line taller meanwhile: a known fault, fixed in a newer framework. Empty this set with it.
+ */
+const ONCE_EDITORS_ARE_THERE = new Set(["/any-width/"]);
+
+/** Bring each playground into view, where its editor loads, and wait for the editor. */
+async function editors(page: Page) {
+  for (const playground of await page.locator(PLAYGROUNDS).all()) {
+    await playground.scrollIntoViewIfNeeded();
+    await expect(playground.locator(".cm-editor")).toBeAttached();
+  }
+}
+
 /** Scroll the whole page so that every playground loads, wait for each, return to the top. */
 async function load(page: Page) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -69,6 +84,7 @@ for (const path of PAGES) {
     const page = await browser.newPage(base);
     await page.goto(path);
     await load(page);
+    if (ONCE_EDITORS_ARE_THERE.has(path)) await editors(page);
     const after = await boxes(page);
     await page.close();
     expect(after.length).toBe(before.length);
