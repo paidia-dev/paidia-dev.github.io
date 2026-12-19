@@ -169,10 +169,7 @@ then moved the text under the reader, and in WebKit a press in the same frame mi
   hero is measured too since the framework's `b6875bd`, whose static output copy has the loaded
   pane's height (230.5 px before and after in Chromium, Firefox and WebKit; it was 233 then 231),
   so `tests/pages.spec.ts` presses on the home page without waiting for the hero.
-- **Not covered:** a tabs row that wraps on a narrow screen. On `/any-width/` the spec waits for the
-  editors (2026-12-19): the framework wraps a long line between the static code and the editor, for
-  about a second, so the box is 24 px taller meanwhile. A newer framework fixes it; the wait goes
-  when the site is built with that.
+- **Not covered:** a tabs row that wraps on a narrow screen.
 
 ### 5.11 The move to wave 3 of the framework: decided 2026-12-07
 
