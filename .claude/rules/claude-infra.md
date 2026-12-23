@@ -1,3 +1,10 @@
+---
+paths:
+  - ".claude/**"
+  - "CLAUDE.md"
+  - "AGENTS.md"
+---
+
 # The agent setup of this repo
 
 ## What goes where
