@@ -10,6 +10,8 @@ tip.setAttribute("role", "tooltip");
 document.body.append(tip);
 
 let owner: HTMLElement | undefined;
+/** Where the owner stood when its tooltip opened. */
+let stood = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 const ownerOf = (target: EventTarget | null) =>
@@ -32,6 +34,7 @@ function open(element: HTMLElement) {
   tip.classList.toggle("on-ground", element.closest(".ground") !== null);
   tip.showPopover();
   const at = element.getBoundingClientRect();
+  stood = at.top;
   const { width, height } = tip.getBoundingClientRect();
   const left = at.left + at.width / 2 - width / 2;
   const above = at.top - height - 8;
@@ -61,4 +64,11 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") close();
 });
-addEventListener("scroll", () => owner && close(), { passive: true });
+// The event of a scroll that ended before the press comes after it, and moves nothing.
+addEventListener(
+  "scroll",
+  () => {
+    if (owner && Math.abs(owner.getBoundingClientRect().top - stood) > 2) close();
+  },
+  { passive: true },
+);

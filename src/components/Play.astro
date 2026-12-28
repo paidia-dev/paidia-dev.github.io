@@ -4,10 +4,16 @@
 // Paidia's (docs/fences.md, docs/elements.md).
 import Playground from "@paidia/astro/Playground.astro";
 import type { ComponentProps } from "astro/types";
+import { outputsOf } from "../lib/playgrounds";
 
 type Props = ComponentProps<typeof Playground>;
 const { toolbar = Astro.props.tests ? "reset run stop check" : "reset run stop", ...props } =
   Astro.props;
+
+// A language's only output is written out: the page then knows, before the editor comes, that no
+// row of tabs will stand above it (styles/playground.css). `check` shows with an exercise alone.
+const outputs = outputsOf(props.language ?? "").filter((id) => id !== "check");
+const tabs = props.tabs ?? (outputs.length === 1 && !props.tests ? outputs[0] : undefined);
 ---
 
-<Playground {toolbar} {...props} />
+<Playground {toolbar} {...props} {...(tabs === undefined ? {} : { tabs })} />

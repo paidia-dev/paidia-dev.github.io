@@ -10,7 +10,8 @@ const count = languages().length;
 
 const PYTHON = `coffee = 200
 for hour in range(8, 24, 2):
-    print(f"{hour:>2} h", "█" * round(coffee / 10))
+    bar = "█" * round(coffee / 10)
+    print(f"{hour:>2} h {bar}")
     coffee = coffee / 1.32`;
 const JAVASCRIPT = `const text = "the cat and the dog and the bird";
 
@@ -275,9 +276,8 @@ ORDER BY year DESC;`;
     paidia-tabs::part(tabs) {
       anchor-name: --first-tabs;
     }
-    paidia-tabs :global(paidia-playground)::part(output),
-    paidia-tabs :global(paidia-playground:not(:state(mounted)) > .pg-static-output) {
-      min-height: 13.75rem;
+    paidia-tabs :global(paidia-playground) {
+      --least: 12.25rem;
     }
     .others {
       position: absolute;
@@ -302,8 +302,9 @@ ORDER BY year DESC;`;
       outline-offset: -3px;
     }
     @container first (width >= 33rem) {
+      /* Before the editor stands there, only the first shows (Paidia's static.css hides the others). */
       paidia-tabs :global(paidia-playground)::part(root),
-      paidia-tabs :global(paidia-playground:not(:state(mounted))) {
+      paidia-tabs :global(paidia-playground:first-of-type:not(:state(mounted))) {
         display: grid;
         grid-template: auto auto 17.75rem / minmax(0, 19fr) minmax(16.5rem, 10fr);
       }

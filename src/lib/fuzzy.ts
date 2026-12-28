@@ -46,8 +46,10 @@ function inOrder(letters: string, word: string): boolean {
 function fits(typed: string, text: string): number {
   const at = text.indexOf(typed);
   if (text === typed) return 12;
-  if (at === 0) return 10 - Math.min(3, (text.length - typed.length) * 0.1);
-  if (at > 0) return /[^a-z0-9]/.test(text[at - 1] ?? "") ? 8 : typed.length > 1 ? 5 : 0;
+  const whole = /^([^a-z0-9]|$)/.test(text.slice(at + typed.length));
+  if (at === 0) return Math.max(whole ? 9 : 7, 10 - (text.length - typed.length) * 0.1);
+  if (at > 0 && /[^a-z0-9]/.test(text[at - 1] ?? "")) return whole ? 8.5 : 8;
+  if (at > 0) return typed.length > 1 ? 5 : 0;
   let best = 0;
   for (const word of text.split(/[^a-z0-9+#]+/)) {
     if (typed.length > 3) {

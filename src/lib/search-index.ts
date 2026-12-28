@@ -68,8 +68,10 @@ export function searchIndex(): SearchIndex {
       title: language.name,
       icon: "braces",
       kind: "Language",
-      words: `${language.id} ${language.fullName} ${language.engine} ${language.kinds.join(" ")} ${ALSO[language.id] ?? ""}`,
-      weight: 4 - language.tier,
+      words:
+        `${ALSO[language.id] ?? ""} ${language.id} ${language.fullName} ${language.engine} ${language.kinds.join(" ")}`.trim(),
+      // Who types another name of a language wants the language, before an example in it.
+      weight: 4.5 - language.tier,
       href: language.megabytes === undefined ? "/docs/remote/" : `/languages/${language.id}/`,
     })),
     ...DOC_GROUPS.flatMap((group) =>

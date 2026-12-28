@@ -470,12 +470,6 @@ print(n * (n + 1) // 2)\`;
       color: inherit;
     }
 
-    .tiles :global(#chart)::part(item-svg) {
-      display: block;
-      width: auto;
-      max-height: 18rem;
-      margin-inline: auto;
-    }
     /* By night R's black lines on white become light lines on the card. */
     @media (prefers-color-scheme: dark) {
       :global(:root:not([data-theme="light"])) .tiles :global(#chart)::part(item-svg) {

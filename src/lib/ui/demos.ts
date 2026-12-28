@@ -40,21 +40,22 @@ if (slider && program && dots) {
 
 const drawn = document.querySelector<HTMLElement>("[data-drawn]");
 const real = document.querySelector<HTMLElement>("[data-real]");
-const help = drawn?.closest("[data-help]");
-if (drawn && real && help) {
+const kinds = drawn?.closest("[data-help]")?.querySelectorAll<HTMLElement>("[role=tab]");
+if (drawn && real && kinds) {
   const swap = (live: boolean) => {
     drawn.hidden = live;
     real.hidden = !live;
   };
   drawn.querySelector("[data-start]")?.addEventListener("click", async () => {
     swap(true);
+    for (const kind of kinds) kind.setAttribute("aria-selected", "false");
     const editor = real.querySelector<PaidiaPlaygroundElement>("paidia-playground");
     await editor?.ready;
-    editor?.focus();
+    // The pressed button is gone: the focus goes to the one that stands in its place.
+    editor?.shadowRoot?.querySelector<HTMLElement>("[part~=run]")?.focus();
     void editor?.run("run");
   });
-  for (const kind of help.querySelectorAll("[role=tab]"))
-    kind.addEventListener("click", () => swap(false));
+  for (const kind of kinds) kind.addEventListener("click", () => swap(false));
 }
 
 // The proof opens on its first goal. The build wrote it: no engine starts.
