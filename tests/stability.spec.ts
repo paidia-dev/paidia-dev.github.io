@@ -10,6 +10,8 @@ const PAGES = [
   "/examples/an-exercise-that-checks-itself/",
   "/examples/the-steps-of-a-run/",
   "/examples/a-chart/",
+  "/examples/a-page-to-try-and-share/",
+  "/examples/questions-to-a-database/",
 ];
 
 /** Each visible playground's id and height, once the fonts are there. */

@@ -147,6 +147,15 @@
     paidia-playground:not([tabs="none"], :state(mounted))::after {
       height: calc(var(--least) + 1.5rem + 2.8125rem);
     }
+    /* The row of tabs above a copy, and below it the line for words. */
+    paidia-playground:not([tabs], :state(mounted)) > .pg-static-output::before {
+      height: 2.75rem;
+      margin-block: -1.1875rem 1.1875rem;
+    }
+    /* A file beside the code (`notes`) has a line above it. */
+    paidia-playground:has(> template[data-file]):not(:state(mounted)) > pre {
+      padding-top: calc(var(--pg-editor-padding-block) + 1lh);
+    }
     /* One output alone has no row of tabs (components/Play.astro). */
     paidia-playground[tabs]:not([tabs*=" "], [tabs="none"], :state(mounted))::after {
       height: calc(var(--least) + 1.5rem + 1px);
