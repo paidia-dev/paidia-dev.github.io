@@ -1,0 +1,3 @@
+% fragment: intuitionistic
+% True in classical logic. Here a model refutes it.
+a \/ ~a

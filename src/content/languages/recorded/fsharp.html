@@ -1,0 +1,14 @@
+<paidia-playground language="fsharp" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="F#" data-build="untested"><pre class="pg-static"><code><span class="pg-t-comment">// Units of measure: the compiler checks them.</span>
+<span class="pg-t-function">[&lt;Measure&gt;]</span> <span class="pg-t-keyword">type</span> <span class="pg-t-function">m</span>
+<span class="pg-t-function">[&lt;Measure&gt;]</span> <span class="pg-t-keyword">type</span> <span class="pg-t-function">s</span>
+
+<span class="pg-t-keyword">let</span> g <span class="pg-t-keyword">=</span> <span class="pg-t-constant">9.81</span><span class="pg-t-keyword">&lt;</span>m <span class="pg-t-keyword">/</span> s<span class="pg-t-keyword">^</span><span class="pg-t-constant">2</span><span class="pg-t-keyword">&gt;</span>
+<span class="pg-t-keyword">let</span> fall <span class="pg-t-keyword">(</span>time<span class="pg-t-keyword">:</span> <span class="pg-t-function">float</span><span class="pg-t-keyword">&lt;</span><span class="pg-t-function">s</span><span class="pg-t-keyword">&gt;)</span> <span class="pg-t-keyword">=</span> <span class="pg-t-constant">0.5</span> <span class="pg-t-keyword">*</span> g <span class="pg-t-keyword">*</span> time <span class="pg-t-keyword">*</span> time
+
+<span class="pg-t-keyword">[</span> <span class="pg-t-constant">1.0</span><span class="pg-t-keyword">&lt;</span>s<span class="pg-t-keyword">&gt;</span> <span class="pg-t-keyword">..</span> <span class="pg-t-constant">1.0</span><span class="pg-t-keyword">&lt;</span>s<span class="pg-t-keyword">&gt;</span> <span class="pg-t-keyword">..</span> <span class="pg-t-constant">3.0</span><span class="pg-t-keyword">&lt;</span>s<span class="pg-t-keyword">&gt;</span> <span class="pg-t-keyword">]</span>
+<span class="pg-t-keyword">|&gt;</span> List.map <span class="pg-t-keyword">(fun</span> time <span class="pg-t-keyword">-&gt;</span> time<span class="pg-t-keyword">,</span> fall time<span class="pg-t-keyword">)</span>
+<span class="pg-t-keyword">|&gt;</span> List.iter <span class="pg-t-keyword">(fun</span> <span class="pg-t-keyword">(</span>time<span class="pg-t-keyword">,</span> way<span class="pg-t-keyword">)</span> <span class="pg-t-keyword">-&gt;</span> printfn <span class="pg-t-string-expression">"</span><span class="pg-t-keyword">%.0f</span><span class="pg-t-string-expression"> s: </span><span class="pg-t-keyword">%.1f</span><span class="pg-t-string-expression"> m"</span> time way<span class="pg-t-keyword">)</span>
+</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"fsharp","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"1 s: 4.9 m\n2 s: 19.6 m\n3 s: 44.1 m\n"}}],"status":"ok","firstLine":0,"documentHash":"157e4fd2cab21d"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">1 s: 4.9 m
+2 s: 19.6 m
+3 s: 44.1 m
+</pre></div></paidia-playground>

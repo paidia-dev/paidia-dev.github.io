@@ -1,0 +1,15 @@
+<paidia-playground language="agda" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Agda" data-build="untested"><pre class="pg-static"><code><span class="pg-t-keyword">module</span> <span class="pg-t-function">Sum</span> <span class="pg-t-keyword">where</span>
+
+<span class="pg-t-keyword">open import</span> <span class="pg-t-function">Agda.Builtin.Equality</span>
+<span class="pg-t-keyword">open import</span> <span class="pg-t-function">Agda.Builtin.Nat</span> <span class="pg-t-keyword">using</span> (Nat; zero; suc; _+_)
+
+next <span class="pg-t-keyword">:</span> {m n <span class="pg-t-keyword">:</span> Nat} <span class="pg-t-keyword">→</span> m ≡ n <span class="pg-t-keyword">→</span> suc m ≡ suc n
+next refl <span class="pg-t-keyword">=</span> refl
+
+<span class="pg-t-comment">-- Adding zero changes nothing. What goes in the hole at the end?</span>
++-zero <span class="pg-t-keyword">:</span> (n <span class="pg-t-keyword">:</span> Nat) <span class="pg-t-keyword">→</span> n + zero ≡ n
++-zero zero    <span class="pg-t-keyword">=</span> refl
++-zero (suc n) <span class="pg-t-keyword">=</span> <span class="pg-t-string-expression">?</span>
+</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"agda","items":[{"kind":"text/plain","data":"Checked Sum: 1 goal.\n?0 : suc n + zero ≡ suc n\n"},{"kind":"application/vnd.playground.diagnostics+json","data":[{"range":{"start":{"line":11,"character":17},"end":{"line":11,"character":18}},"severity":3,"source":"agda","code":"Goal","message":"?0 : suc n + zero ≡ suc n"}]}],"status":"ok","firstLine":0,"documentHash":"07911399200916"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-text">Checked Sum: 1 goal.
+?0 : suc n + zero ≡ suc n
+</pre><ul class="pg-item pg-item-diagnostics"><li class="pg-severity-info"><span class="pg-place">12:18</span> <span class="pg-severity">Information:</span> <span class="pg-message">?0 : suc n + zero ≡ suc n</span> <span class="pg-diagnostic-code">Goal</span></li></ul></div></paidia-playground>

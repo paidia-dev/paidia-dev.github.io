@@ -1,0 +1,17 @@
+<paidia-playground language="elixir" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Elixir" data-build="untested"><pre class="pg-static"><code><span class="pg-t-string-expression">"the cat and the dog and the bird"</span>
+<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">String</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">split</span>()
+<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">frequencies</span>()
+<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">sort_by</span>(<span class="pg-t-keyword">fn</span> {word<span class="pg-t-punctuation">,</span> count} <span class="pg-t-keyword">-&gt;</span> {<span class="pg-t-keyword">-</span>count<span class="pg-t-punctuation">,</span> word} <span class="pg-t-keyword">end</span>)
+<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">each</span>(<span class="pg-t-keyword">fn</span> {word<span class="pg-t-punctuation">,</span> count} <span class="pg-t-keyword">-&gt;</span> <span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">puts</span>(<span class="pg-t-string-expression">"</span><span class="pg-t-string-expression">#{count}</span><span class="pg-t-string-expression"> </span><span class="pg-t-string-expression">#{word}</span><span class="pg-t-string-expression">"</span>) <span class="pg-t-keyword">end</span>)
+
+<span class="pg-t-keyword">for</span> x <span class="pg-t-keyword">&lt;-</span> <span class="pg-t-constant">1</span><span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> y <span class="pg-t-keyword">&lt;-</span> x<span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> z <span class="pg-t-keyword">&lt;-</span> y<span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> x <span class="pg-t-keyword">*</span> x <span class="pg-t-keyword">+</span> y <span class="pg-t-keyword">*</span> y <span class="pg-t-keyword">==</span> z <span class="pg-t-keyword">*</span> z <span class="pg-t-keyword">do</span>
+  {x<span class="pg-t-punctuation">,</span> y<span class="pg-t-punctuation">,</span> z}
+<span class="pg-t-keyword">end</span>
+<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">inspect</span>(<span class="pg-t-constant">label:</span> <span class="pg-t-string-expression">"Right triangles"</span>)
+</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"elixir","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"3 the\n2 and\n1 bird\n1 cat\n1 dog\nRight triangles: [{3, 4, 5}, {5, 12, 13}, {6, 8, 10}, {9, 12, 15}]\n"}}],"status":"ok","firstLine":0,"documentHash":"1181c3e057f83c"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">3 the
+2 and
+1 bird
+1 cat
+1 dog
+Right triangles: [{3, 4, 5}, {5, 12, 13}, {6, 8, 10}, {9, 12, 15}]
+</pre></div></paidia-playground>

@@ -1,0 +1,2 @@
+% From "a or b" and what follows from each
+a \/ b, a -> c, b -> c |- c

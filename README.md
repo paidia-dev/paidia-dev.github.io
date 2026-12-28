@@ -38,7 +38,8 @@ nix build        # the site, in ./result
 @paidia/astro@<version> @paidia/solid@<version>` writes the lock, and `nix flake update paidia
 languages` moves the documentation and the languages. A check fails while the documentation is
 not of the version that runs. After a release of the languages, `node scripts/cdn-hashes.ts`
-writes the hashes that the steps for a CDN show.
+writes the hashes that the steps for a CDN show, and `scripts/record.ts` says how to record the
+six languages again that do not run here.
 
 ## Licence
 

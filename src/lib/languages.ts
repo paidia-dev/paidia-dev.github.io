@@ -6,6 +6,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import recorded from "../content/languages/recorded/index.json";
 
 export type Kind = "General" | "Web" | "Data" | "Systems" | "Functional" | "Proofs and logic";
 
@@ -19,8 +20,10 @@ export interface Language {
   engine: string;
   /** Running and the editor together, in MB; `undefined` for one that needs a server. */
   megabytes: number | undefined;
-  /** What a first Run loads, in MB; only for one that runs on this site. */
+  /** What a first Run loads, in MB; `undefined` for one that does not run in a browser. */
   runMegabytes: number | undefined;
+  /** What the editor loads beside that; for Rust, which only has an editor, all of it. */
+  editorMegabytes: number | undefined;
   /** What is worth knowing, in a few words. */
   note: string;
   /** How many look for it: 1 most, 3 fewest. */
@@ -34,6 +37,16 @@ export interface Language {
   live: boolean;
 }
 
+/** A language that ran before the site was built (scripts/record.ts), and with what. */
+export interface Recorded {
+  version: string;
+  runMegabytes: number;
+  editorMegabytes: number;
+  /** Paidia's hash of the program that ran. */
+  program: string;
+}
+export const RECORDED: Record<string, Recorded> = recorded;
+
 /** Shorter names for lists. */
 const SHORT: Record<string, string> = {
   arm64: "ARM64",
@@ -41,6 +54,25 @@ const SHORT: Record<string, string> = {
   riscv: "RISC-V",
   "x86-64-gas": "x86-64 GNU",
   "x86-64": "x86-64 NASM",
+};
+
+/** Other names that people type for a language. */
+export const ALSO: Record<string, string> = {
+  csharp: "csharp dotnet c sharp",
+  fsharp: "fsharp dotnet f sharp",
+  cpp: "cpp cplusplus",
+  shell: "bash sh terminal",
+  rocq: "coq",
+  "rocq-server": "coq ssreflect mathcomp",
+  typst: "latex",
+  sql: "sqlite database postgres mysql",
+  python: "pyodide numpy",
+  javascript: "js node",
+  typescript: "ts",
+  clojurescript: "clojure",
+  go: "golang",
+  wat: "wasm wat",
+  sml: "sml",
 };
 
 /** By how many people look for them: a judgement, the most wanted first. All others follow by the alphabet. */
@@ -80,7 +112,11 @@ const words = (markdown = "") =>
 const rowsOf = (markdown: string) => markdown.split("\n").filter((line) => line.startsWith("| ["));
 
 interface Index {
-  packages: { id: string; path: string; variants: { roles?: { outputs?: number } }[] }[];
+  packages: {
+    id: string;
+    path: string;
+    variants: { runBytes: number; roles: { outputs: number } }[];
+  }[];
 }
 
 function readLanguages(): readonly Language[] {
@@ -104,7 +140,9 @@ function readLanguages(): readonly Language[] {
       const fullName = words(name);
       const size = Number.parseFloat(download ?? "");
       const built = index.packages.find((entry) => entry.id === id);
-      const run = built?.variants[0]?.roles?.outputs;
+      const variant = built?.variants[0];
+      // Rust's package has the editor's checks alone: nothing in it runs.
+      const run = id === "rust" ? 0 : (variant?.roles.outputs ?? 0);
       const tier = POPULAR.findIndex((ids) => ids.includes(id));
       return {
         id,
@@ -112,7 +150,8 @@ function readLanguages(): readonly Language[] {
         fullName,
         engine: words(engine),
         megabytes: Number.isNaN(size) ? undefined : size,
-        runMegabytes: run === undefined ? undefined : run / 1e6,
+        runMegabytes: run ? run / 1e6 : RECORDED[id]?.runMegabytes,
+        editorMegabytes: variant ? (variant.runBytes - run) / 1e6 : RECORDED[id]?.editorMegabytes,
         note: words(note),
         tier: tier === 0 ? 1 : tier === 1 ? 2 : 3,
         kinds: KIND_NAMES.filter((kind) => KINDS[kind].split(" ").includes(id)),
@@ -149,9 +188,9 @@ export function languageOf(id: string): Language {
   return language;
 }
 
-/** A size as people read it: "140 KB", "0.4 MB" as "440 KB", "10.1 MB". */
+/** A size as Run's button writes it: "440 kB", "10.1 MB". */
 export const sizeOf = (megabytes: number) =>
-  megabytes < 1 ? `${Math.round(megabytes * 1000)} KB` : `${Number(megabytes.toFixed(1))} MB`;
+  megabytes < 1 ? `${Math.round(megabytes * 1000)} kB` : `${Number(megabytes.toFixed(1))} MB`;
 
 /** What a list's tooltip says of a language: what runs it, its size, and Rust's one surprise. */
 export const summaryOf = (language: Language) =>

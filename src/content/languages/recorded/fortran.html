@@ -1,0 +1,18 @@
+<paidia-playground language="fortran" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Fortran" data-build="untested"><pre class="pg-static"><code><span class="pg-t-keyword">program</span> system
+  <span class="pg-t-keyword">implicit</span> <span class="pg-t-keyword">none</span>
+  <span class="pg-t-keyword">real</span> <span class="pg-t-keyword">::</span> a(<span class="pg-t-constant">3</span>, <span class="pg-t-constant">3</span>), x(<span class="pg-t-constant">3</span>)
+  <span class="pg-t-keyword">integer</span> <span class="pg-t-keyword">::</span> i
+
+  a <span class="pg-t-keyword">=</span> <span class="pg-t-function">reshape</span>([<span class="pg-t-constant">2</span>, <span class="pg-t-constant">1</span>, <span class="pg-t-constant">0</span>, <span class="pg-t-constant">1</span>, <span class="pg-t-constant">2</span>, <span class="pg-t-constant">1</span>, <span class="pg-t-constant">0</span>, <span class="pg-t-constant">1</span>, <span class="pg-t-constant">2</span>], [<span class="pg-t-constant">3</span>, <span class="pg-t-constant">3</span>])
+  x <span class="pg-t-keyword">=</span> <span class="pg-t-function">matmul</span>(a, [<span class="pg-t-constant">1.0</span>, <span class="pg-t-constant">2.0</span>, <span class="pg-t-constant">3.0</span>])
+
+  <span class="pg-t-keyword">do</span> i <span class="pg-t-keyword">=</span> <span class="pg-t-constant">1</span>, <span class="pg-t-constant">3</span>
+    <span class="pg-t-keyword">print</span> <span class="pg-t-string-expression">'(3f5.1, a, f5.1)'</span>, a(i, :), <span class="pg-t-string-expression">"  | "</span>, x(i)
+  <span class="pg-t-keyword">end do</span>
+  <span class="pg-t-keyword">print</span> <span class="pg-t-string-expression">'(a, f6.1)'</span>, <span class="pg-t-string-expression">"The sum of the squares:"</span>, <span class="pg-t-function">sum</span>(x<span class="pg-t-keyword">**</span><span class="pg-t-constant">2</span>)
+<span class="pg-t-keyword">end program</span> system
+</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"fortran","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"  2.0  1.0  0.0  |   4.0\n  1.0  2.0  1.0  |   8.0\n  0.0  1.0  2.0  |   8.0\nThe sum of the squares: 144.0\n"}}],"status":"ok","firstLine":0,"documentHash":"1c920121d11ab8"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">  2.0  1.0  0.0  |   4.0
+  1.0  2.0  1.0  |   8.0
+  0.0  1.0  2.0  |   8.0
+The sum of the squares: 144.0
+</pre></div></paidia-playground>

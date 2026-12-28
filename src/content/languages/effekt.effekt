@@ -1,0 +1,13 @@
+effect ask(): Int
+
+// The type says that `sum` asks, and not who answers.
+def sum(): Int / ask = do ask() + do ask() + do ask()
+
+def main() = {
+  var n = 0
+  val total = try { sum() } with ask { () =>
+    n = n + 1
+    resume(n)
+  }
+  println("total = " ++ show(total))
+}

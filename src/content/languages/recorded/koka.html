@@ -1,0 +1,13 @@
+<paidia-playground language="koka" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Koka" data-build="untested"><pre class="pg-static"><code><span class="pg-t-comment">// The type says that `sum3` asks, and not who answers.</span>
+<span class="pg-t-keyword">effect</span> <span class="pg-t-constant">ask</span>
+  <span class="pg-t-keyword">ctl</span> <span class="pg-t-function">ask</span><span class="pg-t-punctuation">()</span> <span class="pg-t-constant">:</span> <span class="pg-t-constant">int</span>
+
+<span class="pg-t-keyword">fun</span> <span class="pg-t-function">sum3</span><span class="pg-t-punctuation">()</span> <span class="pg-t-constant">:</span> <span class="pg-t-constant">ask</span> <span class="pg-t-constant">int</span>
+  ask<span class="pg-t-punctuation">()</span> + ask<span class="pg-t-punctuation">()</span> + ask<span class="pg-t-punctuation">()</span>
+
+<span class="pg-t-keyword">fun</span> <span class="pg-t-function">main</span><span class="pg-t-punctuation">()</span>
+  <span class="pg-t-keyword">var</span> n <span class="pg-t-keyword">:=</span> <span class="pg-t-constant">0</span>
+  <span class="pg-t-keyword">val</span> total <span class="pg-t-keyword">=</span> <span class="pg-t-keyword">with</span> <span class="pg-t-keyword">ctl</span> <span class="pg-t-function">ask</span><span class="pg-t-punctuation">()</span> <span class="pg-t-punctuation">{</span> n <span class="pg-t-keyword">:=</span> n + <span class="pg-t-constant">1</span><span class="pg-t-punctuation">;</span> <span class="pg-t-keyword">resume</span><span class="pg-t-punctuation">(</span>n<span class="pg-t-punctuation">)</span> <span class="pg-t-punctuation">}</span> <span class="pg-t-keyword">in</span> sum3<span class="pg-t-punctuation">()</span>
+  println<span class="pg-t-punctuation">(</span><span class="pg-t-string-expression">"total = "</span> ++ total.show<span class="pg-t-punctuation">)</span>
+</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"koka","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"total = 6\n"}}],"status":"ok","firstLine":0,"documentHash":"0da63826a03593"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">total = 6
+</pre></div></paidia-playground>

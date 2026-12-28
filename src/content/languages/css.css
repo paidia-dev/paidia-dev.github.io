@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, serif;
+  background: linear-gradient(160deg, peachpuff, white 60%);
+}
+
+h1 {
+  color: darkslateblue;
+  text-decoration: underline wavy tomato 2px;
+}
+
+li:nth-child(odd) {
+  color: tomato;
+}

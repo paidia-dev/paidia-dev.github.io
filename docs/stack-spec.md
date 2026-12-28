@@ -187,6 +187,10 @@ the result of a real run, and say so. `modules/playgrounds.nix` names them.
   cannot send.
 - **The other five** are what does not fit: GitHub Pages publishes at most 1 GB, and all languages
   together are larger. They are the ones that weigh most and that the fewest look for.
+- **How a result is made:** `scripts/record.ts` runs the programs of `src/content/languages` with the
+  real packages (`nix build .#recorded-playgrounds`), as `paidia pages` does, and keeps what Paidia's
+  static view draws of each, some kilobytes, in `src/content/languages/recorded`. The site's build
+  fails when a program or a language's version is another than the one that ran.
 - **Not taken:** a second repository for the engines, whose site has the same origin; it would
   part one release into two deployments. It is the way to go if the languages grow further.
 - `pages-paths` fails above 1 GB, before a deployment would.

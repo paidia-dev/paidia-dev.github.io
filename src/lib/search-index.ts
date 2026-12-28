@@ -6,28 +6,9 @@
 import { DOC_GROUPS } from "./docs-list";
 import { EXAMPLE_GROUPS } from "./examples";
 import { iconBodies } from "./icons";
-import { allLanguages } from "./languages";
+import { ALSO, allLanguages } from "./languages";
 import type { Entry, SearchIndex } from "./search-types";
 import { SITES } from "./sites";
-
-/** Other names that people type for a language. */
-const ALSO: Record<string, string> = {
-  csharp: "csharp dotnet c sharp",
-  fsharp: "fsharp dotnet f sharp",
-  cpp: "cpp cplusplus",
-  shell: "bash sh terminal",
-  rocq: "coq",
-  "rocq-server": "coq ssreflect mathcomp",
-  typst: "latex",
-  sql: "sqlite database postgres mysql",
-  python: "pyodide numpy",
-  javascript: "js node",
-  typescript: "ts",
-  clojurescript: "clojure",
-  go: "golang",
-  wat: "wasm wat",
-  sml: "sml",
-};
 
 const ATTRIBUTES =
   "language precompute live share storage editor toolbar tabs depends-on markers readonly autorun label load wrap".split(

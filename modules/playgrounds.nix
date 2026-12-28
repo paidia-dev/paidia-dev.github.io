@@ -4,8 +4,10 @@
 # pages run (the framework's docs/building.md, "With components from npm"). The
 # languages come from the `languages' flake, whose binary cache holds each.
 #
-#   packages.playgrounds       the directory
-#   checks.framework-version   the documentation is of the version that runs
+#   packages.playgrounds            the directory
+#   packages.recorded-playgrounds   the same of the languages in `recorded',
+#                                   which scripts/record.ts runs
+#   checks.framework-version        the documentation is of the version that runs
 #
 # `recorded' names the languages that do not run here: their pages show the
 # result of a run that was made before, with no Run (docs/stack-spec.md, 5.16).
@@ -41,20 +43,27 @@ in
       pkgs,
       ...
     }:
-    {
-      packages.playgrounds =
-        pkgs.runCommand "playgrounds"
+    let
+      directory =
+        name: languages:
+        pkgs.runCommand name
           {
             nativeBuildInputs = [ config.nodejs ];
-            languages = lib.attrVals live inputs'.languages.packages ++ [
-              inputs'.paidia.packages.lambda-template
-            ];
+            inherit languages;
           }
           ''
             paidia=${config.packages.node-modules}/node_modules/.bin/paidia
             node $paidia site $out --base /paidia/ $languages
             node $paidia verify $out
           '';
+    in
+    {
+      packages.playgrounds = directory "playgrounds" (
+        lib.attrVals live inputs'.languages.packages ++ [ inputs'.paidia.packages.lambda-template ]
+      );
+      packages.recorded-playgrounds = directory "recorded-playgrounds" (
+        lib.attrVals recorded inputs'.languages.packages
+      );
 
       checks.framework-version =
         let
