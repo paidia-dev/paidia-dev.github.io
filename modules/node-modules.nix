@@ -8,11 +8,6 @@
 # the whole of a dependency change. The dev shell links the result into
 # ./node_modules (devshell.nix); direnv rebuilds it when the lock moves.
 #
-# The framework is five npm packages of the lock (`@paidia/core', `/astro',
-# `/solid', `/protocol' and `/worker', each as `file:.paidia-<name>'), which
-# nix installs from the framework flake's `packages.npm-<name>'
-# (`lib.npmOverrides').
-#
 # Packages for another platform are dropped before fetching. The lock lists
 # every prebuilt binary of esbuild, rolldown, lightningcss and Tailwind's
 # oxide for win32, freebsd, musl, s390x, ...; importNpmLock would otherwise
@@ -21,9 +16,9 @@
 # platform without needing it.
 #
 # `npmTask' runs an npm command over some of the project's files in the
-# sandbox with node_modules linked in, and the framework's source (its
-# documentation, which the site renders) linked at .cache/framework as the dev
-# shell links it. `fileSets' names the files by who reads them, so that each
+# sandbox with node_modules linked in, and the sources of the framework and of
+# the languages (their documents, which the site renders) linked at
+# .cache/framework and .cache/languages as the dev shell links them. `fileSets' names the files by who reads them, so that each
 # derivation copies only what it reads and a change reruns only what reads it.
 { inputs, ... }:
 {
@@ -36,7 +31,6 @@
     }:
     let
       inherit (pkgs.stdenv) hostPlatform;
-      cp = inputs.paidia.lib;
 
       package = lib.importJSON ../package.json;
       lock = lib.importJSON ../package-lock.json;
@@ -122,8 +116,8 @@
       options = {
         nodejs = lib.mkOption {
           type = lib.types.package;
-          default = pkgs.nodejs_24;
-          defaultText = lib.literalExpression "pkgs.nodejs_24";
+          default = pkgs.nodejs_26;
+          defaultText = lib.literalExpression "pkgs.nodejs_26";
           description = "The Node.js that installs node_modules and runs every npm script.";
         };
 
@@ -158,23 +152,10 @@
       };
 
       config = {
-        packages.node-modules =
-          let
-            overrides = cp.npmOverrides pkgs;
-          in
-          # buildNodeModules takes no packageSourceOverrides: its npmDeps is
-          # replaced by an importNpmLock that has them.
-          pkgs.importNpmLock.buildNodeModules {
-            inherit package packageLock;
-            inherit (config) nodejs;
-            derivationArgs = {
-              npmDeps = pkgs.importNpmLock {
-                inherit package packageLock;
-                inherit (overrides) packageSourceOverrides;
-              };
-              inherit (overrides) env;
-            };
-          };
+        packages.node-modules = pkgs.importNpmLock.buildNodeModules {
+          inherit package packageLock;
+          inherit (config) nodejs;
+        };
 
         npmTask =
           {
@@ -213,6 +194,7 @@
               runHook preBuild
               mkdir -p .cache
               ln -s ${inputs.paidia} .cache/framework
+              ln -s ${inputs.languages} .cache/languages
               ${script}
               runHook postBuild
             '';

@@ -7,23 +7,24 @@
   description = "The website of Paidia: the framework and its languages";
 
   inputs = {
-    # The ready-made languages and their flake module, which fills the
-    # framework's engine registry. Taken as they are, with their own
-    # locked nixpkgs: the language packages take hours to build, and the
-    # organization's binary cache holds exactly the derivations that lock
-    # produces.
+    # The ready-made languages: their packages, and the documents that say what
+    # each can do. Taken as they are, with their own locked nixpkgs: the
+    # packages take hours to build, and the organization's binary cache holds
+    # exactly the derivations that lock produces.
     languages.url = "github:paidia-dev/languages";
 
-    # The framework: its documentation, which the site renders, and the npm
-    # packages the lock names (`@paidia/core', `/astro', `/solid', `/protocol',
-    # `/worker'). The languages' own, so the page's
-    # element and the frame and engines the languages build are one version
-    # of the framework, and the frame comes from the cache too.
-    paidia.follows = "languages/paidia";
+    # The framework's documentation, which the site renders, and its template of
+    # a language of one's own. The components that the pages run are the npm
+    # packages of package-lock.json, as every other site installs them;
+    # `checks.framework-version' holds the two to one version.
+    paidia = {
+      url = "github:paidia-dev/paidia";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+    };
 
-    # The engines are built with the pkgs of this flake, so its nixpkgs is the
-    # languages' own, locked there: the same revision, the same derivations,
-    # the same cache. An update of `languages' moves it.
+    # The language packages are built with the languages' own nixpkgs; the rest
+    # of this flake shares it, so there is one in the lock.
     nixpkgs.follows = "languages/nixpkgs";
     flake-parts.follows = "languages/flake-parts";
 

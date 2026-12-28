@@ -6,7 +6,7 @@
   "description": "The website of Paidia: the framework and its languages, served at paidia-dev.github.io",
   "license": "MIT OR Apache-2.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "astro dev --ignore-lock",
@@ -17,24 +17,24 @@
   },
   "dependencies": {
     "@astrojs/solid-js": "8.0.1",
-    "@fontsource-variable/literata": "5.3.1",
-    "@fontsource/jetbrains-mono": "5.3.1",
-    "@paidia/astro": "file:.paidia-astro",
-    "@paidia/core": "file:.paidia-core",
-    "@paidia/protocol": "file:.paidia-protocol",
-    "@paidia/solid": "file:.paidia-solid",
-    "@paidia/worker": "file:.paidia-worker",
-    "@solidjs/web": "2.0.5",
-    "astro": "7.5.2",
-    "shiki": "4.6.1",
-    "solid-js": "2.0.5"
+    "@fontsource-variable/anybody": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/wix-madefor-text": "6.0.2",
+    "@paidia/astro": "1.0.0",
+    "@paidia/core": "1.0.0",
+    "@paidia/solid": "1.0.0",
+    "@solidjs/web": "2.0.6",
+    "astro": "7.5.3",
+    "lucide-static": "1.96.0",
+    "shiki": "4.8.2",
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "playwright-core": "1.65.2",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",

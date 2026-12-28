@@ -1,59 +1,74 @@
-# The language packages the site's playgrounds run: every ready-made language
-# of the `languages' input, through its flake module (which imports the
-# framework's and fills its engine registry). A language is on when it is
-# named here; its package is the one the organization's binary cache holds,
-# because the site's nixpkgs is the languages' own (flake.nix).
+# The directory the site serves at /paidia/: the sandbox frames, the elements
+# and the language packages. The `paidia' command among the site's own npm
+# packages writes it, so that it is of one version with the components that the
+# pages run (the framework's docs/building.md, "With components from npm"). The
+# languages come from the `languages' flake, whose binary cache holds each.
 #
-#   packages.playgrounds   the directory the site serves at /paidia/:
-#                          the sandbox frames, the elements, each language
-#                          package by content, and the frames' header rules,
-#                          which the Astro integration verifies at build time
-#                          and the site derivation then drops: GitHub Pages
-#                          sends no custom header (docs/stack-spec.md, 5.3).
-#   checks.playgrounds     the framework's check of that directory
+#   packages.playgrounds       the directory
+#   checks.framework-version   the documentation is of the version that runs
 #
-# One more package is not a ready-made language: the framework's own
-# `lambda-template` (templates/typescript, a small λ-calculus), which the
-# "Bring your language" demo runs beside its source. The site's pages leave it
-# out of every list of languages (src/lib/languages.ts).
-{ inputs, ... }:
+# `recorded' names the languages that do not run here: their pages show the
+# result of a run that was made before, with no Run (docs/stack-spec.md, 5.16).
+# GitHub Pages publishes at most 1 GB, and all languages together are larger, so
+# it holds those that few readers look for and that weigh most; and Elixir needs
+# threads, which only a host that sends headers can give. The pages read which
+# languages run from the directory's index (src/lib/languages.ts).
+#
+# `lambda-template' is no ready-made language: it is the framework's template of
+# a language of one's own, which the example "Your own language" runs.
+{ inputs, lib, ... }:
+let
+  # They need a server.
+  remote = [
+    "lean"
+    "rocq-server"
+  ];
+  recorded = [
+    "agda"
+    "elixir"
+    "fortran"
+    "fsharp"
+    "koka"
+    "oxcaml"
+  ];
+  live = lib.subtractLists (remote ++ recorded) (lib.attrNames inputs.languages.engines);
+in
 {
-  imports = [ inputs.languages.flakeModules.default ];
-
   perSystem =
-    { inputs', ... }:
     {
-      paidia = {
-        base = "/paidia/";
-        # GitHub Pages sends no header (docs/stack-spec.md, 5.2).
-        host = "none";
-        languages = {
-          ocaml.enable = true;
-          oxcaml.enable = true;
-          koka.enable = true;
-          effekt.enable = true;
-          haskell.enable = true;
-          javascript.enable = true;
-          typescript.enable = true;
-          python.enable = true;
-          lua.enable = true;
-          prolog.enable = true;
-          scheme.enable = true;
-          rocq.enable = true;
-          agda.enable = true;
-          rust.enable = true;
-          gleam.enable = true;
-          scala.enable = true;
-          sql.enable = true;
-          sml.enable = true;
-          typst.enable = true;
-          logic.enable = true;
-          linear-logic.enable = true;
-          modal-logic.enable = true;
-          lambda.enable = true;
-          calculus.enable = true;
-          lambda-template.package = inputs'.paidia.packages.lambda-template;
-        };
-      };
+      config,
+      inputs',
+      pkgs,
+      ...
+    }:
+    {
+      packages.playgrounds =
+        pkgs.runCommand "playgrounds"
+          {
+            nativeBuildInputs = [ config.nodejs ];
+            languages = lib.attrVals live inputs'.languages.packages ++ [
+              inputs'.paidia.packages.lambda-template
+            ];
+          }
+          ''
+            paidia=${config.packages.node-modules}/node_modules/.bin/paidia
+            node $paidia site $out --base /paidia/ $languages
+            node $paidia verify $out
+          '';
+
+      checks.framework-version =
+        let
+          installed = (lib.importJSON ../package-lock.json).packages."node_modules/@paidia/core".version;
+          documented = (lib.importJSON "${inputs.paidia}/package.json").paidia.version;
+        in
+        pkgs.runCommand "check-framework-version" { inherit installed documented; } ''
+          if [ "$installed" != "$documented" ]; then
+            echo "The pages run @paidia/core $installed (package-lock.json), and the documentation is that of" >&2
+            echo "$documented (the input \`paidia'). Move one of them: npm install @paidia/{core,astro,solid}@$documented," >&2
+            echo "or nix flake update paidia." >&2
+            exit 1
+          fi
+          touch $out
+        '';
     };
 }

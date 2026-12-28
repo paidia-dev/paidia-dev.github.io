@@ -11,10 +11,11 @@
 # On entry the shell links node_modules from the store
 # (`packages.node-modules') into ./node_modules, one symlink per entry so the
 # directory itself stays writable for Vite's and Astro's caches, and the
-# framework's source (the documentation the site renders) and the built
-# playgrounds directory at .cache/framework and .cache/playgrounds, each held
+# sources of the framework and of the languages (the documents the site
+# renders) and the built playgrounds directory at .cache/framework,
+# .cache/languages and .cache/playgrounds, each held
 # by a garbage collector's root so that a collection cannot pull it from
-# under the links. PLAYGROUNDS_DIR names the second, where astro.config.ts
+# under the links. PLAYGROUNDS_DIR names the last, where astro.config.ts
 # reads it.
 #
 # Nix reads the flake source through the git index, and only a jj command
@@ -87,7 +88,7 @@
           fi
         '';
 
-        # The framework's source and the playgrounds directory, where
+        # The two sources and the playgrounds directory, where
         # astro.config.ts and the docs loader look. `nix-store --add-root'
         # makes the link itself the root.
         devshell.startup.links.deps = [ "prj-root" ];
@@ -95,6 +96,8 @@
           mkdir -p "$PRJ_ROOT/.cache"
           nix-store --add-root "$PRJ_ROOT/.cache/framework" --realise ${inputs.paidia} >/dev/null \
             || echo "could not link the framework's source at .cache/framework" >&2
+          nix-store --add-root "$PRJ_ROOT/.cache/languages" --realise ${inputs.languages} >/dev/null \
+            || echo "could not link the languages' source at .cache/languages" >&2
           nix-store --add-root "$PRJ_ROOT/.cache/playgrounds" --realise ${config.packages.playgrounds} >/dev/null \
             || echo "could not link the playgrounds directory at .cache/playgrounds" >&2
           export PLAYGROUNDS_DIR="$PRJ_ROOT/.cache/playgrounds"
