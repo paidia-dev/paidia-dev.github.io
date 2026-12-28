@@ -6,11 +6,13 @@ interface Props {
 }
 const { title } = Astro.props;
 const row = Astro.slots.has("default");
+// A word that a small phone has no room for at the usual size.
+const long = title.split(" ").some((word) => word.length > 11);
 ---
 
 <div class="band">
   <div class:list={["wrap", { row }]}>
-    <h1 class="display">{title}</h1>
+    <h1 class:list={["display", { long }]}>{title}</h1>
     <slot />
   </div>
 </div>
@@ -33,9 +35,14 @@ const row = Astro.slots.has("default");
       font-size: clamp(2.5rem, 6.4cqi, 5.25rem);
       font-weight: 900;
     }
+    h1.long {
+      font-size: clamp(min(2.5rem, 9.75cqi), 6.4cqi, 5.25rem);
+    }
     @container page (width >= 62.5rem) {
       .row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+        /* A long title keeps its width, and the field gives way. */
+        grid-template-columns: auto minmax(16rem, 30rem);
+        justify-content: space-between;
         align-items: end;
       }
     }
