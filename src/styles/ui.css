@@ -40,7 +40,8 @@
     font-size: clamp(2.125rem, 4.6cqi, 3.75rem);
   }
   .title-page {
-    font-size: clamp(2.375rem, 5.4cqi, 4.5rem);
+    /* On a narrow phone a little smaller, so that three words fit a line. */
+    font-size: clamp(min(2.375rem, 9.1cqi), 5.4cqi, 4.5rem);
   }
   .title-small {
     font-size: 1.25rem;
