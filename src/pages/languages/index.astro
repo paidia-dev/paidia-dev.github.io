@@ -1,0 +1,270 @@
+---
+// Every language that runs in a browser, as a table: what runs it, how much it
+// loads and what it can do. The search, the kinds and the orders are
+// lib/ui/filter.ts; without scripts the whole table stands there, the most
+// wanted first.
+import Band from "../../components/Band.astro";
+import Find from "../../components/Find.astro";
+import Icon from "../../components/Icon.astro";
+import Note from "../../components/Note.astro";
+import Base from "../../layouts/Base.astro";
+import { ALSO, KIND_NAMES, languages, sizeOf } from "../../lib/languages";
+
+const all = languages();
+const largest = Math.max(...all.map((language) => language.megabytes ?? 0));
+const slug = (kind: string) => kind.toLowerCase().replaceAll(" ", "-");
+const ORDERS = [
+  ["popular", "Popular"],
+  ["name", "A to Z"],
+  ["size", "Smallest first"],
+] as const;
+const ABILITIES = [
+  ["input", "keyboard", "Reads input"],
+  ["files", "file-code", "Several files"],
+  ["tests", "list-checks", "Tests for exercises"],
+  ["session", "notebook-pen", "Notebook cells"],
+] as const;
+const CHECKS = "Checks programs, does not run them";
+---
+
+<Base title="Languages" description={`${all.length} programming languages that run in the reader's browser with Paidia: what runs each one, how much it loads, and whether it reads input, takes several files, checks exercises and keeps notebook cells.`}>
+  <main id="content" tabindex="-1">
+    <Band title="Languages"><Find label="Find a language" placeholder="Find a language" /></Band>
+    <div class="wrap list">
+      <div class="choose only-scripts">
+        <fieldset class="options">
+          <legend class="sr-only">Kind</legend>
+          {["All", ...KIND_NAMES].map((kind, n) => (
+            <label><input type="radio" name="kind" value={n === 0 ? "" : slug(kind)} checked={n === 0} />{kind}</label>
+          ))}
+        </fieldset>
+        <fieldset class="choices">
+          <legend class="sr-only">Order</legend>
+          {ORDERS.map(([order, name], n) => (
+            <button class="choice" type="button" aria-pressed={n === 0 ? "true" : "false"} data-order={order}>{name}</button>
+          ))}
+        </fieldset>
+      </div>
+      <div>
+        <table>
+          <caption class="sr-only">Languages that run in the browser. The download is for running and the editor together.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sorts="name">Language</th>
+              <th scope="col" class="engine">Runs on</th>
+              <th scope="col" class="size" data-sorts="size"><span data-tip="For running and the editor together" data-tap>Download</span></th>
+              <th scope="col" class="can">Can do</th>
+            </tr>
+          </thead>
+          <tbody>
+            {all.map((language) => {
+              const { id, name, fullName, engine, megabytes = 0, kinds } = language;
+              return (
+                <tr data-find={name} data-words={`${id} ${fullName} ${engine} ${ALSO[id] ?? ""}`} data-kinds={kinds.map(slug).join(" ")} data-size={megabytes}>
+                  <th scope="row">
+                    <a href={`/languages/${id}/`} data-name>{name}</a>
+                    {id === "rust" && <button class="icon-button" type="button" aria-label={CHECKS} data-tip={CHECKS} data-tap><Icon name="info" /></button>}
+                  </th>
+                  <td class="engine">{engine}</td>
+                  <td class="size">
+                    {sizeOf(megabytes)}
+                    <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width={Math.max(1, (megabytes / largest) * 100).toFixed(1)} height="6" /></svg>
+                  </td>
+                  <td>
+                    <div class="abilities">
+                      {ABILITIES.map(([ability, icon, words]) =>
+                        language[ability] ? <span role="img" aria-label={words} data-tip={words} data-tap><Icon name={icon} /></span> : <span class="without" />
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p class="none" data-none hidden>No language by that name. <a href="/docs/guide/">Make it playable yourself</a>.</p>
+      </div>
+      <p class="count" data-count="language languages">{all.length} languages</p>
+      <Note icon="server">Lean 4 and Rocq with MathComp run on a server of your own. <a href="/docs/remote/">Set one up</a></Note>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../lib/ui/filter.ts";
+</script>
+
+<style>
+  @layer components {
+    .list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    .choose {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    /* The columns keep their widths, whichever rows are left. */
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: start;
+    }
+    thead th {
+      padding: 0 0.5rem 0.625rem 0;
+      color: var(--color-soft);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: start;
+    }
+    :is(td, tbody th) {
+      height: 3.75rem;
+      padding: 0 0.5rem 0 0;
+      border-top: 1px solid var(--color-line);
+      vertical-align: middle;
+    }
+    tbody th {
+      font-weight: inherit;
+      text-align: start;
+      white-space: nowrap;
+    }
+    tbody th a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    tbody th a:hover {
+      text-decoration: underline;
+    }
+    tbody th a :global(mark) {
+      background: none;
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.16em;
+    }
+    .icon-button {
+      color: var(--color-soft);
+      vertical-align: middle;
+    }
+    .engine {
+      display: none;
+      color: var(--color-soft);
+    }
+    .size {
+      width: 5.25rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .size svg {
+      display: block;
+      width: 100%;
+      max-width: 10rem;
+      height: 6px;
+      margin-top: 6px;
+      fill: var(--color-orange);
+    }
+    .can {
+      width: 4rem;
+    }
+    /* On the narrowest pages two symbols stand above the two others, without empty places. The first
+       icon, which is smaller than its place, begins where the column does. */
+    .abilities {
+      display: grid;
+      grid-template-columns: repeat(2, 1.5rem);
+      margin-inline-start: -0.1875rem;
+    }
+    .abilities span {
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    .abilities .without {
+      display: none;
+    }
+    .abilities :global(.icon) {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+    .none,
+    .count {
+      color: var(--color-soft);
+    }
+    @container page (width < 22rem) {
+      .choose .choice {
+        padding-inline: 0.625rem;
+      }
+    }
+    @container page (width >= 25rem) {
+      tbody th a {
+        font-size: 1.125rem;
+      }
+      table {
+        font-size: 1.0625rem;
+      }
+      .can {
+        width: 7.75rem;
+      }
+      .abilities {
+        grid-template-columns: repeat(4, 1.75rem);
+        gap: 2px;
+        margin-inline-start: -0.3125rem;
+      }
+      .abilities :is(span, .without) {
+        display: grid;
+        width: 1.75rem;
+        height: 2.75rem;
+      }
+    }
+    @container page (width >= 40rem) {
+      .choose {
+        gap: 1rem 2rem;
+      }
+      thead th:first-child {
+        width: max(9rem, 15.5cqi);
+      }
+      .engine {
+        display: table-cell;
+        font-size: 0.9375rem;
+      }
+      .size {
+        width: 22%;
+      }
+      .can {
+        width: max(10rem, 18.5cqi);
+      }
+      thead th {
+        padding-right: 0.75rem;
+      }
+      :is(td, tbody th) {
+        padding-right: 0.75rem;
+      }
+      .abilities {
+        grid-template-columns: repeat(4, 2.25rem);
+        margin-inline-start: -0.5rem;
+      }
+      .abilities :is(span, .without) {
+        width: 2.25rem;
+      }
+      .abilities :global(.icon) {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+    @container page (width >= 62.5rem) {
+      .engine {
+        font-size: inherit;
+      }
+    }
+  }
+</style>

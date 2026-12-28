@@ -8,3 +8,7 @@ export const languageFills = (ids: readonly string[]): Record<string, string> =>
   LANGUAGE_PACKAGES: ids.map((id) => `@paidia/lang-${id}`).join(" "),
   LANGUAGE_DIRECTORIES: ids.map((id) => `node_modules/@paidia/lang-${id}`).join(" "),
 });
+
+/** A step's code with what stands for the words in capitals. */
+export const fill = (code: string, fills: Record<string, string>) =>
+  code.replace(new RegExp(Object.keys(fills).join("|"), "g"), (name) => fills[name] ?? "");

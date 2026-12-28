@@ -148,7 +148,11 @@
       height: calc(var(--least) + 1.5rem + 2.8125rem);
     }
     /* The row of tabs above a copy, and below it the line for words. */
-    paidia-playground:not([tabs], :state(mounted)) > .pg-static-output::before {
+    paidia-playground:is(:not([tabs]), [tabs*=" "]):not(:state(mounted)) > .pg-static-output {
+      min-height: calc(var(--least) + 1.5rem + 2.8125rem);
+    }
+    paidia-playground:is(:not([tabs]), [tabs*=" "]):not(:state(mounted))
+      > .pg-static-output::before {
       height: 2.75rem;
       margin-block: -1.1875rem 1.1875rem;
     }
@@ -321,6 +325,19 @@
   }
   paidia-playground[tabs]:not([tabs*=" "], :state(mounted)) > .pg-static-output::before {
     display: none;
+  }
+  /* The copy before the editor holds all outputs and shows the first; here the one that has the tab. */
+  paidia-playground:is([tabs="answers"], [tabs="countermodel"], [tabs="proof"]):not(
+    :state(mounted)
+  ) {
+    > .pg-static-output {
+      display: none;
+    }
+    &[tabs="answers"] > [slot="output-answers"],
+    &[tabs="countermodel"] > [slot="output-countermodel"],
+    &[tabs="proof"] > [slot="output-proof"] {
+      display: block;
+    }
   }
   /* The line for words above a result is there from the start; it is most of the space above it, and
      the copy before the editor (`.pg-static-output`) has the same. */

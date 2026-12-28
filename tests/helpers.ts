@@ -17,10 +17,11 @@ export async function ready(page: Page, selector: string) {
 export async function drawAll(page: Page) {
   await page.evaluate(async () => {
     document.querySelector<HTMLElement>("[data-tiles]")?.setAttribute("data-tiles", "all");
+    // One that shows a recorded result stays as it is in the page.
+    const live = "paidia-playground:not([data-recorded] > *)";
     // An island brings the elements with its own script, a moment after the page.
-    if (document.querySelector("paidia-playground"))
-      await customElements.whenDefined("paidia-playground");
-    for (const element of document.querySelectorAll<PaidiaPlaygroundElement>("paidia-playground")) {
+    if (document.querySelector(live)) await customElements.whenDefined("paidia-playground");
+    for (const element of document.querySelectorAll<PaidiaPlaygroundElement>(live)) {
       if (!element.checkVisibility()) continue;
       element.scrollIntoView({ block: "center" });
       await Promise.race([

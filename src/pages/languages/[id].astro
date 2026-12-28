@@ -1,0 +1,195 @@
+---
+// One language: a program to run, what to know of the language, the commands
+// that add it to a site, and the libraries a site can add. Six languages do not
+// run on this site; their pages show a result that was recorded
+// (docs/stack-spec.md, 5.16).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Code from "../../components/Code.astro";
+import Icon from "../../components/Icon.astro";
+import Note from "../../components/Note.astro";
+import Play from "../../components/Play.astro";
+import Base from "../../layouts/Base.astro";
+import { fill, languageFills } from "../../lib/fills";
+import { entriesOf, factsOf, librariesOf } from "../../lib/language-facts";
+import { languages } from "../../lib/languages";
+import { firstGoalOf, playOf, recordedOf } from "../../lib/programs";
+import { LANGUAGES_REPO } from "../../lib/site";
+import { SITES } from "../../lib/sites";
+
+export function getStaticPaths() {
+  const entries = entriesOf(
+    readFileSync(join(process.cwd(), ".cache/languages/docs/languages.md"), "utf8"),
+  );
+  return languages().map((language) => ({
+    params: { id: language.id },
+    props: { language, entry: entries.get(language.id), facts: factsOf(language, entries) },
+  }));
+}
+
+const { language, entry, facts } = Astro.props;
+const { id, name, fullName, live } = language;
+const libraries = librariesOf(entry);
+const install = SITES.find((site) => site.id === "html")?.steps[0];
+if (!install) throw new Error("lib/sites.ts: no steps for an HTML page");
+const why =
+  id === "elixir"
+    ? "In Firefox and Safari, Elixir needs headers that GitHub Pages does not send."
+    : `GitHub Pages publishes at most 1\u00a0GB, and ${name} does not fit beside the others.`;
+---
+
+<Base title={fullName} description={`${fullName} in a web page: readers change and run a program in their browser. What works, how much it loads and how to add it to a site.`}>
+  <main class="wrap language" id="content" tabindex="-1">
+    <div>
+      <p class="crumb"><a href="/languages/">Languages</a></p>
+      <h1 class="display title-page">{name}</h1>
+    </div>
+    <div class="top">
+      <section class="sized" aria-label="Playground" data-goal={firstGoalOf(language)} data-recorded={live ? undefined : ""}>
+        {live ? <Play {...playOf(language)} /> : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
+      </section>
+      <ul class="facts">
+        {facts.map(({ icon, text }) => <li><Icon name={icon} />{text}</li>)}
+      </ul>
+      {!live && <Note>This is the result of an earlier run. {why} On your site it runs.</Note>}
+    </div>
+    <div class="more">
+      <section aria-labelledby="add">
+        <h2 class="display" id="add">Add it</h2>
+        <Code code={fill(install.code, languageFills([id]))} language={install.language} file={install.file} />
+        <p class="steps"><a class="link" href={`/start/?language=${id}`}>All steps for your site</a></p>
+      </section>
+      {libraries && (
+        <section aria-labelledby="libraries">
+          <h2 class="display" id="libraries">Libraries</h2>
+          {libraries.names.length > 0 && (
+            <ul class="names">{libraries.names.map((library) => <li class="mono">{library}</li>)}</ul>
+          )}
+          <p>{libraries.text} <a href={`${LANGUAGES_REPO}/blob/main/docs/nix.md#${libraries.anchor}`}>Add libraries</a></p>
+        </section>
+      )}
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { openProof } from "../../lib/ui/proof.ts";
+
+  const place = document.querySelector<HTMLElement>("[data-goal]")?.dataset["goal"];
+  if (place) {
+    const [line = 0, character = 0] = place.split(" ").map(Number);
+    openProof("#program", { line, character });
+  }
+</script>
+
+<style>
+  @layer components {
+    .language {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 2.5rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    .crumb {
+      margin-bottom: 0.5rem;
+      color: var(--color-soft);
+      font-size: 1rem;
+    }
+    .top,
+    .more {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem 2.5rem;
+      align-items: start;
+    }
+    /* The bar has one row: a long name takes what the buttons leave and shows the words that fit
+       there, and on a phone Step back is its icon alone. */
+    .sized :global(paidia-playground)::part(language) {
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+    @container page (width < 30rem) {
+      .sized :global(paidia-playground)::part(step-back-label) {
+        display: none;
+      }
+      .sized :global(paidia-playground)::part(step-back) {
+        width: 2.5rem;
+        padding: 0;
+      }
+    }
+    /* A picture is drawn in the width there is, so a button for its full size would come and go. */
+    .sized :global(paidia-playground)::part(full-size) {
+      display: none;
+    }
+    /* The places of results that the copy before the editor does not have in full, so that nothing
+       moves (styles/playground.css): two web pages, a typeset one, and the drawing of a model. */
+    .sized :global([language="html"]) {
+      --least: 18.5rem;
+    }
+    .sized :global([language="css"]) {
+      --least: 21.25rem;
+    }
+    @container page (width < 22rem) {
+      .sized :global([language="css"]) {
+        --least: 23.75rem;
+      }
+    }
+    @media screen and (scripting: enabled) {
+      .sized :global([language="typst"]:not(:state(mounted)) > .pg-static-output) {
+        &::after {
+          content: "";
+          display: block;
+          aspect-ratio: 340 / 173;
+          max-height: 18rem;
+        }
+      }
+      .sized :global([language="typst"]:not(:state(mounted)) > .pg-static-output > *) {
+        display: none;
+      }
+      .sized :global([tabs="countermodel"]:not(:state(mounted)) > .pg-static-output) {
+        max-height: calc(37.5rem + 1px);
+        :global(.pg-item-text + .pg-item-text) {
+          min-height: 10.375rem;
+        }
+      }
+    }
+    .top :global(.note) {
+      max-width: none;
+    }
+    .facts {
+      gap: 1.125rem;
+      text-wrap: balance;
+    }
+    h2 {
+      margin-bottom: 1.25rem;
+      font-size: 1.875rem;
+    }
+    .steps {
+      margin-top: 0.75rem;
+    }
+    .names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .names li {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-wash);
+      font-weight: 600;
+    }
+    @container page (width >= 62.5rem) {
+      .top,
+      .more {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2rem 3.5rem;
+      }
+    }
+  }
+</style>
