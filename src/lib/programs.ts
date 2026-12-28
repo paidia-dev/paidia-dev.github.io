@@ -50,7 +50,7 @@ const OPTIONS: Record<string, Options> = {
   calculus: { tabs: "proof", precompute: true },
   "linear-logic": { tabs: "proof", precompute: true },
   arm64: { tabs: "registers", precompute: true },
-  mips: { tabs: "run registers", precompute: true },
+  mips: { tabs: "run steps", precompute: true },
   riscv: { tabs: "run registers", precompute: true },
   "x86-64": { tabs: "registers", precompute: true },
   "x86-64-gas": { tabs: "run registers", precompute: true },
