@@ -17,7 +17,3 @@ const tabs = props.tabs ?? (outputs.length === 1 && !props.tests ? outputs[0] : 
 ---
 
 <Playground {toolbar} {...props} {...(tabs === undefined ? {} : { tabs })} />
-
-<script>
-  import "../lib/ui/hold.ts";
-</script>

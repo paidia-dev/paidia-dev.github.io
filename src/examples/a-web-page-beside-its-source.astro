@@ -9,10 +9,6 @@ import { CODE } from "./a-web-page-beside-its-source";
   <paidia-output class="only-scripts" for="card" output="page"></paidia-output>
 </div>
 
-<script>
-  import "../lib/ui/page-beside.ts";
-</script>
-
 <style>
   @layer components {
     .beside {
@@ -27,10 +23,6 @@ import { CODE } from "./a-web-page-beside-its-source";
       border: 1px solid var(--pg-border);
       border-radius: var(--radius-lg);
       background: var(--pgt-bg);
-    }
-    /* The page is drawn beside the code, so its place below the code is empty. */
-    .beside :global(.pg-static-output) {
-      display: none;
     }
     paidia-output::part(root) {
       border: 0;

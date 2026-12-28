@@ -85,22 +85,6 @@
   paidia-playground:not(:state(mounted))::before {
     font-weight: 600;
   }
-  /* A language's name that has no room goes, and not to "Pyth…": beside a pixel that is always
-     there it wraps, and only the first line shows. */
-  paidia-playground::part(language) {
-    display: block;
-    block-size: 1lh;
-    margin-inline-start: -1px;
-    white-space: normal;
-    text-overflow: clip;
-  }
-  paidia-playground::part(language)::before {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: 0;
-    margin: 0;
-  }
   paidia-playground::part(button) {
     gap: 0.5rem;
     border-radius: var(--radius-sm);
@@ -116,62 +100,42 @@
   paidia-playground:not(.sized *)::part(check-size) {
     display: none;
   }
-  /* The least height of an output, before the editor stands there and after, so that nothing below
-     it moves. An exercise has its verdicts' place, and a row of tabs above it. */
+  /* The least height of an output, so that nothing below it moves. An exercise has its verdicts' place. */
   paidia-playground {
-    --least: 2rem;
+    --pg-tab-height: 2.75rem;
+    --pg-output-min-height: 2rem;
   }
   paidia-playground:has(> template[data-tests]) {
-    --least: 9.5rem;
+    --pg-output-min-height: 9.5rem;
   }
   /* A proof opens on its first goal (lib/ui/proof.ts). */
   paidia-playground[tabs="goals"] {
-    --least: 5.125rem;
+    --pg-output-min-height: 5.125rem;
   }
-  paidia-playground::part(output) {
-    min-height: var(--least);
-  }
-  /* A picture is drawn in its shape, which it has before it is decoded. */
-  paidia-playground::part(item-svg) {
-    display: block;
+  /* A picture has the width of the card. */
+  paidia-playground::part(item-svg),
+  paidia-playground > .pg-static-output .pg-picture-place {
     width: 100%;
     max-height: var(--picture, 18rem);
-    aspect-ratio: auto var(--picture-shape, 1);
     object-fit: contain;
   }
+  /* Before the editor: one output alone has no row with its name (below), and the line for words
+     above a result is ours. */
   @media screen and (scripting: enabled) {
     paidia-playground:not(:state(mounted)) > .pg-static-output {
-      min-height: calc(var(--least) + 1.5rem + 1px);
       padding-top: 1.1875rem;
+      &::before {
+        margin-block: -1.1875rem 1.1875rem;
+      }
     }
-    paidia-playground:not([tabs="none"], :state(mounted))::after {
-      height: calc(var(--least) + 1.5rem + 2.8125rem);
-    }
-    /* The row of tabs above a copy, and below it the line for words. */
-    paidia-playground:is(:not([tabs]), [tabs*=" "]):not(:state(mounted)) > .pg-static-output {
-      min-height: calc(var(--least) + 1.5rem + 2.8125rem);
-    }
-    paidia-playground:is(:not([tabs]), [tabs*=" "]):not(:state(mounted))
-      > .pg-static-output::before {
-      height: 2.75rem;
-      margin-block: -1.1875rem 1.1875rem;
-    }
-    /* A file beside the code (`notes`) has a line above it. */
-    paidia-playground:has(> template[data-file]):not(:state(mounted)) > pre {
-      padding-top: calc(var(--pg-editor-padding-block) + 1lh);
-    }
-    /* One output alone has no row of tabs (components/Play.astro). */
-    paidia-playground[tabs]:not([tabs*=" "], [tabs="none"], :state(mounted))::after {
-      height: calc(var(--least) + 1.5rem + 1px);
-      background: none;
-    }
-    /* A picture is not in the copy: its place is, in its shape. The copy shows until the picture is
-       drawn, which is a moment after the editor stands there. */
-    paidia-playground > .pg-static-output:empty::after {
-      content: "";
-      display: block;
-      aspect-ratio: var(--picture-shape, 1);
-      max-height: var(--picture, 18rem);
+    paidia-playground[tabs]:not([tabs*=" "], [tabs="none"], :state(mounted)) {
+      > .pg-static-output {
+        min-height: calc(var(--pg-output-min-height) + 1.5rem + 1px);
+      }
+      &::after {
+        height: calc(var(--pg-output-min-height) + 1.5rem + 1px);
+        background: none;
+      }
     }
   }
   paidia-playground::part(run-size),
@@ -298,7 +262,6 @@
   }
   :is(paidia-playground, paidia-tabs)::part(tab) {
     position: relative;
-    min-height: 2.75rem;
     margin: 0;
     padding-inline: 0.75rem;
     border-width: 0;
@@ -325,19 +288,6 @@
   }
   paidia-playground[tabs]:not([tabs*=" "], :state(mounted)) > .pg-static-output::before {
     display: none;
-  }
-  /* The copy before the editor holds all outputs and shows the first; here the one that has the tab. */
-  paidia-playground:is([tabs="answers"], [tabs="countermodel"], [tabs="proof"]):not(
-    :state(mounted)
-  ) {
-    > .pg-static-output {
-      display: none;
-    }
-    &[tabs="answers"] > [slot="output-answers"],
-    &[tabs="countermodel"] > [slot="output-countermodel"],
-    &[tabs="proof"] > [slot="output-proof"] {
-      display: block;
-    }
   }
   /* The line for words above a result is there from the start; it is most of the space above it, and
      the copy before the editor (`.pg-static-output`) has the same. */

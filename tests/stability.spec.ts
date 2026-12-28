@@ -51,9 +51,6 @@ for (const path of PAGES) {
       const page = await context.newPage();
       await page.goto(path);
       await drawAll(page);
-      // Each has let go of the height that it kept while it was drawn (src/lib/ui/hold.ts).
-      const kept = () => document.querySelectorAll('paidia-playground[style*="height"]').length;
-      await expect.poll(() => page.evaluate(kept)).toBe(0);
       // What a phone folds away at first comes after the rest.
       expect((await heights(page)).slice(0, before.length)).toEqual(before);
       await context.close();

@@ -166,6 +166,8 @@ export function crowding(): string[] {
           node.clientWidth > 2 &&
           // A line that wrapped out of sight is not cut: it is not there.
           node.scrollHeight < 1.5 * node.clientHeight &&
+          // Nor is one that a box around it hides whole.
+          clipped(node.getBoundingClientRect(), node) &&
           node !== document.documentElement &&
           node !== document.body
         )

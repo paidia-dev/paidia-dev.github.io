@@ -12,12 +12,12 @@ import { CODE } from "./the-steps-of-a-run";
 <style>
   @layer components {
     .steps :global(#sum) {
-      --least: 9.0625rem;
+      --pg-output-min-height: 9.0625rem;
     }
     /* On a phone the table's first column has two lines. */
     @container page (width < 26rem) {
       .steps :global(#sum) {
-        --least: 10.625rem;
+        --pg-output-min-height: 10.625rem;
       }
     }
   }

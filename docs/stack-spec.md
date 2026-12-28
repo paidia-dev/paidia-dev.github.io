@@ -155,16 +155,14 @@ A playground has its loaded height from the first paint, in every browser. **Why
 the reader scrolls near it (the framework's D110); a box that grew then would move the text under
 the reader.
 
-- **Paidia's static sheet keeps the places** of the toolbar, the tabs and the empty output. Where
-  this site's styles change a height, `src/styles/playground.css` changes it for both, before the
-  editor stands there and after (`--least`).
+- **Paidia's static sheet keeps the places** of the toolbar, the tabs, the outputs, the pictures
+  and the files beside the code. This site says its own heights with Paidia's variables,
+  `--pg-tab-height` and `--pg-output-min-height`, which hold before the editor stands there and
+  after.
+- **One place is the site's own to keep:** it hides the row with the name of an only output, so
+  `src/styles/playground.css` takes that row from the static copy too.
 - **A language's only output is written out** (`tabs`, `components/Play.astro`), so that the page
   knows that no row of tabs will come.
-- **A picture's place** has its shape before it is decoded: the static copy of a result holds no
-  picture.
-- **A playground keeps its height while it is drawn** (`src/lib/ui/hold.ts`), from when it is near
-  until it has that height by itself. **Why:** the element takes the place of the static copy a
-  moment before its editor and results stand there, and the text below would jump up and back.
 - **On a narrow page the front page's headline has a line for each word,** so that it breaks the
   same with the font that stands in for its own.
 - **Proved by `tests/stability.spec.ts`,** which holds the scripts back, measures, and compares with

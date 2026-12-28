@@ -42,8 +42,10 @@ Versions are newer than most training data: Astro 7.5, TypeScript 6, Tailwind 4.
   77.5 and 112.5 rem. A tile's or a group's own content asks its own container.
 - **Playgrounds** are styled in `src/styles/playground.css` alone: a preset (`--pgt-*`), sizes
   (`--pg-*`), parts. In a page's `<style>` a playground made by `Play.astro` is reached with
-  `:global(#id)::part(…)`. What a rule changes in height must hold before the editor stands there
-  too (`:not(:state(mounted))`): `tests/stability.spec.ts` compares the two.
+  `:global(#id)::part(…)`. A height is said with Paidia's variables
+  (`--pg-tab-height`, `--pg-output-min-height`), which also hold before the editor stands there; a
+  rule for a part needs its twin for the static copy (`:not(:state(mounted))`).
+  `tests/stability.spec.ts` compares the two.
 
 ## Docs
 

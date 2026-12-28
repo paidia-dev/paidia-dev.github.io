@@ -126,33 +126,23 @@ const why =
     /* The places of results that the copy before the editor does not have in full, so that nothing
        moves (styles/playground.css): two web pages, a typeset one, and the drawing of a model. */
     .sized :global([language="html"]) {
-      --least: 18.5rem;
+      --pg-output-min-height: 18.5rem;
     }
     .sized :global([language="css"]) {
-      --least: 21.25rem;
+      --pg-output-min-height: 21.25rem;
     }
     @container page (width < 22rem) {
       .sized :global([language="css"]) {
-        --least: 23.75rem;
+        --pg-output-min-height: 23.75rem;
       }
     }
     @media screen and (scripting: enabled) {
-      .sized :global([language="typst"]:not(:state(mounted)) > .pg-static-output) {
-        &::after {
-          content: "";
-          display: block;
-          aspect-ratio: 340 / 173;
-          max-height: 18rem;
-        }
-      }
-      .sized :global([language="typst"]:not(:state(mounted)) > .pg-static-output > *) {
-        display: none;
-      }
       .sized :global([tabs="countermodel"]:not(:state(mounted)) > .pg-static-output) {
         max-height: calc(37.5rem + 1px);
-        :global(.pg-item-text + .pg-item-text) {
-          min-height: 10.375rem;
-        }
+      }
+      /* Also while the drawing is on its way: the copy shows until it is there. */
+      .sized :global([tabs="countermodel"] > .pg-static-output .pg-item-text + .pg-item-text) {
+        min-height: 10.375rem;
       }
     }
     .top :global(.note) {
