@@ -17,10 +17,11 @@
 #   csp         every page carries its policy first in its head, allowing each
 #               inline script and style by a hash recomputed here
 #               (modules/_checks/csp.py)
-#   links       every link and file a page names exists, and llms.txt lists
-#               only pages that do (modules/_checks/links.py)
-#   pages-paths 404.html and .nojekyll at the root, no _headers
-#               (modules/_checks/pages_paths.py)
+#   links       every address of this site that a page, llms.txt or a Markdown
+#               copy names exists, and so does the part it names
+#               (modules/_checks/links.py)
+#   pages-paths 404.html and .nojekyll at the root, no _headers, and below the
+#               1 GB that Pages publishes (modules/_checks/pages_paths.py)
 #   actionlint  the CI workflow is valid, its shell steps through shellcheck
 #   deadnix     no unused nix bindings or arguments
 {
@@ -131,6 +132,8 @@
             script = "npm test";
             sources = src;
             files = [ ../vitest.config.ts ];
+            # The lists that the tests read name what the built directory holds.
+            env.PLAYGROUNDS_DIR = config.packages.playgrounds;
           };
 
           typecheck = config.npmTask {

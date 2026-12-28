@@ -74,7 +74,6 @@
           "dist/**"
           ".astro/**"
           ".cache/**"
-          ".paidia-*/**"
           "playwright-report/**"
           "test-results/**"
           "package-lock.json"

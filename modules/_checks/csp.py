@@ -7,6 +7,8 @@
 # which wrote them; no policy has 'unsafe-eval' or 'wasm-unsafe-eval' (only
 # the sandbox frame's own may), nor anything that would allow inline code
 # wholesale; and no data: URL is used, which default-src 'none' blocks.
+# A page that only leads on to another (src/lib/redirects.ts) has no policy, and
+# therefore neither a script nor a style.
 # Usage: python3 csp.py SITE
 import base64
 import hashlib
@@ -57,6 +59,7 @@ class Page(html.parser.HTMLParser):
         super().__init__(convert_charrefs=False)
         self.policies, self.scripts, self.styles = [], set(), set()
         self.head = False
+        self.leads_on = False
         # Whatever loads code before the policy: an inline script or style,
         # or a script, stylesheet or preload element.
         self.before = []
@@ -71,6 +74,8 @@ class Page(html.parser.HTMLParser):
             and (attrs.get("http-equiv") or "").lower() == "content-security-policy"
         ):
             self.policies.append((attrs.get("content") or "", self.head))
+        elif tag == "meta" and (attrs.get("http-equiv") or "").lower() == "refresh":
+            self.leads_on = True
         elif tag in ("script", "style") or (
             tag == "link"
             and {"stylesheet", "modulepreload", "preload"}
@@ -129,11 +134,19 @@ pages = sorted(
 if not pages:
     problems.append("the site has no page")
 counts = [0, 0]
+redirects = 0
 for path in pages:
     name = path.relative_to(site)
     page = Page()
     page.feed(path.read_text())
     page.close()
+    if page.leads_on:
+        redirects += 1
+        if page.before or page.policies:
+            problems.append(
+                f"{name}: a page that leads on has a script, a style or a policy"
+            )
+        continue
     if len(page.policies) != 1:
         problems.append(
             f"{name}: {len(page.policies)} Content-Security-Policy <meta> elements, not one"
@@ -188,6 +201,7 @@ for path in sorted(
 if problems:
     sys.exit("\n".join(problems))
 print(
-    f"every one of the {len(pages)} pages carries the policy first in its head, allowing "
-    f"its {counts[0]} inline scripts and {counts[1]} inline styles by hash, and no data: URL is used"
+    f"every one of the {len(pages) - redirects} pages carries the policy first in its head, allowing "
+    f"its {counts[0]} inline scripts and {counts[1]} inline styles by hash, and no data: URL is used; "
+    f"{redirects} old addresses lead on"
 )

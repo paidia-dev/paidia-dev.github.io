@@ -11,45 +11,53 @@ paths:
 # The site's code
 
 Versions are newer than most training data: Astro 7.5, TypeScript 6, Tailwind 4.3, Solid 2.0
-(`islands.md`), Vitest 5, Playwright 1.64 (`package-lock.json`). Check an API in
-`node_modules/<pkg>/**/*.d.ts` before using it from memory. The framework's elements and
-their API are in `.cache/framework/docs/elements.md`.
+(`islands.md`), Vitest 5, Playwright 1.65, `@paidia/*` 1.0 (`package-lock.json`). Check an API in
+`node_modules/<pkg>/**/*.d.ts` before using it from memory. Paidia's documents are in
+`.cache/framework/docs/`: `elements.md` for the elements and their API, `styling.md`, `fences.md`.
 
 ## Pages
 
-- **Static, `client:only="solid-js"` islands.** The playgrounds themselves are the
-  framework's custom elements (`<paidia-playground>`), written as HTML (`components/Pg.astro`).
-  `layouts/Base.astro` loads the element script at the end of the body: the policy's `<meta>`
-  must come first in the head (the `csp` check).
-- **One copy of Paidia per page**: a second copy does not start (`two-copies`). A page whose
-  bundle loads the elements (an island's `@paidia/solid`, `@paidia/core/element/define` in a
-  page script) passes `elements={false}`; every other page with playgrounds keeps the layout's
-  script tag and imports nothing of Paidia but types. A Markdown fence writes no tag
-  (`script: false` in `astro.config.ts`): its page loads the elements itself.
-- **No `style` attribute, no inline script or style that Astro does not hash.** Page scripts
-  are modules in `src/lib/`, imported by a `<script>` in the page.
-- **The policy** (`astro.config.ts`, `security.csp`) is `default-src 'none'`; the framework
-  needs `img-src blob:`, `connect-src 'self'` and `frame-src 'self'`. Never `'unsafe-eval'`
-  or `'wasm-unsafe-eval'` in it.
-- **Styling is Tailwind 4 tokens** (`src/styles/tokens.css`) and plain CSS (`app.css`,
-  `docs.css`); colours are `light-dark()` pairs. The playground is styled through its `--pg-*`
-  properties (`.cache/framework/docs/styling.md`).
-- **Words are data where they repeat.** The demos (slug, title, summary, decisions) are in
-  `src/lib/site.ts`; the demos index, the home page, the pager and `/llms.txt` read it.
+- **A playground is `<Play>`** (`components/Play.astro`): Paidia's own Astro component with this
+  site's toolbar. A group is `<paidia-tabs>`. The integration (`astro.config.ts`) loads the
+  elements on a page that has one, adds what they need to the policy, and runs every program once.
+- **One copy of Paidia per page**: a second copy does not start (`two-copies`). A page script
+  imports only types from `@paidia/core/element`.
+- **No `style` attribute, no inline script or style that Astro does not hash.** Page scripts are
+  modules in `src/lib/ui/`, imported by a `<script>` in the page. An island is for state that a
+  plain module would make hard to follow: the search is one.
+- **Without scripts** a page shows its programs, their results and no control that does nothing
+  (class `only-scripts`).
+- **The policy** (`astro.config.ts`, `security.csp`) is `default-src 'none'`. Never
+  `'unsafe-eval'` or `'wasm-unsafe-eval'` in it.
+- **Words are data where they repeat:** the lists of `src/lib/` feed the pages, the search and
+  `/llms.txt`. No number of languages, no size and no version is typed: `languages.ts` reads them.
+
+## Style
+
+- **Tokens** (`src/styles/tokens.css`) name every colour, as `light-dark(<day>, <night>)`. Lime is
+  a ground with navy on it, never text or a line on white; orange is decoration.
+- **CSS is in layers**, named first in each page's head (`src/lib/layers.ts`). A component's
+  `<style>` puts its rules in `@layer components`.
+- **A page is a container** (`page`): sizes are `cqi`, breakpoints `@container page`, at 40, 62.5,
+  77.5 and 112.5 rem. A tile's or a group's own content asks its own container.
+- **Playgrounds** are styled in `src/styles/playground.css` alone: a preset (`--pgt-*`), sizes
+  (`--pg-*`), parts. In a page's `<style>` a playground made by `Play.astro` is reached with
+  `:global(#id)::part(…)`. What a rule changes in height must hold before the editor stands there
+  too (`:not(:state(mounted))`): `tests/stability.spec.ts` compares the two.
 
 ## Docs
 
-`src/lib/docs.ts` renders the framework's documents from `.cache/framework` (the flake input)
-with `satteri`, rewriting links to this site, and `src/pages/docs/` serves them as HTML and as
-Markdown. Code is highlighted into classes (`sh-*` in `docs.css`).
+`src/lib/docs.ts` renders the framework's documents from `.cache/framework` (the flake input), cut
+and joined as `docs-list.ts` says, with links rewritten to this site. Every chapter of a document
+for the framework's users must have its place in the list: a unit test fails for one that has none.
 
 ## Tests
 
 - **Playwright runs against the built site** (`SITE_DIR`, default `dist`), served with no
-  headers, as Pages serves it. `tests/fixtures.ts` fails a test when the policy blocks
-  anything. Every island and demo has a test that drives it; the languages page runs every
-  language for real.
-- **Playgrounds draw their editors when scrolled into view:** `tests/helpers.ts` `ready()`
+  headers, as Pages serves it. `tests/fixtures.ts` fails a test when the policy blocks anything.
+- **`KINDS` of `tests/site.ts`** names a page of each kind: accessibility and the check of every
+  width run on them. Add one for a new kind of page.
+- **Playgrounds draw their editors when scrolled into view:** `ready()` of `tests/helpers.ts`
   scrolls first.
 - The check runs the tests tagged `@first` before the others, which start only once those pass:
   tag what a slow machine or a new framework breaks most often.

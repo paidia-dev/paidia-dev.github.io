@@ -3,7 +3,7 @@
 #   packages.site      the built site (also packages.default): Astro's output
 #                      with the playgrounds directory at /paidia/.
 #
-# The framework's Astro integration copies the playgrounds in and verifies the
+# Paidia's Astro integration copies the playgrounds in and verifies the
 # result as a host without headers (`host: "none"', D75): no `_headers' is
 # written, and each page that holds a playground must carry its policy as the
 # first element of its head (a failure fails the build). `.nojekyll' keeps

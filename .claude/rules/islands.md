@@ -105,10 +105,9 @@ ever.**
   playground inside it.
 - **The framework's components are wrappers of its elements.** `Playground` takes `value`
   (or `defaultValue`, for a program the reader then edits) and `onChange(value, detail)`.
-  Two views of one playground bind by id: `<PlaygroundOutput htmlFor="id">` (see
-  `src/islands/Slides.tsx`); to read its model, `const [model, ref] = createElementPlayground()`
-  and `ref={ref}`. A page that only shows a playground needs no island: write the element
-  (`components/Pg.astro`).
+  Two views of one playground bind by id: `<PlaygroundOutput htmlFor="id">`; to read its model, `const [model, ref] = createElementPlayground()`
+  and `ref={ref}`. A page that only shows a playground needs no island: write `<Play>`
+  (`components/Play.astro`).
 - **No JSX at module scope.** Make elements in the component's body, or in a function the
   render calls.
 - **No `style` prop.** The page's policy forbids `style` attributes and the

@@ -12,17 +12,20 @@ It shows two public projects working:
   in a sandboxed frame.
 - **languages** (github.com/paidia-dev/languages): the ready-made language packages.
 
-The site does three things: demonstrates the framework live (`src/pages/`, one page per
-demo, listed in `src/lib/site.ts`), hosts the framework's documentation for people
-(`/docs/`) and for agents (`/llms.txt`, a Markdown copy of each page), and carries the
-organization's logo (`public/logo/`, made by `docs/logo/make.py`).
+A visitor finds what Paidia does (`/`), the steps for their own site (`/start/`), an example for
+each use (`/examples/`), each language (`/languages/`) and the documentation (`/docs/`, also as
+Markdown, listed in `/llms.txt`). The site also carries the organization's logo (`public/logo/`,
+made by `docs/logo/make.py`).
 
-It is built with the framework: the playgrounds, their engines and the docs come from the
-flake inputs `paidia` and `languages`, not from this repository.
+It is built as its readers build theirs: Paidia's components are the npm packages `@paidia/*`,
+and its Astro integration makes the playgrounds. The engines and the documents come from the
+flake inputs `languages` and `paidia`, not from this repository.
 
 - `docs/stack-spec.md`: this site's decisions (5.x), each with its reason. They override the
   shared stack spec where they say so.
-- Not demonstrated: engines on a server (the framework's D71, D93): GitHub Pages runs no server.
+- Not shown live: languages that need a server (Lean 4, Rocq with MathComp) or threads (Elixir),
+  since GitHub Pages runs no server and sends no headers, and those left out for its limit of
+  1 GB (5.16).
 
 ## Hard rules
 
@@ -43,9 +46,9 @@ flake inputs `paidia` and `languages`, not from this repository.
    days old (`.npmrc`). Temporary exception: until 2027-01-15, any version released before
    2027 may be taken (`before=` in `.npmrc`). On or after 2027-01-15 remove the `before=`
    line, the dev shell's reminder and these notes.
-7. **Flake inputs:** `languages` takes no `follows`; this flake's `nixpkgs`, `flake-parts`
-   and `paidia` follow the languages', so the engines are the cached ones and the
-   framework is one version (`.claude/rules/flake.md`).
+7. **Flake inputs:** `languages` takes no `follows`; this flake's `nixpkgs` and `flake-parts`
+   follow the languages', so the engines are the cached ones. `paidia` is the documentation, and
+   of the version of `@paidia/core` in the lock (`.claude/rules/flake.md`).
 8. **Licence:** MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). A new dependency or
    vendored file must be permissive (MIT, BSD, Apache-2.0, ISC, Zlib, 0BSD and the like; fonts
    also OFL-1.1). Ask first about any other.
@@ -56,13 +59,16 @@ flake inputs `paidia` and `languages`, not from this repository.
 | Path | What |
 |---|---|
 | `flake.nix`, `modules/` | the flake, one concern per module (dendritic): `site.nix` (the package), `playgrounds.nix` (the engines), `node-modules.nix`, `checks.nix`, `e2e.nix`, `ci.nix`, `devshell.nix`, `playwright.nix`, `treefmt.nix`; `_checks/` holds the Python checks |
-| `src/pages/` | the demos, `docs/`, `languages`, `about`, `404`, `llms.txt.ts` |
-| `src/lib/` | `site.ts` (demos, nav, hosting note), `docs.ts` (the framework's docs the site renders, grouped by reader), `languages.ts`, the page scripts; `csp-first.ts`, a build plugin |
+| `src/pages/` | the pages; `search.json.ts`, `llms.txt.ts` and the documents' Markdown copies |
+| `src/examples/<slug>.ts` | an example's program, words and sources; `<slug>.astro` beside it where the live part is more than one playground |
+| `src/content/` | programs and texts of the site's own |
+| `src/lib/` | the lists that pages, search and `/llms.txt` read: `site.ts` (header, footer), `examples.ts`, `sites.ts` (the steps), `languages.ts`, `docs-list.ts` and `docs.ts`; build plugins and helpers |
+| `src/lib/ui/` | the pages' scripts, plain TypeScript modules |
 | `src/islands/` | Solid 2 islands (`client:only`) |
-| `src/layouts/`, `src/components/`, `src/styles/` | the frame, `Pg.astro`, tokens and CSS |
+| `src/layouts/`, `src/components/`, `src/styles/` | the frame, the parts (`Play.astro` is a playground), tokens and CSS |
 | `public/logo/` | the logo files; `docs/logo/make.py` writes them |
-| `tests/`, `playwright.config.ts` | Playwright specs against the built site: the demos, `a11y.spec.ts` (axe in both schemes, structure, keyboard), `responsive.spec.ts` (every page at 12 sizes) |
-| `scripts/screenshot.ts` | screenshots of every page, desktop and narrow, light and dark, into `.cache/screenshots/` (`OUT=<dir>` changes it) |
+| `tests/`, `playwright.config.ts` | Playwright specs against the built site; `site.ts` names a page of each kind, and `overlaps.ts` finds what stands on top of something else |
+| `scripts/` | `screenshot.ts`: pictures of pages, desktop and narrow, light and dark, into `.cache/screenshots/`, with what overlaps; `cdn-hashes.ts`: the hashes for the steps with a CDN |
 | `docs/stack-spec.md` | this site's decisions |
 | `.github/workflows/ci.yml` | checks, then deploy to Pages |
 
@@ -84,5 +90,8 @@ Run inside the dev shell (direnv loads it; otherwise `nix develop -c <cmd>`). `m
 ## Conventions
 
 - TypeScript is strict and erasable. Solid code is `.tsx` only (`.claude/rules/islands.md`).
-- Every demo has an entry in `src/lib/site.ts` and a Playwright test that drives it.
+- An example is a line of `src/lib/examples.ts` and a file of `src/examples/`; a document is an
+  entry of `src/lib/docs-list.ts`. A browser test drives what a page does.
+- After a change to a page look at it in pictures (`scripts/screenshot.ts`), at 390 and 1440 px,
+  light and dark.
 - Every Nix module opens with a header comment.
