@@ -23,6 +23,8 @@ interface Props {
 
 const { title, description, over = false, markdown } = Astro.props;
 const path = Astro.url.pathname;
+// The page for an address that is not there has none of its own.
+const address = path === "/404/" ? undefined : new URL(path, SITE).href;
 const full = path === "/" ? "Paidia: make code playable" : `${title} | Paidia`;
 ---
 
@@ -37,14 +39,14 @@ const full = path === "/" ? "Paidia: make code playable" : `${title} | Paidia`;
     <link rel="icon" href="/logo/paidia.svg" type="image/svg+xml" />
     <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
-    <link rel="canonical" href={new URL(path, SITE).href} />
+    {address && <link rel="canonical" href={address} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Paidia" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(path, SITE).href} />
+    {address && <meta property="og:url" content={address} />}
     <meta property="og:image" content={`${SITE}/logo/paidia-512.png`} />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
