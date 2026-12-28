@@ -241,6 +241,15 @@
   .field input::-webkit-search-cancel-button {
     display: none;
   }
+  @container page (width < 22rem) {
+    .field {
+      gap: 0.625rem;
+      padding-inline-start: 1rem;
+    }
+    .field input {
+      font-size: 1.0625rem;
+    }
+  }
 
   /* Lines with an icon each. */
   .facts {

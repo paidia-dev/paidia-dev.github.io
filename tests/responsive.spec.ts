@@ -7,7 +7,7 @@ import { drawAll } from "./helpers.ts";
 import { crowding } from "./overlaps.ts";
 import { KINDS } from "./site.ts";
 
-const WIDTHS = [320, 390, 639, 640, 820, 999, 1000, 1239, 1240, 1440, 1800, 2560];
+const WIDTHS = [320, 344, 390, 639, 640, 720, 820, 999, 1000, 1239, 1240, 1440, 1800, 2560];
 
 for (const path of KINDS) {
   test(`${path} fits every width`, async ({ page }) => {

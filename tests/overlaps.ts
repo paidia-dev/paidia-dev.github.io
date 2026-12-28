@@ -107,7 +107,8 @@ export function crowding(): string[] {
           /hidden|clip/.test(style.overflowX) &&
           node.scrollWidth > node.clientWidth + 1 &&
           node.clientWidth > 2 &&
-          style.textOverflow !== "ellipsis" &&
+          // A line that wrapped out of sight is not cut: it is not there.
+          node.scrollHeight < 1.5 * node.clientHeight &&
           node !== document.documentElement &&
           node !== document.body
         )

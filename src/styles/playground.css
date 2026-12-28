@@ -85,6 +85,22 @@
   paidia-playground:not(:state(mounted))::before {
     font-weight: 600;
   }
+  /* A language's name that has no room goes, and not to "Pyth…": beside a pixel that is always
+     there it wraps, and only the first line shows. */
+  paidia-playground::part(language) {
+    display: block;
+    block-size: 1lh;
+    margin-inline-start: -1px;
+    white-space: normal;
+    text-overflow: clip;
+  }
+  paidia-playground::part(language)::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0;
+    margin: 0;
+  }
   paidia-playground::part(button) {
     gap: 0.5rem;
     border-radius: var(--radius-sm);
@@ -201,6 +217,16 @@
     width: 2.5rem;
     padding: 0;
   }
+  @container page (width < 22rem) {
+    paidia-playground::part(hints-bar) {
+      padding-inline: 0.5rem;
+    }
+    paidia-playground::part(hint),
+    paidia-playground::part(solution) {
+      gap: 0.375rem;
+      padding-inline: 0.375rem;
+    }
+  }
 
   /* A label keeps the room of all it may say ("Link copied"): its words
      stand at the end of it, and the icon after them. */
@@ -298,9 +324,15 @@
   paidia-tabs::part(tab) {
     min-height: 3.25rem;
   }
-  @container group (width < 19rem) {
+  @container group (width < 20rem) {
+    paidia-tabs::part(tabs) {
+      padding-inline: 0.625rem;
+    }
     paidia-tabs::part(tab) {
       padding-inline: 0.375rem;
+    }
+    paidia-tabs::part(tab)::after {
+      inset-inline: 0.375rem;
     }
   }
   paidia-tabs:not(:state(mounted))::before {

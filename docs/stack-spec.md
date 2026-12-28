@@ -110,7 +110,7 @@ rides through the front page once.
   by its hash) sets it before the first paint.
 - **Accessibility:** `tests/a11y.spec.ts` runs axe (WCAG 2.2 AA) on each kind of page in both
   schemes, and checks the structure, the keyboard's way and the size of what is pressed.
-  `tests/responsive.spec.ts` looks at twelve widths from 320 to 2560 px for anything that stands
+  `tests/responsive.spec.ts` looks at fourteen widths from 320 to 2560 px for anything that stands
   on top of something else, is cut off, or makes the page scroll sideways (`tests/overlaps.ts`).
 - **The playgrounds** have a preset of this site's own (`src/styles/playground.css`), written as
   Paidia's presets are, so another preset can take its place in a demo.
