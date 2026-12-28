@@ -2,6 +2,7 @@
 // slider that changes a program, the drawn editor that gives way to a real one,
 // and the proof.
 import type { PaidiaPlaygroundElement } from "@paidia/core/element";
+import { openProof } from "./proof.ts";
 
 const look = document.querySelector<HTMLElement>("[data-look]");
 for (const preset of document.querySelectorAll<HTMLInputElement>('input[name="preset"]'))
@@ -58,9 +59,4 @@ if (drawn && real && kinds) {
   for (const kind of kinds) kind.addEventListener("click", () => swap(false));
 }
 
-// The proof opens on its first goal. The build wrote it: no engine starts.
-const proof = document.querySelector<PaidiaPlaygroundElement>("#proof");
-void proof?.ready.then(async (playground) => {
-  const steps = await playground.feature("steps");
-  await steps.step({ line: 2, character: 11 });
-});
+openProof("#proof", { line: 2, character: 11 });

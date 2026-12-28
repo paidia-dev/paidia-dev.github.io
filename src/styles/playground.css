@@ -124,7 +124,7 @@
   paidia-playground:has(> template[data-tests]) {
     --least: 9.5rem;
   }
-  /* A proof opens on its first goal (lib/ui/demos.ts). */
+  /* A proof opens on its first goal (lib/ui/proof.ts). */
   paidia-playground[tabs="goals"] {
     --least: 5.125rem;
   }

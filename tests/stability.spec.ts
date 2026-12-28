@@ -12,6 +12,7 @@ const PAGES = [
   "/examples/a-chart/",
   "/examples/a-page-to-try-and-share/",
   "/examples/questions-to-a-database/",
+  "/examples/what-a-compiler-makes/",
 ];
 
 /** Each visible playground's id and height, once the fonts are there. */

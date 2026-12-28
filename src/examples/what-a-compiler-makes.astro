@@ -1,0 +1,80 @@
+---
+// The C on the left, what Clang makes of it on the right: one playground, whose output stands beside
+// its code where there is room (Paidia's docs/styling.md, "A wider or higher output"). An edit
+// compiles it, so the bar needs no Run.
+import Play from "../components/Play.astro";
+import { PROGRAM } from "./what-a-compiler-makes";
+---
+
+<div class="compiler">
+  <Play id="sum" language="c" code={PROGRAM} tabs="llvm-ir" toolbar="reset" start="focus" precompute />
+</div>
+
+<style>
+  @layer components {
+    /* Elsewhere the name of an output that is alone is hidden. Here it says what the reader sees. */
+    .compiler :global(#sum)::part(caption) {
+      display: flex;
+      padding-inline: 0.75rem;
+      color: var(--pg-muted, var(--pgt-muted));
+      font-weight: 600;
+    }
+    /* Until the playground is drawn, the build's copy of each output is there, the program's own
+       output first. Its place is for the one that has the tab, with the name above it. */
+    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output) {
+      display: none;
+    }
+    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output[slot="output-llvm-ir"]) {
+      display: block;
+    }
+    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output)::before {
+      content: "LLVM IR";
+      display: flex;
+      align-items: center;
+      height: 2.5rem;
+      margin: -1.1875rem -1rem 1.125rem;
+      padding-inline: 1rem;
+      color: var(--pg-muted, var(--pgt-muted));
+      font-weight: 600;
+    }
+    @container page (width >= 62.5rem) {
+      .compiler {
+        --pg-output-max-height: none;
+      }
+      .compiler :global(#sum)::part(root),
+      .compiler :global(#sum:not(:state(mounted))) {
+        display: grid;
+        box-sizing: content-box;
+        grid-template: 3.3125rem auto minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 13fr);
+        height: 31rem;
+      }
+
+      .compiler :global(#sum)::part(toolbar),
+      .compiler :global(#sum:not(:state(mounted)))::before {
+        grid-column: 1 / -1;
+      }
+      .compiler :global(#sum)::part(editor),
+      .compiler :global(#sum:not(:state(mounted)) > pre) {
+        grid-area: 2 / 1 / 4;
+        border-right: 1px solid var(--pg-border);
+        background: var(--pg-code-bg);
+      }
+      .compiler :global(#sum)::part(editor-view) {
+        height: 100%;
+      }
+      .compiler :global(#sum)::part(tabs) {
+        grid-area: 2 / 2;
+        border-top: 0;
+      }
+      .compiler :global(#sum)::part(output) {
+        grid-area: 3 / 2;
+        min-height: 0;
+      }
+      .compiler :global(#sum:not(:state(mounted)) > .pg-static-output) {
+        grid-area: 2 / 2 / 4;
+        min-height: 0;
+        border-top: 0;
+      }
+    }
+  }
+</style>

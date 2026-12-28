@@ -1,0 +1,13 @@
+---
+// The proof opens on its first goal, as on the front page (lib/ui/proof.ts).
+import Play from "../components/Play.astro";
+import { PROOF, TOOLBAR } from "./a-proof-step-by-step";
+---
+
+<Play id="add-zero" language="rocq" code={PROOF} tabs="goals" toolbar={TOOLBAR} states />
+
+<script>
+  import { openProof } from "../lib/ui/proof.ts";
+
+  openProof("#add-zero", { line: 2, character: 11 });
+</script>

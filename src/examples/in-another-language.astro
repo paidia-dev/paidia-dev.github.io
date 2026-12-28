@@ -1,0 +1,35 @@
+---
+// One exercise in German and in Japanese, side by side where there is room. A
+// playground speaks the language of the element around it.
+import Play from "../components/Play.astro";
+import { PAGES, SOLUTION, START, TESTS } from "./in-another-language";
+---
+
+<div class="pages">
+  {PAGES.map(({ id, name, task, hint }) => (
+    <section lang={id} aria-labelledby={`name-${id}`}>
+      <h2 class="title-small" id={`name-${id}`}>{name}</h2>
+      <p>{task}</p>
+      <Play id={`total-${id}`} language="python" code={START} tests={TESTS} hints={[hint]} solution={SOLUTION} toolbar="run stop check" />
+    </section>
+  ))}
+</div>
+
+<style>
+  @layer components {
+    .pages {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem 2.5rem;
+    }
+    p {
+      margin: 0.25rem 0 1rem;
+      color: var(--color-soft);
+    }
+    @container page (width >= 62.5rem) {
+      .pages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

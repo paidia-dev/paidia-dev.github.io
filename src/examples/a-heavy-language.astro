@@ -1,0 +1,9 @@
+---
+// The class `sized` puts the size of the download on Run (styles/playground.css).
+import Play from "../components/Play.astro";
+import { PROGRAM } from "./a-heavy-language";
+---
+
+<div class="sized">
+  <Play id="primes" language="haskell" code={PROGRAM} editor="basic" tabs="run" precompute />
+</div>
