@@ -51,9 +51,39 @@ for (const path of PAGES) {
       const page = await context.newPage();
       await page.goto(path);
       await drawAll(page);
+      // Each has let go of the height that it kept while it was drawn (src/lib/ui/hold.ts).
+      const kept = () => document.querySelectorAll('paidia-playground[style*="height"]').length;
+      await expect.poll(() => page.evaluate(kept)).toBe(0);
       // What a phone folds away at first comes after the rest.
       expect((await heights(page)).slice(0, before.length)).toEqual(before);
       await context.close();
     });
   }
 }
+
+test("a playground keeps its height while it is drawn", { tag: "@first" }, async ({ page }) => {
+  await page.addInitScript(() => {
+    const heights: number[] = [];
+    const { port1, port2 } = new MessageChannel();
+    // A message sent before a frame is painted arrives after it.
+    const frame = () => {
+      port1.postMessage(0);
+      requestAnimationFrame(frame);
+    };
+    port2.onmessage = () => {
+      if (document.readyState === "loading") return;
+      const height = document.querySelector("paidia-playground")?.getBoundingClientRect().height;
+      if (height && Math.abs(height - (heights.at(-1) ?? 0)) >= 1) heights.push(height);
+    };
+    frame();
+    Object.assign(window, { heights });
+  });
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const path of ["/languages/logic/", "/languages/typst/"]) {
+    await page.goto(path);
+    await drawAll(page);
+    await page.waitForTimeout(500);
+    const heights = await page.evaluate(() => (window as unknown as { heights: number[] }).heights);
+    expect(heights, path).toHaveLength(1);
+  }
+});

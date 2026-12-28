@@ -162,10 +162,13 @@ the reader.
   knows that no row of tabs will come.
 - **A picture's place** has its shape before it is decoded: the static copy of a result holds no
   picture.
+- **A playground keeps its height while it is drawn** (`src/lib/ui/hold.ts`), from when it is near
+  until it has that height by itself. **Why:** the element takes the place of the static copy a
+  moment before its editor and results stand there, and the text below would jump up and back.
 - **On a narrow page the front page's headline has a line for each word,** so that it breaks the
   same with the font that stands in for its own.
 - **Proved by `tests/stability.spec.ts`,** which holds the scripts back, measures, and compares with
-  the loaded page, in three browsers.
+  the loaded page, in three browsers. It also looks at each frame while two pages load.
 
 ### 5.11 No Trusted Types: decided 2026-12-07
 
