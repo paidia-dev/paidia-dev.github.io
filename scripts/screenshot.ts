@@ -1,103 +1,92 @@
-// Screenshots of the pages, desktop and narrow, in both colour schemes, into
-// .cache/screenshots/ (git-ignored), from the built site served as Pages serves it:
+// Pictures of the pages of the built site, at several widths, by day and by
+// night, into .cache/screenshots/ (git-ignored). It also says what stands on
+// top of something else or is cut off (tests/overlaps.ts), and what the console
+// says:
 //
-//   node scripts/screenshot.ts [SITE_DIR] [path ...]
+//   node scripts/screenshot.ts [path ...]
 //
-// A path is a page of the site (`/shapes/`); none means every page. OUT names
-// another directory. Each page is shot once its playgrounds' editors are drawn
-// (each is scrolled to first, as a playground loads near the viewport).
+// A path is a page of the site (`/languages/`); none means one of each kind.
+// WIDTHS="390 1280" and SCHEMES="light dark" choose, OUT names another
+// directory, SITE_DIR another site. PICTURES=no only looks for overlaps: name
+// many widths then. A long page is cut into pieces of CUT
+// pixels (1600). Each is shot once its playgrounds are drawn: a playground
+// loads near the viewport, so the script scrolls to each first.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import type { Playground } from "@paidia/core";
 import { startTestServer } from "@paidia/core/testing";
+import { drawAll } from "../tests/helpers.ts";
+import { crowding } from "../tests/overlaps.ts";
 
-const [dir = "dist", ...given] = process.argv.slice(2);
-const out = process.env["OUT"] ?? ".cache/screenshots";
+const words = (name: string, standard: string) => (process.env[name] ?? standard).split(" ");
+const given = process.argv.slice(2);
 const pages =
   given.length > 0
     ? given
     : [
         "/",
-        "/demos/",
-        "/shapes/",
+        "/start/",
+        "/examples/",
+        "/examples/an-exercise-that-checks-itself/",
         "/languages/",
-        "/beyond-text/",
-        "/linked/",
-        "/notebook/",
-        "/build-time/",
-        "/exercises/",
-        "/frameworks/",
-        "/safety/",
-        "/any-width/",
-        "/styling/",
-        "/editor-knows/",
-        "/bring-your-language/",
+        "/languages/python/",
         "/docs/",
-        "/docs/guide/",
-        "/docs/elements/",
-        "/docs/styling/",
+        "/docs/exercises/",
         "/about/",
         "/404.html",
       ];
-const sizes = [
-  { name: "desktop", width: 1280, height: 900 },
-  { name: "narrow", width: 375, height: 812 },
-];
-const schemes = ["light", "dark"] as const;
+const out = process.env["OUT"] ?? ".cache/screenshots";
+const cut = Number(process.env["CUT"] ?? 1600);
+const pictures = process.env["PICTURES"] !== "no";
 
 mkdirSync(out, { recursive: true });
-const server = await startTestServer({ dir, mode: "none", base: "/paidia/" });
+const server = await startTestServer({
+  dir: process.env["SITE_DIR"] ?? "dist",
+  mode: "none",
+  base: "/paidia/",
+});
 const browser = await chromium.launch();
 try {
-  for (const size of sizes) {
-    for (const scheme of schemes) {
-      const context = await browser.newContext({
-        viewport: { width: size.width, height: size.height },
-        colorScheme: scheme,
-      });
-      const page = await context.newPage();
-      for (const path of pages) {
-        const res = await page.goto(server.url + path, { waitUntil: "load" });
-        if (!res?.ok() && path !== "/404.html") console.error(`${path}: ${res?.status()}`);
-        // A playground loads when it is near the viewport (D110): visit each, then
-        // wait for it, so the shot shows the drawn editor and not the static view.
-        // An island makes its playgrounds once it has loaded: its fallback is gone then.
-        await page
-          .waitForFunction(() => document.querySelector(".pending") === null, undefined, {
-            timeout: 15_000,
-          })
-          .catch(() => undefined);
-        await page.evaluate(async () => {
-          for (const el of document.querySelectorAll("paidia-playground")) {
-            el.scrollIntoView({ block: "center" });
-            await (el as unknown as { ready: Promise<Playground> }).ready.catch(() => undefined);
+  await Promise.all(
+    words("SCHEMES", "light dark").map(async (scheme) => {
+      for (const width of words("WIDTHS", "390 1280").map(Number)) {
+        const context = await browser.newContext({
+          viewport: { width, height: width < 700 ? 812 : 900 },
+          colorScheme: scheme === "dark" ? "dark" : "light",
+          reducedMotion: "reduce",
+        });
+        const page = await context.newPage();
+        page.on("console", (message) => {
+          if (message.type() === "error" || message.type() === "warning")
+            console.log(`${new URL(page.url()).pathname} ${width}: ${message.text()}`);
+        });
+        for (const path of pages) {
+          await page.goto(server.url + path, { waitUntil: "load" });
+          await drawAll(page);
+          if (!pictures) {
+            for (const line of await page.evaluate(crowding))
+              console.log(`${path} ${width}: ${line}`);
+            continue;
           }
-          window.scrollTo(0, 0);
-        });
-        await page
-          .waitForFunction(
-            () =>
-              [...document.querySelectorAll("paidia-playground")].every((el) => {
-                // A model that is there has drawn its editor, or its package failed.
-                const state = (el as unknown as { playground?: Playground }).playground?.state;
-                return (
-                  state === undefined || state.editor === "ready" || state.package === "failed"
-                );
-              }),
-            undefined,
-            { timeout: 15_000 },
-          )
-          .catch(() => undefined);
-        await page.waitForTimeout(800);
-        const name = path === "/" ? "home" : path.replaceAll("/", " ").trim().replaceAll(" ", "-");
-        await page.screenshot({
-          path: `${out}/${name}-${size.name}-${scheme}.png`,
-          fullPage: true,
-        });
+          // All of the page in view: an editor measures its lines only there.
+          const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+          await page.setViewportSize({ width, height: tall });
+          await page.waitForTimeout(700);
+          const height = await page.evaluate(() => document.documentElement.scrollHeight);
+          for (const line of await page.evaluate(crowding))
+            console.log(`${path} ${width}: ${line}`);
+          const name =
+            path === "/" ? "home" : path.replace(/^\/|\/$|\.html$/g, "").replaceAll("/", "-");
+          for (let top = 0, part = 1; top < Math.min(height, tall); top += cut, part++)
+            await page.screenshot({
+              path: `${out}/${name}-${width}-${scheme}-${part}.png`,
+              clip: { x: 0, y: top, width, height: Math.min(cut, Math.min(height, tall) - top) },
+            });
+          await page.setViewportSize({ width, height: width < 700 ? 812 : 900 });
+        }
+        await context.close();
       }
-      await context.close();
-    }
-  }
+    }),
+  );
 } finally {
   await browser.close();
   await server.close();

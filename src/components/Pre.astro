@@ -1,0 +1,13 @@
+---
+// Coloured code that scrolls sideways in its own box.
+interface Props {
+  /** From lib/highlight.ts. */
+  html: string;
+  pane?: string;
+  hidden?: boolean;
+}
+const { html, pane, hidden } = Astro.props;
+---
+
+{/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must take the keyboard's focus */}
+<pre tabindex="0" data-pane={pane} hidden={hidden}><code set:html={html} /></pre>

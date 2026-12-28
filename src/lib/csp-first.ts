@@ -1,11 +1,10 @@
 /**
  * An Astro integration that moves each page's Content-Security-Policy <meta>
  * to the first place in its head, after `<meta charset>`. Astro writes the
- * policy after the head's own elements; a policy in a <meta> governs only what
- * follows it, and the framework's check for a host without headers
- * (`host: "none"`, D75) requires it first. It runs before the framework's own
- * `astro:build:done` hook, which verifies the result (astro.config.ts lists it
- * first).
+ * policy after the head's own elements, and a policy in a <meta> governs only
+ * what follows it. Paidia's integration does the same for the pages with a
+ * playground (`host: "none"`); this one does it for every page, since this
+ * site's rule holds for each (the `csp` check).
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

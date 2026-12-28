@@ -1,109 +1,161 @@
 /**
- * The languages of the built playgrounds directory (PLAYGROUNDS_DIR), for the
- * pages: each package's name, version, description and outputs, read from its
- * manifest at build time.
+ * The languages, for the pages: what the languages' repository says of each
+ * (its README's table and its comparison, `.cache/languages`), with what the
+ * built playgrounds directory says of those that run here (PLAYGROUNDS_DIR).
+ * Read when the site is built, so no number is typed.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export interface LanguageInfo {
+export type Kind = "General" | "Web" | "Data" | "Systems" | "Functional" | "Proofs and logic";
+
+export interface Language {
   id: string;
+  /** The name in lists, such as "x86-64 NASM". */
   name: string;
-  version: string;
-  description: string;
-  aliases: string[];
-  /** The titles of the package's outputs. */
-  outputs: string[];
-  /** The kinds of content its outputs show, by name. */
-  kinds: string[];
+  /** The name in its own repository, such as "x86-64 assembly (NASM)". */
+  fullName: string;
+  /** What runs it. */
+  engine: string;
+  /** Running and the editor together, in MB; `undefined` for one that needs a server. */
+  megabytes: number | undefined;
+  /** What a first Run loads, in MB; only for one that runs on this site. */
+  runMegabytes: number | undefined;
+  /** What is worth knowing, in a few words. */
+  note: string;
+  /** How many look for it: 1 most, 3 fewest. */
+  tier: 1 | 2 | 3;
+  kinds: readonly Kind[];
+  input: boolean;
+  files: boolean;
+  tests: boolean;
+  session: boolean;
+  /** Runs on this site. The others show a recorded result (docs/stack-spec.md, 5.16) or need a server. */
+  live: boolean;
 }
 
-interface Manifest {
-  name: string;
-  version?: string;
-  description?: string;
-  aliases: string[];
-  outputs: { title: string; kinds: string[] }[];
-}
-
-const KINDS: Record<string, string> = {
-  "text/x-ansi": "text",
-  "text/plain": "text",
-  "application/vnd.playground.tree+json": "tree",
-  "application/vnd.playground.graph+json": "graph",
-  "application/vnd.playground.table+json": "table",
-  "application/vnd.playground.code+json": "code",
-  "application/vnd.playground.goals+json": "goals",
-  "application/vnd.playground.verdicts+json": "verdicts",
-  "image/svg+xml": "drawing",
+/** Shorter names for lists. */
+const SHORT: Record<string, string> = {
+  arm64: "ARM64",
+  mips: "MIPS",
+  riscv: "RISC-V",
+  "x86-64-gas": "x86-64 GNU",
+  "x86-64": "x86-64 NASM",
 };
 
-/** Packages the playgrounds directory holds that are not ready-made languages (modules/playgrounds.nix). */
-const NOT_LISTED = new Set(["lambda-template"]);
-
-const json = <T>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
-
-let cached: LanguageInfo[] | undefined;
-
-/** The languages, in the order of the index, read once per build. */
-export function languages(): LanguageInfo[] {
-  if (cached) return cached;
-  const dir = process.env["PLAYGROUNDS_DIR"];
-  if (!dir) throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory");
-  const index = json<{ packages: { id: string; path: string }[] }>(join(dir, "index.json"));
-  cached = index.packages
-    .filter((p) => !NOT_LISTED.has(p.id))
-    .map((p) => {
-      const manifest = json<Manifest>(join(dir, p.path, "manifest.json"));
-      const kinds = new Set<string>();
-      for (const output of manifest.outputs)
-        for (const kind of output.kinds) {
-          const name = KINDS[kind];
-          if (name) kinds.add(name);
-        }
-      return {
-        id: p.id,
-        name: manifest.name,
-        version: manifest.version ?? "",
-        description: manifest.description ?? "",
-        aliases: manifest.aliases,
-        outputs: manifest.outputs.map((o) => o.title),
-        kinds: [...kinds],
-      };
-    });
-  return cached;
-}
-
-/** Languages by what they are for, by package id; a package not listed is not shown in a group. */
-export const LANGUAGE_GROUPS: readonly { title: string; ids: readonly string[] }[] = [
-  { title: "General purpose", ids: ["javascript", "typescript", "python", "lua", "rust"] },
-  {
-    title: "Functional",
-    ids: ["haskell", "ocaml", "oxcaml", "sml", "scheme", "scala", "gleam", "koka", "effekt"],
-  },
-  {
-    title: "Proof assistants and logics",
-    ids: ["agda", "rocq", "calculus", "lambda", "linear-logic", "logic", "modal-logic", "prolog"],
-  },
-  { title: "Data and typesetting", ids: ["sql", "typst"] },
+/** By how many people look for them: a judgement, the most wanted first. All others follow by the alphabet. */
+const POPULAR: readonly (readonly string[])[] = [
+  "python javascript typescript sql html css java c cpp csharp go rust php ruby r shell".split(" "),
+  "haskell scala dart elixir lua ocaml fsharp erlang clojurescript zig fortran nix prolog scheme typst jq riscv wat".split(
+    " ",
+  ),
 ];
 
-/** The languages in their groups; one a group does not name goes in the last group. */
-export function languageGroups(): { title: string; languages: LanguageInfo[] }[] {
-  const all = languages();
-  const named = new Set(LANGUAGE_GROUPS.flatMap((g) => g.ids));
-  return LANGUAGE_GROUPS.map((group, i, groups) => ({
-    title: group.title,
-    languages: [
-      ...group.ids.flatMap((id) => all.filter((l) => l.id === id)),
-      ...(i === groups.length - 1 ? all.filter((l) => !named.has(l.id)) : []),
-    ],
-  }));
+/** What each is for; one may have several. Logo has none, and stands under "All" alone. */
+const KINDS: Record<Kind, string> = {
+  General: "python javascript typescript java csharp go php ruby lua dart shell",
+  Web: "html css javascript typescript php clojurescript dart wat gleam",
+  Data: "sql r python jq uiua bqn minizinc clingo",
+  Systems:
+    "c cpp rust go zig fortran llvm-ir arm64 mips riscv x86-64-gas x86-64 wat forth shell nix",
+  Functional:
+    "haskell ocaml oxcaml fsharp scala elixir erlang scheme common-lisp clojurescript sml koka effekt gleam lambda idris2 agda",
+  "Proofs and logic":
+    "rocq agda idris2 lean rocq-server abella twelf rzk smtlib prolog elpi logic modal-logic linear-logic calculus lambda egglog clingo",
+};
+
+export const KIND_NAMES = Object.keys(KINDS) as readonly Kind[];
+
+const read = (path: string) => readFileSync(join(process.cwd(), ".cache/languages", path), "utf8");
+const cells = (row: string) =>
+  row
+    .split("|")
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+const words = (markdown = "") =>
+  markdown
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*`]/g, "")
+    .trim();
+const rowsOf = (markdown: string) => markdown.split("\n").filter((line) => line.startsWith("| ["));
+
+interface Index {
+  packages: { id: string; path: string; variants: { roles?: { outputs?: number } }[] }[];
 }
 
-/** Where a language opens a runnable example: the switcher where it has an entry, else its row. */
-export function languageHref(id: string, inSwitcher: ReadonlySet<string>): string {
-  return inSwitcher.has(id)
-    ? `/languages/?language=${encodeURIComponent(id)}#switch`
-    : `/languages/#${id}`;
+function readLanguages(): readonly Language[] {
+  const dir = process.env["PLAYGROUNDS_DIR"];
+  if (!dir) throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory");
+  const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf8")) as Index;
+  const table =
+    /<!-- compare:[\s\S]*?<!-- \/compare -->/.exec(read("docs/languages.md"))?.[0] ?? "";
+  const can = new Map(
+    rowsOf(table).map((row) => {
+      const [name, ...columns] = cells(row);
+      return [/#([\w-]+)/.exec(name ?? "")?.[1], columns] as const;
+    }),
+  );
+  const yes = (id: string, column: number) => (can.get(id)?.[column] ?? "") !== "";
+  const languages = rowsOf(read("README.md"))
+    .filter((row) => row.includes("docs/languages.md#"))
+    .map((row): Language => {
+      const [name, code, engine, download, note] = cells(row);
+      const id = words(code);
+      const fullName = words(name);
+      const size = Number.parseFloat(download ?? "");
+      const built = index.packages.find((entry) => entry.id === id);
+      const run = built?.variants[0]?.roles?.outputs;
+      const tier = POPULAR.findIndex((ids) => ids.includes(id));
+      return {
+        id,
+        name: SHORT[id] ?? fullName,
+        fullName,
+        engine: words(engine),
+        megabytes: Number.isNaN(size) ? undefined : size,
+        runMegabytes: run === undefined ? undefined : run / 1e6,
+        note: words(note),
+        tier: tier === 0 ? 1 : tier === 1 ? 2 : 3,
+        kinds: KIND_NAMES.filter((kind) => KINDS[kind].split(" ").includes(id)),
+        input: yes(id, 0),
+        files: yes(id, 3),
+        tests: yes(id, 4),
+        session: yes(id, 5),
+        live: built !== undefined,
+      };
+    });
+  const order = POPULAR.flat();
+  return languages.sort(
+    (a, b) =>
+      a.tier - b.tier ||
+      (a.tier < 3 ? order.indexOf(a.id) - order.indexOf(b.id) : a.name.localeCompare(b.name, "en")),
+  );
 }
+
+let known: readonly Language[] | undefined;
+
+/** Every language, the most wanted first. */
+export function allLanguages(): readonly Language[] {
+  known ??= readLanguages();
+  return known;
+}
+
+/** Those that run in a browser: all but the ones that need a server. */
+export const languages = () =>
+  allLanguages().filter((language) => language.megabytes !== undefined);
+
+export function languageOf(id: string): Language {
+  const language = allLanguages().find((entry) => entry.id === id);
+  if (!language) throw new Error(`no language with the id ${id}`);
+  return language;
+}
+
+/** A size as people read it: "140 KB", "0.4 MB" as "440 KB", "10.1 MB". */
+export const sizeOf = (megabytes: number) =>
+  megabytes < 1 ? `${Math.round(megabytes * 1000)} KB` : `${Number(megabytes.toFixed(1))} MB`;
+
+/** What a list's tooltip says of a language: what runs it, its size, and Rust's one surprise. */
+export const summaryOf = (language: Language) =>
+  [
+    `${language.engine}, ${language.megabytes === undefined ? "on a server" : sizeOf(language.megabytes)}`,
+    ...(language.id === "rust" ? ["Checks programs, does not run them"] : []),
+  ].join(". ");

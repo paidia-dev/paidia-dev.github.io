@@ -1,0 +1,19 @@
+---
+// A block of code to copy: the name of its file or "Terminal", a copy button, the code.
+import { highlight } from "../lib/highlight";
+import Copy from "./Copy.astro";
+import Pre from "./Pre.astro";
+
+interface Props {
+  code: string;
+  language: string;
+  file?: string;
+}
+const { code, language, file } = Astro.props;
+const text = code.replace(/\n$/, "");
+---
+
+<div class="code" data-code>
+  {file ? <div class="code-head"><span>{file}</span><Copy /></div> : <Copy />}
+  <Pre html={await highlight(text, language)} />
+</div>

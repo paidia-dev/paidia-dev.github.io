@@ -1,0 +1,14 @@
+---
+// An icon of Lucide's, in the colour and about the size of the text beside it.
+// It is hidden from screen readers: the words beside it, or the name of the
+// button it is in, say what it means.
+import { iconBody } from "../lib/icons";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: extra } = Astro.props;
+---
+
+<svg class:list={["icon", extra]} viewBox="0 0 24 24" aria-hidden="true" set:html={iconBody(name)} />

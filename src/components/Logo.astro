@@ -1,0 +1,13 @@
+---
+// The mark: a curly brace on a skateboard, on its navy tile. As in public/logo/paidia.svg,
+// inline so that the header needs no request.
+import { readFileSync } from "node:fs";
+const svg = readFileSync("public/logo/paidia.svg", "utf8")
+  .replace(/<\?xml[^>]*\?>/, "")
+  .replace(/<title>[\s\S]*?<\/title>/, "")
+  .replace(/<svg([^>]*)>/, (_, attributes: string) =>
+    `<svg${attributes.replace(/\s(width|height|role|aria-[a-z]+)="[^"]*"/g, "")} aria-hidden="true">`,
+  );
+---
+
+<Fragment set:html={svg} />

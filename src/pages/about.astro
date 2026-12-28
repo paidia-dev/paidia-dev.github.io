@@ -1,56 +1,63 @@
 ---
+// About this site: its host and what that changes, what it keeps in the
+// browser, and what it is made of. The footer of every page leads here.
+import Band from "../components/Band.astro";
 import Base from "../layouts/Base.astro";
-import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
+import { allLanguages } from "../lib/languages";
+import { FRAMEWORK_REPO, LANGUAGES_REPO, SITE_REPO } from "../lib/site";
+import "../styles/prose.css";
+
+const recorded = allLanguages()
+  .filter((language) => language.megabytes !== undefined && !language.live && language.id !== "elixir")
+  .map((language) => language.name);
+const names = new Intl.ListFormat("en").format(recorded);
 ---
 
-<Base title="About this site" description="How this site is hosted, what that changes for the playgrounds, and what it is made of." section="/about/">
-  <div class="wrap">
-    <header class="pagehead">
-      <h1>About this site</h1>
-      <p>It is built with the framework it shows.</p>
-    </header>
-    <div class="section prose">
-    <h2>Hosting</h2>
-    <p>
-      This site is hosted on GitHub Pages, which cannot send custom headers. The playgrounds still run
-      sandboxed, without network access. A host that sends headers adds a few protections; the{" "}
-      <a href="/docs/hosts/">Hosts</a> page lists them.
-    </p>
-    <h3>What still holds</h3>
-    <ul>
-      <li>Every sandbox frame carries its policy in a <code>meta</code> tag as well.</li>
-      <li>
-        The frame's <code>sandbox</code> attribute keeps it on an opaque origin. A playground's code has no
-        network and cannot reach this page. Escape tests in Chromium, Firefox and WebKit cover this.
-      </li>
-      <li>This page's own policy is a <code>meta</code> tag too, and it forbids inline styles and scripts, other than by hash.</li>
-    </ul>
-    <h3>What is missing</h3>
-    <ul>
-      <li>
-        <code>frame-ancestors</code> and <code>sandbox</code> as headers. Another site could embed the frame
-        documents and run code in them under <code>paidia-dev.github.io</code>. That code would still have no
-        network. It could read only that origin's IndexedDB, where saved programs are kept.
-      </li>
-      <li>A <code>meta</code> policy cannot carry <code>frame-ancestors</code>.</li>
-      <li>GitHub Pages caches every file for 10 minutes, so a new version can take that long to appear.</li>
-    </ul>
+<Base title="About this site" description="How this site is hosted, what that changes for its playgrounds, and what it is made of.">
+  <main id="content" tabindex="-1">
+    <Band title="About this site" />
+    <div class="wrap page">
+      <div class="prose">
+        <p>This site is built with the framework that it shows. Every playground on it is a real one.</p>
 
-    <h2>Saved code</h2>
-    <p>
-      Some playgrounds keep your edits in this browser (<code>localStorage</code>), so they are still there
-      after a reload. Nothing is sent anywhere. Clear the site's data to remove them.
-    </p>
+        <h2 id="hosting">The host</h2>
+        <p>GitHub Pages serves this site. It sends no headers of a site's own. The playgrounds are sandboxed all the same:</p>
+        <ul>
+          <li>Each frame has its policy in a <code>&lt;meta&gt;</code> tag. Programs have no network.</li>
+          <li>The frame's <code>sandbox</code> attribute keeps programs away from the page. Tests in Chromium, Firefox and WebKit try to break out of it.</li>
+          <li>The page's own policy forbids inline styles and scripts, except those that it names by their hash.</li>
+        </ul>
+        <p>A host that sends headers adds a few protections. This is what is missing here:</p>
+        <ul>
+          <li>Another site can embed the frames and run code in them under this address. That code has no network either. It can read what this site keeps in IndexedDB.</li>
+          <li>Languages that need threads do not run. That is why Elixir shows a recorded result.</li>
+          <li>A new version of a page can take ten minutes to appear.</li>
+        </ul>
+        <p><a href="/docs/hosts/">What to send from your own host</a></p>
+        <p>GitHub Pages also limits a site to 1 GB. All languages together are larger, so {names} show a recorded result as well. On your own site they run.</p>
 
-    <h2>Made of</h2>
-    <ul>
-      <li><a href={FRAMEWORK_REPO}>Paidia</a> and <a href={LANGUAGES_REPO}>languages</a>, built with Nix.</li>
-      <li>Astro, Solid and Tailwind. The pages are static; the interactive parts are Solid islands.</li>
-      <li>
-        Fonts: Literata and JetBrains Mono, under the SIL Open Font License 1.1.
-      </li>
-      <li>This site's source is free software under MIT OR Apache-2.0.</li>
-    </ul>
+        <h2 id="kept">What stays in your browser</h2>
+        <p>Your choice of light or dark, the language that you chose in tabs, and the programs that you changed where a playground saves them. Nothing is sent anywhere, and there is no tracking. Clear the site's data to remove it all.</p>
+
+        <h2 id="markdown">For AI tools</h2>
+        <p><a href="/llms.txt">llms.txt</a> lists the documentation. Every document is also there as Markdown: put <code>.md</code> in the place of the last slash of its address, such as <a href="/docs/exercises.md">/docs/exercises.md</a>.</p>
+
+        <h2 id="made">What it is made of</h2>
+        <ul>
+          <li><a href={FRAMEWORK_REPO}>Paidia</a> and its <a href={LANGUAGES_REPO}>languages</a>, with Astro, Solid and Tailwind.</li>
+          <li>The typefaces Anybody, Wix Madefor Text and JetBrains Mono, under the SIL Open Font License 1.1.</li>
+          <li>Icons from Lucide, under the ISC licence.</li>
+          <li><a href={SITE_REPO}>The source of this site</a> is free under MIT or Apache 2.0.</li>
+        </ul>
+      </div>
     </div>
-  </div>
+  </main>
 </Base>
+
+<style>
+  @layer components {
+    .page {
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+  }
+</style>

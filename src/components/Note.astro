@@ -1,0 +1,11 @@
+---
+// One thing to know, with an icon: a limit, or what else is needed.
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon?: string;
+}
+const { icon = "info" } = Astro.props;
+---
+
+<div class="note"><Icon name={icon} /><div><slot /></div></div>

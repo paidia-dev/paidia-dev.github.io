@@ -1,0 +1,51 @@
+---
+// The examples in their groups, the most wanted first, with a search field.
+import Band from "../../components/Band.astro";
+import ExampleRows from "../../components/ExampleRows.astro";
+import Find from "../../components/Find.astro";
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { EXAMPLE_GROUPS, EXAMPLES } from "../../lib/examples";
+---
+
+<Base title="Examples" description={`${EXAMPLES.length} examples to try and copy: exercises, notebooks, charts, sliders, tabs, web pages, proofs, and playgrounds in apps and on any host.`}>
+  <main id="content" tabindex="-1">
+    <Band title="Examples"><Find label="Find an example" placeholder="Quiz, chart, notebook…" /></Band>
+    <div class="wrap groups">
+      {EXAMPLE_GROUPS.map((group) => (
+        <section data-group aria-labelledby={group.icon}>
+          <h2 class="display" id={group.icon}><Icon name={group.icon} />{group.title}</h2>
+          <ExampleRows examples={group.examples} />
+        </section>
+      ))}
+      <p data-none hidden>No example fits. <a href="/docs/">Look in the documentation</a>.</p>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../lib/ui/filter.ts";
+</script>
+
+<style>
+  @layer components {
+    .groups {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3.5rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 1rem;
+      font-size: 1.625rem;
+      line-height: 1.2;
+    }
+    h2 :global(.icon) {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+</style>

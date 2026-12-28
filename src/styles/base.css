@@ -1,0 +1,91 @@
+/* The page's own elements: text, headings, links, focus. Breakpoints are container queries on the
+   page (`@container page`): 40, 62.5, 77.5 and 112.5rem (640, 1000, 1240, 1800 px), so they follow
+   the reader's text size. */
+@layer base {
+  html {
+    background: var(--color-bg);
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    container: page / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: 400 1.0625rem / 1.6 var(--font-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-code);
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0;
+  }
+  kbd {
+    padding: 0.25rem 0.4375rem;
+    border: 1.5px solid currentColor;
+    border-radius: 5px;
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* On a short page the footer stands at the window's end all the same. */
+  main {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+  main:focus {
+    outline: 0;
+  }
+  [hidden]:not([hidden="until-found"], .same > *) {
+    /* biome-ignore lint/complexity/noImportantStyles: `hidden` wins over any display */
+    display: none !important;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* biome-ignore lint/complexity/noImportantStyles: the reader's wish wins over any motion */
+      animation: none !important;
+      /* biome-ignore lint/complexity/noImportantStyles: as above */
+      transition: none !important;
+    }
+  }
+}

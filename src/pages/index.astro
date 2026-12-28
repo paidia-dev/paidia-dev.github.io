@@ -1,162 +1,260 @@
 ---
-import Pg from "../components/Pg.astro";
-import Index from "../components/Index.astro";
-import Source from "../components/Source.astro";
+// The front page: the brace's ride and a first playground, what Paidia can do,
+// the languages, the steps for a site, what the sandbox stops, and the way to
+// a language of one's own. Every playground is real; each language's download
+// starts at the reader's first Run of it.
+import Code from "../components/Code.astro";
+import Hero from "../components/home/Hero.astro";
+import Tiles from "../components/home/Tiles.astro";
+import Icon from "../components/Icon.astro";
+import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
-import { embedHtml } from "../lib/embed";
-import { languageGroups, languageHref, languages } from "../lib/languages";
-import { SUM_OF_ODD_SQUARES } from "../lib/sum-of-odd-squares";
-import { FRAMEWORK_REPO, LANGUAGES_REPO } from "../lib/site";
+import { languageOf, languages, sizeOf, summaryOf } from "../lib/languages";
+import { SITES } from "../lib/sites";
 
 const all = languages();
-const switcher = new Set(SUM_OF_ODD_SQUARES.map((e) => e.id));
+const popular = SITES.filter((site) => site.popular);
+const size = (id: string) => sizeOf(languageOf(id).megabytes ?? 0);
 
-// The hero playground and the HTML shown under it come from one description.
-const hero = {
-  attributes: { language: "lua", label: "Lua, running on this page" },
-  code: '-- Press Run: Lua starts in your browser.\nprint("Hello from " .. _VERSION)\n',
-};
-
-const typed = `function clamp(x: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, x));
-}
-
-const wide: number = clamp(15, 0, 10, 5);
-`;
-
-const sequent = "a -> b, b -> c |- a -> c\n";
-
-const getScript = `<script type="module" src="/paidia/element/define.js"></script>
-<paidia-playground language="python">
-print(sum(n * n for n in range(1, 11) if n % 2))
-</paidia-playground>
-`;
-const getNpm = `# in a checkout of paidia: the core and the two packages it depends on
-nix build .#npm-core --out-link /path/to/your-site/.paidia-core
-nix build .#npm-protocol --out-link /path/to/your-site/.paidia-protocol
-nix build .#npm-worker --out-link /path/to/your-site/.paidia-worker
-
-# in your site
-echo "install-links=true" >> .npmrc
-npm pkg set dependencies.@paidia/core=file:.paidia-core \\
-  dependencies.@paidia/protocol=file:.paidia-protocol \\
-  dependencies.@paidia/worker=file:.paidia-worker
-npm install
-`;
-const getNpmUse = `import "@paidia/core/element/define";
-`;
-const getNix = `{
-  imports = [ inputs.paidia.flakeModules.default ];
-  perSystem.paidia = {
-    engines = inputs'.languages.engines;
-    languages.python.enable = true;
-  };
-}
-`;
+const SAFE = [
+  { icon: "wifi-off", title: "No network", text: "A program cannot reach the internet, your server or other sites. You can open single addresses in the settings." },
+  { icon: "app-window", title: "No way to your page", text: "Programs run in a frame of their own. They cannot read or change the page around them." },
+  { icon: "hard-drive", title: "No cookies or storage", text: "The frame has no access to the cookies and the storage of your site." },
+  { icon: "square-play", title: "Nothing runs by itself", text: "A program starts when the reader presses Run, not before." },
+  { icon: "circle-person-arms-spread", title: "Keyboard and screen reader", text: "Every control works without a mouse, and results are announced. The target is WCAG 2.2 AA." },
+];
+const LIMITS = [
+  { icon: "download", title: "Some languages are large", text: `SQL is ${size("sql")}, Haskell ${size("haskell")}. A language loads on the first Run, and the browser keeps it.` },
+  { icon: "smartphone", title: "Heavy ones need a computer", text: "Go and Haskell need about 1 GB of memory, too much for most phones." },
+  { icon: "server", title: "Lean needs a server", text: "Lean 4 and Rocq with MathComp run on a server of yours." },
+];
 ---
 
-<Base title="Paidia" description="Code playgrounds that run in the reader's browser: a framework and the languages built on it." elements>
-  <div class="wrap">
-    <section class="hero">
-      <h1>Code that runs on the page</h1>
-      <p class="lead">
-        Put an editor and a Run button in any page, for any of {all.length} languages. The code runs in the
-        reader's browser, in a sandbox, with no server.
-      </p>
-      <div class="demo">
-        <Pg id="hero" language="lua" precompute code={hero.code} label={hero.attributes.label} />
-        <Source label="The HTML that makes it" code={embedHtml(hero.attributes, hero.code)} />
+<Base title="Paidia" over description={`Paidia turns the code on your page into something readers can run and change: ${all.length} languages in the reader's browser, sandboxed, on any static site or app.`}>
+  <link slot="head" rel="stylesheet" href="/paidia/element/themes/all.css" />
+  <main id="content" tabindex="-1">
+    <Hero />
+
+    <section class="section" aria-labelledby="can">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display title-section" id="can">What it can do</h2>
+          <a class="link" href="/examples/">All examples</a>
+        </div>
+        <Tiles />
       </div>
     </section>
 
-    <section class="section" aria-labelledby="understands">
-      <h2 id="understands">The editor understands the code</h2>
-      <p>
-        The language's own server runs in the page: errors as you type, types on hover, completion. Nothing
-        starts until you click into the editor.
-      </p>
-      <ul class="prompts">
-        <li>Hover <code>clamp</code> to see its type.</li>
-        <li>Type <code>Math.</code> for completions.</li>
-        <li>Fix the red line: <code>clamp</code> takes three arguments.</li>
-      </ul>
-      <div class="demo">
-        <Pg language="typescript" start="focus" code={typed} label="A TypeScript program with one error" />
+    <section class="ground section" aria-labelledby="languages">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display title-section" id="languages">{all.length} languages</h2>
+          <a class="button" href="/languages/">All languages</a>
+        </div>
+        <search>
+          <form class="field" action="/languages/">
+            <Icon name="search" />
+            <input type="search" name="q" aria-label="Find a language" placeholder="Find a language" autocomplete="off" spellcheck="false" />
+            <button class="button lime" type="submit">Find</button>
+          </form>
+        </search>
+        <ul class="wall">
+          {all.map((language) => (
+            <li><a class:list={["display", `tier-${language.tier}`]} href={`/languages/${language.id}/`} data-tip={summaryOf(language)}>{language.name}</a></li>
+          ))}
+        </ul>
       </div>
-      <p><a href="/editor-knows/">More on what the editor knows</a></p>
     </section>
 
-    <section class="section" aria-labelledby="linked">
-      <h2 id="linked">Outputs beyond text, linked to the code</h2>
-      <p>
-        A proof is a tree, drawn as one. Press Run on the Proof tab, then hover a step: the part of the
-        sequent it is about lights up in the editor.
-      </p>
-      <div class="demo">
-        <Pg id="home-proof" language="logic" code={sequent} label="A sequent and its proof" />
-      </div>
-      <p><a href="/linked/">Outputs placed anywhere on the page</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="safe">
-      <h2 id="safe">Safe for code you did not write</h2>
-      <p>
-        Code runs in a sandboxed frame with no network, and cannot reach the page. Nothing runs until the
-        reader presses Run. <a href="/safety/">Try to escape it</a>.
-      </p>
-    </section>
-
-    <section class="section" aria-labelledby="demos">
-      <h2 id="demos">What a playground can be</h2>
-      <p>Each demo is a page built with the framework. Open one and run it.</p>
-      <Index level={3} />
-    </section>
-
-    <section class="section" aria-labelledby="languages">
-      <h2 id="languages">Languages</h2>
-      <p>
-        {all.length} ready-made packages, from Python and Rust to Rocq and Agda, with their outputs: proofs,
-        intermediate forms, types. Each name opens a runnable example.
-      </p>
-      {languageGroups().map((group) => (
-        <section class="group">
-          <h3>{group.title}</h3>
-          <ul class="names">
-            {group.languages.map((language) => (
-              <li><a href={languageHref(language.id, switcher)}>{language.name}</a></li>
+    <section class="section" aria-labelledby="add">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display title-section" id="add">Add it to your site</h2>
+          <a class="link" href="/start/">All sites, languages and hosts</a>
+        </div>
+        <form class="only-scripts" data-planner>
+          <fieldset class="choices sites">
+            <legend class="sr-only">Kind of site</legend>
+            {popular.map((site) => (
+              <label class="choice"><input class="sr-only" type="radio" name="site" value={site.id} checked={site.id === "html"} />{site.name}</label>
             ))}
-          </ul>
-        </section>
-      ))}
-      <p><a href="/languages/">Every language, its outputs and its version</a></p>
+          </fieldset>
+        </form>
+        <Steps sites={popular} beside />
+      </div>
     </section>
 
-    <section class="section" aria-labelledby="start">
-      <h2 id="start">Get started</h2>
-      <p>The playgrounds are a framework and a set of languages. There are three ways to put one on a page.</p>
-      <h3>An element and a script</h3>
-      <p>For any site: serve the playgrounds directory, load the script, write the tag.</p>
-      <Source label="HTML" code={getScript} />
-      <h3>npm</h3>
-      <p>
-        For a site with a bundler. The framework is <code>@paidia/core</code>, and a site on React, Vue, Solid
-        or another framework adds that framework's components, <code>@paidia/solid</code> for this one; the
-        languages come from the next step. The packages are not on the npm registry: the flake builds them as
-        <code>packages.npm-core</code> and <code>packages.npm-solid</code>, one per framework. A site built with
-        nixpkgs' <code>importNpmLock</code> installs them from the store, as{" "}
-        <a href="/docs/frameworks/#installing-from-the-nix-store">the framework's docs</a> show. Any other npm
-        site installs the built packages from a path:
-      </p>
-      <Source label="Shell" code={getNpm} />
-      <Source label="JavaScript" code={getNpmUse} />
-      <h3>A Nix flake</h3>
-      <p>Builds the directory of languages to serve, with the headers for your host.</p>
-      <Source label="Nix" code={getNix} />
-      <p>
-        The <a href="/docs/">documentation</a> has the rest, and <a href="/llms.txt">/llms.txt</a> with a
-        Markdown copy of every page is there for agents. The sources are{" "}
-        <a href={FRAMEWORK_REPO}>Paidia</a> and <a href={LANGUAGES_REPO}>languages</a>.
-      </p>
+    <section class="wash section" aria-labelledby="safe">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display title-section" id="safe">Safe for your readers</h2>
+          <a class="link" href="/docs/sandbox/">How the sandbox works</a>
+        </div>
+        <ul class="safe">
+          {SAFE.map(({ icon, title, text }) => (
+            <li>
+              <button type="button" data-tap data-tip={text}>
+                <span class="icons"><Icon name={icon} /><Icon name="info" /></span>
+                <span>{title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <h3 class="title-small limits-title">Good to know</h3>
+        <ul class="limits">
+          {LIMITS.map(({ icon, title, text }) => (
+            <li><button class="choice" type="button" data-tap data-tip={text}><Icon name={icon} />{title}</button></li>
+          ))}
+        </ul>
+      </div>
     </section>
-  </div>
+
+    <section class="section" aria-labelledby="own">
+      <div class="wrap own">
+        <div>
+          <h2 class="display title-section" id="own">Bring your own language</h2>
+          <p class="lead">A grammar and a worker are enough. Start from a template.</p>
+          <a class="button dark" href="/docs/guide/">Read the guide</a>
+        </div>
+        <Code file="Terminal" language="sh" code={"mkdir my-language && cd my-language\nnix flake init -t github:paidia-dev/paidia#typescript\nnpm install\nnpm run build"} />
+      </div>
+    </section>
+  </main>
 </Base>
+
+<script>
+  import "../lib/ui/planner.ts";
+</script>
+
+<style>
+  @layer components {
+    .ground .field {
+      max-width: 35rem;
+      background: var(--color-wash);
+      color: inherit;
+      box-shadow: inset 0 0 0 2px var(--color-line);
+    }
+    .ground .field:focus-within {
+      box-shadow: inset 0 0 0 3px var(--color-lime);
+    }
+    .ground .field input::placeholder {
+      color: var(--color-soft);
+    }
+    .field .button {
+      min-height: 3rem;
+      padding-inline: 1.25rem;
+      box-shadow: none;
+    }
+    .wall {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem clamp(1.125rem, 2.2cqi, 2rem);
+      margin-top: 2.5rem;
+    }
+    .wall a {
+      display: inline-block;
+      padding-block: 0.125rem;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    .wall a:hover {
+      color: var(--color-lime);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.16em;
+    }
+    .tier-1 {
+      font-size: clamp(1.75rem, 3.3cqi, 2.875rem);
+      font-weight: 800;
+    }
+    .tier-2 {
+      font-size: clamp(1.3125rem, 2.3cqi, 1.875rem);
+      font-weight: 700;
+    }
+    .tier-3 {
+      color: var(--color-soft);
+      font-size: clamp(1.0625rem, 1.5cqi, 1.25rem);
+      font-weight: 600;
+    }
+
+    .sites {
+      margin-bottom: 2.25rem;
+    }
+
+    .safe {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .safe button {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
+      height: 100%;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background: light-dark(#ffffff, #0c1742);
+      box-shadow: inset 0 0 0 2px light-dark(transparent, var(--color-line));
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: left;
+    }
+    .safe button:hover {
+      background: color-mix(in srgb, var(--color-ink) 12%, var(--color-bg));
+    }
+    .icons {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .icons > :global(:first-child) {
+      width: 2.25rem;
+      height: 2.25rem;
+      color: light-dark(currentColor, #c6f432);
+      stroke-width: 1.75;
+    }
+    .icons > :global(:last-child) {
+      color: var(--color-soft);
+    }
+    .limits-title {
+      margin: 2.5rem 0 0.5rem;
+    }
+    .limits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      margin-left: -0.875rem;
+    }
+    .limits button {
+      font-size: 1.0625rem;
+      text-align: left;
+    }
+
+    .own {
+      display: grid;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .own .lead {
+      margin-block: 1.25rem 1.75rem;
+    }
+
+    @container page (width >= 40rem) {
+      .safe {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @container page (width >= 62.5rem) {
+      .safe {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--gap);
+      }
+      .own {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+      }
+    }
+  }
+</style>

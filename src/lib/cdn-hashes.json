@@ -1,0 +1,262 @@
+{
+  "abella": {
+    "version": "1.0.0",
+    "integrity": "sha256-ACFDS6xhwNXyhXR/y1nO6EJkUMtcV9TceRF3SrIvX8k="
+  },
+  "agda": {
+    "version": "1.0.0",
+    "integrity": "sha256-IRZHPQZHPcns+PVS4MYUCACzvI4xOt6T7qFKzTHXOgM="
+  },
+  "arm64": {
+    "version": "1.0.0",
+    "integrity": "sha256-oQA7c8ggmnZ0pTXgNui46MWm2ljxhtdEr7pn+HiQk1Y="
+  },
+  "bqn": {
+    "version": "1.0.0",
+    "integrity": "sha256-Vr1spmRHGp5WUhno1wYumvgY2P3xzRC4FtVP83e2Oks="
+  },
+  "c": {
+    "version": "1.0.0",
+    "integrity": "sha256-JUJ77FgQFC9ijBsQfpMxu/EIDvtUKc/Z1974TCbuHyU="
+  },
+  "calculus": {
+    "version": "1.0.0",
+    "integrity": "sha256-1i2OaoXLdBmQKm6nfl0mKVU/OPFR/roBtfr/8P7zuro="
+  },
+  "clingo": {
+    "version": "1.0.0",
+    "integrity": "sha256-zPzDS5p8rNtRA1DaqIAPwML27CRsvp4ZzCjdCTJfGno="
+  },
+  "clojurescript": {
+    "version": "1.0.0",
+    "integrity": "sha256-CkwIJprsLBT/+xlbjyVLDOGCa/7cY/QKilU7dKzb4so="
+  },
+  "common-lisp": {
+    "version": "1.0.0",
+    "integrity": "sha256-NIR5/ID7NNDeRJLyeihkAvVbeJczMXmVskZ8KoitV1c="
+  },
+  "cpp": {
+    "version": "1.0.0",
+    "integrity": "sha256-wTC5XVgJtbjjJh3gc1kEuFYvJZzAY6RYb+O2OggaMWs="
+  },
+  "csharp": {
+    "version": "1.0.0",
+    "integrity": "sha256-476DgQLE4UAGtj8JXv6wo2MRELWsDhH57VStmN6QPW4="
+  },
+  "css": {
+    "version": "1.0.0",
+    "integrity": "sha256-ms5wz6rKXreS6vtQS+4t3z+dMOi0k2nNHKYxrCuoqSE="
+  },
+  "dart": {
+    "version": "1.0.0",
+    "integrity": "sha256-ALLkFHhlbjdD618NOg0pMwLGG4YjAXE6mMzHWky6l/Q="
+  },
+  "effekt": {
+    "version": "1.0.0",
+    "integrity": "sha256-UwfiFB9nCyTBsrU3UlppZ685eZ4fNWTjYRQjMKXyKUs="
+  },
+  "egglog": {
+    "version": "1.0.0",
+    "integrity": "sha256-Dk6Bmj0BeQUoYy7q5gkCDD/0SZGh0GrokQ8xK23MkSk="
+  },
+  "elixir": {
+    "version": "1.0.0",
+    "integrity": "sha256-L+VZerL0EIMn0HC3RGLuytShJbjFQZrh6Dd7BQRZdFM="
+  },
+  "elpi": {
+    "version": "1.0.0",
+    "integrity": "sha256-SSHuMvS8xWkqfDuClIvleVlga5gysgIfigtUnW/F5Xg="
+  },
+  "erlang": {
+    "version": "1.0.0",
+    "integrity": "sha256-OAm9JOdDIvyi7rhYexYJmYiM/Zg7mGwwwO4/MN07je0="
+  },
+  "forth": {
+    "version": "1.0.0",
+    "integrity": "sha256-UDWXpWWHDU+snU8KlG2W7xX233raN8dzejEvLA7IAzY="
+  },
+  "fortran": {
+    "version": "1.0.0",
+    "integrity": "sha256-Eo1jNs5QnOI2G445Ui7L1Y+jWZ9034QoIjYxDAPHkyk="
+  },
+  "fsharp": {
+    "version": "1.0.0",
+    "integrity": "sha256-Q8LlfGDaF9CCAR3WKCN23c0Vq4j0mp0slVvVvDwdn48="
+  },
+  "gleam": {
+    "version": "1.0.0",
+    "integrity": "sha256-0hj5wDqktVbka53g9ZZGkKoMsqP3rMIj40mIlNt77M4="
+  },
+  "go": {
+    "version": "1.0.0",
+    "integrity": "sha256-YKPc42f0UOisXoB2KhCYeW/FrVwwbOzKOLhQmf9nu+s="
+  },
+  "haskell": {
+    "version": "1.0.0",
+    "integrity": "sha256-DCOGTvAdabrojYImC0KE960u4QalZsgoI/N725jn6Bw="
+  },
+  "html": {
+    "version": "1.0.0",
+    "integrity": "sha256-hw16+9Qa7Y6nPxgBYU9TnoQ4ko7C2tUNL0c3d2Ojc/s="
+  },
+  "idris2": {
+    "version": "1.0.0",
+    "integrity": "sha256-FtT85sNOT93pQAl7YBCXCXW5QRvIQFZlB4hukLQ+vs8="
+  },
+  "java": {
+    "version": "1.0.0",
+    "integrity": "sha256-vqTBwqi+OcgoWyduJXZNiWKGshQ4fsdV1RaD38OlOgk="
+  },
+  "javascript": {
+    "version": "1.0.0",
+    "integrity": "sha256-bmj9kYTNSW4PcGu0usDF3PV1pzK1F2PlXxjAAEdi6aY="
+  },
+  "jq": {
+    "version": "1.0.0",
+    "integrity": "sha256-LxSoJK3FB7RpdnyeecDWcTBHXQ6z0qmvQUePUoSnZwU="
+  },
+  "koka": {
+    "version": "1.0.0",
+    "integrity": "sha256-KzJyKq7itz8SRen+80ao2PeM+aBu+G9DO4wPW75icPg="
+  },
+  "lambda": {
+    "version": "1.0.0",
+    "integrity": "sha256-dllZuRkt5UwOsY+s+U1IICg1O7FDLOJhsg23QNDMAxw="
+  },
+  "linear-logic": {
+    "version": "1.0.0",
+    "integrity": "sha256-DqP85FukZzvUmlGViaOXcMRVXrGnfcsNsnmPLhW/X0w="
+  },
+  "llvm-ir": {
+    "version": "1.0.0",
+    "integrity": "sha256-gx4k5+ELvq9zyBn/PRjkp5I8OgaOkaFoHILfw3N0drg="
+  },
+  "logic": {
+    "version": "1.0.0",
+    "integrity": "sha256-XSTRM7yWkve9jgXRrDYq9zymV8tYSDZVUXL6pgvRAhg="
+  },
+  "logo": {
+    "version": "1.0.0",
+    "integrity": "sha256-yzltCbRMjFowDLfD6qEc2S0IbJ5vmZ5Ug8vUEUnIflQ="
+  },
+  "lua": {
+    "version": "1.0.0",
+    "integrity": "sha256-49/p2kP0mJXkD+pgmFqoE7WPrtvGCkrbMsrfDEbIBSA="
+  },
+  "minizinc": {
+    "version": "1.0.0",
+    "integrity": "sha256-o2EDju5GbSzWf8zKqIrYyavK1RHrEGPt7vax2sC3D+w="
+  },
+  "mips": {
+    "version": "1.0.0",
+    "integrity": "sha256-H7oiGVNoCPojcGtn38vSQhQ0IJJFt5rfH4gWEzuaUDI="
+  },
+  "modal-logic": {
+    "version": "1.0.0",
+    "integrity": "sha256-B6HWf+yvBPYN0UCnCyf+plK6IhjvtVNMueBDar1R+yk="
+  },
+  "nix": {
+    "version": "1.0.0",
+    "integrity": "sha256-DBKzd/tEW1wWoIKo2F3j8aC8SZLx15tRSWGRqqvrRiY="
+  },
+  "ocaml": {
+    "version": "1.0.0",
+    "integrity": "sha256-FYVrWm2RSHmrA8VcWhilRs1DJ4V1OJ4hUJSGpIKcw5c="
+  },
+  "oxcaml": {
+    "version": "1.0.0",
+    "integrity": "sha256-gXZqPFL6J1hqk4XffhE+KyuWTWpyxcpJWh2HnDVEZCg="
+  },
+  "php": {
+    "version": "1.0.0",
+    "integrity": "sha256-i9U28t1TYVrohm1pSYUV8UmaqJ6REZxAf4Z5orGfZcc="
+  },
+  "prolog": {
+    "version": "1.0.0",
+    "integrity": "sha256-Niw5tVinz+kP/+lqDbW9NAjwuYMsqOm5TKVbmDxfFe4="
+  },
+  "python": {
+    "version": "1.0.0",
+    "integrity": "sha256-LEHbnEauIPICN3DEDVKbLTqQQd/bBYiw4SKbzDwjIHQ="
+  },
+  "r": {
+    "version": "1.0.0",
+    "integrity": "sha256-ilkAKwY51DII9onKeMdowBMLNwUyb9q0uk3sc5r0rWE="
+  },
+  "riscv": {
+    "version": "1.0.0",
+    "integrity": "sha256-RD0/SRwD4VPZy14X+n2T6HainhlY4C06Z0l5lT1PYqs="
+  },
+  "rocq": {
+    "version": "1.0.0",
+    "integrity": "sha256-8DFrxvf75aoXvDGGdA80ujaMA0Qt5G27dQ1W1cDZEQI="
+  },
+  "ruby": {
+    "version": "1.0.0",
+    "integrity": "sha256-Y+1oshQrvgmDkWqCLd97BzLKuEY8tEnQWwC5hViYNyE="
+  },
+  "rust": {
+    "version": "1.0.0",
+    "integrity": "sha256-8eWaeYGXSBheutFUmiE4l4hss1Q+9mevRcKFYhR9F8M="
+  },
+  "rzk": {
+    "version": "1.0.0",
+    "integrity": "sha256-ktCL+raWJFky5twQb2CWrbKI3usPcTRNDacSeZ4goi4="
+  },
+  "scala": {
+    "version": "1.0.0",
+    "integrity": "sha256-6gIoT1i2ef+GqFvGOKsFwCdLfP0P+4JL7OWtIC6VBnU="
+  },
+  "scheme": {
+    "version": "1.0.0",
+    "integrity": "sha256-/1hKzJd0fYTDqqruuDHLT/mLCHeRpleW/OOa607YMDE="
+  },
+  "shell": {
+    "version": "1.0.0",
+    "integrity": "sha256-kWziokxwztX8IFDUFC/op6qtDVJ5u/yFAB4PoRIYA3c="
+  },
+  "sml": {
+    "version": "1.0.0",
+    "integrity": "sha256-kCmuvg4w+1vx23S/sTwcb2DCmwbeiMOTiTAaJGwnwW0="
+  },
+  "smtlib": {
+    "version": "1.0.0",
+    "integrity": "sha256-ulvaZ1oFp56elgUJiWcpZLSKr2XWN6qBMJzTOeGbIng="
+  },
+  "sql": {
+    "version": "1.0.0",
+    "integrity": "sha256-3FZFOarkSJW/+xfNJ62IR8zO6ilohb5OvV6S5+A4Cmc="
+  },
+  "twelf": {
+    "version": "1.0.0",
+    "integrity": "sha256-/kGr+wT0h/h489PCPFWo8No6Ceo5sLcFtksF6SUkt20="
+  },
+  "typescript": {
+    "version": "1.0.0",
+    "integrity": "sha256-qjKFH45JHJU+hRPSPq8a9mAB0LjE2uuGAXt6Av2mbUM="
+  },
+  "typst": {
+    "version": "1.0.0",
+    "integrity": "sha256-jeUWIKlAOas0MOmOqmzDf6TQrPsL4ImCD3XlHtzAqH0="
+  },
+  "uiua": {
+    "version": "1.0.0",
+    "integrity": "sha256-3dc114XfyEgZroUpvsjBHxR/86PMczoXDh4FDuc5kmk="
+  },
+  "wat": {
+    "version": "1.0.0",
+    "integrity": "sha256-aVVdVMtaI2Mt/zZz9t3LHh4Ig4Er9Louo6xF/2T0V1M="
+  },
+  "x86-64": {
+    "version": "1.0.0",
+    "integrity": "sha256-1qp22kOm+VrSCZGoeA09GykhVh6Xd6jbCWf4EGfPTqY="
+  },
+  "x86-64-gas": {
+    "version": "1.0.0",
+    "integrity": "sha256-5c8eKFll7IX7nou4BQR8f4bl01MorJT9DyiNmxBTRPg="
+  },
+  "zig": {
+    "version": "1.0.0",
+    "integrity": "sha256-aqCQmqmV751XVvvuq1XqVCZKe/XYinQQsnmfuyfwuW0="
+  }
+}

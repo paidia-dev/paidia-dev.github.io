@@ -1,0 +1,13 @@
+---
+// A playground as this site shows it: Paidia's own component, with Reset
+// before Run, so that the button to press is the last in the bar. Every prop is
+// Paidia's (docs/fences.md, docs/elements.md).
+import Playground from "@paidia/astro/Playground.astro";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof Playground>;
+const { toolbar = Astro.props.tests ? "reset run stop check" : "reset run stop", ...props } =
+  Astro.props;
+---
+
+<Playground {toolbar} {...props} />

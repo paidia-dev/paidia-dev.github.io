@@ -1,0 +1,43 @@
+---
+// The band of colour with the title of an inner page; beside the title, from
+// 62.5rem, what the slot holds (a search field).
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const row = Astro.slots.has("default");
+---
+
+<div class="band">
+  <div class:list={["wrap", { row }]}>
+    <h1 class="display">{title}</h1>
+    <slot />
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .band {
+      --color-focus: var(--color-sky-ink);
+      border-bottom: 2px solid light-dark(var(--color-sky-low), #c6f432);
+      background: linear-gradient(to bottom, var(--color-sky-top), var(--color-sky-low));
+      color: var(--color-sky-ink);
+    }
+    .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-block: clamp(1.75rem, 3.2cqi, 3rem);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 6.4cqi, 5.25rem);
+      font-weight: 900;
+    }
+    @container page (width >= 62.5rem) {
+      .row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+        align-items: end;
+      }
+    }
+  }
+</style>

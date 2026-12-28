@@ -1,0 +1,503 @@
+---
+// What Paidia can do, as ten demos, the most wanted first. Every playground
+// here is a real one but for the editor's three states, which are drawn: its
+// language server loads only after a press of Run.
+import { highlight } from "../../lib/highlight";
+import Icon from "../Icon.astro";
+import Play from "../Play.astro";
+import Tile from "../Tile.astro";
+
+const LEAP = `def leap(year):
+    return year % 4 == 0 and year % 100 != 0`;
+const LEAP_TESTS = `def test_2024():
+    assert leap(2024)
+def test_1900():
+    assert not leap(1900)
+def test_2000():
+    assert leap(2000)`;
+const LEAP_SOLUTION = `def leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)`;
+
+const POWERS = `for n in range(1, 6):
+    print(n, n ** 2, n ** 3)`;
+
+const BOOKS = `interface Book { title: string; year: number }
+const emma: Book = { title: "Emma", year: 1815 };
+`;
+const help = async (last: string, from: string, to: string) =>
+  (await highlight(BOOKS + last, "typescript")).replace(new RegExp(`${from}(?![\\s\\S]*${from})`), to);
+const HELP = [
+  {
+    id: "errors",
+    name: "Errors",
+    icon: "circle-x",
+    code: await help("emma.titel;", "titel", '<span class="wrong">titel</span>'),
+  },
+  {
+    id: "types",
+    name: "Types",
+    icon: "mouse-pointer-click",
+    code: await help("emma.title;", "emma", '<span class="pointed">emma</span>'),
+  },
+  { id: "completion", name: "Completion", icon: "list-tree", code: await highlight(`${BOOKS}emma.`, "typescript") },
+];
+
+const PRESETS = {
+  native: "Native", paper: "Paper", ink: "Ink", contrast: "Contrast", mono: "Mono", solarized: "Solarized",
+  nord: "Nord", dracula: "Dracula", gruvbox: "Gruvbox", catppuccin: "Catppuccin", "tokyo-night": "Tokyo Night", one: "One",
+};
+
+const PROOF = `Lemma add_0_r : forall n, n + 0 = n.
+Proof.
+  intros n.
+  induction n as [| n IH].
+  - reflexivity.
+  - simpl. rewrite IH. reflexivity.
+Qed.`;
+---
+
+<div class="tiles" data-tiles>
+  <Tile title="Exercises that check themselves" icon="list-checks" colour="lime" columns={7} language="html"
+    source={`<paidia-playground language="python">
+  <pre><code>def leap(year):
+    return year % 4 == 0 and year % 100 != 0</code></pre>
+  <template data-tests>def test_2000():
+    assert leap(2000)</template>
+  <template data-hint>What is special about a year
+    that 400 divides?</template>
+  <template data-solution>def leap(year):
+    …</template>
+</paidia-playground>`}>
+    <Play id="leap" language="python" code={LEAP} tests={LEAP_TESTS} solution={LEAP_SOLUTION}
+      hints={["What is special about a year that 400 divides?"]} />
+  </Tile>
+
+  <Tile title="Results before Run" icon="zap" colour="navy" columns={5} language="md"
+    source={"```python playground precompute\nfor n in range(1, 6):\n    print(n, n ** 2, n ** 3)\n```\n\n<!-- The build runs it and writes\n     the output into the page. -->"}>
+    <div class="switch" data-tabs>
+      <div class="same">
+        <div data-pane="built"><Play id="powers-built" language="python" code={POWERS} precompute /></div>
+        <div data-pane="run" hidden><Play id="powers-run" language="python" code={POWERS} /></div>
+      </div>
+      <div class="choices" role="tablist" aria-label="When the page opens">
+        <button class="choice" type="button" role="tab" aria-selected="true" data-to="built">Built in</button>
+        <button class="choice" type="button" role="tab" aria-selected="false" tabindex="-1" data-to="run">On Run</button>
+      </div>
+    </div>
+  </Tile>
+
+  <Tile title="Charts, tables and web pages" icon="chart-line" colour="orange" columns={5} language="html"
+    source={`<paidia-playground language="r">
+  <pre><code>plot(women, pch = 19, col = "blue")</code></pre>
+</paidia-playground>`}>
+    <paidia-tabs label="Output" class="outputs">
+      <Play id="chart" label="Chart" language="r" tabs="run" code={'plot(women, pch = 19, col = "blue")'} precompute />
+      <Play id="table" label="Table" language="sql" tabs="run" code={"CREATE TABLE women (height, weight);\nINSERT INTO women VALUES\n  (58, 115), (59, 117), (60, 120), (61, 123);\n\nSELECT * FROM women;"} precompute />
+      <Play id="web-page" label="Web page" language="html" tabs="page" code={"<h1>Hello</h1>\n<button>Press me</button>"} />
+    </paidia-tabs>
+  </Tile>
+
+  <Tile title="An editor that helps" icon="wand-sparkles" colour="pale" columns={7} language="html"
+    source={`<!-- Nothing to turn on: a language brings its own help. -->
+<paidia-playground language="typescript">
+  <pre><code>const emma: Book = …</code></pre>
+</paidia-playground>`}>
+    <div class="switch" data-tabs data-help>
+     <div class="same">
+      <div class="drawn" data-drawn>
+        <div class="drawn-bar">
+          <span>TypeScript</span>
+          <button class="drawn-run only-scripts" type="button" data-start><Icon name="play" />Run</button>
+        </div>
+        <div class="same">
+          {HELP.map(({ id, code }, n) => (
+            <div data-pane={id} hidden={n > 0}>
+              <div class="drawn-code"><span class="numbers" aria-hidden="true">{"1\n2\n3"}</span><pre><code set:html={code} /></pre></div>
+              <div class="drawn-help">
+                {id === "errors" && <p class="float bad">Property 'titel' does not exist on type 'Book'. Did you mean 'title'?</p>}
+                {id === "types" && <p class="float mono">const emma: Book</p>}
+                {id === "completion" && (
+                  <ul class="float list mono"><li>title<span>string</span></li><li>year<span>number</span></li></ul>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="real" data-real hidden>
+        <Play id="help" language="typescript" tabs="run" code={`${BOOKS}console.log(emma.titel);`} />
+      </div>
+     </div>
+      <div class="choices" role="tablist" aria-label="Kind of help">
+        {HELP.map(({ id, name, icon }, n) => (
+          <button class="choice" type="button" role="tab" aria-selected={n === 0 ? "true" : "false"} tabindex={n === 0 ? 0 : -1} data-to={id}><Icon name={icon} />{name}</button>
+        ))}
+      </div>
+    </div>
+  </Tile>
+
+  <Tile title="Your look" icon="palette" colour="pale" columns={4} language="html"
+    source={`<!-- one of 12 presets -->
+<link rel="stylesheet"
+  href="/paidia/element/themes/nord.css">
+
+<style>
+  /* or your own colours */
+  paidia-playground {
+    --pg-accent: #ff7a45;
+    --pg-radius: 0;
+  }
+</style>`}>
+    <div class="look" data-pg-theme="native" data-look>
+      <Play id="look" language="python" code={'# Two ages\nages = {"Ada": 36, "Alan": 41}\nfor name in ages:\n    print(name, ages[name])'} precompute />
+    </div>
+    <fieldset class="presets only-scripts">
+      <legend class="sr-only">Preset</legend>
+      {Object.entries(PRESETS).map(([id, name]) => (
+        <label data-tip={name} data-pg-theme={id}><input class="sr-only" type="radio" name="preset" value={id} checked={id === "native"} aria-label={name} /><i></i><i></i><i></i><i></i></label>
+      ))}
+    </fieldset>
+  </Tile>
+
+  <Tile title="Several languages" icon="layers" colour="navy" columns={4} language="html"
+    source={`<paidia-tabs label="Language" sync="language">
+  <paidia-playground language="python">…
+  <paidia-playground language="javascript">…
+  <paidia-playground language="ruby">…
+</paidia-tabs>
+
+<!-- sync: the choice holds
+     for the whole site -->`}>
+    <paidia-tabs label="Language" sync="language">
+      <Play id="sum-python" language="python" code={"total = 0\nfor n in range(1, 11):\n    total += n * n\nprint(total)"} precompute />
+      <Play id="sum-javascript" language="javascript" code={"let total = 0;\nfor (let n = 1; n <= 10; n++) {\n  total += n * n;\n}\nconsole.log(total);"} precompute />
+      <Play id="sum-ruby" language="ruby" tabs="run" code={"total = 0\n(1..10).each do |n|\n  total += n * n\nend\nputs total"} precompute />
+      <Play id="sum-r" language="r" tabs="run" code={"total <- 0\nfor (n in 1:10) {\n  total <- total + n^2\n}\nprint(total)"} precompute />
+    </paidia-tabs>
+  </Tile>
+
+  <Tile title="Your own controls" icon="sliders-horizontal" colour="pale" columns={4} language="js"
+    source={`const program = document.querySelector(
+  "paidia-playground");
+
+slider.oninput = () => {
+  program.value = \`n = \${slider.value}
+print(n * (n + 1) // 2)\`;
+  program.run("run");
+};`}>
+    <div class="dots" data-dots aria-hidden="true"></div>
+    <Play id="triangle" language="python" code={"n = 8\nprint(n * (n + 1) // 2)"} precompute />
+    <label class="slider only-scripts">
+      <span class="mono">n</span><input type="range" min="1" max="12" value="8" data-slider /><output class="mono">8</output>
+    </label>
+  </Tile>
+
+  <Tile title="Save and share" icon="share-2" colour="lime" columns={4} language="html"
+    source={`<paidia-playground id="tree"
+  language="python" toolbar="default share"
+  share storage="local">
+  <pre><code>…</code></pre>
+</paidia-playground>`}>
+    <Play id="tree" language="python" toolbar="share run stop" share storage="local" code={'for n in range(1, 8):\n    print("*" * n)'} precompute />
+    <ul class="facts">
+      <li><Icon name="link" />The link holds the program</li>
+      <li><Icon name="save" />Work stays in the reader's browser</li>
+    </ul>
+  </Tile>
+
+  <Tile title="Notebooks" icon="notebook-pen" colour="pale" columns={3} language="html"
+    source={`<paidia-playground id="prices"
+  session="lesson"
+  language="python">…
+
+<paidia-playground id="total"
+  session="lesson"
+  depends-on="prices"
+  language="python">…`}>
+    <div class="cells">
+      <Play id="prices" language="python" session="lesson" toolbar="run" code={"prices = [3, 5, 8]\nprices"} precompute />
+      <Play id="total" language="python" session="lesson" depends-on="prices" toolbar="run" code={"total = sum(prices)\ntotal"} precompute />
+      <Play id="mean" language="python" session="lesson" depends-on="total" toolbar="run" code="total / len(prices)" precompute />
+    </div>
+  </Tile>
+
+  <Tile title="Step by step" icon="footprints" colour="pale" columns={5} language="md"
+    source={"```rocq playground states\nLemma add_0_r :\n  forall n, n + 0 = n.\nProof.\n  …\nQed.\n```\n\n<!-- The build writes the goals after\n     each sentence into the page. -->"}>
+    <paidia-tabs label="Kind">
+      <Play id="proof" label="Rocq proof" language="rocq" tabs="goals" toolbar="step-back step" code={PROOF} states />
+      <Play id="reduction" label="λ-calculus" language="lambda-template" tabs="trace" code="(λn. λf. λx. f (n f x)) (λf. λx. f x)" precompute />
+    </paidia-tabs>
+  </Tile>
+</div>
+<button class="button more only-scripts" type="button" data-more-tiles><Icon name="plus" />Show 5 more</button>
+
+<script>
+  import "../../lib/ui/tile.ts";
+  import "../../lib/ui/demos.ts";
+</script>
+
+<style>
+  @layer components {
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    .more {
+      display: none;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+    @container page (width < 40rem) {
+      @media (scripting: enabled) {
+        [data-tiles=""] > :global(:nth-child(n + 6)) {
+          display: none;
+        }
+        .more {
+          display: flex;
+        }
+      }
+    }
+
+    .switch {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+    .switch > .same,
+    .drawn > .same {
+      flex: 1;
+    }
+    .switch > .same > [data-pane],
+    .real {
+      display: grid;
+    }
+
+    /* The editor's states: a drawing of a playground. */
+    .drawn {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid light-dark(#c9d3ec, #33488a);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+      color: var(--pgt-fg);
+      font-size: 0.9375rem;
+    }
+    .drawn {
+      /* The code on the playground's ground, not on a code block's navy. */
+      --color-code-ink: var(--pgt-fg);
+      --color-code-keyword: var(--pgt-purple);
+      --color-code-string: var(--pgt-green);
+      --color-code-number: var(--pgt-orange);
+      --color-code-function: var(--pgt-blue);
+      --color-code-comment: var(--pgt-token-comment);
+    }
+    .drawn-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.25rem;
+      padding-inline: 1rem 0.375rem;
+      color: var(--pgt-muted);
+      font-weight: 600;
+    }
+    .drawn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.5rem;
+      padding-inline: 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-lime);
+      color: var(--color-on-lime);
+      font-weight: 600;
+    }
+    .drawn-code {
+      display: grid;
+      grid-template-columns: 2.25rem max-content;
+      gap: 1rem;
+      padding: 0.875rem 1rem 0.875rem 0;
+      overflow-x: auto;
+      border-block: 1px solid light-dark(#c9d3ec, #33488a);
+      background: light-dark(#f3f6fd, #091334);
+      line-height: 1.6;
+    }
+    .numbers {
+      color: var(--pgt-muted);
+      font-family: var(--font-code);
+      text-align: right;
+      white-space: pre;
+    }
+    .drawn-help {
+      padding: 0.75rem 1rem 1rem;
+    }
+    .float {
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.625rem 0.875rem;
+      border-radius: var(--radius-sm);
+      box-shadow:
+        0 0 0 1px light-dark(#c9d3ec, #33488a),
+        var(--shadow-float);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .bad {
+      color: var(--color-bad);
+    }
+    .drawn :global(.wrong) {
+      text-decoration: underline wavy var(--color-bad) 1.5px;
+      text-decoration-skip-ink: none;
+      text-underline-offset: 4px;
+    }
+    .drawn :global(.pointed) {
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--pgt-blue) 20%, transparent);
+    }
+    .list {
+      padding: 0.375rem;
+    }
+    .list li {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 5px;
+    }
+    .list li:first-child {
+      background: color-mix(in srgb, var(--pgt-blue) 18%, transparent);
+    }
+    .list span {
+      margin-left: auto;
+      color: var(--pgt-muted);
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .presets label {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      height: 2.75rem;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .presets :has(:checked) {
+      outline: 3px solid var(--color-ink);
+      outline-offset: 2px;
+    }
+    .presets :has(:focus-visible) {
+      outline-color: var(--color-focus);
+    }
+    .presets i:nth-of-type(1) {
+      background: var(--pgt-bg, #ffffff);
+    }
+    .presets i:nth-of-type(2) {
+      background: var(--pgt-blue, light-dark(#2e61a0, #8ebaf4));
+    }
+    .presets i:nth-of-type(3) {
+      background: var(--pgt-green, light-dark(#23723b, #8bc997));
+    }
+    .presets i:nth-of-type(4) {
+      background: var(--pgt-orange, light-dark(#914b0e, #e7a77c));
+    }
+
+    .slider {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) 2ch;
+      align-items: center;
+      gap: 0.875rem;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+    .slider input {
+      appearance: none;
+      width: 100%;
+      height: 2rem;
+      background: linear-gradient(to right, var(--color-orange) var(--share, 63.6%), var(--color-line) 0) center / 100% 0.375rem no-repeat;
+      cursor: pointer;
+    }
+    .slider input::-webkit-slider-thumb {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 50%;
+      background: var(--color-orange);
+    }
+    .slider input::-moz-range-thumb {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 0;
+      border-radius: 50%;
+      background: var(--color-orange);
+    }
+    .slider input::-moz-range-track {
+      background: none;
+    }
+    .slider output {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .dots {
+      display: flex;
+      align-items: end;
+      gap: 5px;
+      height: 7.625rem;
+    }
+    .dots :global(i) {
+      width: 10px;
+      height: calc(var(--n) * 10px - 4px);
+      background: repeating-linear-gradient(to top, var(--color-orange) 0 6px, transparent 6px 10px);
+    }
+
+    .facts {
+      gap: 0.5rem;
+    }
+    .facts li {
+      font-size: 1rem;
+    }
+    .facts :global(.icon) {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: inherit;
+    }
+
+    .tiles :global(#chart)::part(item-svg) {
+      display: block;
+      width: auto;
+      max-height: 18rem;
+      margin-inline: auto;
+    }
+    /* By night R's black lines on white become light lines on the card. */
+    @media (prefers-color-scheme: dark) {
+      :global(:root:not([data-theme="light"])) .tiles :global(#chart)::part(item-svg) {
+        filter: invert(1) hue-rotate(180deg);
+        mix-blend-mode: screen;
+      }
+    }
+    :global(:root[data-theme="dark"]) .tiles :global(#chart)::part(item-svg) {
+      filter: invert(1) hue-rotate(180deg);
+      mix-blend-mode: screen;
+    }
+    .tiles :global(#chart)::part(full-size) {
+      display: none;
+    }
+
+    .cells {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .cells :global(paidia-playground)::part(session),
+    .cells :global([depends-on])::part(language) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+// A button that copies the code of the block around it, or `text` (lib/ui/copy.ts).
+import Icon from "./Icon.astro";
+
+interface Props {
+  text?: string;
+}
+const { text = "" } = Astro.props;
+---
+
+<button class="icon-button copy only-scripts" type="button" data-copy={text} aria-label="Copy" data-tip="Copy">
+  <Icon name="copy" class="is-copy" /><Icon name="check" class="is-done" /><Icon name="x" class="is-not" />
+</button>

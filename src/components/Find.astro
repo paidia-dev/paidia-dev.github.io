@@ -1,0 +1,18 @@
+---
+// The search field of a list, in its page's band: what is typed hides the rows that do not fit
+// (lib/ui/filter.ts), so without scripts there is none.
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  placeholder: string;
+}
+const { label, placeholder } = Astro.props;
+---
+
+<search class="only-scripts">
+  <label class="field">
+    <Icon name="search" />
+    <input type="search" name="q" aria-label={label} placeholder={placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" data-filter />
+  </label>
+</search>

@@ -1,0 +1,107 @@
+---
+// The numbered steps for a kind of site and, on /start/, for a host. All of
+// them are in the page, coloured when the site is built, and those of the
+// chosen site show (lib/ui/planner.ts). The words that name the reader's
+// languages are <span data-fill="…">, which the planner fills again.
+import { languageFills } from "../lib/fills";
+import { escapeHtml, highlight } from "../lib/highlight";
+import { HOSTS, programFills, type Site, type Step } from "../lib/sites";
+import Copy from "./Copy.astro";
+import Icon from "./Icon.astro";
+import Pre from "./Pre.astro";
+
+interface Props {
+  sites: readonly Site[];
+  hosts?: boolean;
+  heading?: "h2" | "h3";
+  /** From 62.5rem the title stands beside the code, not above it. */
+  beside?: boolean;
+}
+const { sites, hosts = false, heading: Heading = "h3", beside = false } = Astro.props;
+
+const values = { ...languageFills(["python"]), ...programFills("python") };
+const NAMES = new RegExp(Object.keys(values).join("|"), "g");
+const colour = async (step: Step) =>
+  (await highlight(step.code, step.language)).replace(
+    NAMES,
+    (name) => `<span data-fill="${name}">${escapeHtml(values[name] ?? "")}</span>`,
+  );
+const rows = await Promise.all([
+  ...sites.flatMap((site, n) =>
+    site.steps.map(async (step) => ({
+      step,
+      html: await colour(step),
+      site: site.id as string | undefined,
+      host: undefined as string | undefined,
+      tip: undefined as string | undefined,
+      hidden: n > 0,
+    })),
+  ),
+  ...(hosts ? HOSTS : []).map(async (host) => ({
+    step: host.step,
+    html: await colour(host.step),
+    site: undefined,
+    host: host.id as string | undefined,
+    tip: host.tip,
+    hidden: true,
+  })),
+]);
+---
+
+<ol class:list={["steps", { beside }]} data-steps>
+  {rows.map(({ step, html, site, host, tip, hidden }) => (
+    <li data-site={site} data-host={host} hidden={hidden}>
+      <div class="step-title">
+        <Heading class="title-small">{step.title}</Heading>
+        {tip && (
+          <button class="icon-button" type="button" data-tap data-tip={tip} aria-label={`About ${step.title.replace("Protect it on ", "")}`}>
+            <Icon name="info" />
+          </button>
+        )}
+      </div>
+      <div class="code" data-code>
+        <div class="code-head"><span>{step.file}</span><Copy /></div>
+        <Pre html={html} />
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  @layer components {
+    .steps {
+      display: grid;
+      gap: 1.5rem;
+      min-width: 0;
+      counter-reset: step;
+      scroll-margin-top: 1.5rem;
+    }
+    li {
+      display: grid;
+      gap: 0.75rem;
+      min-width: 0;
+      counter-increment: step;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-height: 2.75rem;
+    }
+    .step-title::before {
+      flex: none;
+      width: 1.75rem;
+      font: 850 2.125rem / 1 var(--font-display);
+      content: counter(step);
+    }
+    .step-title .icon-button {
+      margin-left: -0.5rem;
+    }
+    @container page (width >= 62.5rem) {
+      .beside li {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+    }
+  }
+</style>

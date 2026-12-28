@@ -1,0 +1,32 @@
+---
+// The same source in several forms, one of them shown (lib/ui/tabs.ts).
+import { highlight } from "../lib/highlight";
+import Copy from "./Copy.astro";
+import Pre from "./Pre.astro";
+
+interface Props {
+  label: string;
+  sources: readonly { name: string; language: string; code: string }[];
+}
+const { label, sources } = Astro.props;
+const blocks = await Promise.all(
+  sources.map(async (source) => ({
+    name: source.name,
+    html: await highlight(source.code.replace(/\n$/, ""), source.language),
+  })),
+);
+---
+
+<div class="code" data-code data-tabs>
+  <div class="code-head">
+    <div class="code-tabs" role="tablist" aria-label={label}>
+      {blocks.map(({ name }, n) => (
+        <button type="button" role="tab" aria-selected={n === 0 ? "true" : "false"} tabindex={n === 0 ? 0 : -1} data-to={name}>{name}</button>
+      ))}
+    </div>
+    <Copy />
+  </div>
+  {blocks.map(({ name, html }, n) => (
+    <Pre html={html} pane={name} hidden={n > 0} />
+  ))}
+</div>

@@ -1,0 +1,299 @@
+/*
+ * The look of the playgrounds. The colours are a preset of our own, written as
+ * Paidia's presets are (its docs/styling.md, "How a preset works"): `--pgt-*`
+ * in the layer `paidia.themes`. So `data-pg-theme` on the front page's tile can
+ * still put another preset in their place. Sizes and fonts hold for every
+ * preset (`--pg-*`). The static view, before the elements load, reads the same.
+ */
+@layer paidia.themes {
+  :root {
+    --pgt-bg: light-dark(#ffffff, #0c1840);
+    --pgt-surface: light-dark(#ffffff, #0c1840);
+    --pgt-fg: light-dark(#0b1f4b, #eef2fb);
+    --pgt-muted: light-dark(#475580, #b0bcdd);
+    --pgt-gutter: light-dark(#475580, #b0bcdd);
+    --pgt-purple: light-dark(#7a3a9c, #d9b3f5);
+    --pgt-orange: light-dark(#a03c08, #ffb68f);
+    --pgt-blue: light-dark(#1f58a8, #9cc4ff);
+    --pgt-green: light-dark(#17692f, #93e0a6);
+    --pgt-red: light-dark(#a8321f, #ffab97);
+    --pgt-token-comment: light-dark(#5b6789, #98a6cd);
+    /* Rings, the progress and the selection, where lime on white could not be seen. */
+    --pgt-accent: light-dark(#0b1f4b, #c6f432);
+    --pgt-accent-fg: light-dark(#ffffff, #0b1f4b);
+    --pgt-radius: 0.75rem;
+  }
+}
+
+@layer components {
+  :root {
+    --pg-font: var(--font-text);
+    --pg-font-mono: var(--font-code);
+    --pg-font-size-ui: 0.9375rem;
+    --pg-font-size-code: 0.9375rem;
+    --pg-line-height: 1.6;
+    --pg-control-height: 2.5rem;
+    /* A bar is a control and this above and below it: 3.3125rem with its line. */
+    --pg-space-2: 0.375rem;
+    --pg-editor-padding-block: 0.875rem;
+    --pg-indicator-size: 1.125rem;
+  }
+  paidia-playground,
+  paidia-tabs,
+  paidia-output {
+    --pg-code-bg: light-dark(#f3f6fd, #091334);
+    --pg-border: light-dark(#c9d3ec, #33488a);
+    --pg-ok: light-dark(#17692f, #8fe3a2);
+    --pg-focus: light-dark(#c2410c, #ffb199);
+    display: block;
+    min-width: 0;
+    margin-block: 0;
+    color: light-dark(#0b1f4b, #eef2fb);
+  }
+  /* The frame is the element's own, so that it can be larger than what is in it: in a tile it is as
+     high as its neighbour. */
+  paidia-playground {
+    overflow: clip;
+    border: 1px solid
+      var(--pg-border, var(--pgt-border, color-mix(in oklab, currentColor 16%, transparent)));
+    border-radius: var(--radius-lg);
+    background: var(--pg-bg, var(--pgt-bg));
+  }
+  paidia-playground:not(:state(expanded))::part(root) {
+    border: 0;
+    border-radius: 0;
+  }
+  /* A preset on the page's own element: its colours alone. */
+  [data-pg-theme] :is(paidia-playground, paidia-output) {
+    --pg-code-bg: initial;
+    --pg-border: initial;
+    --pg-ok: initial;
+    --pg-focus: initial;
+  }
+  /* Code has no ligatures: `!=` stays two characters. */
+  paidia-playground,
+  paidia-playground::part(editor-content),
+  paidia-playground::part(output) {
+    font-variant-ligatures: none;
+  }
+
+  /* The bar: the language's name, then quiet buttons, Run and Check at its end. */
+  paidia-playground::part(toolbar) {
+    gap: 0.25rem;
+    padding-inline: 1rem 0.375rem;
+    font-weight: 600;
+  }
+  paidia-playground:not(:state(mounted))::before {
+    font-weight: 600;
+  }
+  paidia-playground::part(button) {
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+  paidia-playground::part(run),
+  paidia-playground::part(check) {
+    font-weight: 700;
+  }
+  /* The first playground of the front page says the download's size on Run; elsewhere Run's name and
+     tooltip do. */
+  paidia-playground:not(.sized *)::part(run-size),
+  paidia-playground:not(.sized *)::part(check-size) {
+    display: none;
+  }
+  /* The place of an exercise's verdicts is there before Check. */
+  paidia-playground:has(> template[data-tests])::part(output) {
+    min-height: 9.5rem;
+  }
+  paidia-playground::part(run-size),
+  paidia-playground::part(check-size) {
+    font-size: 0.8125rem;
+  }
+
+  /* An icon before the words of the buttons, in their colour. Reset is its icon alone; its name and
+     its tooltip stay (Paidia's docs/styling.md, "Words and icons in a button"). */
+  paidia-playground::part(run)::before,
+  paidia-playground::part(check)::before,
+  paidia-playground::part(reset)::before,
+  paidia-playground::part(share)::before,
+  paidia-playground::part(hint)::before,
+  paidia-playground::part(solution)::before,
+  paidia-playground::part(step-back)::before,
+  paidia-playground::part(step)::before {
+    content: "";
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: center / contain no-repeat;
+  }
+  paidia-playground::part(run)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/play.svg");
+  }
+  paidia-playground::part(check)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/list-checks.svg");
+  }
+  paidia-playground::part(reset)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/rotate-ccw.svg");
+  }
+  paidia-playground::part(undo-reset)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/undo-2.svg");
+  }
+  paidia-playground::part(share)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/share-2.svg");
+  }
+  paidia-playground::part(hint)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/lightbulb.svg");
+  }
+  paidia-playground::part(solution)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/eye.svg");
+  }
+  paidia-playground::part(step-back)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/chevron-left.svg");
+  }
+  paidia-playground::part(step)::before {
+    mask-image: url("../../node_modules/lucide-static/icons/chevron-right.svg");
+  }
+  paidia-playground::part(reset-label) {
+    display: none;
+  }
+  paidia-playground::part(reset) {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  /* A label keeps the room of all it may say ("Link copied"): its words
+     stand at the end of it, and the icon after them. */
+  paidia-playground::part(share-label),
+  paidia-playground::part(copy-label) {
+    justify-items: end;
+  }
+  paidia-playground::part(share),
+  paidia-playground::part(copy) {
+    flex-direction: row-reverse;
+  }
+  paidia-playground::part(uses-link) {
+    color: inherit;
+  }
+
+  /* Run is lime with navy words. An exercise's own button is Check, and Run is quiet beside it. */
+  :not([data-pg-theme]) > paidia-playground::part(run),
+  paidia-playground::part(check) {
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+    border-color: transparent;
+    box-shadow: 0 0 26px -2px var(--color-glow);
+  }
+  :not([data-pg-theme]) > paidia-playground:has(> template[data-tests])::part(run) {
+    background: none;
+    color: var(--pg-muted, var(--pgt-muted));
+    box-shadow: none;
+  }
+
+  /* Tabs, of a group and of outputs: the one shown has a thick line below its words. */
+  :is(paidia-playground, paidia-tabs)::part(tabs) {
+    gap: 0.125rem;
+    padding-inline: 0.25rem;
+  }
+  :is(paidia-playground, paidia-tabs)::part(tab) {
+    position: relative;
+    min-height: 2.75rem;
+    margin: 0;
+    padding-inline: 0.75rem;
+    border-width: 0;
+    font-weight: 600;
+  }
+  :is(paidia-playground, paidia-tabs)::part(tab)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.75rem 0;
+    border-bottom: 3px solid;
+    border-bottom-color: inherit;
+    border-radius: 3px 3px 0 0;
+  }
+  :is(paidia-playground, paidia-tabs)::part(tab):focus-visible {
+    outline-offset: -3px;
+  }
+  /* The name of an output that is alone says nothing: its row is the line between code and output. */
+  paidia-playground::part(caption) {
+    display: none;
+  }
+  paidia-playground::part(tabs) {
+    border-bottom: 0;
+    background: linear-gradient(var(--pg-border), var(--pg-border)) bottom / 100% 1px no-repeat;
+  }
+  paidia-playground:is([tabs]:not([tabs*=" "]), [language="python"], [language="javascript"]):not(
+      :state(mounted)
+    )
+    > .pg-static-output::before {
+    display: none;
+  }
+  /* The line for words above a result is there from the start; it is most of the space above it. */
+  paidia-playground::part(outdated),
+  paidia-playground::part(running) {
+    margin-block: -0.625rem 0;
+    font-size: 0.8125rem;
+  }
+
+  /* A group is one card, and the playground in it has no frame of its own. */
+  paidia-tabs {
+    position: relative;
+    container: group / inline-size;
+    overflow: clip;
+    border: 1px solid var(--pg-border);
+    border-radius: var(--radius-lg);
+    background: var(--pgt-bg);
+  }
+  paidia-tabs paidia-playground {
+    border: 0;
+    border-radius: 0;
+  }
+  paidia-tabs paidia-playground::part(language) {
+    visibility: hidden;
+  }
+  paidia-tabs::part(tabs) {
+    margin: 0;
+    border-bottom: 1px solid var(--pg-border);
+  }
+  paidia-tabs::part(tab) {
+    min-height: 3.25rem;
+  }
+  @container group (width < 19rem) {
+    paidia-tabs::part(tab) {
+      padding-inline: 0.375rem;
+    }
+  }
+  paidia-tabs:not(:state(mounted))::before {
+    box-sizing: border-box;
+    height: 3.3125rem;
+    margin: 0;
+    border-bottom: 1px solid var(--pg-border);
+  }
+  /* Where both have room, the tabs and the playground's bar are one row. */
+  @container group (width >= 28rem) {
+    paidia-tabs:not(.wide)::part(root) {
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto auto 0;
+    }
+    paidia-tabs:not(.wide)::part(tabs) {
+      border: 0;
+    }
+    paidia-tabs:not(.wide, :state(mounted))::before {
+      display: none;
+    }
+  }
+  @container group (width >= 38rem) {
+    paidia-tabs.wide::part(root) {
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto auto 0;
+    }
+    paidia-tabs.wide::part(tabs) {
+      border: 0;
+    }
+    paidia-tabs.wide:not(:state(mounted))::before {
+      display: none;
+    }
+  }
+}

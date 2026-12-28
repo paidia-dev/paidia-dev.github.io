@@ -1,26 +1,14 @@
 /*
- * The design tokens: a palette of the logo's navy and white, type, and space.
- * Nothing else names a raw colour or size; app.css and docs.css read these
- * variables.
+ * The design's tokens: colours, type, space. Nothing else names a raw colour.
  *
- * The site is set like a book: one text column with a firm left edge, serif
- * text, and the playgrounds as the only objects with chrome.
- *   - Colour: navy ink on white, pale ink on navy. Lime is a highlighter (text
- *     selection, the current item, code linked to an output), never a ground
- *     and never text. Orange is the focus ring.
- *   - Type: Literata (text and headings, at the optical size of each size)
- *     and JetBrains Mono (code). Sizes follow Bringhurst's scale: 14, 18, 21,
- *     24, 36, 48, 60 px.
- *   - Space: one unit, the body's line (1.6 x 18px), and multiples of it.
+ * By day the site is flat: a lime sky, an orange sun, navy ground. By night the
+ * same place is a navy sky with stars and lines that glow. A colour is
+ * `light-dark(<day>, <night>)`; which half holds follows `color-scheme`: the
+ * reader's system, or their choice (`data-theme` on <html>, lib/theme.ts).
  *
  * `@theme static` makes each token a CSS variable on :root and a Tailwind
- * utility, and emits every variable even where no utility uses it. Tailwind's
- * own palette, fonts and type scale are switched off (`--color-*: initial`,
- * ...), so a utility can only name a token.
- *
- * Colours are `light-dark(<light>, <dark>)`. Which half applies follows
- * `color-scheme` (app.css): the reader's system, or the choice they made with
- * the header's switch (`data-theme` on <html>).
+ * utility. Tailwind's own palette, fonts and sizes are off, so a utility can
+ * only name a token of ours.
  */
 @theme static {
   --color-*: initial;
@@ -28,54 +16,89 @@
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
 
-  /* The logo's colours, whichever scheme. */
-  --color-navy: #0b1f4b;
-  --color-lime: #c6f432;
-  --color-white: #ffffff;
-
-  /* The page. */
-  --color-paper: light-dark(#ffffff, #0b1f4b);
-  /* Text. */
+  /* The ground of the page, and what stands on it. */
+  --color-bg: light-dark(#ffffff, #081230);
+  --color-wash: light-dark(#f0f4fd, #101d4a);
+  --color-line: light-dark(#d6def1, #2b3f7c);
   --color-ink: light-dark(#0b1f4b, #eef2fb);
-  /* Second-rank text: 4.5:1 or more on the paper and on the tint. */
-  --color-soft: light-dark(#4b587a, #aab6d6);
-  /* Hairlines between things; they carry no information of their own. */
-  --color-rule: light-dark(#dfe3ec, #243a73);
-  /* The edge of a control or a playground: 3:1 against the paper. */
-  --color-edge: light-dark(#7a85a3, #6f86bf);
-  /* A tint under code and quoted text. */
-  --color-tint: light-dark(#f3f5fa, #08183d);
-  /* The highlighter: text on it is always navy. */
-  --color-mark: var(--color-lime);
-  --color-on-mark: var(--color-navy);
-  /* The focus ring: 3:1 or more against the paper. */
-  --color-focus: light-dark(#c2410c, #ff9b73);
+  --color-soft: light-dark(#475580, #b0bcdd);
+  /* The sky, behind the front page's headline and the inner pages' titles. */
+  --color-sky-top: light-dark(#c6f432, #0a1746);
+  --color-sky-low: light-dark(#c6f432, #14307e);
+  --color-sky-ink: light-dark(#0b1f4b, #c6f432);
+  /* The navy ground: `.ground` in base.css turns the colours above into these. */
+  --color-gnd: light-dark(#0b1f4b, #050b20);
+  --color-gnd-ink: light-dark(#ffffff, #eef2fb);
+  --color-gnd-soft: light-dark(#b9c5e6, #b0bcdd);
+  --color-gnd-line: light-dark(#31457f, #2b3f7c);
+  --color-gnd-wash: light-dark(#15295c, #0f1b45);
+  /* Lime is a ground with navy on it, never a line or text on white (1.3:1). */
+  --color-lime: #c6f432;
+  --color-on-lime: #0b1f4b;
+  /* Decoration only, never text and never the only sign of something (2.6:1 on white). */
+  --color-orange: #ff7a45;
+  --color-focus: light-dark(#c2410c, #ffb199);
+  --color-ok: light-dark(#17692f, #8fe3a2);
+  --color-bad: light-dark(#a8321f, #ffab97);
+  /* Glows, by night alone. */
+  --color-glow: light-dark(transparent, rgb(198 244 50 / 0.5));
+  /* Under a tooltip, the search and small windows: the only shadows. */
+  --shadow-float: 0 12px 32px rgb(5 11 32 / 0.28);
 
-  --font-text: "Literata Variable", Georgia, "Times New Roman", serif;
-  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Code blocks are navy by day and by night. */
+  --color-code: light-dark(#0b1f4b, #050b20);
+  --color-code-ink: #eef2fb;
+  --color-code-soft: #b9c5e6;
+  --color-code-line: light-dark(#31457f, #2b3f7c);
+  --color-code-keyword: #d9b3f5;
+  --color-code-string: #a6ecb6;
+  --color-code-number: #ffb68f;
+  --color-code-function: #a9ccff;
+  --color-code-comment: #a3b0d6;
 
-  /* Bringhurst's scale. */
-  --text-xs: 0.875rem; /* 14: notes, code */
-  --text-base: 1.125rem; /* 18: text */
-  --text-md: 1.3125rem; /* 21: the lead paragraph, a third-level heading */
-  --text-lg: 1.5rem; /* 24: a heading in the docs */
-  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); /* 24 to 36: a section's heading */
-  --text-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3rem); /* 36 to 48: a page's title */
-  --text-3xl: clamp(2.25rem, 1rem + 5vw, 3.75rem); /* 36 to 60: the home page's */
+  /* The fonts' own variables are Astro's (lib/fonts.ts). */
+  --font-display: var(--font-anybody);
+  --font-text: var(--font-madefor);
+  --font-code: var(--font-jetbrains);
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
+  --radius-sm: 0.5rem; /* a small control */
+  --radius-md: 0.625rem; /* a button */
+  --radius-lg: 0.75rem; /* a playground, a code block */
+  --radius-xl: 1.25rem; /* a tile */
 }
 
 :root {
-  /* The unit of space: one line of text (1.6 x 18px). */
-  --u: 1.8rem;
-  /* The measure: about 66 characters of Literata at 18px. */
-  --w-prose: 38rem;
-  /* Playgrounds, code and tables fill the page's block, from the same left edge. */
-  --w-demo: 100%;
-  /* The block, centred in the viewport; its text stays left-aligned. */
-  --w-page: 64rem;
-  --gutter: clamp(1rem, 5vw, 2rem);
+  color-scheme: light dark;
+  /* 1 by night: for what is no colour (the sun's place, the stars). */
+  --night: 0;
+  --w-content: 80rem;
+  --gap: 1.5rem;
+  --header: 4.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --night: 1;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --night: 0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --night: 1;
+}
+/* What depends on the page's width: `cqi` is a hundredth of it, since <body> is the container `page`. */
+body > * {
+  --gutter: clamp(1.25rem, 5cqi, 5rem);
+  --section: clamp(3.75rem, 8.5cqi, 7.5rem);
+  --head-gap: clamp(2rem, 4cqi, 3.5rem);
+}
+@container page (width >= 112.5rem) {
+  body > * {
+    --w-content: 105rem;
+  }
 }

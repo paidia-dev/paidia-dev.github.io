@@ -1,0 +1,172 @@
+---
+// Add it to your site: the reader chooses the kind of site, the languages and
+// the host, and the steps follow at once (lib/ui/planner.ts). The choice is in
+// the address, so a link leads to the same steps. Without scripts the steps
+// are those of an HTML page.
+import Band from "../components/Band.astro";
+import Icon from "../components/Icon.astro";
+import Steps from "../components/Steps.astro";
+import Base from "../layouts/Base.astro";
+import { languages, sizeOf, type Language } from "../lib/languages";
+import { HOSTS, programFills, SITES } from "../lib/sites";
+
+const all = languages();
+const FIRST = 8;
+const groups = ["Pages", "Apps", "Site builders"] as const;
+const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
+---
+
+<Base title="Add it to your site" description={`The steps to runnable code on your site: for a plain page, React, Vue, Astro, Docusaurus, MkDocs and others, in any of ${all.length} languages, on your host.`}>
+  <main id="content" tabindex="-1">
+    <Band title="Add it to your site" />
+    <div class="wrap layout">
+      <form class="planner only-scripts" data-planner="address" aria-label="Your site">
+        <fieldset>
+          <legend><Icon name="app-window" />Your site</legend>
+          {groups.map((group) => (
+            <fieldset class="group">
+              <legend>{group}</legend>
+              <div class="options">
+                {SITES.filter((site) => site.group === group).map((site) => (
+                  <label><input type="radio" name="site" value={site.id} checked={site.id === "html"} />{site.name}</label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <a class="link below" href="#steps">See the steps</a>
+        </fieldset>
+        <fieldset>
+          <legend><Icon name="braces" />Languages</legend>
+          <div class="options">
+            {all.slice(0, FIRST).map((language) => (
+              <label data-tip={tip(language)}><input type="checkbox" name="language" value={language.id} checked={language.id === "python"} data-fills={JSON.stringify(programFills(language.id))} />{language.name}</label>
+            ))}
+          </div>
+          <details>
+            <summary><Icon name="chevron-right" />{all.length - FIRST} more</summary>
+            <div class="options">
+              {all.slice(FIRST).map((language) => (
+                <label data-tip={tip(language)}><input type="checkbox" name="language" value={language.id} data-fills={JSON.stringify(programFills(language.id))} />{language.name}</label>
+              ))}
+            </div>
+          </details>
+        </fieldset>
+        <fieldset>
+          <legend><Icon name="cloud" />Host</legend>
+          <div class="options">
+            {HOSTS.map((host) => (
+              <label><input type="radio" name="host" value={host.id} />{host.name}</label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+      <div class="plan" id="steps">
+        <Steps sites={SITES} hosts heading="h2" />
+        <section class="after" aria-labelledby="next">
+          <h2 class="title-small" id="next">It runs. What next?</h2>
+          <ul>
+            <li><a class="link" href="/examples/an-exercise-that-checks-itself/"><Icon name="list-checks" />Make an exercise</a></li>
+            <li><a class="link" href="/docs/styling/"><Icon name="palette" />Match your colours</a></li>
+            <li><a class="link" href="/docs/troubleshooting/"><Icon name="life-buoy" />Something does not work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../lib/ui/planner.ts";
+</script>
+
+<style>
+  @layer components {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    .planner {
+      display: grid;
+      align-content: start;
+      gap: 2.25rem;
+    }
+    fieldset {
+      min-width: 0;
+    }
+    legend {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .group + .group {
+      margin-top: 0.875rem;
+    }
+    .group > legend {
+      margin-bottom: 0.375rem;
+      color: var(--color-soft);
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+    .below {
+      margin-top: 0.75rem;
+    }
+    details {
+      margin-top: 0.75rem;
+    }
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: 2.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary :global(.icon) {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+    [open] > summary :global(.icon) {
+      rotate: 90deg;
+    }
+    .plan {
+      min-width: 0;
+      scroll-margin-top: 1.5rem;
+    }
+    .after {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--color-line);
+    }
+    .after ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+      margin-top: 0.5rem;
+    }
+    @container page (width >= 62.5rem) {
+      .layout {
+        grid-template-columns: 22.5rem minmax(0, 1fr);
+        gap: 4.5rem;
+      }
+      .planner {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+      }
+      .below {
+        display: none;
+      }
+      .plan {
+        grid-column: 2;
+      }
+    }
+  }
+</style>

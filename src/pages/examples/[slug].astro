@@ -1,0 +1,116 @@
+---
+// One example: the playground with what to try, its source to copy, a limit to
+// know about, and three more of its group. Its content is src/examples/<slug>.ts
+// (lib/example.ts says what is in it).
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import CodeTabs from "../../components/CodeTabs.astro";
+import ExampleRows from "../../components/ExampleRows.astro";
+import Icon from "../../components/Icon.astro";
+import Note from "../../components/Note.astro";
+import Play from "../../components/Play.astro";
+import Base from "../../layouts/Base.astro";
+import { DOCS } from "../../lib/docs-list";
+import type { ExampleContent } from "../../lib/example";
+import { EXAMPLE_GROUPS } from "../../lib/examples";
+
+export function getStaticPaths() {
+  const contents = import.meta.glob<ExampleContent>("../../examples/*.ts", {
+    eager: true,
+    import: "default",
+  });
+  const views = import.meta.glob<AstroComponentFactory>("../../examples/*.astro", {
+    eager: true,
+    import: "default",
+  });
+  return EXAMPLE_GROUPS.flatMap((group) =>
+    group.examples.flatMap((example, n) => {
+      const content = contents[`../../examples/${example.slug}.ts`];
+      if (!content) return [];
+      const View = views[`../../examples/${example.slug}.astro`];
+      if (!View && !content.play) throw new Error(`${example.slug}: no playground`);
+      // The three after it, from the group's start again at its end.
+      const others = group.examples.filter((other) => other !== example);
+      const more = [...others.slice(n), ...others.slice(0, n)].slice(0, 3);
+      return [{ params: { slug: example.slug }, props: { example, group, content, View, more } }];
+    }),
+  );
+}
+
+const { example, group, content, View, more } = Astro.props;
+const docs = (content.docs ?? []).map((slug) => {
+  const doc = DOCS.find((entry) => entry.slug === slug);
+  if (!doc) throw new Error(`${example.slug}: no document ${slug}`);
+  return doc;
+});
+---
+
+<Base title={example.title} description={content.description}>
+  <main class="wrap example" id="content" tabindex="-1">
+    <div>
+      <p class="crumb"><a href="/examples/">Examples</a></p>
+      <h1 class="display title-page">{example.title}</h1>
+    </div>
+    <div class:list={["duo", { wide: content.wide }]}>
+      <section aria-label="Try it">
+        {View ? <View /> : content.play && <Play {...content.play} />}
+        <ul class="facts tries">
+          {content.tries.map(([icon, text]) => <li><Icon name={icon} />{text}</li>)}
+        </ul>
+      </section>
+      <section aria-label="Source">
+        <CodeTabs label="Written in" sources={content.sources} />
+        {docs.length > 0 && (
+          <p class="docs">
+            {docs.map((doc) => <a class="link" href={`/docs/${doc.slug}/`}><Icon name="book-open" />{doc.title}</a>)}
+          </p>
+        )}
+      </section>
+    </div>
+    {content.note && <Note><Fragment set:html={content.note} /></Note>}
+    <section aria-labelledby="more">
+      <h2 class="title-small" id="more">More for {group.more}</h2>
+      <ExampleRows examples={more} />
+    </section>
+  </main>
+</Base>
+
+<style>
+  @layer components {
+    .example {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 2.5rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    .crumb {
+      margin-bottom: 0.5rem;
+      color: var(--color-soft);
+      font-size: 1rem;
+    }
+    .duo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem 2.5rem;
+      align-items: start;
+    }
+    .tries {
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .docs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.75rem;
+      margin-top: 0.75rem;
+    }
+    h2 {
+      margin-bottom: 0.75rem;
+    }
+    @container page (width >= 62.5rem) {
+      .duo:not(.wide) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

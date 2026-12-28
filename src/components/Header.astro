@@ -1,0 +1,187 @@
+---
+// The header: the mark, the three sections, search, light or dark, GitHub.
+// Below 62.5rem the sections are in a menu, a popover: the browser opens and
+// closes it, also on Escape and on a press beside it.
+import { GITHUB_MARK } from "../lib/icons";
+import { FRAMEWORK_REPO, NAV } from "../lib/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  over: boolean;
+}
+const { over } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  path === href ? ("page" as const) : path.startsWith(href) ? ("true" as const) : undefined;
+---
+
+<header class:list={["top", { over }]}>
+  <div class="wrap">
+    <a class="logo" href="/"><Logo /><span>Paidia</span></a>
+    <nav class="nav" aria-label="Main">
+      {NAV.map((link) => (
+        <a href={link.href} aria-current={current(link.href)}>{link.label}</a>
+      ))}
+    </nav>
+    <button class="find only-scripts" type="button" data-search aria-label="Search" aria-keyshortcuts="/ Control+K Meta+K">
+      <Icon name="search" /><span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon-button only-scripts" type="button" data-theme-button aria-label="Dark mode" aria-pressed="false" data-tip="Light or dark">
+      <span class="scheme"><Icon name="moon" /><Icon name="sun" /></span>
+    </button>
+    <a class="icon-button github" href={FRAMEWORK_REPO} data-tip="Source on GitHub">
+      <span class="sr-only">GitHub</span>
+      <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK} /></svg>
+    </a>
+    <button class="icon-button narrow" type="button" popovertarget="menu" aria-label="Menu">
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+<nav class="sheet" id="menu" popover aria-label="Menu">
+  <ul>
+    {NAV.map((link) => (
+      <li><a href={link.href} aria-current={current(link.href)}><Icon name={link.icon} />{link.label}</a></li>
+    ))}
+    <li><a href="/start/"><Icon name="plus" />Add to your site</a></li>
+    <li>
+      <a href={FRAMEWORK_REPO}>
+        <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK} /></svg>
+        GitHub
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  @layer components {
+    .top {
+      position: relative;
+      z-index: 5;
+      background: var(--color-bg);
+    }
+    .over {
+      --color-focus: var(--color-sky-ink);
+      position: absolute;
+      inset: 0 0 auto;
+      background: none;
+      color: var(--color-sky-ink);
+    }
+    .wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: var(--header);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      margin-right: auto;
+      font: 700 1.3125rem / 1 var(--font-code);
+      text-decoration: none;
+    }
+    .logo :global(svg) {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9px;
+    }
+    .nav {
+      display: none;
+      gap: 0.25rem;
+    }
+    .nav a {
+      padding: 0.625rem 0.875rem;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav a:hover {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+    .nav a[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.45em;
+    }
+    .find {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      height: 2.75rem;
+      padding-inline: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .find:hover {
+      background: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .find :is(span, kbd) {
+      display: none;
+    }
+    .scheme {
+      display: grid;
+    }
+    .scheme > :global(*) {
+      grid-area: 1 / 1;
+      opacity: calc(1 - var(--night));
+    }
+    .scheme > :global(:last-child) {
+      opacity: var(--night);
+    }
+    .mark {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+    .sheet {
+      position: absolute;
+      inset: var(--header) 0 auto;
+      width: auto;
+      margin: 0;
+      padding: 0.5rem clamp(1.25rem, 5vw, 5rem) 1.5rem;
+      border: solid var(--color-line);
+      border-width: 1px 0;
+      background: var(--color-bg);
+      color: var(--color-ink);
+    }
+    .sheet a {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-height: 3.5rem;
+      border-bottom: 1px solid var(--color-line);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sheet a[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.4em;
+    }
+    @container page (width < 25rem) {
+      .github {
+        display: none;
+      }
+    }
+    @container page (width >= 62.5rem) {
+      .nav {
+        display: flex;
+      }
+      .narrow {
+        display: none;
+      }
+      .find {
+        margin-inline: 0.5rem 0.25rem;
+        background: color-mix(in srgb, currentColor 9%, transparent);
+      }
+      .find :is(span, kbd) {
+        display: block;
+      }
+    }
+  }
+</style>

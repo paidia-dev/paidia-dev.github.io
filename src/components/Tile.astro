@@ -1,0 +1,141 @@
+---
+// A tile of the front page's mosaic: a demo, and behind the button </> its
+// source. Both lie in the same cell of a grid, so the tile keeps its size.
+import { highlight } from "../lib/highlight";
+import Copy from "./Copy.astro";
+import Icon from "./Icon.astro";
+import Pre from "./Pre.astro";
+
+interface Props {
+  title: string;
+  icon: string;
+  colour: "lime" | "navy" | "orange" | "pale";
+  /** Of twelve columns: from 77.5rem of page width, and from 62.5rem. */
+  columns: 3 | 4 | 5 | 7;
+  source: string;
+  language: string;
+}
+const { title, icon, colour, columns, source, language } = Astro.props;
+---
+
+<article class:list={["tile", colour, `of-${columns}`, { ground: colour === "navy" }]} data-tile>
+  <div class="head">
+    <Icon name={icon} />
+    <h3 class="title-small">{title}</h3>
+    <button class="icon-button only-scripts" type="button" data-flip aria-pressed="false" aria-label={`Source of ${title}`} data-tip="Show the source">
+      <Icon name="code-xml" />
+    </button>
+  </div>
+  <div class="same">
+    <div class="demo"><slot /></div>
+    <div class="code source" data-code inert>
+      <Copy />
+      <Pre html={await highlight(source, language)} />
+    </div>
+  </div>
+</article>
+
+<style>
+  @layer components {
+    .tile {
+      --edge: light-dark(transparent, var(--color-line));
+      --halo: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      grid-column: 1 / -1;
+      min-width: 0;
+      padding: clamp(1rem, 2cqi, 1.75rem);
+      border-radius: var(--radius-xl);
+      background: light-dark(#f0f4fd, #0c1742);
+      box-shadow:
+        inset 0 0 0 2px var(--edge),
+        0 0 40px -12px var(--halo);
+    }
+    .lime {
+      --edge: light-dark(transparent, #c6f432);
+      --halo: light-dark(transparent, rgb(198 244 50 / 0.45));
+      --mark: light-dark(currentColor, #c6f432);
+      --color-focus: light-dark(#0b1f4b, #ffb199);
+      background: light-dark(#c6f432, #0d1b3a);
+    }
+    .orange {
+      --edge: light-dark(transparent, #ff7a45);
+      --halo: light-dark(transparent, rgb(255 122 69 / 0.5));
+      --mark: light-dark(currentColor, #ff9566);
+      --color-focus: light-dark(#0b1f4b, #ffb199);
+      background: light-dark(#ff9566, #1b1636);
+      color: light-dark(#0b1f4b, #ffe9df);
+    }
+    .navy {
+      --edge: light-dark(transparent, #6d9bff);
+      --halo: light-dark(transparent, rgb(109 155 255 / 0.5));
+      --mark: light-dark(currentColor, #8fb3ff);
+      background: var(--color-gnd);
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+    }
+    .head > :global(.icon) {
+      width: 1.625rem;
+      height: 1.625rem;
+      color: var(--mark, currentColor);
+    }
+    h3 {
+      margin-right: auto;
+    }
+    [aria-pressed="true"] {
+      background: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .same {
+      flex: 1;
+    }
+    .same > [inert] {
+      visibility: hidden;
+    }
+    .demo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    /* A demo's playground fills the tile, whose height is its neighbour's. */
+    .demo :global(:is(paidia-playground, paidia-tabs)) {
+      flex: 1;
+    }
+    .source {
+      overflow: auto;
+      contain: size;
+    }
+    @container page (width >= 40rem) {
+      .of-4 {
+        grid-column: span 6;
+      }
+    }
+    @container page (width >= 62.5rem) {
+      .of-7 {
+        grid-column: span 7;
+      }
+      .of-5,
+      .of-3 {
+        grid-column: span 5;
+      }
+      .of-3 + .of-5 {
+        grid-column: span 7;
+      }
+    }
+    @container page (width >= 77.5rem) {
+      .of-3 {
+        grid-column: span 3;
+      }
+      .of-4 {
+        grid-column: span 4;
+      }
+      .of-3 + .of-5 {
+        grid-column: span 5;
+      }
+    }
+  }
+</style>

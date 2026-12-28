@@ -1,21 +1,28 @@
 // Astro builds the site into dist/ as static files; nothing of Astro's runs on
 // a server. The playgrounds directory (the language packages, the sandbox
 // frames and the elements, built by Nix: modules/playgrounds.nix) is copied
-// into the build at /paidia/ by the framework's integration, which also
-// turns ```<language> playground fences into <paidia-playground> elements and
-// computes the outputs of marked playgrounds at build time. The islands are
-// Solid, rendered in the browser alone (`client:only`).
+// into the build at /paidia/ by Paidia's integration. It also turns
+// ```<language> playground fences and <Playground> into <paidia-playground>
+// elements, adds what they need to the page's policy, loads the elements on
+// the pages that have one, computes outputs, and runs every program once. The
+// islands are Solid, rendered in the browser alone (`client:only`).
 import solidJs from "@astrojs/solid-js";
+import paidia from "@paidia/astro";
 import tailwindcss from "@tailwindcss/vite";
-import { createHash } from "node:crypto";
 import { defineConfig } from "astro/config";
-import playgrounds from "@paidia/astro";
+import { createHash } from "node:crypto";
 import { policyFirst } from "./src/lib/csp-first.ts";
+import { FONTS } from "./src/lib/fonts.ts";
+import { LAYERS } from "./src/lib/layers.ts";
+import { REDIRECTS } from "./src/lib/redirects.ts";
 import { THEME_INIT } from "./src/lib/theme.ts";
 
 const dir = process.env["PLAYGROUNDS_DIR"];
 if (!dir)
   throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory (the dev shell sets it)");
+
+const hashOf = (text: string) =>
+  `sha256-${createHash("sha256").update(text).digest("base64")}` as const;
 
 export default defineConfig({
   site: "https://paidia-dev.github.io",
@@ -26,49 +33,48 @@ export default defineConfig({
     // stylesheets Astro would otherwise inline.
     inlineStylesheets: "never",
   },
+  // A page is fetched when the pointer rests on a link to it.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  fonts: FONTS,
+  redirects: REDIRECTS,
   // The Content-Security-Policy, as a <meta> element first in every page's
   // head: GitHub Pages sends no header a site sets (docs/stack-spec.md, 5.2).
   // Astro adds script-src and style-src with the hash of each inline script and
-  // style it writes. The framework's integration adds the hash of each script
-  // named in its `inlineScripts`, and none is: the islands are `client:only`,
-  // so no page holds Solid's hydration script, the one inline script Astro
-  // would write without hashing it (docs/stack-spec.md, 5.13). `frame-src` is
-  // for the sandbox frames, `connect-src` for the language packages' files,
-  // `img-src blob:` for images the playgrounds make. The `csp` flake check
-  // recomputes the hashes.
+  // style it writes, and font-src for the fonts. Paidia's integration adds what
+  // the playgrounds need: connect-src and frame-src 'self' and img-src blob:.
+  // `form-action` is for the search field that leads to the languages. The
+  // `csp` flake check recomputes the hashes.
   security: {
     csp: {
       directives: [
         "default-src 'none'",
-        "img-src 'self' blob:",
+        "img-src 'self'",
         "font-src 'self'",
         "connect-src 'self'",
-        "frame-src 'self'",
         "base-uri 'none'",
-        "form-action 'none'",
+        "form-action 'self'",
       ],
       scriptDirective: {
         resources: ["'self'"],
-        // The inline script in every head that sets the colour scheme before
-        // the first paint (src/lib/theme.ts).
-        hashes: [`sha256-${createHash("sha256").update(THEME_INIT).digest("base64")}`],
+        // The inline script in every head that sets light or dark before the
+        // first paint (src/lib/theme.ts).
+        hashes: [hashOf(THEME_INIT)],
       },
-      styleDirective: { resources: ["'self'"] },
+      // And the inline style that names the layers' order (src/lib/layers.ts).
+      styleDirective: { resources: ["'self'"], hashes: [hashOf(LAYERS)] },
     },
   },
-  // Code is highlighted by the playgrounds' grammars (fences) or by
-  // src/lib/highlight.ts (the docs): Shiki's own output uses style
-  // attributes, which the policy makes browsers ignore.
+  // Code blocks are coloured by src/lib/highlight.ts: Shiki's own output uses
+  // style attributes, which the policy makes browsers ignore.
   markdown: { syntaxHighlight: false },
   // The dev toolbar floats over the page and into every screenshot.
   devToolbar: { enabled: false },
   integrations: [
     solidJs(),
     policyFirst(),
-    // `script: false`: a fence writes no script tag for the elements. The
-    // page that holds one (frameworks) loads them in its bundle, and one copy
-    // of Paidia per page is all that starts (layouts/Base.astro).
-    playgrounds({ dir, base: "/paidia/", host: "none", script: false }),
+    // GitHub Pages sends no headers: `host: "none"` writes none, and holds the
+    // pages' own policies to what Paidia needs.
+    paidia({ dir, base: "/paidia/", host: "none", tabGroups: true }),
   ],
   vite: {
     plugins: [tailwindcss()],
