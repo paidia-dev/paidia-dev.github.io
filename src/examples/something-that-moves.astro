@@ -1,0 +1,17 @@
+---
+// The program and its picture, whose place is kept from the start.
+import Play from "../components/Play.astro";
+import { CODE } from "./something-that-moves";
+---
+
+<div class="moving">
+  <Play id="planet" language="html" tabs="page" code={CODE} autorun />
+</div>
+
+<style>
+  @layer components {
+    .moving :global(#planet) {
+      --least: 15.3125rem;
+    }
+  }
+</style>

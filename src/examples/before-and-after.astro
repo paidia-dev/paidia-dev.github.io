@@ -1,0 +1,28 @@
+---
+// The two versions beside each other, or the same change in one block.
+import Play from "../components/Play.astro";
+import { AFTER, BEFORE, PATCH } from "./before-and-after";
+import "./files/versions.css";
+---
+
+<div data-tabs>
+  <div class="choices only-scripts" role="tablist" aria-label="How the change is shown">
+    <button class="choice" type="button" role="tab" aria-selected="true" data-to="two">Side by side</button>
+    <button class="choice" type="button" role="tab" aria-selected="false" tabindex="-1" data-to="one">In one block</button>
+  </div>
+  <div class="versions" data-pane="two">
+    <Play id="before" language="javascript" title="Before" markers="del={2-3}" code={BEFORE} precompute />
+    <Play id="after" language="javascript" title="After" markers="ins={2-3}" code={AFTER} precompute />
+  </div>
+  <div data-pane="one" hidden>
+    <Play id="change" language="javascript" diff code={PATCH} precompute />
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .choices {
+      margin-bottom: 1rem;
+    }
+  }
+</style>

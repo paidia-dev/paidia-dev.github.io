@@ -1,0 +1,56 @@
+---
+// A question and the answer to it, whose Markdown the reader's file answer.js turns into text and a
+// playground. No playground is in the page's HTML, so the page loads the elements itself. The button shows
+// that a script of the page cannot start such code.
+import { ANSWER } from "./code-by-somebody-else";
+---
+
+<div class="chat">
+  <p class="question">How do I count words in Python?</p>
+  <div class="answer" id="answer" set:text={ANSWER} />
+</div>
+<p class="refusal only-scripts">
+  <button class="button" type="button" data-start>Let a script run it</button>
+  <span role="status" data-said></span>
+</p>
+<script is:inline type="module" src="/paidia/element/define.js"></script>
+<script>
+  import "./files/answer.js";
+  import "../lib/ui/refusal.ts";
+</script>
+
+<style>
+  @layer components {
+    .chat {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .question {
+      justify-self: end;
+      max-width: 85%;
+      padding: 0.75rem 1.125rem;
+      border-radius: var(--radius-xl) var(--radius-xl) 0.25rem;
+      background: var(--color-wash);
+    }
+    .answer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      white-space: pre-wrap;
+    }
+    /* The answer with its playground is higher than its Markdown: nothing below it moves. */
+    @media (scripting: enabled) {
+      .answer {
+        min-height: 21.75rem;
+      }
+    }
+    .refusal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1.25rem;
+    }
+  }
+</style>

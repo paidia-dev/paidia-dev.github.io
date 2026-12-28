@@ -1,0 +1,79 @@
+---
+// The form, and below it the stand-in for a server: lib/ui/hand-in.ts shows the fields that the form sends.
+// The playground is written as its element, since `name` is no prop of Play, and so the page loads the
+// elements itself.
+import { CODE } from "./homework-that-is-handed-in";
+---
+
+<form class="homework" method="post" action="/hand-in" data-hand-in>
+  <label>Your name <input name="student" required autocomplete="off" /></label>
+  <paidia-playground id="homework" name="program" language="python" data-pg-name="Python" tabs="run" toolbar="reset run stop">
+    <pre><code set:text={CODE} /></pre>
+  </paidia-playground>
+  <button class="button dark only-scripts" type="submit">Hand in</button>
+</form>
+<section class="server only-scripts" aria-labelledby="server" data-server>
+  <h2 class="title-small" id="server">What your server gets</h2>
+  <p data-waiting>Nothing yet.</p>
+  <dl hidden>
+    <dt class="mono">student</dt>
+    <dd class="mono" data-field="student"></dd>
+    <dt class="mono">program</dt>
+    <dd class="mono" data-field="program"></dd>
+  </dl>
+</section>
+<script is:inline type="module" src="/paidia/element/define.js"></script>
+<script>
+  import "../lib/ui/hand-in.ts";
+</script>
+
+<style>
+  @layer components {
+    .homework {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    label {
+      display: grid;
+      gap: 0.375rem;
+      font-weight: 600;
+    }
+    input {
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+      border: 1.5px solid var(--color-soft);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      font-weight: 400;
+    }
+    .button {
+      justify-self: start;
+    }
+    .server {
+      margin-top: 1.5rem;
+      padding: 1.125rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--color-wash);
+    }
+    .server h2 {
+      margin-bottom: 0.5rem;
+    }
+    .server p {
+      color: var(--color-soft);
+    }
+    dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      font-size: 0.9375rem;
+    }
+    dt {
+      color: var(--color-soft);
+    }
+    dd {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

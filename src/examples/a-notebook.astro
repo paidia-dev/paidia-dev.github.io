@@ -1,0 +1,28 @@
+---
+// The cells of the notebook with the text between them.
+import Play from "../components/Play.astro";
+import { CELLS } from "./a-notebook";
+---
+
+<div class="notebook">
+  {CELLS.map((cell) => (
+    <p>{cell.text}</p>
+    <Play id={cell.id} language="python" session="weather" code={cell.code} precompute {...("needs" in cell ? { "depends-on": cell.needs } : {})} />
+  ))}
+</div>
+
+<style>
+  @layer components {
+    .notebook > p {
+      margin-block: 1.5rem 0.625rem;
+    }
+    .notebook > :first-child {
+      margin-top: 0;
+    }
+    /* Run stays the last button of the bar, and a cell that builds on another begins with its name. */
+    .notebook :global(paidia-playground)::part(session),
+    .notebook :global([depends-on])::part(language) {
+      display: none;
+    }
+  }
+</style>

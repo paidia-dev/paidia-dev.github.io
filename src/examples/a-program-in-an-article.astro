@@ -1,0 +1,29 @@
+---
+// The article: its text and the program in the middle of it.
+import Play from "../components/Play.astro";
+import { ARTICLE } from "./a-program-in-an-article";
+---
+
+<article class="article">
+  <h2>{ARTICLE.title}</h2>
+  <p>{ARTICLE.before}</p>
+  <Play id="coffee" language="python" code={ARTICLE.code} precompute />
+  <p>{ARTICLE.after}</p>
+</article>
+
+<style>
+  @layer components {
+    .article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+    h2 {
+      margin-bottom: -0.5rem;
+      font: 800 1.875rem / 1.15 var(--font-display);
+      letter-spacing: -0.012em;
+    }
+  }
+</style>

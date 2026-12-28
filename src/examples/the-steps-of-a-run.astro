@@ -1,0 +1,24 @@
+---
+// The program with its steps. It runs by itself once the reader sees it: the engine is small. The place of a
+// step is kept from the start, so that nothing moves then.
+import Play from "../components/Play.astro";
+import { CODE } from "./the-steps-of-a-run";
+---
+
+<div class="steps">
+  <Play id="sum" language="mips" tabs="steps" autorun code={CODE} />
+</div>
+
+<style>
+  @layer components {
+    .steps :global(#sum) {
+      --least: 9.0625rem;
+    }
+    /* On a phone the table's first column has two lines. */
+    @container page (width < 26rem) {
+      .steps :global(#sum) {
+        --least: 10.625rem;
+      }
+    }
+  }
+</style>

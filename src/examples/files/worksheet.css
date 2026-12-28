@@ -1,0 +1,18 @@
+.worksheet .lines {
+  display: none;
+}
+@media print {
+  .worksheet li {
+    break-inside: avoid;
+  }
+  .worksheet paidia-playground::part(tabs),
+  .worksheet paidia-playground::part(output) {
+    display: none;
+  }
+  .worksheet .lines {
+    display: block;
+    block-size: 4rem;
+    margin-block: 1rem;
+    border-block: 1px solid #999;
+  }
+}

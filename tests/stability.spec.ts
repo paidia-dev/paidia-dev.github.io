@@ -5,7 +5,12 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 import { drawAll } from "./helpers.ts";
 
-const PAGES = ["/", "/examples/an-exercise-that-checks-itself/"];
+const PAGES = [
+  "/",
+  "/examples/an-exercise-that-checks-itself/",
+  "/examples/the-steps-of-a-run/",
+  "/examples/a-chart/",
+];
 
 /** Each visible playground's id and height, once the fonts are there. */
 async function heights(page: Page): Promise<string[]> {

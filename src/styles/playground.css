@@ -250,6 +250,28 @@
     border-color: transparent;
     box-shadow: 0 0 26px -2px var(--color-glow);
   }
+  /* An output that stands alone has a bar with a Run of its own (`controls`). */
+  paidia-output::part(toolbar) {
+    padding-inline: 1rem 0.375rem;
+    font-weight: 600;
+  }
+  paidia-output::part(run) {
+    gap: 0.5rem;
+    border-color: transparent;
+    border-radius: var(--radius-sm);
+    background: var(--color-lime);
+    color: var(--color-on-lime);
+    box-shadow: 0 0 26px -2px var(--color-glow);
+    font-weight: 700;
+  }
+  paidia-output::part(run)::before {
+    content: "";
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: url("../../node_modules/lucide-static/icons/play.svg") center / contain no-repeat;
+  }
   :not([data-pg-theme]) > paidia-playground:has(> template[data-tests])::part(run) {
     background: none;
     color: var(--pg-muted, var(--pgt-muted));

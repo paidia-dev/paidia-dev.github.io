@@ -1,0 +1,17 @@
+---
+// The playground, and a link to this page: following it loads the page again.
+import Icon from "../components/Icon.astro";
+import Play from "../components/Play.astro";
+import { CODE } from "./work-that-is-still-there-tomorrow";
+---
+
+<Play id="project" language="python" storage="local" code={CODE} />
+<a class="link again" href={Astro.url.pathname}><Icon name="refresh-cw" />Load this page again</a>
+
+<style>
+  @layer components {
+    .again {
+      margin-top: 0.75rem;
+    }
+  }
+</style>

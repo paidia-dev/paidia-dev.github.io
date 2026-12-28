@@ -1,0 +1,102 @@
+---
+// The worksheet as the screen has it, or as paper gets it: the same page, drawn with the rules that the
+// reader's file worksheet.css has for paper. Printed, this page is the worksheet alone.
+import Icon from "../components/Icon.astro";
+import Play from "../components/Play.astro";
+import { PROGRAMS, TASK } from "./a-worksheet-to-print";
+import "./files/worksheet.css";
+---
+
+<div class="printing">
+  <fieldset class="options only-scripts">
+    <legend class="sr-only">Show the worksheet</legend>
+    <label><input type="radio" name="sheet" value="screen" checked />On the screen</label>
+    <label><input type="radio" name="sheet" value="paper" />On paper</label>
+  </fieldset>
+  <div class="worksheet">
+    <h2>Lists</h2>
+    <p>{TASK}</p>
+    <ol>
+      {PROGRAMS.map((code, n) => (
+        <li>
+          <Play id={`list-${n + 1}`} language="python" editor="none" code={code} />
+          <div class="lines"></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <button class="button only-scripts" type="button" data-print><Icon name="printer" />Print</button>
+</div>
+<script>
+  document.querySelector("[data-print]")?.addEventListener("click", () => print());
+</script>
+
+<style>
+  @layer components {
+    .options {
+      margin-bottom: 1.5rem;
+    }
+    .button {
+      margin-top: 1.5rem;
+    }
+    h2 {
+      font: 800 1.875rem / 1.15 var(--font-display);
+      letter-spacing: -0.012em;
+    }
+    p {
+      margin-block: 0.75rem 1.25rem;
+    }
+    ol {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    /* The number begins on the page's left edge. */
+    li {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+    li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      content: counter(list-item) ".";
+    }
+  }
+
+  /* The sheet of paper, drawn on the screen. */
+  @media screen {
+    .printing:has([value="paper"]:checked) .worksheet {
+      padding: clamp(1.25rem, 5cqi, 3rem);
+      box-shadow: var(--shadow-float);
+      background: #ffffff;
+      color: #000000;
+      color-scheme: light;
+    }
+    .printing:has([value="paper"]:checked) .worksheet :global(paidia-playground)::part(toolbar),
+    .printing:has([value="paper"]:checked) .worksheet :global(paidia-playground)::part(tabs),
+    .printing:has([value="paper"]:checked) .worksheet :global(paidia-playground)::part(output) {
+      display: none;
+    }
+    .printing:has([value="paper"]:checked) .lines {
+      display: block;
+      block-size: 4rem;
+      margin-block: 1rem;
+      border-block: 1px solid #999999;
+    }
+  }
+  /* Paper gets the worksheet alone, dark on white in the dark theme too. */
+  @media print {
+    :global(html:root:has(.printing)) {
+      color-scheme: light;
+    }
+    :global(body:has(.printing) > :not(main)),
+    :global(main:has(.printing) > :not(.duo)),
+    :global(.duo:has(.printing) > :not(:has(.printing))),
+    :global(section:has(.printing) > .tries),
+    .options,
+    .button {
+      display: none;
+    }
+  }
+</style>

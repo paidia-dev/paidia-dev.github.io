@@ -1,0 +1,33 @@
+.deck {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: min(100dvh, 40rem);
+  container-type: size;
+}
+.deck:fullscreen {
+  block-size: 100dvh;
+}
+.slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.slides > section {
+  position: relative; /* The playground's hidden text stays inside its slide. */
+  padding: min(4cqi, 8cqb) 7cqi;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* The deck sets the size of the text, and of the code: its width, or its height where that is short. */
+  font-size: clamp(1.125rem, min(2cqi, 3.8cqb), 3rem);
+}
+.slides paidia-playground {
+  --pg-font-size-code: 0.8em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slides {
+    scroll-behavior: smooth;
+  }
+}
