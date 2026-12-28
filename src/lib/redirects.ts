@@ -17,4 +17,12 @@ export const REDIRECTS: Record<string, string> = {
   "/notebook/": "/examples/a-notebook/",
   "/exercises/": "/examples/an-exercise-that-checks-itself/",
   "/safety/": "/docs/sandbox/",
+  // Documents that are several now, or in the framework's repository alone. Their Markdown copies
+  // say where the text is (docs-list.ts, RENAMED).
+  "/docs/overview/": "/docs/",
+  "/docs/sites/": "/docs/first-playground/",
+  "/docs/playgrounds/": "/docs/",
+  "/docs/model/": "/docs/scripts/",
+  "/docs/migrating/": "https://github.com/paidia-dev/paidia/blob/main/docs/migrating.md",
+  "/docs/architecture/": "https://github.com/paidia-dev/paidia/blob/main/docs/architecture.md",
 };

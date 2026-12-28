@@ -1,0 +1,124 @@
+---
+// "On this page": the document's headings. lib/ui/docs.ts marks the one that the reader is at. In a long document
+// the headings under another one show while the reader is there.
+import type { Contents } from "../../lib/docs";
+import Icon from "../Icon.astro";
+
+interface Props {
+  contents: readonly Contents[];
+}
+const { contents } = Astro.props;
+const long = contents.length + contents.flatMap(({ under }) => under).length > 14;
+---
+
+<nav class:list={["toc", { long }]} aria-label="On this page" data-contents>
+  <button class="opener only-scripts" type="button" aria-expanded="false" aria-controls="headings" data-opens>
+    <Icon name="list" />On this page
+  </button>
+  <p>On this page</p>
+  <ol class="list" id="headings">
+    {contents.map(({ id, text, under }) => (
+      <li>
+        <a href={`#${id}`}>{text}</a>
+        {under.length > 0 && (
+          <ol class="under">
+            {under.map((second) => (
+              <li>
+                <a href={`#${second.id}`}>{second.text}</a>
+                {second.under.length > 0 && (
+                  <ol class="deep">
+                    {second.under.map((third) => <li><a href={`#${third.id}`}>{third.text}</a></li>)}
+                  </ol>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  @layer components {
+    p {
+      min-height: 2.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding-block: 0.25rem;
+      color: var(--color-soft);
+      font-size: 1rem;
+      line-height: 1.35;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    a:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
+    li a[aria-current] {
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+    li ol {
+      padding-left: 1rem;
+    }
+    li ol a {
+      min-height: 2rem;
+      font-size: 0.9375rem;
+    }
+    .deep {
+      display: none;
+    }
+    @container page (width < 77.5rem) {
+      .toc:not(.long),
+      p {
+        display: none;
+      }
+      .toc {
+        padding-inline: 1rem;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-lg);
+      }
+      @media (scripting: enabled) {
+        .opener[aria-expanded="false"] ~ .list {
+          display: none;
+        }
+      }
+      .opener {
+        display: flex;
+      }
+      .list {
+        padding-block: 0.5rem;
+      }
+      .opener[aria-expanded="true"] ~ .list {
+        border-top: 1px solid var(--color-line);
+      }
+      .list :is(a, ol a) {
+        min-height: 2.75rem;
+      }
+    }
+    @container page (width >= 77.5rem) {
+      .toc {
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      @media (scripting: enabled) {
+        .long .under {
+          display: none;
+        }
+        .long li:has([aria-current]) > ol {
+          display: block;
+        }
+      }
+    }
+  }
+</style>

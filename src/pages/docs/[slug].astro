@@ -1,0 +1,211 @@
+---
+// One document: the list of all of them, its text (lib/docs.ts), and what is on this page.
+import Code from "../../components/Code.astro";
+import CodeTabs from "../../components/CodeTabs.astro";
+import Contents from "../../components/docs/Contents.astro";
+import DocList from "../../components/docs/DocList.astro";
+import Icon from "../../components/Icon.astro";
+import Play from "../../components/Play.astro";
+import Base from "../../layouts/Base.astro";
+import { render } from "../../lib/docs";
+import { DOC_GROUPS, DOCS } from "../../lib/docs-list";
+import type { ExampleContent } from "../../lib/example";
+import { EXAMPLES } from "../../lib/examples";
+import "../../styles/prose.css";
+import "../../styles/docs.css";
+
+export function getStaticPaths() {
+  const contents = import.meta.glob<ExampleContent>("../../examples/*.ts", {
+    eager: true,
+    import: "default",
+  });
+  const play = (slug: string) => {
+    const props = contents[`../../examples/${slug}.ts`]?.play;
+    if (!props) throw new Error(`the example ${slug} has no playground to show`);
+    return props;
+  };
+  return DOC_GROUPS.flatMap((group) =>
+    group.docs.map((doc) => {
+      // The examples that name this document first come first.
+      const examples = EXAMPLES.flatMap((example) => {
+        const place = contents[`../../examples/${example.slug}.ts`]?.docs?.indexOf(doc.slug) ?? -1;
+        return place < 0 ? [] : [{ example, place }];
+      })
+        .sort((a, b) => a.place - b.place)
+        .slice(0, 3)
+        .map(({ example }) => example);
+      const { blocks, contents: headings } = render(doc);
+      const drawn = blocks.map((block) =>
+        block.kind === "example" ? { kind: block.kind, props: play(block.slug) } : block,
+      );
+      const n = DOCS.indexOf(doc);
+      return {
+        params: { slug: doc.slug },
+        props: { doc, group, examples, drawn, headings, back: DOCS[n - 1], next: DOCS[n + 1] },
+      };
+    }),
+  );
+}
+
+const { doc, group, examples, drawn, headings, back, next } = Astro.props;
+const markdown = `/docs/${doc.slug}.md`;
+---
+
+<Base title={doc.title} description={doc.summary} markdown={markdown}>
+  <div class="wrap docs">
+    <DocList current={doc} />
+    <main class="doc" id="content" tabindex="-1">
+      <header>
+      <div class="crumb">
+        <span>{group.title}</span>
+        <button class="copy only-scripts" type="button" data-copy="" data-copy-from={markdown} data-tip="For AI tools">
+          <Icon name="copy" class="is-copy" /><Icon name="check" class="is-done" /><Icon name="x" class="is-not" />Copy as Markdown
+        </button>
+      </div>
+      <h1 class="display">{doc.title}</h1>
+      <p class="summary">{doc.summary}</p>
+      {examples.length > 0 && (
+        <p class="see">
+          <span>See it work</span>
+          {examples.map(({ slug, title, icon }) => <a class="link" href={`/examples/${slug}/`}><Icon name={icon} />{title}</a>)}
+        </p>
+      )}
+      </header>
+      {headings.length > 1 && <div class="aside"><Contents contents={headings} /></div>}
+      <div class="prose">
+        {drawn.map((block) =>
+          block.kind === "code" ? <Code code={block.code} language={block.language} file={block.file} />
+          : block.kind === "tabs" ? <CodeTabs label="Written in" sources={block.sources} />
+          : block.kind === "example" ? <Play {...block.props} />
+          : <Fragment set:html={block.html} />)}
+      </div>
+      <nav class="turn" aria-label="Documents before and after">
+        {back && <a href={`/docs/${back.slug}/`} rel="prev">Back: {back.title}</a>}
+        {next && <a href={`/docs/${next.slug}/`} rel="next">Next: {next.title}</a>}
+      </nav>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import "../../lib/ui/docs.ts";
+</script>
+
+<style>
+  @layer components {
+    .docs {
+      display: grid;
+      flex: 1 0 auto;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 1.75rem 4rem;
+      width: 100%;
+      padding-block: 1.25rem var(--section);
+    }
+    .doc {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      column-gap: 4rem;
+      min-width: 0;
+    }
+    .prose {
+      grid-row: 3;
+    }
+    .turn {
+      grid-row: 4;
+    }
+    .crumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 2.75rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-soft);
+      font-size: 1rem;
+    }
+    .copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      margin-right: -0.875rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .copy:hover {
+      background: var(--color-wash);
+      color: var(--color-ink);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 4.8cqi, 3.75rem);
+      overflow-wrap: break-word;
+    }
+    .summary {
+      max-width: 45rem;
+      margin-top: 1rem;
+      color: var(--color-soft);
+      font-size: 1.3125rem;
+      line-height: 1.5;
+    }
+    .see {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 1.5rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .see span {
+      color: var(--color-soft);
+    }
+    .aside:has(.long) {
+      margin-top: 1.75rem;
+    }
+    .prose {
+      max-width: none;
+      margin-top: 3.5rem;
+    }
+    .turn {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-line);
+      font-weight: 700;
+    }
+    .turn a {
+      padding-block: 0.625rem;
+    }
+    .turn [rel="next"] {
+      margin-left: auto;
+      text-align: right;
+    }
+    @container page (width >= 62.5rem) {
+      .docs {
+        grid-template-columns: 16rem minmax(0, 45rem);
+        grid-template-rows: auto;
+        padding-top: 3.5rem;
+      }
+    }
+    @container page (width >= 77.5rem) {
+      .docs {
+        grid-template-columns: 16rem minmax(0, 1fr);
+      }
+      .doc {
+        grid-template-columns: minmax(0, 45rem) minmax(0, 1fr);
+      }
+      /* Beside the text; on a narrow page a reader meets it after the title. */
+      .aside,
+      .aside:has(.long) {
+        grid-area: 1 / 2 / -1;
+        margin-top: 0;
+      }
+    }
+  }
+</style>

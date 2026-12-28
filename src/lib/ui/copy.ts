@@ -5,6 +5,15 @@ import { announce } from "./live.ts";
 
 const RESET_MS = 1400;
 
+/** The text at an address, as a promise: Safari takes text that comes after the press in no other way. */
+function later(address: string): ClipboardItem {
+  const text = fetch(address).then(async (answer) => {
+    if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
+    return new Blob([await answer.text()], { type: "text/plain" });
+  });
+  return new ClipboardItem({ "text/plain": text });
+}
+
 document.addEventListener("click", async (event) => {
   const button =
     event.target instanceof Element
@@ -15,10 +24,8 @@ document.addEventListener("click", async (event) => {
   const shown = button.closest("[data-code]")?.querySelector("pre:not([hidden], [hidden] *)");
   let ok = true;
   try {
-    const text = address
-      ? await (await fetch(address)).text()
-      : button.dataset["copy"] || (shown?.textContent ?? "");
-    await navigator.clipboard.writeText(text);
+    if (address) await navigator.clipboard.write([later(address)]);
+    else await navigator.clipboard.writeText(button.dataset["copy"] || (shown?.textContent ?? ""));
   } catch {
     ok = false;
   }

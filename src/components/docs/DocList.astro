@@ -1,0 +1,133 @@
+---
+// The list of the documents beside one of them, its group open. On a narrow page a button opens it
+// (lib/ui/docs.ts).
+import { dependencies } from "../../../package.json";
+import { DOC_GROUPS, type Doc } from "../../lib/docs-list";
+import { FRAMEWORK_REPO } from "../../lib/site";
+import Icon from "../Icon.astro";
+
+interface Props {
+  current: Doc;
+}
+const { current } = Astro.props;
+const version = dependencies["@paidia/core"].split(".").slice(0, 2).join(".");
+---
+
+<div class="documents">
+  <button class="opener only-scripts" type="button" aria-expanded="false" aria-controls="documents" data-opens>
+    <Icon name="menu" />All documents
+  </button>
+  <nav class="list" id="documents" aria-label="Documents">
+    <p class="version">Version <a href={`${FRAMEWORK_REPO}/releases`} data-tip="What is new">{version}</a></p>
+    {DOC_GROUPS.map(({ title, icon, docs }) => (
+      <details open={docs.includes(current)}>
+        <summary><Icon name={icon} />{title}<Icon name="chevron-right" class="turn" /></summary>
+        <ul>
+          {docs.map((doc) => (
+            <li><a href={`/docs/${doc.slug}/`} aria-current={doc === current ? "page" : undefined}>{doc.title}</a></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </nav>
+</div>
+
+<style>
+  @layer components {
+    .version {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3rem;
+      padding-right: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    details {
+      border-bottom: 1px solid var(--color-line);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:hover {
+      background: var(--color-wash);
+    }
+    summary:focus-visible {
+      outline-offset: -3px;
+    }
+    summary :global(.turn) {
+      margin-left: auto;
+    }
+    details[open] :global(.turn) {
+      transform: rotate(90deg);
+    }
+    ul {
+      padding-bottom: 0.75rem;
+    }
+    li a {
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+      margin-left: 1.25rem;
+      padding: 0.25rem 0.75rem;
+      border-left: 2px solid var(--color-line);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--color-soft);
+      font-size: 1rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    li a:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
+    li a:focus-visible {
+      outline-offset: -3px;
+    }
+    li a[aria-current] {
+      border-left-color: var(--color-orange);
+      background: var(--color-wash);
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+    @container page (width < 62.5rem) {
+      .documents {
+        padding-inline: 1rem;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-lg);
+      }
+      @media (scripting: enabled) {
+        .opener[aria-expanded="false"] + .list {
+          display: none;
+        }
+      }
+      .opener[aria-expanded="true"] + .list {
+        border-top: 1px solid var(--color-line);
+      }
+      .opener {
+        display: flex;
+      }
+      details:last-child {
+        border-bottom: 0;
+      }
+    }
+    @container page (width >= 62.5rem) {
+      .list {
+        position: sticky;
+        top: 1.5rem;
+        max-height: calc(100dvh - 3rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+    }
+  }
+</style>

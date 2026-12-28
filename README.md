@@ -13,6 +13,7 @@ Pages serves it at https://paidia-dev.github.io/.
 | `/examples/` | an example for each use, live, with its source to copy |
 | `/languages/` | every language: what it can do, its size, a page with a playground |
 | `/docs/` | the framework's documentation, each document also as Markdown |
+| `/schemas/` | the framework's JSON Schemas, for editors |
 | `/about/` | the host and what it changes, what the site keeps in your browser |
 | `/llms.txt` | an index for AI tools |
 

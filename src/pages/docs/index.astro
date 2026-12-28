@@ -1,0 +1,51 @@
+---
+// The documents in their groups, with a search field.
+import Band from "../../components/Band.astro";
+import DocRows from "../../components/docs/DocRows.astro";
+import Find from "../../components/Find.astro";
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { DOC_GROUPS } from "../../lib/docs-list";
+---
+
+<Base title="Documentation" description="How to put a playground on a page, change it, host it, and add a language of your own." markdown="/llms.txt">
+  <main id="content" tabindex="-1">
+    <Band title="Documentation"><Find label="Find a document" placeholder="Tests, themes, headers…" /></Band>
+    <div class="wrap groups">
+      {DOC_GROUPS.map(({ title, icon, docs }) => (
+        <section data-group aria-labelledby={icon}>
+          <h2 class="display" id={icon}><Icon name={icon} />{title}</h2>
+          <DocRows docs={docs} />
+        </section>
+      ))}
+      <p data-none hidden>No document fits. <a href="/examples/">Look in the examples</a>.</p>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../lib/ui/filter.ts";
+</script>
+
+<style>
+  @layer components {
+    .groups {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3.5rem;
+      padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 1rem;
+      font-size: 1.625rem;
+      line-height: 1.2;
+    }
+    h2 :global(.icon) {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+</style>

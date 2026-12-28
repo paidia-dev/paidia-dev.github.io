@@ -51,6 +51,15 @@ Versions are newer than most training data: Astro 7.5, TypeScript 6, Tailwind 4.
 and joined as `docs-list.ts` says, with links rewritten to this site. Every chapter of a document
 for the framework's users must have its place in the list: a unit test fails for one that has none.
 
+- **A text of the site's own** is in `src/content/*.md`, named as a source like the framework's. A
+  fence's word after its language is the file's name above the code (`html index.html`); two fences
+  with `[HTML]` and `[Markdown]` become tabs; `> [!NOTE]` is a note; a paragraph that is only a link
+  to an example is that example, live; a table with an empty head is a list of names.
+- **What cutting makes wrong** ("below" for what is on another page, an introduction that repeats
+  the summary) is mended in `src/lib/docs-mends.ts`, by the sentence. A mend that fits nothing fails
+  the build: after an update of `paidia`, look at the document and write the mend anew or drop it.
+- **A page that goes** gets a line in `RENAMED` (its Markdown copy) and in `src/lib/redirects.ts`.
+
 ## Tests
 
 - **Playwright runs against the built site** (`SITE_DIR`, default `dist`), served with no

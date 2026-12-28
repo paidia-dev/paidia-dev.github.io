@@ -79,10 +79,16 @@ this site and other repository paths to GitHub, and colours code with Shiki into
   some of its chapters, or of chapters of several, in six groups. **Why:** the framework's
   documents are long, and a visitor looks for one thing, such as exercises. A unit test fails for a
   chapter that has no page.
+- **Few texts of its own**, in `src/content/`: the start of a page where the framework's chapter
+  begins with the details, and what the framework has no document for. `src/lib/docs-mends.ts`
+  changes the sentences that cutting makes wrong. **Why by sentence:** a copy of the document would
+  go stale, and a sentence that is gone fails the build.
 - **Why classes:** Shiki's inline styles are `style` attributes, which the policy forbids
   (§4.4).
 - **Each page is also served as Markdown** (`/docs/<slug>.md`, absolute links), and `/llms.txt`
   lists them, after llmstxt.org.
+- **The framework's JSON Schemas are served at `/schemas/`**, the addresses that they give
+  themselves and that a language's `source.json` names.
 - **Why from the input:** the documents are never copied, so they cannot go stale; a lock update
   moves them, and `checks.framework-version` holds them to the version that runs.
 
