@@ -162,6 +162,8 @@ the reader.
   knows that no row of tabs will come.
 - **A picture's place** has its shape before it is decoded: the static copy of a result holds no
   picture.
+- **On a narrow page the front page's headline has a line for each word,** so that it breaks the
+  same with the font that stands in for its own.
 - **Proved by `tests/stability.spec.ts`,** which holds the scripts back, measures, and compares with
   the loaded page, in three browsers.
 

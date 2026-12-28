@@ -124,13 +124,15 @@ ORDER BY year DESC;`;
     }
     h1 {
       padding-top: clamp(1.25rem, 3cqi, 2.5rem);
-      font-size: clamp(3.125rem, 14.6cqi, 9.25rem);
+      font-size: clamp(2.875rem, 14.6cqi, 9.25rem);
       font-weight: 900;
       line-height: 0.92;
       text-shadow: 0 0 44px light-dark(transparent, rgb(198 244 50 / 0.32));
     }
+    /* A line for each word, whichever font is there: another one could put two on a line. */
     .word {
-      display: inline-block;
+      display: block;
+      width: fit-content;
       white-space: nowrap;
     }
     .letter {
@@ -383,8 +385,12 @@ ORDER BY year DESC;`;
     }
     @container page (width >= 62.5rem) {
       h1 {
-        font-size: clamp(4.75rem, 7.65cqi, 9.25rem);
+        /* On one line it is 11.4 times as wide as its size, and stays in its column. */
+        font-size: clamp(4.75rem, 7.65cqi, var(--w-content) * 0.086);
         white-space: nowrap;
+      }
+      .word {
+        display: inline-block;
       }
       .columns {
         grid-template-columns: minmax(22rem, 4fr) minmax(0, 8fr);
