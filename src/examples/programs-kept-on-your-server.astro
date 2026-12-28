@@ -1,0 +1,72 @@
+---
+// An editor that saves over HTTP, and beside it what its server was asked
+// (islands/KeptProgram.tsx). Until the script is there, and without scripts, the same place shows
+// the page's program.
+import { KeptProgram } from "../islands/KeptProgram.tsx";
+import { staticPlayground } from "../lib/static-playground";
+import { PATH, PROGRAM } from "./programs-kept-on-your-server";
+---
+
+<div class="lesson">
+  <KeptProgram client:only="solid-js" program={PROGRAM} path={PATH}>
+    <div class="kept" slot="fallback">
+      <div class="kept-page">
+        <Fragment set:html={staticPlayground("lesson", "python", PROGRAM)} />
+        <button class="button only-scripts" type="button" disabled>Come back tomorrow</button>
+      </div>
+      <div class="code only-scripts">
+        <div class="code-head"><span>Your server</span><span class="mono">{PATH}</span></div>
+        <ol></ol>
+        <pre> </pre>
+      </div>
+    </div>
+  </KeptProgram>
+</div>
+
+<style>
+  @layer components {
+    .lesson :global(.kept) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+    .lesson :global(.kept-page) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-content: start;
+      justify-items: start;
+    }
+    .lesson :global(paidia-playground) {
+      width: 100%;
+    }
+    .lesson :global(.code) {
+      display: flex;
+      flex-direction: column;
+    }
+    .lesson :global(.code-head) {
+      padding-right: 1.25rem;
+    }
+    /* Room for the four requests that it shows, so that nothing moves as they come. */
+    .lesson :global(ol) {
+      min-height: 8.5rem;
+      padding: 1rem 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.625rem;
+    }
+    .lesson :global(ol span) {
+      color: var(--color-code-soft);
+    }
+    .lesson :global(.code pre) {
+      flex: 1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      border-top: 1px solid var(--color-code-line);
+    }
+    @container page (width >= 48rem) {
+      .lesson :global(.kept) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

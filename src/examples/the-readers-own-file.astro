@@ -1,0 +1,48 @@
+---
+// The field for the reader's file, and a program that reads it (lib/ui/own-file.ts).
+import Icon from "../components/Icon.astro";
+import Play from "../components/Play.astro";
+import { PROGRAM } from "./the-readers-own-file";
+---
+
+<div class="own" data-own-file>
+  <div class="pick only-scripts">
+    <label class="button">
+      <Icon name="file-up" />Choose a CSV file
+      <input class="sr-only" type="file" accept=".csv,text/csv" />
+    </label>
+    <p>The program reads <strong data-file-name>a sample</strong></p>
+  </div>
+  <Play id="table" language="python" code={PROGRAM} notes precompute />
+</div>
+
+<script>
+  import "../lib/ui/own-file.ts";
+</script>
+
+<style>
+  @layer components {
+    .own {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .pick {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+    .pick label {
+      position: relative;
+      cursor: pointer;
+    }
+    .pick label:has(:focus-visible) {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+    strong {
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

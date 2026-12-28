@@ -1,0 +1,57 @@
+---
+// A small app around an editor (islands/OwnApp.tsx). Until its script is there, and without
+// scripts, the same place shows the first program.
+import { OwnApp } from "../islands/OwnApp.tsx";
+import { staticPlayground } from "../lib/static-playground";
+import { PROGRAMS } from "./an-editor-in-your-app";
+
+const code = PROGRAMS.Squares;
+---
+
+<div class="app">
+  <OwnApp client:only="solid-js" programs={PROGRAMS}>
+    <div class="own-app" slot="fallback">
+      <div class="options">
+        {Object.keys(PROGRAMS).map((name) => <span class="choice">{name}</span>)}
+      </div>
+      <Fragment set:html={staticPlayground("own-app", "python", code)} />
+      <dl>
+        <div><dt>Characters</dt><dd>{code.length}</dd></div>
+        <div><dt>Last result</dt><dd class="mono">none yet</dd></div>
+      </dl>
+    </div>
+  </OwnApp>
+</div>
+
+<style>
+  @layer components {
+    /* The app's own ground, so that it is plain what is the app's and what the playground's. */
+    .app {
+      padding: clamp(1rem, 2cqi, 1.5rem);
+      border-radius: var(--radius-xl);
+      background: var(--color-wash);
+    }
+    .app :global(.own-app) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .app :global(dl) {
+      display: grid;
+      gap: 0.25rem;
+    }
+    .app :global(dl > div) {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .app :global(dt) {
+      color: var(--color-soft);
+    }
+    .app :global(dd) {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

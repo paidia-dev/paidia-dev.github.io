@@ -1,0 +1,29 @@
+---
+// Two playgrounds bound to one text (lib/ui/pair.ts).
+import Play from "../components/Play.astro";
+import { CODE } from "./two-people-one-program";
+---
+
+<div class="pair" data-pair>
+  <Play id="pair-ada" title="Ada" language="javascript" code={CODE} />
+  <Play id="pair-alan" title="Alan" language="javascript" code={CODE} />
+</div>
+
+<script>
+  import "../lib/ui/pair.ts";
+</script>
+
+<style>
+  @layer components {
+    .pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+    @container page (width >= 48rem) {
+      .pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

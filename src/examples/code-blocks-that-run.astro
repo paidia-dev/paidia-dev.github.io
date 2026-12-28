@@ -1,0 +1,23 @@
+---
+// A short page of documentation, as a site builder draws the Markdown beside it.
+import Play from "../components/Play.astro";
+import { BLOCKS } from "./code-blocks-that-run";
+---
+
+<div class="article">
+  <h2 class="title-small mono">toSorted()</h2>
+  <p><code>toSorted()</code> gives a sorted copy. The list itself stays as it is.</p>
+  <Play id="sorted-numbers" language="javascript" code={BLOCKS[0]} precompute />
+  <p>Without a function it compares the values as texts:</p>
+  <Play id="sorted-texts" language="javascript" code={BLOCKS[1]} precompute />
+</div>
+
+<style>
+  @layer components {
+    .article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

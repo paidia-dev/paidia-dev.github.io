@@ -1,0 +1,60 @@
+---
+// A playground without a bar, and three buttons of the page's own.
+import Icon from "../components/Icon.astro";
+import Play from "../components/Play.astro";
+import { CODE } from "./a-button-of-your-own";
+---
+
+<div class="sheep">
+  <div class="buttons only-scripts">
+    <paidia-control for="sheep" name="run">
+      <button class="button lime" type="button"><Icon name="moon" />Count sheep</button>
+    </paidia-control>
+    <paidia-control for="sheep" name="reset">
+      <button class="button" type="button"><Icon name="rotate-ccw" />Start over</button>
+    </paidia-control>
+    <paidia-control for="sheep" name="copy">
+      <button class="button" type="button"><Icon name="copy" />Copy the program</button>
+    </paidia-control>
+  </div>
+  <Play id="sheep" language="python" code={CODE} toolbar="none" />
+</div>
+
+<script>
+  import type { PaidiaPlaygroundElement } from "@paidia/core/element";
+
+  // The text of an output that is still empty names the button that there is.
+  const playground = document.querySelector<PaidiaPlaygroundElement>("#sheep");
+  if (playground) playground.messages = { pressRun: "Press Count sheep." };
+</script>
+
+<style>
+  @layer components {
+    .sheep {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    @container page (width < 40rem) {
+      .buttons > * {
+        flex: 1;
+      }
+      paidia-control::part(root) {
+        display: block;
+      }
+      .buttons .button {
+        width: 100%;
+        padding-inline: 1rem;
+      }
+    }
+    button:is(:disabled, [aria-disabled="true"]) {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+</style>

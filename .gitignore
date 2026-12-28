@@ -20,7 +20,8 @@ CLAUDE.local.md
 /test-results/
 
 # nix
-result*
+/result
+/result-*
 .direnv/
 # The repo ships its .envrc: track it even under a global *.envrc ignore
 !.envrc

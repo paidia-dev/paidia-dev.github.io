@@ -1,0 +1,82 @@
+---
+// A playground over the page's full width, its output beside the code where there is room.
+import Play from "../components/Play.astro";
+import { CODE } from "./a-page-to-try-and-share";
+---
+
+<div class="try">
+  <Play id="try" language="typescript" code={CODE} toolbar="share examples expand reset run stop" share storage="local" precompute />
+</div>
+
+<style>
+  @layer components {
+    .try {
+      container: try / inline-size;
+    }
+    /* Expand is its icon alone, as Reset is; its name and its tooltip stay. */
+    .try :global(paidia-playground)::part(expand-label) {
+      display: none;
+    }
+    .try :global(paidia-playground)::part(expand) {
+      width: 2.5rem;
+      padding: 0;
+    }
+    .try :global(paidia-playground)::part(expand)::before {
+      content: "";
+      width: 1.125rem;
+      height: 1.125rem;
+      background: currentColor;
+      mask: url("../../node_modules/lucide-static/icons/maximize.svg") center / contain no-repeat;
+    }
+    .try :global(paidia-playground:state(expanded))::part(expand)::before {
+      mask-image: url("../../node_modules/lucide-static/icons/minimize.svg");
+    }
+    /* A narrow bar is one row all the same: icons for words, and no Expand. */
+    @container try (width < 30rem) {
+      .try :global(paidia-playground:not(:state(expanded)))::part(expand),
+      .try :global(paidia-playground)::part(share-label),
+      .try :global(paidia-playground)::part(examples-label) {
+        display: none;
+      }
+      .try :global(paidia-playground)::part(share),
+      .try :global(paidia-playground)::part(examples) {
+        justify-content: center;
+        min-width: 2.5rem;
+        padding-inline: 0.25rem;
+      }
+      .try :global(paidia-playground)::part(examples)::before {
+        content: "";
+        width: 1.125rem;
+        height: 1.125rem;
+        background: currentColor;
+        mask: url("../../node_modules/lucide-static/icons/list.svg") center / contain no-repeat;
+      }
+    }
+    @container try (width >= 47.5rem) {
+      .try :global(paidia-playground)::part(root),
+      .try :global(paidia-playground:not(:state(mounted))) {
+        display: grid;
+        grid-template: auto auto minmax(8rem, 1fr) / minmax(0, 3fr) minmax(0, 2fr);
+        grid-auto-flow: row dense;
+      }
+      .try :global(paidia-playground:not(:state(mounted)))::before,
+      .try :global(paidia-playground)::part(toolbar) {
+        grid-column: 1 / -1;
+      }
+      .try :global(paidia-playground)::part(editor),
+      .try :global(paidia-playground:not(:state(mounted)) > pre) {
+        grid-area: 2 / 1 / 4;
+        border-right: 1px solid var(--pg-border);
+        background: var(--pg-code-bg);
+      }
+      .try :global(paidia-playground)::part(tabs) {
+        grid-area: 2 / 2;
+        border-top: 0;
+      }
+      .try :global(paidia-playground)::part(output),
+      .try :global(paidia-playground:not(:state(mounted)) > .pg-static-output) {
+        grid-area: 3 / 2 / span 8;
+      }
+    }
+  }
+</style>

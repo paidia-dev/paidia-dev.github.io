@@ -1,0 +1,45 @@
+---
+// The playground without outputs, and the page that it makes in an output of its own beside it.
+import Play from "../components/Play.astro";
+import { CODE } from "./a-web-page-beside-its-source";
+---
+
+<div class="beside">
+  <Play id="card" language="html" code={CODE} tabs="none" precompute />
+  <paidia-output class="only-scripts" for="card" output="page"></paidia-output>
+</div>
+
+<script>
+  import "../lib/ui/page-beside.ts";
+</script>
+
+<style>
+  @layer components {
+    .beside {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+    paidia-output {
+      overflow: clip;
+      /* The page's height on a phone. */
+      min-height: 19.5rem;
+      border: 1px solid var(--pg-border);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+    }
+    /* The page is drawn beside the code, so its place below the code is empty. */
+    .beside :global(.pg-static-output) {
+      display: none;
+    }
+    paidia-output::part(root) {
+      border: 0;
+      border-radius: 0;
+    }
+    @container page (width >= 48rem) {
+      .beside {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

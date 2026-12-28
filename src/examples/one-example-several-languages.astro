@@ -1,0 +1,27 @@
+---
+// Two groups of tabs with one `sync`: a choice in one holds in the other.
+import Play from "../components/Play.astro";
+import { GROUPS } from "./one-example-several-languages";
+---
+
+<div class="article">
+  {GROUPS.map(({ question, programs }) => (
+    <p>{question}</p>
+    <paidia-tabs label="Language" sync="language">
+      {programs.map(([id, language, code]) => <Play id={id} language={language} code={code} precompute />)}
+    </paidia-tabs>
+  ))}
+</div>
+
+<style>
+  @layer components {
+    .article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    paidia-tabs + p {
+      margin-top: 1rem;
+    }
+  }
+</style>

@@ -4,6 +4,7 @@ export const KINDS = [
   "/start/",
   "/examples/",
   "/examples/an-exercise-that-checks-itself/",
+  "/examples/programs-kept-on-your-server/",
   "/about/",
   "/404.html",
 ];

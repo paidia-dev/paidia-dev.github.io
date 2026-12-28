@@ -1,0 +1,46 @@
+---
+// A playground in four looks. The source beside it shows the style sheet of the one chosen, and
+// choosing a tab there chooses the look too (lib/ui/looks.ts).
+import Play from "../components/Play.astro";
+import { CODE, LOOKS } from "./your-own-look";
+---
+
+<link rel="stylesheet" href="/paidia/element/themes/all.css" />
+<div class="looks">
+  <fieldset class="options only-scripts" data-looks>
+    <legend class="sr-only">Look</legend>
+    {LOOKS.map(({ name, preset = "native", tokens = {} }, n) => (
+      <label data-tip={LOOKS[n]?.about}><input type="radio" name="look" value={name} checked={n === 0} data-preset={preset} data-tokens={JSON.stringify(tokens)} />{name}</label>
+    ))}
+  </fieldset>
+  <div class="look" data-look data-pg-theme={LOOKS[0]?.preset}>
+    <Play id="look" language="python" code={CODE} precompute />
+  </div>
+</div>
+
+<script>
+  import "../lib/ui/looks.ts";
+</script>
+
+<style>
+  @layer components {
+    .looks {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    /* The accent is the look's own too: no preset names one, and the site's would stay. */
+    .look {
+      --pgt-accent: initial;
+    }
+    /* The frame and the buttons have the look's corners, not the site's. */
+    .look :global(paidia-playground) {
+      --corner: var(--pg-radius, var(--pgt-radius, 0.5rem));
+      border-radius: var(--corner);
+      color: var(--pg-fg, var(--pgt-fg, var(--color-ink)));
+    }
+    .look :global(paidia-playground)::part(button) {
+      border-radius: calc(var(--corner) * 0.75);
+    }
+  }
+</style>
