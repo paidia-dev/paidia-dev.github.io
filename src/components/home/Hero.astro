@@ -62,14 +62,20 @@ ORDER BY year DESC;`;
       </span>
     </h1>
   </div>
-  <div class="park" data-park aria-hidden="true">
-    <div class="rider" data-rider>
-      <svg viewBox="84 118 344 350" aria-hidden="true">
-        <rect x="96" y="390" width="320" height="30" rx="15"></rect>
-        <circle cx="150" cy="442" r="24"></circle><circle cx="362" cy="442" r="24"></circle>
-        <path d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
-      </svg>
-    </div>
+  <div class="park" data-park>
+    <button class="rider" type="button" aria-label="Ride again" data-tip="Ride again" data-rider inert>
+      <span aria-hidden="true">
+        <svg class="board" viewBox="84 118 344 350" aria-hidden="true" data-wheels>
+          <circle cx="150" cy="442" r="24"></circle><circle cx="362" cy="442" r="24"></circle>
+        </svg>
+        <svg class="board layer" viewBox="84 118 344 350" aria-hidden="true" data-deck>
+          <rect x="96" y="390" width="320" height="30" rx="15"></rect>
+        </svg>
+        <svg class="brace layer" viewBox="84 118 344 350" aria-hidden="true" data-brace>
+          <path d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
+        </svg>
+      </span>
+    </button>
     <div class="ramp" data-ramp></div>
   </div>
 </div>
@@ -191,6 +197,8 @@ ORDER BY year DESC;`;
 
     /* The ground on which the brace stands, and its ramp. */
     .park {
+      --rider: min(16cqi, clamp(3.875rem, 6.5cqi, 6.5rem));
+      --ramp: min(16.5cqi, clamp(4rem, 10cqi, 9rem));
       position: relative;
       height: clamp(5.25rem, 9cqi, 8.25rem);
       margin-top: 0.25rem;
@@ -200,7 +208,7 @@ ORDER BY year DESC;`;
       position: absolute;
       right: 0;
       bottom: 0;
-      width: clamp(4rem, 15cqi, 15rem);
+      width: var(--ramp);
       aspect-ratio: 1;
       background: radial-gradient(farthest-side at 0 0, transparent 99.6%, var(--color-gnd) 100%);
       filter: drop-shadow(-2px -2px 0 light-dark(transparent, #c6f432));
@@ -208,12 +216,36 @@ ORDER BY year DESC;`;
     .rider {
       position: absolute;
       bottom: -1px;
-      left: 0;
-      width: clamp(3.875rem, 7cqi, 6.5rem);
-      /* Its place before the script puts it there. */
-      transform: translateX(36cqi);
+      left: min(36cqi, 100% - var(--ramp) - 1.4 * var(--rider));
+      width: var(--rider);
       transform-origin: 50% 100%;
-      will-change: transform;
+    }
+    .board {
+      transform-origin: 50% 82%;
+    }
+    .layer {
+      position: absolute;
+      inset: 0;
+    }
+    /* It bends its knees about its foot, and a little when it can be pressed. */
+    .brace {
+      transform-origin: 51.7% 78.3%;
+      transition: transform 0.15s;
+    }
+    .rider:hover .brace {
+      transform: scale(1.04, 0.9);
+    }
+    /* It comes in from outside, so it is not in its place before. Should the script not come, it is
+       there after a while. */
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      .rider:not(:global(.seen)) {
+        animation: arrive 4s step-end;
+      }
+    }
+    @keyframes arrive {
+      from {
+        visibility: hidden;
+      }
     }
     .rider svg {
       display: block;

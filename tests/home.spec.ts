@@ -119,3 +119,33 @@ test("without scripts the page shows its programs, their results and no dead con
     await expect(control).toBeHidden();
   await context.close();
 });
+
+test("the brace rides once by itself, again at a press, and not with reduced motion", async ({
+  page,
+}) => {
+  const rider = page.getByRole("button", { name: "Ride again" });
+  /** The milliseconds of the ride that is running, which this ends; 0 for none. */
+  const ended = () =>
+    page.locator("[data-rider]").evaluate((element) => {
+      const ride = element.getAnimations().find((animation) => !("animationName" in animation));
+      const long = Number(ride?.effect?.getComputedTiming().duration ?? 0);
+      // The body and the letters are animations of their own.
+      if (ride) for (const animation of document.getAnimations()) animation.finish();
+      return long;
+    });
+  await page.goto("/");
+  await expect.poll(ended).toBeGreaterThan(2000);
+  const place = await rider.boundingBox();
+  await rider.press("Enter");
+  const long = await ended();
+  expect(long).toBeGreaterThan(2000);
+  expect(long).toBeLessThan(5000);
+  expect(await rider.boundingBox()).toEqual(place);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator("[data-rider]")).toBeVisible();
+  await expect(page.locator("[data-rider]")).toHaveAttribute("inert");
+  await page.waitForTimeout(500);
+  expect(await ended()).toBe(0);
+});

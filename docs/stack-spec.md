@@ -110,7 +110,14 @@ rides through the front page once.
 - **Layout:** a block of at most 80 rem, 105 rem on a very wide screen, and one left edge. The page
   is a container, and sizes follow its width. Steps are at 40, 62.5, 77.5 and 112.5 rem.
 - **Motion** is one ride of the brace when the front page opens, and otherwise an answer to a
-  press. With reduced motion the brace stands in its place.
+  press; one on the brace starts the ride again. It lasts less than five seconds, as WCAG asks of
+  what moves by itself. With reduced motion the brace stands in its place.
+- **The ride is a simulation** (`src/lib/ui/ride-motion.ts`): wheels on the ground and the ramp,
+  gravity, a body that leans and bends its knees. The brace flies out of the ramp with one of five
+  tricks, by chance and never the same twice in a row, comes back looking to the left, and hops
+  around in its place. **Why:** a skateboard whose speed jumps, or that turns with no cause, looks
+  wrong at once. A trick is a line of the table `TRICK`. The browser plays the ride as animations of
+  `transform`, so the playgrounds that load meanwhile do not make it stutter.
 - **Light or dark:** a button in the header. Until it is pressed the page follows the system; a
   choice is kept in `localStorage`, and an inline script in the head (`src/lib/theme.ts`, allowed
   by its hash) sets it before the first paint.

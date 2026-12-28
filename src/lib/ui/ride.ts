@@ -1,96 +1,106 @@
-// The logo's brace rides through the front page once, when it opens: in from
-// the left, up the ramp, back with a flip, and to its place. The letters above
-// it rise as it passes. Only `transform` changes, so nothing is laid out again.
-// With reduced motion it stands in its place.
+// The logo's brace rides through the front page once, when it opens, and again
+// when it is pressed: out of the ramp with one of its tricks, back down, and to
+// its place (ride-motion.ts). The letters above it make room as it passes. The
+// browser plays the ride as animations of `transform`, so it stays smooth while
+// the playgrounds load. With reduced motion the brace stands in its place and
+// is no button.
+import { type Moment, type Park, ride, seconds, TRICKS, type TrickName } from "./ride-motion.ts";
+
 const park = document.querySelector<HTMLElement>("[data-park]");
 const rider = document.querySelector<HTMLElement>("[data-rider]");
+const deck = document.querySelector<SVGElement>("[data-deck]");
+const wheels = document.querySelector<SVGElement>("[data-wheels]");
+const brace = document.querySelector<SVGElement>("[data-brace]");
 const ramp = document.querySelector<HTMLElement>("[data-ramp]");
 const letters = [...document.querySelectorAll<HTMLElement>("[data-letter]")];
 
-if (park && rider && ramp) {
-  let frame = 0;
-  const place = (x: number, y: number, turn: number) => {
-    rider.style.transform = `translate(${x}px, ${-y}px) rotate(${turn}deg)`;
-  };
-  const home = () =>
-    Math.min(
-      park.offsetWidth * 0.36,
-      park.offsetWidth - ramp.offsetWidth - rider.offsetWidth * 1.4,
-    );
-  const settle = () => {
-    cancelAnimationFrame(frame);
-    for (const letter of letters) letter.style.transform = "";
-    place(home(), 0, 0);
-  };
-
-  /** Seconds after the start of: the foot of the ramp, its top, the landing, the end. */
-  const [FOOT, TOP, LANDING, END] = [1.3, 1.7, 2.5, 3.4];
-  const STEEP = (62 * Math.PI) / 180;
-
-  const roll = () => {
-    settle();
-    const width = rider.offsetWidth;
-    const radius = ramp.offsetWidth;
-    const start = park.offsetWidth - radius;
-    const foot = start - width * 0.6;
-    const landing = start - width * 1.6;
-    const top = foot + radius * Math.sin(STEEP) * 0.86;
-    const height = radius * (1 - Math.cos(STEEP));
-    const rest = home();
-    const middles = letters.map((letter) => {
-      const { left, width: own } = letter.getBoundingClientRect();
-      return left - park.getBoundingClientRect().left + own / 2;
-    });
-    const begin = performance.now();
-
-    /** Where the brace is, how high, and how far it is turned. */
-    const at = (t: number): [x: number, y: number, turn: number] => {
-      if (t < FOOT) return [-width + (foot + width) * (t / FOOT), 0, 0];
-      if (t < TOP) {
-        const angle = ((t - FOOT) / (TOP - FOOT)) * STEEP;
-        return [
-          foot + radius * Math.sin(angle) * 0.86,
-          radius * (1 - Math.cos(angle)),
-          (-angle * 180) / Math.PI,
-        ];
-      }
-      if (t < LANDING) {
-        const part = (t - TOP) / (LANDING - TOP);
-        const flight = 2.2 * part * (1 - part) * radius;
-        return [
-          top + (landing - top) * part,
-          Math.max(0, height * (1 - part) + flight),
-          -62 - 298 * part,
-        ];
-      }
-      const part = (t - LANDING) / (END - LANDING);
-      return [landing + (rest - landing) * (1 - (1 - part) ** 2), 0, 0];
+if (park && rider && deck && wheels && brace && ramp) {
+  let running: Animation[] = [];
+  const measure = (): Park => {
+    const { left } = park.getBoundingClientRect();
+    return {
+      width: park.offsetWidth,
+      ramp: ramp.offsetWidth,
+      rider: rider.offsetWidth,
+      home: rider.offsetLeft + rider.offsetWidth / 2,
+      letters: letters.map((letter) => {
+        const box = letter.getBoundingClientRect();
+        return box.left - left + box.width / 2;
+      }),
     };
+  };
 
-    const step = (now: number) => {
-      const t = (now - begin) / 1000;
-      if (t >= END) return settle();
-      const [x, y, turn] = at(Math.max(0, t));
-      place(x, y, turn);
-      const low = y <= radius * 0.35;
-      letters.forEach((letter, n) => {
-        const away = Math.abs((middles[n] ?? 0) - (x + width / 2)) / (width * 1.25);
-        const near = low ? Math.max(0, 1 - away) : 0;
-        letter.style.transform = near
-          ? `translateY(${-near * near * width * 0.24}px) scale(${1 - near * 0.05}, ${1 + near * 0.1})`
-          : "";
+  /** One of the tricks, by chance, but never the same twice in a row. */
+  let last: TrickName | undefined;
+  const trick = () => {
+    const others = TRICKS.filter((name) => name !== last);
+    last = others[Math.floor(Math.random() * others.length)] ?? "turn";
+    return last;
+  };
+
+  const start = (from: "outside" | "rest") => {
+    if (running.some((animation) => animation.playState === "running")) return;
+    const place = measure();
+    const moments = ride(place, from, trick());
+    const timing = { duration: seconds(moments) * 1000, easing: "linear" };
+    const play = (element: Element, transform: (moment: Moment) => string) =>
+      element.animate(
+        moments.flatMap((moment, n) => {
+          const offset = n / (moments.length - 1);
+          const { face, turn } = moments[n - 1] ?? moment;
+          const now = { offset, transform: transform(moment) };
+          const around = 360 * Math.round((moment.turn - turn) / 360);
+          if (face * moment.face > 0 && around === 0) return now;
+          // Its other side shows at once: between the two it would have no width. So does the end
+          // of a somersault: the browser would turn it all the way back.
+          const before = { ...moment, turn: moment.turn - around };
+          before.face = Math.sign(face) * Math.abs(moment.face);
+          return [{ offset, transform: transform(before) }, now];
+        }),
+        timing,
+      );
+    running = [
+      play(
+        rider,
+        ({ x, y, turn, face }) => `translate(${x}px, ${-y}px) rotate(${turn}deg) scaleX(${face})`,
+      ),
+      play(deck, (moment) => `translateY(${moment.apart / 2}px) scaleY(${moment.deck})`),
+      play(wheels, (moment) => `translateY(${moment.apart / 2}px) scaleY(${moment.wheels})`),
+      play(
+        brace,
+        ({ apart, lean, bend, body }) =>
+          `translateY(${-apart / 2}px) rotate(${lean}deg) scale(${(1 + bend * 0.4) * body}, ${1 - bend})`,
+      ),
+      ...letters.map((letter, n) =>
+        play(letter, ({ letters: heights }) => {
+          const up = heights[n] ?? 0;
+          const part = up / place.rider;
+          return `translateY(${-up}px) scale(${1 - part * 0.2}, ${1 + part * 0.4})`;
+        }),
+      ),
+    ];
+    rider.classList.add("seen");
+  };
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) rider.classList.add("seen");
+  else {
+    rider.inert = false;
+    rider.addEventListener("click", () => start("rest"));
+    // In a tab in the background it waits in its place until somebody looks.
+    if (document.visibilityState === "visible") setTimeout(start, 350, "outside");
+    else {
+      rider.classList.add("seen");
+      document.addEventListener("visibilitychange", () => setTimeout(start, 350, "rest"), {
+        once: true,
       });
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-  };
+    }
+  }
 
-  settle();
+  // Another width is another ride: the brace stands in its place at once.
   let wide = park.offsetWidth;
   new ResizeObserver(() => {
     if (park.offsetWidth === wide) return;
     wide = park.offsetWidth;
-    settle();
+    for (const animation of running) animation.cancel();
   }).observe(park);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(roll, 350);
 }
