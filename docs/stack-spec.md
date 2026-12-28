@@ -132,7 +132,9 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
 - **Results before Run** (`precompute`, `states`) wherever a program's result is worth seeing at
   once: a page is not empty, and no engine loads before the reader asks for it.
 - **No engine starts by itself.** A demo that needs one says so with a press, and the slider of
-  the front page runs its program only after the reader's first Run.
+  the front page runs its program only after the reader's first Run. Two examples show `autorun`,
+  which is a setting of Paidia: "The steps of a run" (MIPS, a small engine) and "Something that
+  moves" (HTML, which the browser itself draws).
 
 ### 5.10 Nothing moves when a playground loads: decided 2026-12-06, amended 2026-12-28
 
