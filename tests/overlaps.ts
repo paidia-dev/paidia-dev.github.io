@@ -1,5 +1,5 @@
 /**
- * Finds what stands on top of something else, or is cut off: `crowding` runs in the page
+ * Finds what stands on top of something else, is cut off, or is out of line with its row: `crowding` runs in the page
  * (`page.evaluate(crowding)`) and gives one line for each find. It measures every visible piece of
  * text, icon, picture and control, inside shadow roots too, as far as it is not scrolled or clipped
  * away. What is decoration is left out by `aria-hidden` on something that is no icon.
@@ -20,8 +20,13 @@ export function crowding(): string[] {
     for (let at: Element | null = node; at; at = parentOf(at)) if (at === holder) return true;
     return false;
   };
-  const seen = (element: Element) =>
-    element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const seen = (element: Element): boolean => {
+    // A slot, for one, has no box of its own: what it holds shows where its parent does.
+    const holder = getComputedStyle(element).display === "contents" ? parentOf(element) : null;
+    return holder
+      ? seen(holder)
+      : element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
   /** The part of `box` that the scrolling and clipping boxes around `from` leave. */
   const clipped = (box: DOMRect, from: Element): DOMRect | null => {
     let { left, top, right, bottom } = box;
@@ -43,6 +48,18 @@ export function crowding(): string[] {
       ? new DOMRect(left, top, right - left, bottom - top)
       : null;
   };
+  /** Whether a line of text ends in the middle at an edge that hides the rest; one that scrolls may. */
+  const halved = (box: DOMRect, from: Element): boolean => {
+    for (let at: Element | null = from; at && at !== document.body; at = parentOf(at)) {
+      const { overflowY, display } = getComputedStyle(at);
+      if (/auto|scroll/.test(overflowY)) return false;
+      if (!/hidden|clip/.test(overflowY) || /^(inline|contents)$/.test(display)) continue;
+      const own = at.getBoundingClientRect();
+      const edges = [own.top - box.top, box.bottom - own.bottom];
+      if (own.height > 2 && edges.some((lost) => lost > 2 && lost < box.height - 2)) return true;
+    }
+    return false;
+  };
   const place = (element: Element): string => {
     const names: string[] = [];
     for (let at: Element | null = element; at && names.length < 4; at = parentOf(at)) {
@@ -60,6 +77,45 @@ export function crowding(): string[] {
     return names.join(" ");
   };
 
+  /** The boxes of the visible words in `node`, slots and shadow roots included. */
+  const wordsIn = (node: Node): DOMRect[] => {
+    if (node instanceof Text) {
+      const holder = parentOf(node);
+      if (!node.data.trim() || !holder || !seen(holder)) return [];
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return [...range.getClientRects()].filter((box) => box.width > 1 && clipped(box, holder));
+    }
+    const root = node instanceof Element ? (node.shadowRoot ?? node) : node;
+    return [
+      ...(root instanceof HTMLSlotElement
+        ? root.assignedNodes({ flatten: true })
+        : root.childNodes),
+    ].flatMap(wordsIn);
+  };
+  /** Says which words of one line are not in the middle of a row that centres its items. */
+  const outOfLine = (row: Element, style: CSSStyleDeclaration) => {
+    if (!/flex$/.test(style.display) || style.alignItems !== "center") return;
+    if (style.flexDirection !== "row") return;
+    const items = [...row.children]
+      .filter((item) => seen(item) && getComputedStyle(item).position !== "absolute")
+      .map((item) => ({ item, box: item.getBoundingClientRect() }))
+      .filter(({ box }) => box.height > 1);
+    const middles = items.map(({ box }) => box.top + box.height / 2);
+    const [middle = 0] = middles;
+    // Rows that wrapped, and items with an alignment of their own.
+    if (middles.some((other) => Math.abs(other - middle) > 1)) return;
+    for (const { item, box } of items) {
+      const words = wordsIn(item);
+      const [first] = words;
+      if (!first || box.height > 80) continue;
+      if (words.some((other) => Math.abs(other.top - first.top) > 1)) continue;
+      const off = first.top + first.height / 2 - middle;
+      const name = place(item);
+      if (Math.abs(off) > 2) cut.push(`${off.toFixed(1)}px below the middle of its row: ${name}`);
+    }
+  };
+
   const pieces: Piece[] = [];
   const cut: string[] = [];
   const add = (of: Element, name: string, box: DOMRect) => {
@@ -75,14 +131,13 @@ export function crowding(): string[] {
         const range = document.createRange();
         range.selectNodeContents(node);
         for (const line of range.getClientRects()) {
+          if (line.width <= 1 || line.height <= 4) continue;
           // A line's box is higher than its letters.
           const air = line.height * 0.2;
-          if (line.width > 1 && line.height > 4)
-            add(
-              holder,
-              `"${text.slice(0, 24)}"`,
-              new DOMRect(line.left, line.top + air, line.width, line.height - 2 * air),
-            );
+          const letters = new DOMRect(line.left, line.top + air, line.width, line.height - 2 * air);
+          const name = `"${text.slice(0, 24)}"`;
+          add(holder, name, letters);
+          if (halved(letters, holder)) cut.push(`half a line shows: ${name} (${place(holder)})`);
         }
         continue;
       }
@@ -91,18 +146,20 @@ export function crowding(): string[] {
       const icon = node instanceof SVGSVGElement || node instanceof HTMLImageElement;
       if (!icon && node.getAttribute("aria-hidden") === "true") continue;
       if (seen(node)) {
-        const box = node.getBoundingClientRect();
         if (
           icon ||
           node.matches("button, input:not(.sr-only), select, textarea, [role=button], [role=tab]")
         )
-          add(
-            node,
-            node.getAttribute("aria-label") ??
-              (node.textContent?.trim().slice(0, 24) || node.tagName.toLowerCase()),
-            box,
-          );
+          // In a text that wraps, a control has a box for each line.
+          for (const box of node.getClientRects())
+            add(
+              node,
+              node.getAttribute("aria-label") ??
+                (node.textContent?.trim().slice(0, 24) || node.tagName.toLowerCase()),
+              box,
+            );
         const style = getComputedStyle(node);
+        outOfLine(node, style);
         if (
           /hidden|clip/.test(style.overflowX) &&
           node.scrollWidth > node.clientWidth + 1 &&
