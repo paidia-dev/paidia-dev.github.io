@@ -23,15 +23,15 @@ export function getStaticPaths() {
     import: "default",
   });
   return EXAMPLE_GROUPS.flatMap((group) =>
-    group.examples.flatMap((example, n) => {
+    group.examples.map((example, n) => {
       const content = contents[`../../examples/${example.slug}.ts`];
-      if (!content) return [];
+      if (!content) throw new Error(`${example.slug}: no src/examples/${example.slug}.ts`);
       const View = views[`../../examples/${example.slug}.astro`];
       if (!View && !content.play) throw new Error(`${example.slug}: no playground`);
       // The three after it, from the group's start again at its end.
       const others = group.examples.filter((other) => other !== example);
       const more = [...others.slice(n), ...others.slice(0, n)].slice(0, 3);
-      return [{ params: { slug: example.slug }, props: { example, group, content, View, more } }];
+      return { params: { slug: example.slug }, props: { example, group, content, View, more } };
     }),
   );
 }
