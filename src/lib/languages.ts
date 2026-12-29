@@ -36,7 +36,7 @@ export interface Language {
   session: boolean;
   /** The builds of its package, the first that a browser can run first. */
   variants: readonly Variant[];
-  /** Runs on this site. The others show recorded results (docs/stack-spec.md, 5.16) or need a server. */
+  /** Runs on this site. Elixir shows recorded results (docs/stack-spec.md, 5.16); the others need a server. */
   live: boolean;
 }
 

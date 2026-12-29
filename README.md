@@ -39,7 +39,7 @@ nix build        # the site, in ./result
 languages` moves the documentation and the languages. A check fails while the documentation is
 not of the version that runs. After a release of the languages, `node scripts/cdn-hashes.ts`
 writes the hashes that the steps for a CDN show, and `scripts/record.ts` says how to record
-again what does not run here: six languages, and the engines of two more.
+again what does not run here: Elixir, and one engine of Erlang and one of Rocq.
 
 ## Licence
 

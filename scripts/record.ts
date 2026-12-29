@@ -1,6 +1,6 @@
 /**
- * Makes the results of what does not run on this site: of six languages
- * (docs/stack-spec.md, 5.16), and of the engines of others (5.18). Runs their
+ * Makes the results of what does not run on this site: of Elixir
+ * (docs/stack-spec.md, 5.16), and of an engine of Erlang and one of Rocq (5.18). Runs their
  * programs of src/content/languages and src/content/languages/engines with
  * Paidia, as `paidia pages` does, and writes into src/content/languages/recorded
  *

@@ -4,8 +4,15 @@
 # pages run (the framework's docs/building.md, "With components from npm"). The
 # languages come from the `languages' flake, whose binary cache holds each.
 #
+# The languages' files are stored compressed, as `paidia site --compact' does it,
+# since GitHub Pages publishes at most 1 GB and counts the files as they lie
+# there (docs/stack-spec.md, 5.16). Here each language is compressed in a
+# derivation of its own (the framework's `lib.compactPackage'): that takes
+# minutes, and so a change to one language, or to the npm packages, compresses
+# no other again.
+#
 #   packages.playgrounds            the directory
-#   packages.recorded-playgrounds   the same of the languages in `recorded',
+#   packages.recorded-playgrounds   such a directory of the languages in `recorded',
 #                                   which scripts/record.ts runs
 #   packages.recorded-server        what records Rocq with MathComp, an engine that runs only on a
 #                                   server: its directory, its engine and the program of the server
@@ -13,10 +20,8 @@
 #
 # `recorded' names the languages that do not run here: their pages show the
 # result of a run that was made before, with no Run (docs/stack-spec.md, 5.16).
-# GitHub Pages publishes at most 1 GB, and all languages together are larger, so
-# it holds those that few readers look for and that weigh most; and Elixir needs
-# threads, which only a host that sends headers can give. The pages read which
-# languages run from the directory's index (src/lib/languages.ts).
+# Elixir needs threads, which only a host that sends headers can give. The pages
+# read which languages run from the directory's index (src/lib/languages.ts).
 #
 # `lambda-template' is no ready-made language: it is the framework's template of
 # a language of one's own, which the example "Your own language" runs.
@@ -27,14 +32,7 @@ let
     "lean"
     "rocq-server"
   ];
-  recorded = [
-    "agda"
-    "elixir"
-    "fortran"
-    "fsharp"
-    "koka"
-    "oxcaml"
-  ];
+  recorded = [ "elixir" ];
   live = lib.subtractLists (remote ++ recorded) (lib.attrNames inputs.languages.engines);
 in
 {
@@ -62,7 +60,9 @@ in
     in
     {
       packages.playgrounds = directory "playgrounds" (
-        lib.attrVals live inputs'.languages.packages ++ [ inputs'.paidia.packages.lambda-template ]
+        map (inputs.paidia.lib.compactPackage pkgs) (
+          lib.attrVals live inputs'.languages.packages ++ [ inputs'.paidia.packages.lambda-template ]
+        )
       );
       packages.recorded-playgrounds = directory "recorded-playgrounds" (
         lib.attrVals recorded inputs'.languages.packages

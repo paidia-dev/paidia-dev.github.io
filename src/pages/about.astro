@@ -3,14 +3,8 @@
 // browser, and what it is made of. The footer of every page leads here.
 import Band from "../components/Band.astro";
 import Base from "../layouts/Base.astro";
-import { allLanguages } from "../lib/languages";
 import { FRAMEWORK_REPO, LANGUAGES_REPO, SITE_REPO } from "../lib/site";
 import "../styles/prose.css";
-
-const recorded = allLanguages()
-  .filter((language) => language.megabytes !== undefined && !language.live && language.id !== "elixir")
-  .map((language) => language.name);
-const names = new Intl.ListFormat("en-GB").format(recorded);
 ---
 
 <Base title="About this site" description="How this site is hosted, what that changes for its playgrounds, and what it is made of.">
@@ -34,7 +28,7 @@ const names = new Intl.ListFormat("en-GB").format(recorded);
           <li>A new version of a page can take ten minutes to appear.</li>
         </ul>
         <p><a href="/docs/hosts/">What to send from your own host</a></p>
-        <p>GitHub Pages also limits a site to 1 GB. All languages together are larger, so {names} show recorded results as well. On your own site they run.</p>
+        <p>GitHub Pages also limits a site to 1 GB. The languages fit, since they are <a href="/docs/hosts/#the-size-of-a-site">stored compressed</a>.</p>
 
         <h2 id="kept">What stays in your browser</h2>
         <p>Your choice of light or dark, the language that you chose in tabs, and the programs that you changed where a playground saves them. Nothing is sent anywhere, and there is no tracking. Clear the site's data to remove it all.</p>

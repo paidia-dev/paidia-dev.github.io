@@ -19,7 +19,7 @@ size = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
 if size > LIMIT:
     problems.append(
         f"the site has {size / 1e6:.0f} MB, and GitHub Pages publishes at most 1 GB: "
-        "record another language (modules/playgrounds.nix)"
+        "leave a language out (modules/playgrounds.nix)"
     )
 if problems:
     sys.exit("\n".join(problems))

@@ -116,14 +116,15 @@ test("a proof opens on its first goal, and steps without an engine", async ({ pa
 });
 
 test("a language that does not run here shows recorded results, and says so", async ({ page }) => {
-  await page.goto("/languages/fsharp/");
+  await page.goto("/languages/elixir/");
   const program = page.locator("main paidia-playground");
-  const types = program.getByText("val fall: time: float<s> -> float<m>");
-  await expect(program.getByText("2 s: 19.6 m")).toBeVisible();
-  await expect(types).toBeHidden();
-  await program.getByRole("tab", { name: "Types" }).click();
-  await expect(types).toBeVisible();
-  await expect(program.getByText("2 s: 19.6 m")).toBeHidden();
+  const printed = program.getByText("Right triangles: [");
+  const tree = program.getByText(":__block__");
+  await expect(printed.last()).toBeVisible();
+  await expect(tree.first()).toBeHidden();
+  await program.getByRole("tab", { name: "Quoted expression" }).click();
+  await expect(tree.first()).toBeVisible();
+  await expect(printed.last()).toBeHidden();
   await expect(program.getByRole("button")).toHaveCount(0);
   await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
 });

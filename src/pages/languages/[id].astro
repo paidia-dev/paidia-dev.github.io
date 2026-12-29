@@ -1,8 +1,8 @@
 ---
 // One language: a program with the result of every output, what each output
 // shows, what else to know of the language, the commands that add it to a site,
-// and the libraries a site can add. Six languages do not run on this site;
-// their pages show results that were recorded (docs/stack-spec.md, 5.16).
+// and the libraries a site can add. Elixir does not run on this site; its page
+// shows results that were recorded (docs/stack-spec.md, 5.16).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Code from "../../components/Code.astro";
@@ -55,10 +55,6 @@ const recordings = engines.flatMap(({ choice }) =>
 const sized = engines.some(({ lines }) => lines.some(({ kind }) => kind === "loads"));
 const choosable = engines.some(({ choice }) => choice);
 const add = fill(install.code, languageFills([id])).replace(" node_modules/", " \\\n  node_modules/");
-const why =
-  id === "elixir"
-    ? "In Firefox and Safari, Elixir needs headers that GitHub Pages does not send."
-    : `GitHub Pages publishes at most 1\u00a0GB, and ${name} does not fit beside the others.`;
 ---
 
 <Base title={fullName} description={`${fullName} in a web page: readers change and run a program in their browser. What works, how much it loads and how to add it to a site.`}>
@@ -85,7 +81,7 @@ const why =
           ))}
         </section>
         </div>
-        {!live && <Note>These are the results of an earlier run. {why} On your site it runs.</Note>}
+        {!live && <Note>These are the results of an earlier run. {name} needs headers that GitHub Pages does not send. On your own site it runs.</Note>}
       </div>
       {engines.length > 0 && <Engines {engines} />}
       <div class="beside">

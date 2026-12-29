@@ -24,8 +24,7 @@ flake inputs `languages` and `paidia`, not from this repository.
 - `docs/stack-spec.md`: this site's decisions (5.x), each with its reason. They override the
   shared stack spec where they say so.
 - Not shown live: languages that need a server (Lean 4, Rocq with MathComp) or threads (Elixir),
-  since GitHub Pages runs no server and sends no headers, and those left out for its limit of
-  1 GB (5.16).
+  since GitHub Pages runs no server and sends no headers (5.16).
 
 ## Hard rules
 

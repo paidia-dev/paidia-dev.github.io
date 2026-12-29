@@ -191,22 +191,26 @@ the flake input at the same version; `checks.framework-version` compares the two
 allowed by its hash. **Why:** the first mention of a layer decides its place, and Astro puts a
 component's sheet before the page's own, so an order written in `global.css` came too late.
 
-### 5.16 Six languages show recorded results: decided 2026-12-28, amended 2026-12-29
+### 5.16 The engines are stored compressed, and Elixir shows recorded results: decided 2026-12-28, amended 2026-12-29
 
-Agda, Elixir, Fortran, F#, Koka and OxCaml do not run on this site. Their pages show a program with
-the results of a real run, in tabs of this site's own (`lib/ui/tabs.ts`), and say so. `modules/playgrounds.nix` names them.
+GitHub Pages publishes at most 1 GB, and counts the files as they lie there. As most sites store them, all
+languages together are larger.
 
-- **Elixir** needs threads, which a browser gives only to a page with two headers that GitHub Pages
-  cannot send.
-- **The other five** are what does not fit: GitHub Pages publishes at most 1 GB, and all languages
-  together are larger. They are the ones that weigh most and that the fewest look for.
-- **How a result is made:** `scripts/record.ts` runs the programs of `src/content/languages` with the
-  real packages (`nix build .#recorded-playgrounds`), as `paidia pages` does, and keeps what Paidia's
-  static view draws of each, some kilobytes, in `src/content/languages/recorded`. The site's build
-  fails when a program or a language's version is another than the one that ran.
-- **Not taken:** a second repository for the engines, whose site has the same origin; it would
-  part one release into two deployments. It is the way to go if the languages grow further.
+- **Every language's files are stored compressed,** as `paidia site --compact` does it (the framework's
+  `docs/hosts.md`): the worker unpacks them, so no host needs to know of it. `modules/playgrounds.nix` does it
+  with the framework's `lib.compactPackage`, a derivation for each language, so that a change to one compresses
+  no other again.
 - `pages-paths` fails above 1 GB, before a deployment would.
+- **Elixir does not run on this site.** It needs threads, which a browser gives only to a page with two headers
+  that GitHub Pages cannot send. Its page shows a program with the results of a real run, in tabs of this
+  site's own (`lib/ui/tabs.ts`), and says so. `modules/playgrounds.nix` names it.
+- **How a result is made:** `scripts/record.ts` runs the program of `src/content/languages` with the
+  real package (`nix build .#recorded-playgrounds`), as `paidia pages` does, and keeps what Paidia's
+  static view draws of it, some kilobytes, in `src/content/languages/recorded`. The site's build
+  fails when a program or a language's version is another than the one that ran.
+- **Before:** Agda, Fortran, F#, Koka and OxCaml were recorded too, as what weighs most and the fewest look for.
+- **Not taken:** a second repository for the engines, whose site has the same origin; it would
+  part one release into two deployments. It is the way to go if the languages no longer fit.
 
 ### 5.17 A language's page shows every output: decided 2026-12-29
 

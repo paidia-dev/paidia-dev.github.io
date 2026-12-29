@@ -18,8 +18,9 @@ paths:
   (`languages.inputs.nixpkgs.follows`), and never a `follows` on `languages` itself.
 - **`paidia` is the documentation** and the template of a language. `checks.framework-version`
   holds it to the version of `@paidia/core` in the lock.
-- **The site stays below 1 GB**, the limit of GitHub Pages (docs/stack-spec.md, 5.16): the check
-  `pages-paths` weighs it. `recorded` in `modules/playgrounds.nix` names the languages left out.
+- **The site stays below 1 GB**, the limit of GitHub Pages (docs/stack-spec.md, 5.16): the
+  languages' files are stored compressed, and the check `pages-paths` weighs the site. `recorded`
+  in `modules/playgrounds.nix` names the languages that cannot run here.
 - **npm resolves, Nix installs** (`modules/node-modules.nix`). `npm install <pkg>` only
   rewrites `package.json` and `package-lock.json`. Never `npm ci` or `npx`. The age gate is in
   `.npmrc`: `min-release-age=14`, and until 2027-01-15 `before=2027-01-01T00:00:00Z`
