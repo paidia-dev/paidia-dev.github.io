@@ -68,6 +68,15 @@ const HELLO: Record<string, string> = {
   sml: 'print "Hello";',
   uiua: '&p "Hello"',
   lambda: "(λx. x) y",
+  dot: "digraph { you -> world }",
+  d2: "you -> world: hello",
+  "latex-math": "a^2 + b^2 = c^2",
+  chess: "1. e4 e5",
+  messageformat: "Hello {$name}!",
+  smiles: "CCO Ethanol",
+  ink: "Hello! -> END",
+  english: "Helo world.",
+  alphatex: "C4.4 E4 G4 C5",
 };
 
 /** What the first language alone writes into a step's code: a program, the program as a script's string and in HTML, its line for a CDN. */

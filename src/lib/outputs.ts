@@ -12,6 +12,7 @@ const SHARED: Record<string, string> = {
   run: "What the program prints",
   registers: "Each register at the end",
   memory: "What the program wrote to memory",
+  steps: "The registers, the stack and the memory after each instruction",
   listing: "The machine code beside each line",
   drawing: "The proof as a picture to save",
   export: "The proof in LaTeX and Typst",
@@ -20,6 +21,12 @@ const SHARED: Record<string, string> = {
   wasm: "The WebAssembly that the program becomes",
   "llvm-ir": "The LLVM IR that the program becomes",
   il: "The program in .NET's intermediate language",
+};
+
+const QUANTUM = {
+  run: "How often each result came in 100 runs",
+  circuit: "The circuit, drawn",
+  steps: "The quantum state after each statement",
 };
 
 /** The same for one language, before those above. */
@@ -34,7 +41,15 @@ const OF: Record<string, Record<string, string>> = {
     goals: "The goal and the context at a hole",
     normalise: "The normal form of an expression",
   },
-  arm64: { steps: "Each instruction, and what it changed" },
+  alphatex: {
+    music: "The sheet music, each note marked as it sounds",
+    files: "The piece as MIDI and for Guitar Pro",
+  },
+  beancount: {
+    balances: "Each account, and what is in it",
+    journal: "The entries of the account at the cursor",
+    query: "The answers to the ledger's queries",
+  },
   bqn: { explain: "How each statement is read, as a drawing" },
   c: {
     compile: "The warnings and errors of clang",
@@ -45,6 +60,20 @@ const OF: Record<string, Record<string, string>> = {
     proof: "The proof as a tree",
     steps: "A proof that readers build themselves",
     fitch: "The proof in Fitch's form",
+  },
+  catala: {
+    result: "What each case gives",
+    why: "The article behind each value",
+  },
+  cedar: {
+    decisions: "Which requests are allowed, and by which policy",
+    policies: "What each policy can be about",
+    entities: "The users and things, drawn",
+  },
+  chess: {
+    position: "The board after the move at the cursor",
+    game: "The game, move by move",
+    moves: "Each move in words",
   },
   clingo: {
     run: "What clingo prints",
@@ -62,9 +91,19 @@ const OF: Record<string, Record<string, string>> = {
     preprocessed: "The source after the preprocessor",
   },
   css: { page: "The page, drawn as readers type" },
+  d2: { drawing: "The diagram, drawn as readers type" },
+  dbml: {
+    schema: "The tables, drawn as readers type",
+    sql: "The SQL that creates the tables",
+  },
+  dot: { drawing: "The graph, drawn as readers type" },
   egglog: { graph: "The e-graph, drawn" },
   elixir: { quoted: "The program's syntax tree" },
   elpi: { run: "The answers to each query, as a table" },
+  english: {
+    corrections: "What to write instead, and why",
+    corrected: "The text with the first suggestions",
+  },
   erlang: {
     core: "The program in Core Erlang",
     beam: "The program in BEAM assembly",
@@ -76,9 +115,19 @@ const OF: Record<string, Record<string, string>> = {
     javascript: "The JavaScript that Gleam makes",
     erlang: "The Erlang that Gleam makes",
   },
+  "github-actions": {
+    jobs: "The jobs, by what each one needs",
+    triggers: "When the workflow runs, in words",
+    expressions: "The value of each expression",
+  },
   go: {
     assembly: "The compiler's assembly, linked to the lines",
     optimizer: "What was inlined, and what is on the heap",
+  },
+  "go-game": {
+    position: "The board after the move at the cursor",
+    game: "The game, move by move",
+    moves: "Each move as a row",
   },
   haskell: { compile: "The warnings and errors of GHC" },
   html: {
@@ -91,6 +140,10 @@ const OF: Record<string, Record<string, string>> = {
     value: "The value of what is selected",
     javascript: "The JavaScript that Idris makes",
   },
+  ink: {
+    story: "The story, to play",
+    map: "Which part leads to which",
+  },
   koka: { compile: "The warnings and errors of the compiler" },
   lambda: {
     run: "The normal form and the type, or the terms of a type",
@@ -99,6 +152,11 @@ const OF: Record<string, Record<string, string>> = {
     derivation: "The type derivation as a tree",
     drawing: "The derivation as a picture to save",
     export: "The derivation in LaTeX and Typst",
+  },
+  "latex-math": {
+    formula: "The formulas, drawn",
+    spoken: "The formulas as a screen reader says them",
+    braille: "The formulas in Braille",
   },
   "linear-logic": {
     run: "Whether it can be proved",
@@ -124,6 +182,10 @@ const OF: Record<string, Record<string, string>> = {
     export: "The proof in LaTeX, Typst and plain text",
   },
   logo: { run: "The turtle's drawing, and what the program prints" },
+  messageformat: {
+    message: "The message, and which variant it is",
+    forms: "The message for many numbers and languages",
+  },
   minizinc: {
     run: "What MiniZinc prints",
     solution: "Each solution as a table",
@@ -131,7 +193,6 @@ const OF: Record<string, Record<string, string>> = {
     statistics: "How the solver got there",
     flatzinc: "The model as the solver gets it",
   },
-  mips: { steps: "Each instruction, and what it changed" },
   "modal-logic": {
     run: "Whether it is valid",
     proof: "The proof as a tree",
@@ -145,6 +206,7 @@ const OF: Record<string, Record<string, string>> = {
     parsed: "The expression as Nix reads it",
   },
   ocaml: { run: "The type and value of each definition, and what is printed" },
+  openqasm: QUANTUM,
   oxcaml: { run: "The type and value of each definition, and what is printed" },
   php: { run: "What the program prints, web pages as pages" },
   prolog: {
@@ -152,8 +214,8 @@ const OF: Record<string, Record<string, string>> = {
     proof: "Why an answer holds, as a tree",
   },
   python: { run: "What the program prints, and its charts" },
+  qsharp: QUANTUM,
   r: { run: "What the program prints, and its plots" },
-  riscv: { steps: "Each instruction, and what it changed" },
   rocq: {
     goals: "What is left to prove after each step",
     run: "The answers to Compute, Check and Print",
@@ -173,12 +235,20 @@ const OF: Record<string, Record<string, string>> = {
     run: "What the script prints, and the files it leaves",
     check: "What to improve in the script",
   },
+  smiles: {
+    structure: "The structural formula of each molecule",
+    properties: "The molecules side by side, with their numbers",
+  },
   sml: { types: "The type of each declaration" },
   smtlib: {
     run: "The answer to each command",
     model: "Values that satisfy the assertions",
     core: "The assertions that exclude each other",
     proof: "Why nothing satisfies them",
+  },
+  sparql: {
+    run: "The answers, as a table or a graph",
+    data: "The graph that is asked, drawn",
   },
   sql: {
     run: "The result of each query, as a table",

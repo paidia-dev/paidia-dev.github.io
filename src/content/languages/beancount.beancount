@@ -1,0 +1,30 @@
+option "operating_currency" "EUR"
+
+2026-09-01 open Assets:Bank EUR
+2026-09-01 open Income:Bakery EUR
+2026-09-01 open Expenses:Rent EUR
+2026-09-01 open Expenses:Food EUR
+
+; What one account gives, another takes.
+2026-09-01 * "Sunrise Bakery" "Wages"
+  Assets:Bank       1512.75 EUR
+  Income:Bakery
+
+2026-09-02 * "Flat 12" "Rent for September"
+  Expenses:Rent      620.00 EUR
+  Assets:Bank
+
+2026-09-05 * "Corner Shop" "Bread, rice and apples"
+  Expenses:Food       23.45 EUR
+  Assets:Bank
+
+2026-09-19 * "Noodle Bar" "Dinner with Boris"
+  Expenses:Food       14.50 EUR
+  Assets:Bank
+
+; What the bank says. If the ledger says otherwise, this is an error.
+2026-09-30 balance Assets:Bank 854.80 EUR
+
+2026-09-30 query "where the money went" "
+  SELECT account, sum(position) AS spent
+  WHERE account ~ 'Expenses' GROUP BY account ORDER BY account"

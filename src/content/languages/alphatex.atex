@@ -1,0 +1,11 @@
+// A note is fret.string.length: 3.1.4 is the third fret of
+// the first string, as long as a quarter.
+\title "Ode to Joy"
+\music "Ludwig van Beethoven"
+\tempo 120
+\track "Guitar"
+\instrument "Acoustic Guitar Nylon"
+\lyrics "Freu-de schö-ner Göt-ter-fun-ken, Toch-ter aus E-ly-si-um"
+
+0.1.4 0.1.4 1.1.4 3.1.4 | 3.1.4 1.1.4 0.1.4 3.2.4 |
+1.2.4 1.2.4 3.2.4 0.1.4 | 0.1.4 {d} 3.2.8 3.2.2

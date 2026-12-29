@@ -1,0 +1,41 @@
+# The Parking Act
+
+## Article 1. The fee
+
+Parking costs $2 an hour.
+
+```catala
+declaration scope Parking:
+  input hours content integer
+  input is_resident content boolean
+  output rate content money
+  output price content money
+
+scope Parking:
+  definition rate equals $2.00
+  definition price equals rate * decimal of hours
+```
+
+## Article 2. Residents
+
+By way of exception from article 1, residents pay $1 an hour.
+
+```catala
+scope Parking:
+  exception definition rate under condition is_resident
+  consequence equals $1.00
+```
+
+## A resident who parks for three hours
+
+```catala
+#[test]
+declaration scope Resident:
+  output parking content Parking
+
+scope Resident:
+  definition parking equals output of Parking with {
+    -- hours: 3
+    -- is_resident: true
+  }
+```

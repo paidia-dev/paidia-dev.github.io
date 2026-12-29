@@ -9,7 +9,16 @@ import { join } from "node:path";
 import recorded from "../content/languages/recorded/index.json";
 import { type Manifest, type Sizes, type Variant, variantsOf } from "./variants.ts";
 
-export type Kind = "General" | "Web" | "Data" | "Systems" | "Functional" | "Proofs and logic";
+export type Kind =
+  | "General"
+  | "Web"
+  | "Data and rules"
+  | "Systems"
+  | "Functional"
+  | "Proofs and logic"
+  | "Diagrams"
+  | "Science"
+  | "Games, music and prose";
 
 export interface Language {
   id: string;
@@ -58,6 +67,10 @@ const SHORT: Record<string, string> = {
   riscv: "RISC-V",
   "x86-64-gas": "x86-64 GNU",
   "x86-64": "x86-64 NASM",
+  dot: "Graphviz",
+  "latex-math": "LaTeX formulas",
+  smiles: "Molecules",
+  messageformat: "MessageFormat",
 };
 
 /** Other names that people type for a language. */
@@ -69,6 +82,24 @@ export const ALSO: Record<string, string> = {
   rocq: "coq",
   "rocq-server": "coq ssreflect mathcomp",
   typst: "latex",
+  "latex-math": "tex mathjax katex equation mathematics braille",
+  smiles: "chemistry molecule rdkit",
+  dot: "dot gv graph diagram",
+  d2: "diagram architecture flowchart",
+  dbml: "database schema diagram",
+  chess: "pgn fen",
+  "go-game": "baduk weiqi goban sgf",
+  alphatex: "music score guitar tab notes",
+  ink: "story inkle interactive fiction game",
+  english: "prose grammar spelling harper writing",
+  "github-actions": "workflow yaml ci",
+  messageformat: "mf2 icu plural translation i18n",
+  cedar: "policy authorization permissions",
+  sparql: "rdf graph triples",
+  catala: "law tax",
+  beancount: "accounting ledger bookkeeping",
+  openqasm: "qasm quantum circuit",
+  qsharp: "qsharp q sharp quantum circuit",
   sql: "sqlite database postgres mysql",
   python: "pyodide numpy",
   javascript: "js node",
@@ -82,22 +113,26 @@ export const ALSO: Record<string, string> = {
 /** By how many people look for them: a judgement, the most wanted first. All others follow by the alphabet. */
 const POPULAR: readonly (readonly string[])[] = [
   "python javascript typescript sql html css java c cpp csharp go rust php ruby r shell".split(" "),
-  "haskell scala dart elixir lua ocaml fsharp erlang clojurescript zig fortran nix prolog scheme typst jq riscv wat".split(
+  "haskell scala dart elixir lua ocaml fsharp erlang clojurescript zig fortran nix prolog scheme typst latex-math dot chess github-actions d2 jq riscv wat".split(
     " ",
   ),
 ];
 
-/** What each is for; one may have several. Logo has none, and stands under "All" alone. */
+/** What each is for; one may have several. */
 const KINDS: Record<Kind, string> = {
   General: "python javascript typescript java csharp go php ruby lua dart shell",
-  Web: "html css javascript typescript php clojurescript dart wat gleam",
-  Data: "sql r python jq uiua bqn minizinc clingo",
+  Web: "html css javascript typescript php clojurescript dart wat gleam messageformat",
+  "Data and rules":
+    "sql r python jq uiua bqn minizinc clingo sparql dbml beancount cedar catala messageformat",
   Systems:
-    "c cpp rust go zig fortran llvm-ir arm64 mips riscv x86-64-gas x86-64 wat forth shell nix",
+    "c cpp rust go zig fortran llvm-ir arm64 mips riscv x86-64-gas x86-64 wat forth shell nix github-actions",
   Functional:
     "haskell ocaml oxcaml fsharp scala elixir erlang scheme common-lisp clojurescript sml koka effekt gleam lambda idris2 agda",
   "Proofs and logic":
     "rocq agda idris2 lean rocq-server abella twelf rzk smtlib prolog elpi logic modal-logic linear-logic calculus lambda egglog clingo",
+  Diagrams: "dot d2 dbml",
+  Science: "python r fortran latex-math smiles openqasm qsharp",
+  "Games, music and prose": "chess go-game alphatex ink english typst logo",
 };
 
 export const KIND_NAMES = Object.keys(KINDS) as readonly Kind[];

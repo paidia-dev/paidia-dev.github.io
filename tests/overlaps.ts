@@ -2,7 +2,8 @@
  * Finds what stands on top of something else, is cut off, or is out of line with its row: `crowding` runs in the page
  * (`page.evaluate(crowding)`) and gives one line for each find. It measures every visible piece of
  * text, icon, picture and control, inside shadow roots too, as far as it is not scrolled or clipped
- * away. What is decoration is left out by `aria-hidden` on something that is no icon.
+ * away. What is decoration is left out by `aria-hidden` on something that is no icon. The areas of a
+ * picture, buttons that lead to the code, are meant to lie on it and in one another.
  */
 export function crowding(): string[] {
   interface Piece {
@@ -145,6 +146,7 @@ export function crowding(): string[] {
         continue;
       const icon = node instanceof SVGSVGElement || node instanceof HTMLImageElement;
       if (!icon && node.getAttribute("aria-hidden") === "true") continue;
+      if (/\barea\b/.test(node.getAttribute("part") ?? "")) continue;
       if (seen(node)) {
         if (
           icon ||

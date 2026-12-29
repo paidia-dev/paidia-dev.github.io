@@ -114,12 +114,32 @@
   paidia-playground[tabs^="goals"] {
     --pg-output-min-height: 5.125rem;
   }
+  /* Several outputs in one place keep it too, while they are worked out. */
+  paidia-playground::part(sections) {
+    min-height: calc(var(--pg-output-min-height) + 1.5rem);
+  }
   /* A picture has the width of the card. */
   paidia-playground::part(item-svg),
   paidia-playground > .pg-static-output .pg-picture-place {
     width: 100%;
     max-height: var(--picture, 18rem);
     object-fit: contain;
+  }
+  /* It is drawn in the width there is, so a button for its full size would come and go. A score is
+     small on a phone, and keeps the button. */
+  paidia-playground:not([language="alphatex"])::part(full-size) {
+    display: none;
+  }
+  /* By night R's black lines on white become light lines on the card. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) paidia-playground[language="r"]::part(item-svg) {
+      filter: invert(1) hue-rotate(180deg);
+      mix-blend-mode: screen;
+    }
+  }
+  :root[data-theme="dark"] paidia-playground[language="r"]::part(item-svg) {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
   }
   /* Before the editor: one output alone has no row with its name (below), and the line for words
      above a result is ours. */
@@ -216,6 +236,10 @@
   paidia-playground::part(share),
   paidia-playground::part(copy) {
     flex-direction: row-reverse;
+  }
+  paidia-playground::part(uses) {
+    margin-inline-start: 0.5rem;
+    font-weight: 400;
   }
   paidia-playground::part(uses-link) {
     color: inherit;

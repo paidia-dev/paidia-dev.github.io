@@ -11,8 +11,15 @@ export interface Output {
   title: string;
 }
 interface Index {
-  packages: { id: string; outputs?: Output[] }[];
+  packages: { id: string; path: string; outputs?: Output[] }[];
 }
+interface Group extends Output {
+  /** The outputs that stand together under the group's title. */
+  shows: string[];
+}
+
+/** Languages whose outputs stand here as the package groups them: a score is in view while its sound plays. */
+const GROUPED: readonly string[] = ["alphatex"];
 
 /** The title of the output that says which tests of an exercise pass. Without tests its tab is not there. */
 export const TESTS = "Tests";
@@ -25,5 +32,11 @@ export function outputsOf(language: string): readonly Output[] {
   if (!dir) throw new Error("PLAYGROUNDS_DIR: the built playgrounds directory");
   index ??= JSON.parse(readFileSync(join(dir, "index.json"), "utf8")) as Index;
   const found = index.packages.find((entry) => entry.id === language);
-  return found?.outputs ?? [];
+  const outputs = found?.outputs ?? [];
+  if (!found || !GROUPED.includes(language)) return outputs;
+  const { groups } = JSON.parse(readFileSync(join(dir, found.path, "manifest.json"), "utf8")) as {
+    groups: Group[];
+  };
+  const grouped = groups.flatMap(({ shows }) => shows);
+  return [...groups, ...outputs.filter(({ id }) => !grouped.includes(id))];
 }

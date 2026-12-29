@@ -28,6 +28,8 @@ interface Options {
   precompute?: boolean;
   /** The build writes the goals after each step of a proof into the page. */
   states?: boolean;
+  /** It runs by itself once the reader sees it. */
+  autorun?: boolean;
   /** The build does not run it. */
   untested?: boolean;
   /** The sentence of a proof after which its first goal stands. */
@@ -41,6 +43,8 @@ const RUN: Options = { precompute: true };
 const OPTIONS: Record<string, Options> = {
   rocq: { ...PROOF, opens: "Proof." },
   abella: { ...PROOF, opens: "plus M (s N) (s K)." },
+  // Its sound would be a megabyte in the page, and its engine is smaller.
+  alphatex: { autorun: true },
   // Its button starts the editor's checks: nothing runs, here or in the build.
   rust: { untested: true },
 };

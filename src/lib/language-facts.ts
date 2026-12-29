@@ -130,6 +130,15 @@ const TESTS: Record<string, Written> = {
   "x86-64": ["Tests of registers and memory", "each thing that the program leaves"],
   "x86-64-gas": ["Tests of registers and memory", "**Tests:** as with NASM"],
   "llvm-ir": ["Tests of what variables hold", "each variable that the program leaves"],
+  alphatex: ["An exercise is a score to match", "the tests are a score too"],
+  cedar: ["Tests are requests to allow or deny", "the `decision`, `allow` or `deny`"],
+  english: ["An exercise is a text to correct", "when Harper finds nothing more in theirs"],
+  "latex-math": ["An exercise is a formula to match", "has to be in the reader's text, and two"],
+  messageformat: ["Tests of the texts that come out", "a line for each text that has to come"],
+  openqasm: ["Tests compare the quantum states", "which the reader's must match up to"],
+  qsharp: ["Tests with Q#'s @Test()", "operations with `@Test()`"],
+  smiles: ["An exercise is a molecule to write", "has to be in the reader's text, however"],
+  sparql: ["Tests compare the answers", "a query with the right answers"],
 };
 
 /** What the cells of a notebook share. */
@@ -191,6 +200,24 @@ const LIMITS: Record<string, Written> = {
   elpi: ["No files and no commands", "writes no files and runs no command"],
   agda: ["A file is checked whole, without steps", "checks a module whole"],
   rocq: ["MathComp needs a server", "There is no MathComp"],
+  alphatex: ["A small set of instruments", "The instruments are a small set for phones"],
+  beancount: ["One file, and no plugins in Python", "those written in Python do not"],
+  catala: ["One law in one file, in English", "The law is one file: no `Include`"],
+  cedar: ["No templates", "no templates, which are policies with"],
+  chess: ["Nothing says which move is best", "nothing says which move is best"],
+  d2: ["No icons or images from the web", "icons and images from the web are not loaded"],
+  dbml: ["No SQL for SQLite", "DBML has no exporter for SQLite"],
+  dot: ["Images from files are not drawn", "Images from files are not drawn"],
+  english: ["Finds many mistakes, not all", "Harper finds many mistakes, not all"],
+  "github-actions": ["Nothing of a workflow runs", "Nothing of it runs: no job starts"],
+  "go-game": ["No score is counted", "no score is counted"],
+  ink: ["After an edit the story starts again", "after an edit the reader runs it again"],
+  "latex-math": ["Formulas alone, no documents", "none of LaTeX's documents, packages"],
+  messageformat: ["Only the functions of the standard", "the functions of the standard only"],
+  openqasm: ["About 22 qubits at the most", "22 are about the most"],
+  qsharp: ["About 22 qubits at the most", "**Limits:** a simulator, as for OpenQASM"],
+  smiles: ["No reactions and no shapes in 3D", "no reactions, no shapes in three dimensions"],
+  sparql: ["No network, so no public endpoint", "no public endpoint such as Wikidata's"],
 };
 
 /** The fact's text, held against the language's entry; `file` is where it is written. */
