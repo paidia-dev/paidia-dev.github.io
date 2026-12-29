@@ -6,6 +6,14 @@
 // of springs on the board: it leans into a change of speed, and its knees bend
 // under load. All lengths are in pixels, with x to the right and y up.
 
+/** A letter of the headline as it is drawn: its middle, half its width, and from where to where it is above the ground. */
+export interface Letter {
+  middle: number;
+  half: number;
+  low: number;
+  high: number;
+}
+
 /** The place of the ride: its width, the ramp's radius, and the brace's width and place at rest. */
 export interface Park {
   width: number;
@@ -13,8 +21,7 @@ export interface Park {
   rider: number;
   /** The middle of the board at rest. */
   home: number;
-  /** The middle of each letter above. */
-  letters: readonly number[];
+  letters: readonly Letter[];
   /** From the ground to the top of the page. */
   room: number;
 }
@@ -296,7 +303,7 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
     const high = Math.max(0, y - (1 - Math.cos(tilt)) * TALL * size);
     const rolling = smooth(Math.abs(velocity) / (0.6 * speed));
     letters.forEach((letter, index) => {
-      const middleOf = (park.letters[index] ?? 0) - foot;
+      const middleOf = (park.letters[index]?.middle ?? 0) - foot;
       const near = Math.max(0, 1 - Math.abs(middleOf - head) / (size * 1.25)) ** 2;
       // Under the flight they duck. The shock of the landing runs through all of them.
       const shock = landed + Math.abs(middleOf - landing) / (SHOCK * size);
@@ -340,6 +347,36 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
     pace: 1,
   });
   return moments;
+}
+
+/** How many moments the contour takes to come or to go. */
+const FADE = 6;
+
+/**
+ * How much of the brace's contour shows at each moment. It is for the letters, which have the brace's
+ * colour: whole as long as one is behind the brace, and gone before the sky, the sun and the ground.
+ */
+export function contour(
+  { rider: size, home, letters }: Park,
+  moments: readonly Moment[],
+): number[] {
+  const crossing = moments.map(({ x, y, turn, letters: heights }) => {
+    // The body is about a circle around its middle.
+    const angle = (turn * Math.PI) / 180;
+    const across = home + x + 0.6 * size * Math.sin(angle);
+    const up = y + 0.6 * size * Math.cos(angle);
+    return letters.some(({ middle, half, low, high }, n) => {
+      const risen = up - (heights[n] ?? 0);
+      const beside = Math.max(0, Math.abs(across - middle) - half);
+      return Math.hypot(beside, Math.max(0, low - risen, risen - high)) < 0.45 * size;
+    });
+  });
+  const near = (n: number) => crossing.slice(Math.max(0, n - FADE), n + FADE + 1).includes(true);
+  return moments.map((_, n) => {
+    let shown = 0;
+    for (let m = n - FADE; m <= n + FADE; m++) if (near(m)) shown++;
+    return shown / (2 * FADE + 1);
+  });
 }
 
 /** How long the ride takes, in seconds: a long one is played faster, as if gravity were stronger. */

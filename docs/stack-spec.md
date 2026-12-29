@@ -128,6 +128,8 @@ rides through the front page once.
   hops around in its place. **Why:** a skateboard whose speed jumps, or that turns with no cause, looks
   wrong at once. A trick is a line of the table `TRICK`. The browser plays the ride as animations of
   `transform` and `opacity`, so the playgrounds that load meanwhile do not make it stutter.
+  A contour in the sky's colour is around the brace only while a letter is behind it, since both have one
+  colour. Before the sun and on the board it looked like a frame.
 - **Light or dark:** a button in the header. Until it is pressed the page follows the system; a
   choice is kept in `localStorage`, and an inline script in the head (`src/lib/theme.ts`, allowed
   by its hash) sets it before the first paint.

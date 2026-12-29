@@ -66,6 +66,9 @@ ORDER BY year DESC;`;
   <div class="park" data-park>
     <button class="rider" type="button" aria-label="Ride again" data-tip="Ride again" data-rider inert>
       <span aria-hidden="true">
+        <svg class="contour layer" viewBox="84 118 344 350" aria-hidden="true" data-contour>
+          <path d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
+        </svg>
         <svg class="board" viewBox="84 118 344 350" aria-hidden="true" data-wheels>
           <circle cx="150" cy="442" r="24"></circle><circle cx="362" cy="442" r="24"></circle>
         </svg>
@@ -73,7 +76,6 @@ ORDER BY year DESC;`;
           <rect x="96" y="390" width="320" height="30" rx="15"></rect>
         </svg>
         <svg class="brace layer" viewBox="84 118 344 350" aria-hidden="true" data-brace>
-          <path class="around" d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
           <path d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
         </svg>
       </span>
@@ -240,8 +242,10 @@ ORDER BY year DESC;`;
     }
     /* It bends its knees about its foot, and a little when it can be pressed: with the spring of
        `bend` in lib/ui/ride-motion.ts. */
-    .brace {
+    :is(.brace, .contour) {
       transform-origin: 51.7% 78.3%;
+    }
+    .brace {
       transition: transform 0.5s
         linear(0, 0.126, 0.406, 0.715, 0.969, 1.132, 1.2, 1.195, 1.147, 1.083, 1.025, 0.984, 0.962, 0.958, 0.965, 0.978, 0.99, 1, 1.006, 1.009, 1.008, 1.006, 1.003, 1.001, 1);
     }
@@ -273,8 +277,12 @@ ORDER BY year DESC;`;
       stroke-linejoin: round;
       transition: stroke var(--dusk);
     }
-    /* The sky around it, so that it is seen before the letters, which have its colour. */
-    .rider .around {
+    /* The sky around it, under the board. It shows only as it passes before the letters, which have
+       its colour (`contour` in lib/ui/ride-motion.ts). */
+    .contour {
+      opacity: 0;
+    }
+    .rider .contour path {
       stroke: light-dark(#c6f432, #0f2459);
       stroke-width: 74;
     }

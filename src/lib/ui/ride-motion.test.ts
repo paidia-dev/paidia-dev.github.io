@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { type Moment, type Park, ride, seconds, TRICKS } from "./ride-motion.ts";
+import { contour, type Moment, type Park, RARE, ride, seconds, TRICKS } from "./ride-motion.ts";
 
 const between = (least: number, value: number, most: number) =>
   Math.min(most, Math.max(least, value));
@@ -8,7 +8,12 @@ const parkOf = (width: number): Park => {
   const rider = Math.min(width * 0.16, between(62, width * 0.065, 104));
   const ramp = Math.min(width * 0.165, between(64, width * 0.1, 144));
   const left = Math.min(width * 0.36, width - ramp - 1.4 * rider);
-  const letters = [width * 0.1, width * 0.9];
+  const letters = [0.1, 0.5, 0.9].map((part) => ({
+    middle: width * part,
+    half: 0.4 * rider,
+    low: 1.4 * rider,
+    high: 2.2 * rider,
+  }));
   return { width, ramp, rider, home: left + rider / 2, letters, room: ramp + 2.2 * rider };
 };
 
@@ -37,4 +42,21 @@ test("every trick flies out of the ramp, comes back looking left, and ends in it
         expect(Math.hypot(last.x, last.y), what).toBeLessThan(0.5);
         expect(last.face, what).toBe(1);
       }
+});
+
+test("the contour shows before the letters, and not at rest or on the level below them", () => {
+  for (const width of [390, 1440]) {
+    const park = parkOf(width);
+    for (const trick of TRICKS) {
+      const what = `${trick} at ${width}`;
+      const moments = ride(park, "rest", trick);
+      const shown = contour(park, moments);
+      expect(shown, what).toHaveLength(moments.length);
+      expect([shown[0], shown.at(-1)], what).toEqual([0, 0]);
+      if (trick === RARE) expect(Math.max(...shown), what).toBe(1);
+      // It comes and goes softly.
+      const steps = shown.slice(1).map((now, n) => Math.abs(now - (shown[n] as number)));
+      expect(Math.max(...steps), what).toBeLessThan(0.1);
+    }
+  }
 });

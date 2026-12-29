@@ -7,6 +7,7 @@
 // motion the brace stands in its place and is no button.
 import { effects } from "./ride-effects.ts";
 import {
+  contour,
   type Moment,
   type Park,
   RARE,
@@ -24,14 +25,17 @@ const rider = document.querySelector<HTMLElement>("[data-rider]");
 const deck = document.querySelector<SVGElement>("[data-deck]");
 const wheels = document.querySelector<SVGElement>("[data-wheels]");
 const brace = document.querySelector<SVGElement>("[data-brace]");
+const edge = document.querySelector<SVGElement>("[data-contour]");
 const ramp = document.querySelector<HTMLElement>("[data-ramp]");
 const letters = [...document.querySelectorAll<HTMLElement>("[data-letter]")];
 const lights = [...document.querySelectorAll<HTMLElement>("[data-light]")];
 
-if (park && rider && deck && wheels && brace && ramp) {
+if (park && rider && deck && wheels && brace && edge && ramp) {
   let running: Animation[] = [];
+  const pen = document.createElement("canvas").getContext("2d");
   const measure = (): Park => {
     const { left, bottom } = park.getBoundingClientRect();
+    if (pen && letters[0]) pen.font = getComputedStyle(letters[0]).font;
     return {
       width: park.offsetWidth,
       ramp: ramp.offsetWidth,
@@ -39,7 +43,17 @@ if (park && rider && deck && wheels && brace && ramp) {
       home: rider.offsetLeft + rider.offsetWidth / 2,
       letters: letters.map((letter) => {
         const box = letter.getBoundingClientRect();
-        return box.left - left + box.width / 2;
+        const half = box.width / 2;
+        // Its ink: the box has room for every letter, down to the tail of a "y".
+        const ink = pen?.measureText(letter.textContent ?? "");
+        const line = ink ? ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent : 0;
+        const base = bottom - (box.top + box.height / 2 + line / 2);
+        return {
+          middle: box.left - left + half,
+          half,
+          low: base - (ink?.actualBoundingBoxDescent ?? 0),
+          high: base + (ink?.actualBoundingBoxAscent ?? 0),
+        };
       }),
       room: bottom + scrollY,
     };
@@ -114,6 +128,8 @@ if (park && rider && deck && wheels && brace && ramp) {
         }),
         timing,
       );
+    const pose = ({ apart, lean, bend, body }: Moment) =>
+      `translateY(${-apart / 2}px) rotate(${lean}deg) scale(${(1 + bend * 0.4) * body}, ${1 - bend})`;
     running = [
       play(
         rider,
@@ -121,11 +137,9 @@ if (park && rider && deck && wheels && brace && ramp) {
       ),
       play(deck, (moment) => `translateY(${moment.apart / 2}px) scaleY(${moment.deck})`),
       play(wheels, (moment) => `translateY(${moment.apart / 2}px) scaleY(${moment.wheels})`),
-      play(
-        brace,
-        ({ apart, lean, bend, body }) =>
-          `translateY(${-apart / 2}px) rotate(${lean}deg) scale(${(1 + bend * 0.4) * body}, ${1 - bend})`,
-      ),
+      play(brace, pose),
+      play(edge, pose),
+      edge.animate({ opacity: contour(place, moments) }, timing),
       ...letters.map((letter, n) =>
         play(letter, ({ letters: heights }) => {
           const up = heights[n] ?? 0;
