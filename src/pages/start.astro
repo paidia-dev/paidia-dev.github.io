@@ -28,7 +28,7 @@ const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
               <legend>{group}</legend>
               <div class="options">
                 {SITES.filter((site) => site.group === group).map((site) => (
-                  <label><input type="radio" name="site" value={site.id} checked={site.id === "html"} />{site.name}</label>
+                  <label><input type="radio" name="site" value={site.id} checked={site.id === "html"} data-out={site.out} />{site.name}</label>
                 ))}
               </div>
             </fieldset>
@@ -51,7 +51,7 @@ const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
             </div>
           </details>
         </fieldset>
-        <fieldset>
+        <fieldset data-hosts>
           <legend><Icon name="cloud" />Host</legend>
           <div class="options">
             {HOSTS.map((host) => (

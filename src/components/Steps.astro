@@ -2,7 +2,8 @@
 // The numbered steps for a kind of site and, on /start/, for a host. All of
 // them are in the page, coloured when the site is built, and those of the
 // chosen site show (lib/ui/planner.ts). The words that name the reader's
-// languages are <span data-fill="…">, which the planner fills again.
+// languages, and the folder of their pages, are <span data-fill="…">, which the planner
+// fills again.
 import { languageFills } from "../lib/fills";
 import { escapeHtml, highlight } from "../lib/highlight";
 import { HOSTS, programFills, type Site, type Step } from "../lib/sites";
@@ -19,7 +20,7 @@ interface Props {
 }
 const { sites, hosts = false, heading: Heading = "h3", beside = false } = Astro.props;
 
-const values = { ...languageFills(["python"]), ...programFills("python") };
+const values: Record<string, string> = { ...languageFills(["python"]), ...programFills("python"), SITE_DIRECTORY: sites[0]?.out ?? "" };
 const NAMES = new RegExp(Object.keys(values).join("|"), "g");
 const colour = async (step: Step) =>
   (await highlight(step.code, step.language)).replace(

@@ -5,8 +5,9 @@
  * and hosts.md.
  *
  * A code names the reader's languages by words in capitals (lib/fills.ts, and
- * `programFills` below). The build writes Python in their place, and
- * lib/ui/planner.ts what the reader chose.
+ * `programFills` below), and the folder of their pages (`SITE_DIRECTORY`). The
+ * build writes Python and an HTML page's in their place, and lib/ui/planner.ts
+ * what the reader chose.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -29,6 +30,11 @@ export interface Site {
   group: "Pages" | "Apps" | "Site builders";
   /** One of the eight on the front page. */
   popular: boolean;
+  /**
+   * The folder of the finished pages, which a host serves with Paidia's
+   * directory in it. A page without one gets no steps for a host.
+   */
+  out?: string;
   steps: readonly Step[];
 }
 
@@ -138,6 +144,7 @@ export const SITES: readonly Site[] = [
     phrase: "an HTML page",
     group: "Pages",
     popular: true,
+    out: "public",
     steps: [
       install("", "public/paidia --base /paidia/"),
       {
@@ -164,6 +171,7 @@ export const SITES: readonly Site[] = [
     phrase: "React",
     group: "Apps",
     popular: true,
+    out: "dist",
     steps: [
       install("react", "public/paidia --base /paidia/"),
       component(
@@ -185,6 +193,7 @@ export function Lesson() {
     phrase: "Vue",
     group: "Apps",
     popular: true,
+    out: "dist",
     steps: [
       install("vue", "public/paidia --base /paidia/"),
       component(
@@ -208,6 +217,7 @@ const code = ref(HELLO_STRING);
     phrase: "Astro",
     group: "Site builders",
     popular: true,
+    out: "dist",
     steps: [
       install("astro", "playgrounds"),
       {
@@ -230,6 +240,7 @@ export default defineConfig({
     phrase: "Svelte",
     group: "Apps",
     popular: true,
+    out: "build",
     steps: [
       install("svelte", "static/paidia --base /paidia/"),
       component(
@@ -250,6 +261,7 @@ export default defineConfig({
     phrase: "Angular",
     group: "Apps",
     popular: true,
+    out: "dist/my-app/browser",
     steps: [
       install("angular", "public/paidia --base /paidia/"),
       component(
@@ -275,6 +287,7 @@ export class Lesson {
     phrase: "Docusaurus",
     group: "Site builders",
     popular: true,
+    out: "build",
     steps: [
       install("", "static/paidia --base /paidia/"),
       {
@@ -303,6 +316,7 @@ export default {
     phrase: "MkDocs",
     group: "Site builders",
     popular: true,
+    out: "site",
     steps: [
       {
         title: "Load the script",
@@ -335,6 +349,7 @@ npx paidia site site/paidia --base /paidia/ LANGUAGE_DIRECTORIES`,
     phrase: "Hugo",
     group: "Site builders",
     popular: false,
+    out: "public",
     steps: [
       install("", "static/paidia --base /paidia/"),
       {
@@ -352,6 +367,7 @@ npx paidia site site/paidia --base /paidia/ LANGUAGE_DIRECTORIES`,
     phrase: "VitePress",
     group: "Site builders",
     popular: false,
+    out: "docs/.vitepress/dist",
     steps: [
       install("", "docs/public/paidia --base /paidia/"),
       {
@@ -375,6 +391,7 @@ export default {
     phrase: "Sphinx",
     group: "Site builders",
     popular: false,
+    out: "_build/html",
     steps: [
       {
         title: "Load the script",
@@ -398,6 +415,7 @@ npx paidia site _build/html/paidia --base /paidia/ LANGUAGE_DIRECTORIES`,
     phrase: "Jekyll",
     group: "Site builders",
     popular: false,
+    out: "_site",
     steps: [
       install("", "paidia --base /paidia/"),
       {
@@ -415,6 +433,7 @@ npx paidia site _build/html/paidia --base /paidia/ LANGUAGE_DIRECTORIES`,
     phrase: "Solid",
     group: "Apps",
     popular: false,
+    out: "dist",
     steps: [
       install("solid", "public/paidia --base /paidia/"),
       component(
@@ -436,6 +455,7 @@ export function Lesson() {
     phrase: "Preact",
     group: "Apps",
     popular: false,
+    out: "dist",
     steps: [
       install("preact", "public/paidia --base /paidia/"),
       component(
@@ -480,7 +500,63 @@ export function Lesson() {
       },
     ],
   },
+  {
+    id: "file",
+    name: "One HTML file",
+    phrase: "one HTML file, with no server",
+    group: "Pages",
+    popular: false,
+    steps: [
+      {
+        title: "Install",
+        file: "Terminal",
+        language: "sh",
+        code: "npm install @paidia/core LANGUAGE_PACKAGES",
+      },
+      {
+        title: "Write the page",
+        file: "lesson.html",
+        language: "html",
+        code: `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Lesson</title>
+    <link rel="stylesheet" href="paidia/element/static.css">
+    <script src="paidia/pack.js"></script>
+    <script type="module">
+      import "@paidia/core/element/define";
+    </script>
+  </head>
+  <body>
+    <paidia-playground language="LANGUAGE_ID">
+      <pre><code>HELLO_MARKUP</code></pre>
+    </paidia-playground>
+  </body>
+</html>`,
+      },
+      {
+        title: "Make the file",
+        file: "Terminal",
+        language: "sh",
+        code: "npx paidia pack --page lesson.html to-take-home.html LANGUAGE_DIRECTORIES",
+      },
+    ],
+  },
 ];
+
+const commit = (id: string, name: string): Host => ({
+  id,
+  name,
+  step: {
+    title: `Protect it on ${name}`,
+    file: "Terminal",
+    language: "sh",
+    code: `npx paidia headers SITE_DIRECTORY/paidia --base /paidia/ --host ${id} --into ${id}.json
+npx paidia verify SITE_DIRECTORY --base /paidia/ --host ${id}`,
+  },
+  tip: `The rules stand in your repository: run this again when you update Paidia, and commit ${id}.json.`,
+});
 
 /** What a page's policy must allow (the framework's docs/hosts.md, "The page's policy"). */
 const POLICY =
@@ -492,8 +568,8 @@ const headers = (id: string, name: string): Host => ({
     title: `Protect it on ${name}`,
     file: "Terminal",
     language: "sh",
-    code: `npx paidia headers dist/paidia --base /paidia/ --host ${id} >> dist/_headers
-npx paidia verify dist --base /paidia/ --host ${id}`,
+    code: `npx paidia headers SITE_DIRECTORY/paidia --base /paidia/ --host ${id} >> SITE_DIRECTORY/_headers
+npx paidia verify SITE_DIRECTORY --base /paidia/ --host ${id}`,
   },
 });
 
@@ -511,6 +587,8 @@ export const HOSTS: readonly Host[] = [
   },
   headers("netlify", "Netlify"),
   headers("cloudflare", "Cloudflare"),
+  commit("vercel", "Vercel"),
+  commit("firebase", "Firebase"),
   {
     id: "nginx",
     name: "nginx",
