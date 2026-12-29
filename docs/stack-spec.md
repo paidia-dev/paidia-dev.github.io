@@ -224,3 +224,31 @@ result of a real program, and says in a few words what it is.
   some outputs are thousands of lines.
 - **Links** (`lib/links.ts`): to the language's homepage, and to the project that runs it here where that
   is another one. The build fails when the words on the engine no longer name that project.
+
+### 5.18 A language's page shows its engines: decided 2026-12-29
+
+Some languages have more than one engine: two builds of one package, of which a browser takes the first
+that it can run; a second package for a server; or several solvers. A visitor wants to know what their
+readers get, and what differs. So the page shows which one runs, lets the visitor change it, and compares
+them (`lib/engines.ts`).
+
+- **The choice is on the playground's frame,** as tabs along its top edge (`EngineTabs.astro`), so that what
+  is chosen and what it changes stand together. To the keyboard and a screen reader they are radio buttons:
+  they change one playground, and open no page of their own. A tab sets Paidia's attribute `variant` (or
+  `argv`, for a solver) and keeps the reader's code. The note that Paidia would put beside Run is hidden, as
+  the tab says the same.
+- **A card for each below the playground compares them** (`Engines.astro`): where it runs, how much it loads,
+  what it can do and what it lacks beside the others. The chosen one says "Shown above", and the others have a
+  button that chooses them. After a run its card says how long it took. On a wide page the cards stand in a
+  second row beside the commands, so that the column of lists leaves no hole.
+- **A build that the visitor's browser cannot run** is crossed out on its tab, and its card says why.
+- **An engine that cannot run here shows a recording** in the playground's place: Erlang's BEAM, which
+  needs headers, and Rocq with MathComp, which needs a server. `scripts/record.ts` makes both.
+  Where that is the first build, the playground is told of the others alone, so that Run says their size.
+- **Only where engines differ.** Python, Ruby, Zig, Fortran and LLVM IR have a second build whose program
+  cannot wait for a line. That is a fact beside the program, not an engine.
+- **Held by the build:** the number of builds, and what they need and load, come from the packages. Each
+  line of a card names the words of the languages' document that say it. So a new version cannot leave a
+  card behind.
+- **Not taken:** the engines side by side, each with a playground. It would load each of them, and the same
+  result would stand there twice.

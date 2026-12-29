@@ -7,6 +7,8 @@
 #   packages.playgrounds            the directory
 #   packages.recorded-playgrounds   the same of the languages in `recorded',
 #                                   which scripts/record.ts runs
+#   packages.recorded-server        what records Rocq with MathComp, an engine that runs only on a
+#                                   server: its directory, its engine and the program of the server
 #   checks.framework-version        the documentation is of the version that runs
 #
 # `recorded' names the languages that do not run here: their pages show the
@@ -41,6 +43,7 @@ in
       config,
       inputs',
       pkgs,
+      system,
       ...
     }:
     let
@@ -64,6 +67,16 @@ in
       packages.recorded-playgrounds = directory "recorded-playgrounds" (
         lib.attrVals recorded inputs'.languages.packages
       );
+      packages.recorded-server =
+        let
+          inherit (inputs'.languages.packages) rocq-server;
+          framework = inputs.languages.inputs.paidia;
+        in
+        pkgs.linkFarm "recorded-server" {
+          playgrounds = directory "server-playgrounds" [ rocq-server ];
+          engines = framework.lib.mkRemoteEngines pkgs [ rocq-server ];
+          remote = framework.packages.${system}.remote;
+        };
 
       checks.framework-version =
         let

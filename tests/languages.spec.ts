@@ -127,3 +127,32 @@ test("a language that does not run here shows recorded results, and says so", as
   await expect(program.getByRole("button")).toHaveCount(0);
   await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
 });
+
+test("a tab runs the program on that engine, and its card says how long it took", async ({
+  page,
+}) => {
+  await page.goto("/languages/ocaml/");
+  const ocaml = await ready(page, "#program");
+  await ocaml.setCode("let () = print_int (6 * 7)");
+  await page.getByRole("radio", { name: "JavaScript" }).check();
+  await page.locator("#program").getByRole("button", { name: /^Run/ }).click();
+  await expect(page.locator("#program")).toContainText("42");
+  const card = page.locator(".card", { hasText: "older browsers" });
+  await expect(card).toContainText("Shown above");
+  await expect(card).toContainText(/Your last run took \d/);
+});
+
+test("an engine that needs a server shows its recording in the playground's place", async ({
+  page,
+}) => {
+  await page.goto("/languages/rocq/");
+  await ready(page, "#program");
+  await page.getByRole("button", { name: "See a run: On your server" }).click();
+  await expect(page.getByRole("radio", { name: "On your server" })).toBeFocused();
+  await expect(page.locator("#program")).toBeHidden();
+  await page.getByRole("tab", { name: "elim: n" }).click();
+  await expect(page.getByText("Goal 2 of 2")).toBeVisible();
+  await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
+  await page.getByRole("radio", { name: "In the browser" }).check();
+  await expect(page.locator("#program")).toBeVisible();
+});

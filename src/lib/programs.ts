@@ -4,7 +4,9 @@
  * The build runs each one, so a program that fails, fails the build.
  */
 import { documentHash } from "@paidia/core/data";
-import { type Language, RECORDED } from "./languages.ts";
+import engines from "../content/languages/recorded/engines.json";
+import type { RecordedEngine } from "./engine-types.ts";
+import { type Language, RECORDED, type Recorded } from "./languages.ts";
 import { escapeHtml } from "./escape.ts";
 import { outputsOf, TESTS } from "./playgrounds.ts";
 
@@ -71,20 +73,46 @@ export function firstGoalOf({ id }: Language): string | undefined {
   return `${line} ${lines[line]?.length}`;
 }
 
+/** That of an engine that this site cannot run (engines.ts): `erlang.beam`. */
+const ENGINE_PROGRAMS = import.meta.glob<string>("../content/languages/engines/*.*", {
+  eager: true,
+  import: "default",
+  query: "?raw",
+});
+const ENGINES: Record<string, RecordedEngine> = engines;
+
+/** What was recorded, once it is of this program and of this version. */
+function held<T extends Pick<Recorded, "program" | "version">>(
+  name: string,
+  recorded: T | undefined,
+  code: string,
+  version: string,
+): T {
+  if (recorded?.program !== documentHash(code) || recorded.version !== version)
+    throw new Error(
+      `${name}: its recorded result is not of this program and version: scripts/record.ts`,
+    );
+  return recorded;
+}
+
+/** An engine's program, and what was recorded of it. */
+export function recordedEngine(key: string, version: string) {
+  const path = Object.keys(ENGINE_PROGRAMS).find((file) => file.includes(`/${key}.`));
+  const code = (path ? ENGINE_PROGRAMS[path] : undefined)?.trimEnd() ?? "";
+  return { code, ...held(key, ENGINES[key], code, version) };
+}
+
 /**
  * The program of a language that does not run on this site, with the results of a run that was made
  * before, as Paidia's static view drew them (scripts/record.ts). Several have tabs (lib/ui/tabs.ts):
  * the view itself shows the first alone.
  */
 export function recordedOf({ id }: Language, version: string): string {
-  const recorded = RECORDED[id];
+  const { outputs } = held(id, RECORDED[id], programOf(id), version);
   const html = RESULTS[`../content/languages/recorded/${id}.html`];
-  if (!html || recorded?.program !== documentHash(programOf(id)) || recorded.version !== version)
-    throw new Error(
-      `${id}: its recorded result is not of this program and version: scripts/record.ts`,
-    );
+  if (!html) throw new Error(`${id}: no recorded result: scripts/record.ts`);
   const results = html.split(/<div slot="output-([\w-]+)"/);
-  const titles = new Map(recorded.outputs.map((output) => [output.id, output.title]));
+  const titles = new Map(outputs.map((output) => [output.id, output.title]));
   const [code, ...rest] = results;
   const panes = rest.flatMap((name, n) =>
     n % 2 === 0 ? [{ name, title: titles.get(name) ?? name, html: rest[n + 1] }] : [],

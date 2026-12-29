@@ -6,16 +6,20 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Code from "../../components/Code.astro";
+import EngineTabs from "../../components/EngineTabs.astro";
+import Engines from "../../components/Engines.astro";
 import Icon from "../../components/Icon.astro";
 import Note from "../../components/Note.astro";
 import Play from "../../components/Play.astro";
+import Recording from "../../components/Recording.astro";
 import TabNames from "../../components/TabNames.astro";
 import Base from "../../layouts/Base.astro";
+import { enginesOf, WHY_RECORDED } from "../../lib/engines";
 import { fill, languageFills } from "../../lib/fills";
 import { entriesOf, factsOf, librariesOf } from "../../lib/language-facts";
 import { languages } from "../../lib/languages";
 import { shownOf } from "../../lib/outputs";
-import { firstGoalOf, playOf, recordedOf } from "../../lib/programs";
+import { firstGoalOf, playOf, recordedEngine, recordedOf } from "../../lib/programs";
 import { LANGUAGES_REPO } from "../../lib/site";
 import { SITES } from "../../lib/sites";
 
@@ -25,16 +29,32 @@ export function getStaticPaths() {
   );
   return languages().map((language) => ({
     params: { id: language.id },
-    props: { language, entry: entries.get(language.id), facts: factsOf(language, entries) },
+    props: {
+      language,
+      entry: entries.get(language.id),
+      facts: factsOf(language, entries),
+      engines: enginesOf(language, language.variants, entries),
+      server: entries.get("rocq-server")?.version,
+    },
   }));
 }
 
-const { language, entry, facts } = Astro.props;
+const { language, entry, facts, engines, server } = Astro.props;
 const { id, name, fullName, live, tests } = language;
 const outputs = shownOf(language);
 const libraries = librariesOf(entry);
 const install = SITES.find((site) => site.id === "html")?.steps[0];
 if (!install) throw new Error("lib/sites.ts: no steps for an HTML page");
+// The engines that do not run on this site show a recording in the playground's place.
+const recordings = engines.flatMap(({ choice }) =>
+  choice && "recorded" in choice
+    ? [{ key: choice.recorded, ...recordedEngine(choice.recorded, (choice.recorded === "rocq.server" ? server : entry?.version) ?? "") }]
+    : [],
+);
+// The cards say what each engine loads.
+const sized = engines.some(({ lines }) => lines.some(({ kind }) => kind === "loads"));
+const choosable = engines.some(({ choice }) => choice);
+const add = fill(install.code, languageFills([id])).replace(" node_modules/", " \\\n  node_modules/");
 const why =
   id === "elixir"
     ? "In Firefox and Safari, Elixir needs headers that GitHub Pages does not send."
@@ -47,13 +67,27 @@ const why =
       <p class="crumb"><a href="/languages/">Languages</a></p>
       <h1 class="display title-page">{name}</h1>
     </div>
-    <div class="parts">
+    <div class:list={["parts", { both: engines.length > 0 }]}>
       <div class="shown">
+        <div class:list={{ framed: choosable }}>
+        {choosable && <EngineTabs {engines} />}
         <section class="sized" aria-label="Playground" data-goal={firstGoalOf(language)} data-recorded={live ? undefined : ""} data-tabs={live ? undefined : ""}>
-          {live ? <TabNames names={outputs.map(({ title }) => title)}><Play {...playOf(language)} /></TabNames> : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
+          {live ? (
+            <div data-engine={recordings.length > 0 ? "" : undefined}>
+              <TabNames names={outputs.map(({ title }) => title)}><Play {...playOf(language)} /></TabNames>
+            </div>
+          ) : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
+          {recordings.map(({ key, code, output, answers }) => (
+            <div class="recorded-engine" data-engine={key} hidden>
+              <Recording name={fullName} language={id === "rocq" ? "coq" : id} {code} {output} {answers} start={7} />
+              <Note>These are the results of an earlier run. {WHY_RECORDED[key]}</Note>
+            </div>
+          ))}
         </section>
+        </div>
         {!live && <Note>These are the results of an earlier run. {why} On your site it runs.</Note>}
       </div>
+      {engines.length > 0 && <Engines {engines} />}
       <div class="beside">
         <section aria-labelledby="outputs">
           <h2 class="display" id="outputs">{outputs.length > 1 || tests ? "Outputs" : "Output"}</h2>
@@ -69,7 +103,7 @@ const why =
           </dl>
         </section>
         <ul class="facts">
-          {facts.map(({ icon, words }) => (
+          {facts.filter(({ icon }) => icon !== "download" || !sized).map(({ icon, words }) => (
             <li>
               <Icon name={icon} />
               <span>{words.map((part) => typeof part === "string" ? part : <a href={part.url}>{part.text}</a>)}</span>
@@ -88,7 +122,7 @@ const why =
       </div>
       <section aria-labelledby="add">
         <h2 class="display" id="add">Add it</h2>
-        <Code code={fill(install.code, languageFills([id]))} language={install.language} file={install.file} />
+        <Code code={add} language={install.language} file={install.file} />
         <p class="steps"><a class="link" href={`/start/?language=${id}`}>All steps for your site</a></p>
       </section>
     </div>
@@ -115,7 +149,7 @@ const why =
       padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
     }
     .crumb {
-      margin-bottom: 0.5rem;
+      margin-bottom: clamp(0.5rem, 1.4cqi, 1.25rem);
       color: var(--color-soft);
       font-size: 1rem;
     }
@@ -128,7 +162,7 @@ const why =
       align-content: start;
     }
     .shown {
-      gap: 2rem;
+      gap: 1rem;
     }
     /* The bar has one row: a long name takes what the buttons leave and shows the words that fit
        there, and on a phone Step back is its icon alone. */
@@ -145,6 +179,17 @@ const why =
         width: 2.5rem;
         padding: 0;
       }
+    }
+    /* The engine's tabs are the playground's top edge, and say what the note in its bar would. */
+    @media (scripting: enabled) {
+      .framed :global(:is(paidia-playground, .recording)) {
+        border-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+    }
+    .framed :global(paidia-playground)::part(note) {
+      display: none;
     }
     /* A picture is drawn in the width there is, so a button for its full size would come and go. */
     .sized :global(paidia-playground)::part(full-size) {
@@ -175,12 +220,23 @@ const why =
     .shown :global(.note) {
       max-width: none;
     }
+    .shown :global(.note > div) {
+      max-width: 40rem;
+    }
+    .recorded-engine:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
     /* The names stand as on the tabs, and what each shows beside its name. */
     .outputs {
       display: grid;
       grid-template-columns: max-content minmax(0, 1fr);
       gap: 0.75rem 1.25rem;
       line-height: 1.4;
+    }
+    .outputs dd {
+      text-wrap: balance;
     }
     .outputs dt {
       font-weight: 600;
@@ -223,6 +279,10 @@ const why =
       background: currentColor;
       content: "";
     }
+    .sized :global(paidia-playground)::part(tabs) {
+      box-sizing: border-box;
+      min-height: var(--names-height, 0);
+    }
     .sized :global(.pg-static-output[data-pane]:not([hidden])) {
       display: block;
     }
@@ -237,7 +297,7 @@ const why =
     }
     h2 {
       margin-bottom: 1.25rem;
-      font-size: 1.875rem;
+      font-size: clamp(1.625rem, 2.6cqi, 1.875rem);
     }
     .steps {
       margin-top: 0.75rem;
@@ -262,9 +322,19 @@ const why =
         grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr);
         column-gap: 3.5rem;
       }
-      /* Beside the program and the commands, however long the lists are. */
+      /* Beside the program and the commands, however long the lists are, and in view with them. */
       .beside {
+        position: sticky;
+        top: 1.5rem;
         grid-area: 1 / 2 / span 2;
+        align-self: start;
+      }
+      /* With engines two rows: the program and what it shows, then the engines and the commands. */
+      .both {
+        grid-template-rows: auto auto;
+      }
+      .both > .beside {
+        grid-area: 1 / 2;
       }
     }
   }

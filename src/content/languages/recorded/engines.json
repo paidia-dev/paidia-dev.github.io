@@ -1,0 +1,74 @@
+{
+  "erlang.beam": {
+    "version": "29.0.6",
+    "program": "0056aa83206d6c",
+    "output": "2^8 = 256\n2^300 = 2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376"
+  },
+  "rocq.server": {
+    "version": "9.3.1",
+    "program": "12bd80cb25f65b",
+    "answers": [
+      {
+        "line": 5,
+        "goals": [
+          {
+            "hypotheses": ["n : nat"],
+            "conclusion": "2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
+          }
+        ]
+      },
+      {
+        "line": 6,
+        "goals": [
+          {
+            "hypotheses": ["n : nat"],
+            "conclusion": "2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
+          }
+        ]
+      },
+      {
+        "line": 7,
+        "goals": [
+          {
+            "hypotheses": [],
+            "conclusion": "2 * \\sum_(0 <= i < 1) i = 0 * 1"
+          },
+          {
+            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
+            "conclusion": "2 * \\sum_(0 <= i < n.+2) i = n.+1 * n.+2"
+          }
+        ]
+      },
+      {
+        "line": 8,
+        "goals": [
+          {
+            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
+            "conclusion": "2 * \\sum_(0 <= i < n.+2) i = n.+1 * n.+2"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "goals": [
+          {
+            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
+            "conclusion": "n * n.+1 + 2 * n.+1 = n.+1 * n.+2"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "text": "No goals."
+      },
+      {
+        "line": 11,
+        "text": "No proof is open here."
+      },
+      {
+        "line": 13,
+        "output": "gauss\n     : forall n : nat, 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
+      }
+    ]
+  }
+}

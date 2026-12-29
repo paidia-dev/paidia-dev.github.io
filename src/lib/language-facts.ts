@@ -15,7 +15,7 @@ export interface Fact {
 }
 
 /** A fact written by hand, and the words of the language's entry that it rests on. */
-type Written = readonly [text: string, source: string];
+export type Written = readonly [text: string, source: string];
 
 /** An entry of the document: its text as one line, its version, and its lines by their names. */
 export interface Entry {
@@ -193,20 +193,17 @@ const LIMITS: Record<string, Written> = {
   rocq: ["MathComp needs a server", "There is no MathComp"],
 };
 
-/** The fact of a table, held against the language's entry. */
-function written(table: Record<string, Written>, { id }: Language, entry: Entry) {
-  const fact = table[id];
-  if (!fact) return undefined;
-  const [text, source] = fact;
+/** The fact's text, held against the language's entry; `file` is where it is written. */
+export function written([text, source]: Written, id: string, entry: Entry, file: string): string {
   if (!entry.text.includes(source))
     throw new Error(
-      `${id}: the languages' document no longer says "${source}". Check "${text}" (src/lib/language-facts.ts)`,
+      `${id}: the languages' document no longer says "${source}". Check "${text}" (${file})`,
     );
   return text;
 }
 
 /** A size with the digits that Paidia writes on Run: from 10 MB on none after the point. */
-const sizeOnRun = (megabytes: number) =>
+export const sizeOnRun = (megabytes: number) =>
   megabytes < 10 ? sizeOf(megabytes) : `${Math.round(megabytes)} MB`;
 
 /** The size of a first Run, and what the editor adds to it. */
@@ -225,13 +222,15 @@ export function factsOf(language: Language, entries: ReadonlyMap<string, Entry>)
   const entry = entries.get(id);
   const editor = entries.get(EDITOR_AS[id] ?? id)?.lines.get("Editor");
   if (!entry || !editor) throw new Error(`the languages' document says nothing of ${id}`);
-  const tests = written(TESTS, language, entry);
-  const session = written(SESSIONS, language, entry);
+  const said = (fact: Written | undefined) =>
+    fact && written(fact, id, entry, "src/lib/language-facts.ts");
+  const tests = said(TESTS[id]);
+  const session = said(SESSIONS[id]);
   if (language.tests !== (tests !== undefined) || language.session !== (session !== undefined))
     throw new Error(
       `${id}: the tests or the notebook cells of src/lib/language-facts.ts are not those of the document`,
     );
-  const limit = written(LIMITS, language, entry);
+  const limit = said(LIMITS[id]);
 
   const home = homeOf(language);
   const facts: Fact[] = [
@@ -244,7 +243,11 @@ export function factsOf(language: Language, entries: ReadonlyMap<string, Entry>)
   if (session) facts.push({ icon: "notebook-pen", words: [session] });
   // Where there is room, what the symbols of the list say.
   const room = () => facts.length + (limit ? 1 : 0) < MOST;
-  if (input && room()) facts.push({ icon: "keyboard", words: ["Programs can read input"] });
+  // A build that can stop a program until the reader types, before one that cannot.
+  const [first, ...others] = language.variants;
+  const newer = first?.asks && others.some(({ asks }) => !asks);
+  const reads = newer ? "Programs can ask for input in newer browsers" : "Programs can read input";
+  if (input && room()) facts.push({ icon: "keyboard", words: [reads] });
   if (files && room()) facts.push({ icon: "file-code", words: ["Several files side by side"] });
   if (limit) facts.push({ icon: "unplug", words: [limit] });
   return facts;

@@ -1,0 +1,163 @@
+---
+// The recording of a program, which looks like the playground it was made with: the code, and what it
+// printed. Of a proof each line is a tab, which shows what the proof assistant said there (lib/ui/tabs.ts).
+import type { Answer } from "../lib/engine-types";
+import { highlight } from "../lib/highlight";
+
+interface Props {
+  /** The language's name, and the one that gives the code its colours (lib/highlight.ts). */
+  name: string;
+  language: string;
+  code: string;
+  /** What a program printed. */
+  output?: string | undefined;
+  /** Of a proof, in the order of their lines; between two of them it has at most an empty line. */
+  answers?: readonly Answer[] | undefined;
+  /** The line of a proof that is chosen at first: where there is the most to see. */
+  start?: number;
+}
+const { name, language, code, output, answers = [], start } = Astro.props;
+const lines = (await highlight(code, language)).split("\n");
+const numbers = lines.map((_, n) => n + 1).join("\n");
+const first = answers[0]?.line ?? lines.length + 1;
+---
+
+<div class="recording" data-tabs>
+  <div class="bar"><span>{name}</span><span class="kind">Recorded</span></div>
+  <div class="program">
+    <span class="numbers" aria-hidden="true">{numbers}</span>
+    <div>
+      {lines.slice(0, first - 1).map((line) => <div class="line" set:html={line} />)}
+      {answers.length > 0 && (
+        <div role="tablist" aria-label="Lines of the proof" aria-orientation="vertical">
+          {answers.map(({ line }) => (
+            <button
+              class:list={["line", { apart: line > first && lines[line - 2] === "" }]} type="button" role="tab"
+              id={`line-${line}`} aria-controls={`answer-${line}`} data-to={`${line}`}
+              aria-selected={line === start ? "true" : "false"} tabindex={line === start ? 0 : -1}
+              set:html={lines[line - 1]}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+  <div class="same">
+    {output && <div class="answer"><p class="name">Output</p><p class="said">{output}</p></div>}
+    {answers.map(({ line, goals, text, output }) => (
+      <div class="answer" id={`answer-${line}`} role="tabpanel" aria-labelledby={`line-${line}`} data-pane={`${line}`} hidden={line !== start}>
+        <p class="name">{output ? "Output" : "Goals"}</p>
+        {goals?.map((goal, n) => (
+          <div>
+            {goals.length > 1 && <p class="count">Goal {n + 1} of {goals.length}</p>}
+            {goal.name && <p><b>{goal.name}</b></p>}
+            {goal.hypotheses.map((hypothesis) => <p>{hypothesis}</p>)}
+            <p class="conclusion">{goal.conclusion}</p>
+          </div>
+        ))}
+        {(output ?? text) && <p class="said">{output ?? text}</p>}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import "../lib/ui/tabs.ts";
+</script>
+
+<style>
+  @layer components {
+    .recording {
+      --line: light-dark(#c9d3ec, #33488a);
+      /* The code on the playground's ground, not on a code block's navy. */
+      --color-code-ink: var(--pgt-fg);
+      --color-code-keyword: var(--pgt-purple);
+      --color-code-string: var(--pgt-green);
+      --color-code-number: var(--pgt-orange);
+      --color-code-function: var(--pgt-blue);
+      --color-code-comment: var(--pgt-token-comment);
+      overflow: clip;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+      color: var(--pgt-fg);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.25rem;
+      padding-inline: 1rem;
+      color: var(--pgt-muted);
+      font-weight: 600;
+    }
+    .program,
+    .answer {
+      font-family: var(--font-code);
+      font-variant-ligatures: none;
+    }
+    .program {
+      display: grid;
+      /* As wide as the numbers of a playground beside it. */
+      grid-template-columns: 2.125rem minmax(max-content, 1fr);
+      column-gap: 0.5rem;
+      overflow-x: auto;
+      padding-block: 0.875rem;
+      border-block: 1px solid var(--line);
+      background: light-dark(#f3f6fd, #091334);
+      white-space: pre;
+    }
+    .numbers {
+      color: var(--pgt-muted);
+      text-align: right;
+    }
+    .line {
+      display: block;
+      width: 100%;
+      height: 1.5rem;
+      padding-inline: 0.5rem 1rem;
+      text-align: left;
+    }
+    .apart {
+      margin-top: 1.5rem;
+    }
+    button.line:hover {
+      background: light-dark(#e5ebf6, #13204d);
+    }
+    button.line[aria-selected="true"] {
+      background: light-dark(#d9e2f5, #1b2b61);
+      box-shadow: inset 3px 0 light-dark(#0b1f4b, #c6f432);
+    }
+    button.line:focus-visible {
+      outline-offset: -2px;
+    }
+    .answer {
+      /* Said here, so that a hidden one keeps its place too (styles/ui.css, `.same`). */
+      display: block;
+      padding: 0.875rem 1rem;
+      overflow-wrap: anywhere;
+    }
+    .answer > div + div {
+      margin-top: 0.75rem;
+    }
+    .said {
+      white-space: pre-wrap;
+    }
+    .name,
+    .count {
+      color: var(--pgt-muted);
+    }
+    .name {
+      margin-bottom: 0.5rem;
+      font-family: var(--font-text);
+      font-weight: 600;
+    }
+    .conclusion {
+      margin-top: 0.375rem;
+      padding-top: 0.375rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

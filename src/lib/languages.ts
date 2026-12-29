@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import recorded from "../content/languages/recorded/index.json";
+import { type Manifest, type Sizes, type Variant, variantsOf } from "./variants.ts";
 
 export type Kind = "General" | "Web" | "Data" | "Systems" | "Functional" | "Proofs and logic";
 
@@ -33,6 +34,8 @@ export interface Language {
   files: boolean;
   tests: boolean;
   session: boolean;
+  /** The builds of its package, the first that a browser can run first. */
+  variants: readonly Variant[];
   /** Runs on this site. The others show recorded results (docs/stack-spec.md, 5.16) or need a server. */
   live: boolean;
 }
@@ -40,12 +43,11 @@ export interface Language {
 /** A language that ran before the site was built (scripts/record.ts), and with what. */
 export interface Recorded {
   version: string;
-  runMegabytes: number;
-  editorMegabytes: number;
   /** Paidia's hash of the program that ran. */
   program: string;
   /** Every output of the language, also one that the page has no result of. */
   outputs: { id: string; title: string }[];
+  variants: Variant[];
 }
 export const RECORDED: Record<string, Recorded> = recorded;
 
@@ -117,9 +119,12 @@ interface Index {
   packages: {
     id: string;
     path: string;
-    variants: { runBytes: number; roles: { outputs: number } }[];
+    variants: Sizes[];
   }[];
 }
+
+const manifestOf = (path: string) =>
+  JSON.parse(readFileSync(join(path, "manifest.json"), "utf8")) as Manifest;
 
 function readLanguages(): readonly Language[] {
   const dir = process.env["PLAYGROUNDS_DIR"];
@@ -142,9 +147,12 @@ function readLanguages(): readonly Language[] {
       const fullName = words(name);
       const size = Number.parseFloat(download ?? "");
       const built = index.packages.find((entry) => entry.id === id);
-      const variant = built?.variants[0];
+      const variants = built
+        ? variantsOf(manifestOf(join(dir, built.path)), built.variants)
+        : (RECORDED[id]?.variants ?? []);
+      const [first] = variants;
       // Rust's package has the editor's checks alone: nothing in it runs.
-      const run = id === "rust" ? 0 : (variant?.roles.outputs ?? 0);
+      const run = id === "rust" ? 0 : (first?.runMegabytes ?? 0);
       const tier = POPULAR.findIndex((ids) => ids.includes(id));
       return {
         id,
@@ -152,8 +160,8 @@ function readLanguages(): readonly Language[] {
         fullName,
         engine: words(engine),
         megabytes: Number.isNaN(size) ? undefined : size,
-        runMegabytes: run ? run / 1e6 : RECORDED[id]?.runMegabytes,
-        editorMegabytes: variant ? (variant.runBytes - run) / 1e6 : RECORDED[id]?.editorMegabytes,
+        runMegabytes: run || undefined,
+        editorMegabytes: first && first.runMegabytes + first.editorMegabytes - run,
         note: words(note),
         tier: tier === 0 ? 1 : tier === 1 ? 2 : 3,
         kinds: KIND_NAMES.filter((kind) => KINDS[kind].split(" ").includes(id)),
@@ -161,6 +169,7 @@ function readLanguages(): readonly Language[] {
         files: yes(id, 3),
         tests: yes(id, 4),
         session: yes(id, 5),
+        variants,
         live: built !== undefined,
       };
     });

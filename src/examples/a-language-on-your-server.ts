@@ -1,3 +1,4 @@
+import type { Answer } from "../lib/engine-types";
 import type { ExampleContent } from "../lib/example";
 
 export const PROOF = `theorem swap (p q : Prop) (h : p ∧ q) : q ∧ p := by
@@ -7,13 +8,6 @@ export const PROOF = `theorem swap (p q : Prop) (h : p ∧ q) : q ∧ p := by
 
 #check swap`;
 
-export interface Goal {
-  /** Lean's name for it, where there are several. */
-  name?: string;
-  hypotheses: readonly string[];
-  conclusion: string;
-}
-
 const HYPOTHESES = ["p q : Prop", "h : p ∧ q"];
 const LEFT = { name: "case left", hypotheses: HYPOTHESES, conclusion: "q" };
 const RIGHT = { name: "case right", hypotheses: HYPOTHESES, conclusion: "p" };
@@ -22,7 +16,7 @@ const RIGHT = { name: "case right", hypotheses: HYPOTHESES, conclusion: "p" };
  * What Lean 4.37.1 answered through Paidia's remote, by the line of the proof (from 1): the output
  * Goals with the cursor at the start of that line, and the output of Run for the last.
  */
-export const ANSWERS: readonly { line: number; goals?: readonly Goal[]; output?: string }[] = [
+export const ANSWERS: readonly Answer[] = [
   { line: 2, goals: [{ hypotheses: HYPOTHESES, conclusion: "q ∧ p" }] },
   { line: 3, goals: [LEFT, RIGHT] },
   { line: 4, goals: [RIGHT] },

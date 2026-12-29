@@ -1,0 +1,151 @@
+---
+// The engines of a language as tabs on the frame of its playground: the chosen one is part of the
+// playground below it. A tab gives the playground its engine and keeps the reader's code; one that this
+// site cannot run shows a recording in the playground's place (lib/ui/engines.ts).
+import type { Engine } from "../lib/engines";
+
+interface Props {
+  engines: readonly Engine[];
+}
+const { engines } = Astro.props;
+const first = engines.findIndex(({ choice }) => choice && !("recorded" in choice));
+---
+
+<div class="only-scripts engine-tabs" role="radiogroup" aria-labelledby="engine" data-engines>
+  <span id="engine">Engine</span>
+  <div>
+    {engines.map(({ name, needs, choice }, n) => choice && (
+      <label>
+        <input
+          type="radio" name="engine" checked={n === first}
+          data-needs={needs.join(" ") || undefined}
+          data-variant={"variant" in choice ? choice.variant : undefined}
+          data-argv={"argv" in choice ? choice.argv : undefined}
+          data-recorded={"recorded" in choice ? choice.recorded : undefined}
+        />
+        <span>{name}</span>
+      </label>
+    ))}
+  </div>
+</div>
+
+<script>
+  import "../lib/ui/engines.ts";
+</script>
+
+<style>
+  @layer components {
+    .engine-tabs {
+      --line: light-dark(#c9d3ec, #33488a);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-left: 1rem;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: light-dark(#e6ecf9, #071029);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    #engine {
+      padding-block: 0.375rem;
+      color: var(--color-soft);
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+    .engine-tabs > div {
+      display: flex;
+      flex: 1 1 auto;
+      align-self: stretch;
+      margin-left: 1rem;
+      overflow: clip;
+      border-top-right-radius: calc(var(--radius-lg) - 1px);
+    }
+    label {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding: 0.375rem 1.125rem;
+      border-inline: 1px solid var(--line);
+      color: var(--color-soft);
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+    }
+    label + label {
+      margin-left: -1px;
+    }
+    label:hover {
+      color: var(--color-ink);
+    }
+    /* The chosen tab is open below, to the playground's bar. */
+    label:has(:checked) {
+      background: var(--pgt-bg);
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+    label:has(:checked)::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--color-ink);
+      content: "";
+    }
+    label:has(:focus-visible) {
+      z-index: 1;
+      outline: 3px solid var(--color-focus);
+      outline-offset: -4px;
+      border-radius: var(--radius-sm);
+    }
+    label:has(:focus-visible)::before {
+      display: none;
+    }
+    label:has(:disabled) {
+      color: var(--color-soft);
+      text-decoration: line-through;
+      cursor: default;
+    }
+    /* The radio button of each tab: there for the keyboard and a screen reader. */
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: inherit;
+    }
+    @container page (width < 34rem) {
+      .engine-tabs {
+        padding-left: 0;
+      }
+      #engine {
+        width: 100%;
+        padding: 0.5rem 1rem 0.25rem;
+      }
+      .engine-tabs > div {
+        margin-left: 0;
+        border-top: 1px solid var(--line);
+        border-top-right-radius: 0;
+      }
+      label {
+        flex: 1 1 0;
+        padding-inline: 0.5rem;
+      }
+      label:first-child {
+        border-left: 0;
+      }
+      label:last-child {
+        border-right: 0;
+      }
+    }
+    @media (forced-colors: active) {
+      label:has(:checked) {
+        outline: 3px solid Highlight;
+        outline-offset: -3px;
+      }
+    }
+  }
+</style>
