@@ -34,9 +34,11 @@ nix build        # the site, in ./result
 
 `AGENTS.md` has the layout and the rules, and `docs/stack-spec.md` the decisions.
 
-**To move to a new version of Paidia:** `npm install @paidia/core@<version>
-@paidia/astro@<version> @paidia/solid@<version>` writes the lock, and `nix flake update paidia
-languages` moves the documentation and the languages. A check fails while the documentation is
+**To move to a new version of Paidia:** first `npm install @paidia/core@<version>
+@paidia/astro@<version> @paidia/solid@<version>` writes the lock, then `nix flake update paidia
+languages` moves the documentation and the languages. The other way round the dev shell, and npm
+with it, may not build: it prepares the languages with the Paidia of the lock, and an older one
+refuses what a newer language offers. A check fails while the documentation is
 not of the version that runs. After a release of the languages, `node scripts/cdn-hashes.ts`
 writes the hashes that the steps for a CDN show, and `scripts/record.ts` says how to record
 again what does not run here: Elixir, and one engine of Erlang and one of Rocq.
