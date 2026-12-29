@@ -49,8 +49,9 @@ ORDER BY year DESC;`;
 
 <div class="sky">
   <div class="behind" aria-hidden="true">
-    <div class="night"><div class="stars"></div><div class="moon"></div></div>
+    <div class="night"><div class="stars"></div></div>
     <div class="sun"></div>
+    <div class="moon"></div>
   </div>
   <div class="wrap">
     <h1 class="display">
@@ -114,10 +115,13 @@ ORDER BY year DESC;`;
   @layer components {
     .sky {
       --color-focus: var(--color-sky-ink);
+      /* How long day takes to become night, when the reader presses the button for it. */
+      --dusk: 0.6s;
       position: relative;
       padding-top: var(--header);
       background: linear-gradient(to bottom, var(--color-sky-top), var(--color-sky-low));
       color: var(--color-sky-ink);
+      transition: color var(--dusk);
     }
     .sky > .wrap {
       position: relative;
@@ -140,11 +144,13 @@ ORDER BY year DESC;`;
       transform-origin: 50% 100%;
     }
 
-    /* The sun by day, the stars and the moon by night. */
+    /* The sun by day, the stars and the moon by night, which comes as a layer over the day. */
     .behind {
+      color-scheme: light;
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: linear-gradient(to bottom, var(--color-sky-top), var(--color-sky-low));
       pointer-events: none;
     }
     .night,
@@ -153,8 +159,10 @@ ORDER BY year DESC;`;
       inset: 0;
     }
     .night {
+      color-scheme: dark;
+      background: linear-gradient(to bottom, var(--color-sky-top), var(--color-sky-low));
       opacity: var(--night);
-      transition: opacity 0.6s;
+      transition: opacity var(--dusk);
     }
     .stars {
       background-image:
@@ -163,7 +171,7 @@ ORDER BY year DESC;`;
         radial-gradient(circle at 41% 24%, #ff9566 0 2px, transparent 2.6px),
         radial-gradient(circle at 51% 14%, #fff 0 1.4px, transparent 2px),
         radial-gradient(circle at 66% 30%, #fff 0 1.8px, transparent 2.4px),
-        radial-gradient(circle at 74% 82%, #c6f432 0 2px, transparent 2.6px),
+        radial-gradient(circle at 62% 76%, #c6f432 0 2px, transparent 2.6px),
         radial-gradient(circle at 88% 26%, #fff 0 1.6px, transparent 2.2px),
         radial-gradient(circle at 95% 48%, #fff 0 1.3px, transparent 1.9px),
         radial-gradient(circle at 33% 86%, #fff 0 1.7px, transparent 2.3px),
@@ -180,7 +188,7 @@ ORDER BY year DESC;`;
       border-radius: 50%;
       background: var(--color-orange);
       transform: translateY(calc(var(--night) * 110%));
-      transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+      transition: transform 0.9s 0.12s cubic-bezier(0.5, 0, 0.2, 1);
     }
     .moon {
       position: absolute;
@@ -193,8 +201,8 @@ ORDER BY year DESC;`;
       box-shadow:
         0 0 0 clamp(8px, 1cqi, 16px) rgb(255 255 255 / 0.07),
         0 0 60px 12px rgb(255 255 255 / 0.18);
-      transform: translateY(calc((1 - var(--night)) * 7.5rem));
-      transition: transform 0.7s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1);
+      transform: translateY(calc((1 - var(--night)) * 13rem));
+      transition: transform 0.9s 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     /* The ground on which the brace stands, and its ramp. */
@@ -260,6 +268,7 @@ ORDER BY year DESC;`;
       stroke-width: 46;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transition: stroke var(--dusk);
     }
     .rider circle {
       fill: light-dark(#0b1f4b, #ffffff);

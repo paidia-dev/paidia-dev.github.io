@@ -112,6 +112,10 @@ rides through the front page once.
 - **Motion** is one ride of the brace when the front page opens, and otherwise an answer to a
   press; one on the brace starts the ride again. It lasts less than five seconds, as WCAG asks of
   what moves by itself. With reduced motion the brace stands in its place.
+- **Day becomes night** as a layer over the sky that fades, while the sun sets and the moon rises.
+  The rest of the page changes at once. A view transition of the whole page was tried: it takes
+  pictures of everything that moves meanwhile, and stood still for up to half a second on a fast
+  computer.
 - **The ride is a simulation** (`src/lib/ui/ride-motion.ts`): wheels on the ground and the ramp,
   gravity, a body that leans and bends its knees. The brace flies out of the ramp with one of five
   tricks, by chance and never the same twice in a row, comes back looking to the left, and hops
