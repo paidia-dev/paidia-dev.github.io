@@ -10,8 +10,8 @@ interface Props {
   title: string;
   icon: string;
   colour: "lime" | "navy" | "orange" | "pale";
-  /** Of twelve columns: from 77.5rem of page width, and from 62.5rem. */
-  columns: 3 | 4 | 5 | 7;
+  /** Of twelve columns, from 62.5rem of page width. */
+  columns: 4 | 5 | 7 | 8;
   source: string;
   language: string;
 }
@@ -109,32 +109,24 @@ const { title, icon, colour, columns, source, language } = Astro.props;
       overflow: auto;
       contain: size;
     }
-    @container page (width >= 40rem) {
-      .of-4 {
+    /* On a middling page a wide tile has a row of its own, and the two narrow ones that follow each other share one. */
+    @container page (width >= 52rem) {
+      :is(.of-4, .of-5) {
         grid-column: span 6;
       }
     }
-    @container page (width >= 62.5rem) {
-      .of-7 {
-        grid-column: span 7;
-      }
-      .of-5,
-      .of-3 {
-        grid-column: span 5;
-      }
-      .of-3 + .of-5 {
-        grid-column: span 7;
-      }
-    }
-    @container page (width >= 77.5rem) {
-      .of-3 {
-        grid-column: span 3;
-      }
+    @container page (width >= 72rem) {
       .of-4 {
         grid-column: span 4;
       }
-      .of-3 + .of-5 {
+      .of-5 {
         grid-column: span 5;
+      }
+      .of-7 {
+        grid-column: span 7;
+      }
+      .of-8 {
+        grid-column: span 8;
       }
     }
   }

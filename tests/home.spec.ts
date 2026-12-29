@@ -10,7 +10,7 @@ test("the first playground shows its result, and runs what the reader changes", 
   await page.goto("/");
   await expect(page.locator("h1")).toHaveAccessibleName("Make code playable");
   const python = await ready(page, "#first-python");
-  await expect(page.locator("#first-python")).toContainText("22 h");
+  await expect(page.locator("#first-python")).toContainText("███████ 7");
   await python.setCode("print(6 * 7)");
   await page.locator("#first-python").getByRole("button", { name: /^Run/ }).click();
   await expect(page.locator("#first-python")).toContainText("42");
@@ -22,28 +22,46 @@ test("the first playground shows its result, and runs what the reader changes", 
   await expect.poll(async () => (await html.output("page")).items.length).toBeGreaterThan(0);
 });
 
-test("an exercise is checked, and gives its hint and solution", async ({ page }) => {
+test("a challenge is checked by itself, and gives its hint and solution", async ({ page }) => {
   await page.goto("/");
-  await ready(page, "#leap");
-  const exercise = page.locator("#leap");
-  await exercise.getByRole("button", { name: /^Check/ }).click();
-  await expect(exercise).toContainText("2 of 3");
-  await exercise.getByRole("button", { name: /^Hint/ }).click();
-  await expect(exercise).toContainText("What is special");
-  await exercise.getByRole("button", { name: "Solution", exact: true }).click();
-  await exercise.getByRole("button", { name: "Use the solution" }).click();
-  await exercise.getByRole("button", { name: /^Check/ }).click();
-  await expect(exercise).toContainText("3 of 3");
+  const challenge = page.locator("#brackets");
+  await challenge.scrollIntoViewIfNeeded();
+  await expect(challenge).toContainText("2 of 4");
+  await challenge.getByRole("button", { name: /^Hint/ }).click();
+  await expect(challenge).toContainText("the closing one");
+  await challenge.getByRole("button", { name: "Solution", exact: true }).click();
+  await challenge.getByRole("button", { name: "Use the solution" }).click();
+  await challenge.getByRole("button", { name: /^Check/ }).click();
+  await expect(challenge).toContainText("4 of 4");
 });
+
+for (const width of [390, 1440])
+  test(`the tabs of a group have one size, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const more = page.getByRole("button", { name: "Show 3 more" });
+    if (await more.isVisible()) await more.click();
+    const groups = page.locator("paidia-tabs.even");
+    await expect(groups).toHaveCount(4);
+    for (const group of await groups.all()) {
+      const sizes = new Set<string>();
+      for (const tab of await group.getByRole("tab").all()) {
+        await tab.click();
+        const { width, height } = (await group.boundingBox()) ?? { width: 0, height: 0 };
+        sizes.add(`${width} x ${height}`);
+      }
+      expect([...sizes]).toHaveLength(1);
+    }
+  });
 
 test("a tile shows its source and its demo in turn", async ({ page }) => {
   await page.goto("/");
-  const name = "Results before Run";
+  const name = "Save and share";
   const flip = page.getByRole("button", { name: `Source of ${name}` });
   await flip.click();
   await expect(flip).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(`${tile(name)} .source`)).toBeVisible();
-  await expect(page.locator(`${tile(name)} .source`)).toContainText("precompute");
+  await expect(page.locator(`${tile(name)} .source`)).toContainText("share");
   await expect(page.locator(`${tile(name)} .demo`)).toBeHidden();
   await flip.click();
   await expect(page.locator(`${tile(name)} .demo`)).toBeVisible();
@@ -53,17 +71,17 @@ test("the drawn editor gives way to a real one at the first Run", async ({ page 
   await page.goto("/");
   const help = page.locator("[data-help]");
   await help.getByRole("tab", { name: "Types" }).click();
-  await expect(help).toContainText("const emma: Book");
+  await expect(help).toContainText("const area: number");
   await help.locator("[data-start]").click();
   const real = page.locator("#help");
   await expect(real).toBeVisible();
-  await expect(real).toContainText("undefined");
+  await expect(real).toContainText("NaN m²");
   await expect(real.getByRole("button", { name: /^Run/ })).toBeFocused();
   await help.getByRole("tab", { name: "Errors" }).click();
   await expect(real).toBeHidden();
 });
 
-test("a preset, the slider and the proof change what is shown", async ({ page }) => {
+test("a preset, the slider, a drag and the proof change what is shown", async ({ page }) => {
   await page.goto("/");
   await ready(page, "#look");
   const ground = () => page.locator("#look").evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -71,29 +89,47 @@ test("a preset, the slider and the proof change what is shown", async ({ page })
   await page.getByRole("radio", { name: "Gruvbox" }).press("Space");
   await expect.poll(ground).not.toBe(before);
 
-  const triangle = await ready(page, "#triangle");
-  await page.locator("[data-slider]").fill("4");
-  await expect(page.locator("[data-dots] > i")).toHaveCount(4);
-  expect(await triangle.code()).toContain("n = 4");
-  await triangle.run("run");
-  await page.locator("[data-slider]").fill("5");
-  await expect(page.locator("#triangle")).toContainText("15");
+  const moon = await ready(page, "#moon");
+  await expect(page.locator("#moon")).toContainText("26%");
+  const lit = page.locator("[data-lit]");
+  const crescent = await lit.getAttribute("d");
+  await page.locator("[data-slider]").fill("15");
+  await expect(lit).not.toHaveAttribute("d", String(crescent));
+  await expect(page.locator("#moon")).toContainText("100%");
+  expect(await moon.code()).toContain("day = 15");
+  await page.locator("[data-slider]").fill("22");
+  await expect(page.locator("#moon")).toContainText("51%");
 
+  const chart = await ready(page, "#chart");
+  const picture = page.locator("#chart [part~=item-svg]:visible");
+  await picture.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => page.locator("#chart").evaluate((el) => el.matches(":state(ready)")))
+    .toBe(true);
+  await picture.hover();
+  await page.mouse.down();
+  const { x, y } = (await picture.boundingBox()) ?? { x: 0, y: 0 };
+  await page.mouse.move(x, y, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => chart.code()).not.toContain("theta = 140");
+  await expect(page.locator("#chart")).not.toHaveAttribute("data-driven");
+  await expect(picture).toBeVisible();
+
+  await page.getByRole("tab", { name: "Proof" }).click();
   await ready(page, "#proof");
   const proof = page.locator("#proof");
   const goals = proof.locator("[part~=output]");
-  await expect(goals).toContainText("n + 0 = n");
-  await expect(goals).not.toContainText("2 goals");
+  await expect(goals).toContainText("exists m : nat, n < m");
   await proof.getByRole("button", { name: "Step", exact: true }).click();
-  await expect(goals).toContainText("0 + 0 = 0");
+  await expect(goals).toContainText("n < S n");
 });
 
 test("on a phone the menu leads on, and the demos come in two parts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator("[data-tile]:visible")).toHaveCount(5);
-  await page.getByRole("button", { name: "Show 5 more" }).click();
-  await expect(page.locator("[data-tile]:visible")).toHaveCount(10);
+  await page.getByRole("button", { name: "Show 3 more" }).click();
+  await expect(page.locator("[data-tile]:visible")).toHaveCount(8);
   await page.getByRole("button", { name: "Menu" }).click();
   await page
     .getByRole("navigation", { name: "Menu" })
@@ -112,9 +148,9 @@ test("without scripts the page shows its programs, their results and no dead con
   });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator("#first-python")).toContainText("coffee = 200");
-  await expect(page.locator("#first-python")).toContainText("22 h");
-  await expect(page.locator("[data-tile]:visible")).toHaveCount(10);
+  await expect(page.locator("#first-python")).toContainText("most_common(8)");
+  await expect(page.locator("#first-python")).toContainText("███████ 7");
+  await expect(page.locator("[data-tile]:visible")).toHaveCount(8);
   for (const control of await page.locator(".only-scripts").all())
     await expect(control).toBeHidden();
   await context.close();

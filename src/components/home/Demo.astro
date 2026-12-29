@@ -1,0 +1,10 @@
+---
+// A playground of the front page: its result is in the page, it runs once it comes near the window
+// (lib/ui/ready.ts does the rest), and its editor adds nothing to the lines, which are short of room.
+import type { ComponentProps } from "astro/types";
+import Play from "../Play.astro";
+
+type Props = ComponentProps<typeof Play>;
+---
+
+<Play precompute autorun disable="inlay-hints highlight" {...Astro.props} />

@@ -92,13 +92,13 @@ this site and other repository paths to GitHub, and colours code with Shiki into
 - **Why from the input:** the documents are never copied, so they cannot go stale; a lock update
   moves them, and `checks.framework-version` holds them to the version that runs.
 
-### 5.7 Design: decided 2026-12-28
+### 5.7 Design: decided 2026-12-28, amended 2026-12-30
 
 The author's choice among drawn designs. It replaces the look of 2026-12-04. Flat and friendly by
 day; by night the same place with stars and lines that glow. The logo's brace on its skateboard
 rides through the front page once.
 
-- **Show, then say.** The front page is a playground and ten demos to press; what needs words has
+- **Show, then say.** The front page is a playground and eight demos to use; what needs words has
   few. No text says what a picture or a demo beside it shows.
 - **Colour** (`src/styles/tokens.css`), from the logo, each as a pair for day and night: a lime sky
   `#c6f432`, navy ink and ground `#0b1f4b`, orange `#ff7a45`. Lime is a ground with navy on it,
@@ -109,9 +109,15 @@ rides through the front page once.
   gives each a fallback of the same measures, so that nothing moves when a font arrives.
 - **Layout:** a block of at most 80 rem, 105 rem on a very wide screen, and one left edge. The page
   is a container, and sizes follow its width. Steps are at 40, 62.5, 77.5 and 112.5 rem.
+- **The demos of the front page** stand in rows of a wide and a narrow tile, the wide one on the left
+  and on the right in turn, 7 or 8 of 12 columns. Below 72 rem a wide tile has a row of its own and
+  the two narrow ones that follow each other share one; below 52 rem each has a row.
+- **The tabs of a group have one size** (`even` in `src/styles/playground.css`), whatever their
+  program and its result, so that nothing below moves when a reader opens another tab. What is longer
+  scrolls inside.
 - **Motion** is one ride of the brace when the front page opens, and otherwise an answer to a
-  press; one on the brace starts the ride again, and the hills of the first playground's HTML
-  program pass while its tab is open. The ride lasts less than five seconds, as WCAG asks of
+  press; one on the brace starts the ride again, and the dots of the first playground's HTML
+  program move while its tab is open. The ride lasts less than five seconds, as WCAG asks of
   what moves by itself. With reduced motion the brace stands in its place.
 - **Things move as they would:** nothing jumps from one speed to another without a force that
   one sees, what has knees springs, and what follows from something else follows in the same time.
@@ -158,8 +164,14 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
   shows, and what does not work here would not work for a reader.
 - **Results before Run** (`precompute`, `states`) wherever a program's result is worth seeing at
   once: a page is not empty, and no engine loads before the reader asks for it.
-- **No engine starts by itself.** A demo that needs one says so with a press, and the slider of
-  the front page runs its program only after the reader's first Run. Three examples show `autorun`,
+- **On the front page every playground is ready before the reader touches it** (the author,
+  2026-12-30; `src/lib/ui/ready.ts`). It runs once it comes near the window (`autorun`), its language
+  server starts, and the other tabs of its group fetch their languages. **Why:** the page shows what
+  a playground does, and one that waits for a press looks broken, above all beside a slider. **What
+  it costs:** a visitor who scrolls through all of it loads about 47 MB, one language after the other.
+  With the browser's data saver on nothing runs before a press, and Rocq, the largest, loads when its
+  tab is opened.
+- **Everywhere else no engine starts by itself.** Three examples show `autorun`,
   which is a setting of Paidia: "Something that moves" (HTML, which the browser itself draws),
   "A story with choices" (Ink, a small engine) and "Music with its score". AlphaTex has it on its
   own page too: a tune that is computed at the build takes 60 kB of the page for each second, and

@@ -1,45 +1,163 @@
 ---
-// What Paidia can do, as ten demos, the most wanted first. Every playground
-// here is a real one but for the editor's three states, which are drawn: its
-// language server loads only after a press of Run.
+// What Paidia can do, as demos, the most wanted first. Two tiles stand in a row, the wide one on the left and
+// on the right in turn, and have about the same height. A wide tile shows the code beside its result. Every
+// playground here is a real one, ready before the reader touches it (`autorun`, and lib/ui/ready.ts). Only the
+// editor's three states are drawn, so that its help is seen without a pointer.
 import { highlight } from "../../lib/highlight";
+import { litMoon } from "../../lib/moon";
 import Icon from "../Icon.astro";
-import Play from "../Play.astro";
+import Demo from "./Demo.astro";
 import Tile from "../Tile.astro";
 
-const LEAP = `def leap(year):
-    return year % 4 == 0 and year % 100 != 0`;
-const LEAP_TESTS = `def test_2024():
-    assert leap(2024)
-def test_1900():
-    assert not leap(1900)
-def test_2000():
-    assert leap(2000)`;
-const LEAP_SOLUTION = `def leap(year):
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)`;
+// Coding challenges. Each starts nearly right: some tests pass, one or two fail.
+const CHALLENGES = [
+  {
+    id: "brackets",
+    label: "Brackets",
+    code: `# Check for balanced brackets:
+# "([])" is, "(]" and "(" are not.
+def balanced(text):
+    stack = []
+    for char in text:
+        if char in "([{":
+            stack.append(char)
+        elif char in ")]}":
+            stack.pop()
+    return not stack`,
+    tests: `def test_nested():
+    assert balanced("{[()]}")
+def test_not_closed():
+    assert not balanced("((")
+def test_wrong_kind():
+    assert not balanced("(]")
+def test_not_opened():
+    assert not balanced(")")`,
+    hints: ["Compare the bracket that you pop with the closing one.", "An empty stack has nothing to pop."],
+    solution: `def balanced(text):
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for char in text:
+        if char in "([{":
+            stack.append(char)
+        elif char in pairs:
+            if not stack or stack.pop() != pairs[char]:
+                return False
+    return not stack`,
+  },
+  {
+    id: "roman",
+    label: "Roman numerals",
+    code: `# Write a number in Roman numerals:
+# 14 is XIV.
+ROMAN = {10: "X", 5: "V", 1: "I"}
 
-const POWERS = `for n in range(1, 6):
-    print(n, n ** 2, n ** 3)`;
+def to_roman(n):
+    result = ""
+    for value, sign in ROMAN.items():
+        count, n = divmod(n, value)
+        result += sign * count
+    return result`,
+    tests: `def test_3():
+    assert to_roman(3) == "III"
+def test_27():
+    assert to_roman(27) == "XXVII"
+def test_14():
+    assert to_roman(14) == "XIV"
+def test_39():
+    assert to_roman(39) == "XXXIX"`,
+    hints: ["9 and 4 have numerals of their own: IX and IV."],
+    solution: `ROMAN = {10: "X", 9: "IX", 5: "V", 4: "IV", 1: "I"}
 
-const BOOKS = `interface Book { title: string; year: number }
-const emma: Book = { title: "Emma", year: 1815 };
+def to_roman(n):
+    result = ""
+    for value, sign in ROMAN.items():
+        count, n = divmod(n, value)
+        result += sign * count
+    return result`,
+  },
+  {
+    id: "two-sum",
+    label: "Two sum",
+    code: `# Find two numbers with the given sum
+# and return their positions.
+def two_sum(numbers, total):
+    for i, a in enumerate(numbers):
+        b = total - a
+        if b in numbers:
+            return i, numbers.index(b)
+    return None`,
+    tests: `def test_a_pair():
+    assert two_sum([2, 7, 11, 15], 9) == (0, 1)
+def test_no_pair():
+    assert two_sum([1, 2, 3], 7) is None
+def test_same_number_twice():
+    assert two_sum([3, 2, 4], 6) == (1, 2)`,
+    hints: ["Which positions do you get for [3, 2, 4] and 6?", "Look for b only after position i."],
+    solution: `def two_sum(numbers, total):
+    for i, a in enumerate(numbers):
+        b = total - a
+        if b in numbers[i + 1:]:
+            return i, numbers.index(b, i + 1)
+    return None`,
+  },
+];
+
+const VOLCANO = `# Maunga Whau, a volcano in Auckland
+x <- seq(1, 87, 4)
+y <- seq(1, 61, 4)
+par(mar = c(0, 0, 0, 0))
+persp(volcano[x, y],
+  theta = 140, phi = 35, r = 9,
+  expand = 0.5, shade = 0.6,
+  col = "palegreen3", border = NA,
+  box = FALSE)`;
+const VITAMIN = `CREATE TABLE food (name, vitamin_c);
+INSERT INTO food VALUES
+  ('orange', 53), ('kiwi', 93),
+  ('lemon', 53), ('red pepper', 128);
+
+-- Vitamin C in mg per 100 g
+SELECT * FROM food
+ORDER BY vitamin_c DESC;`;
+const WATER = `// The water cycle
+digraph {
+  node [shape=box, style=rounded]
+  sea -> clouds [label=" evaporation"]
+  clouds -> rivers [label=" rain"]
+  rivers -> sea
+}`;
+const RATING = `<!-- A star rating without JavaScript -->
+<label>★<input type="radio" name="s"></label>
+<label>★<input type="radio" name="s"></label>
+<label>★<input type="radio" name="s"></label>
+<label>★<input type="radio" name="s"></label>
+<label>★<input type="radio" name="s"></label>
+<style>
+  label { font-size: 2.5rem; color: orange }
+  input { appearance: none; margin: 0 }
+  label:has(:checked) ~ label { color: silver }
+</style>`;
+
+const POOL = `// A swimming pool, in metres
+const pool = { length: 25, width: 12 };
+
 `;
 const help = async (last: string, from: string, to: string) =>
-  (await highlight(BOOKS + last, "typescript")).replace(new RegExp(`${from}(?![\\s\\S]*${from})`), to);
+  (await highlight(POOL + last, "typescript")).replace(new RegExp(`${from}(?![\\s\\S]*${from})`), to);
 const HELP = [
   {
     id: "errors",
     name: "Errors",
     icon: "circle-x",
-    code: await help("emma.titel;", "titel", '<span class="wrong">titel</span>'),
+    code: await help("const area = pool.lenght * pool.width;", "lenght", '<span class="wrong">lenght</span>'),
   },
   {
     id: "types",
     name: "Types",
     icon: "mouse-pointer-click",
-    code: await help("emma.title;", "emma", '<span class="pointed">emma</span>'),
+    code: await help("const area = pool.length * pool.width;", "area", '<span class="pointed">area</span>'),
   },
-  { id: "completion", name: "Completion", icon: "list-tree", code: await highlight(`${BOOKS}emma.`, "typescript") },
+  { id: "completion", name: "Completion", icon: "list-tree", code: await highlight(`${POOL}const area = pool.`, "typescript") },
 ];
 
 const PRESETS = {
@@ -47,61 +165,106 @@ const PRESETS = {
   nord: "Nord", dracula: "Dracula", gruvbox: "Gruvbox", catppuccin: "Catppuccin", "tokyo-night": "Tokyo Night", one: "One",
 };
 
-const PROOF = `Lemma add_0_r : forall n, n + 0 = n.
+const CIRCLE = `# Area of a circle
+from math import pi
+
+radius = 5
+print(f"{pi * radius ** 2:.1f} cm²")`;
+
+// The same program in each language.
+const SAVINGS = {
+  python: `# Save 1000 a year at 5 % interest
+paid = total = 0
+print("year    paid   total")
+for year in range(1, 41):
+    paid += 1000
+    total = (total + 1000) * 1.05
+    if year % 5 == 0:
+        print(f"{year:4}{paid:8}{total:8.0f}")`,
+  javascript: `// Save 1000 a year at 5 % interest
+let paid = 0, total = 0;
+const rows = {};
+for (let year = 1; year <= 40; year++) {
+  paid += 1000;
+  total = (total + 1000) * 1.05;
+  if (year % 5 === 0)
+    rows[year] = { paid, total: Math.round(total) };
+}
+console.table(rows);`,
+  ruby: `# Save 1000 a year at 5 % interest
+paid = total = 0
+puts "year    paid   total"
+(1..40).each do |year|
+  paid += 1000
+  total = (total + 1000) * 1.05
+  next unless year % 5 == 0
+  puts format("%4d%8d%8.0f", year, paid, total)
+end`,
+  r: `# Save 1000 a year at 5 % interest
+year <- seq(5, 40, by = 5)
+paid <- 1000 * year
+total <- 1000 * 1.05 * (1.05^year - 1) / 0.05
+data.frame(year, paid, total = round(total))`,
+};
+
+// The slider of lib/ui/demos.ts writes the day, and draws the same moon.
+const DAY = 5;
+const MOON = `# The illuminated part of the moon
+from math import cos, tau
+
+day = ${DAY}  # days since new moon
+lit = (1 - cos(tau * day / 29.5)) / 2
+print(f"{lit:.0%}")`;
+
+const SHOPPING = `prices = {
+    "bread": 3.20,
+    "milk": 1.45,
+    "cheese": 5.90,
+}
+total = sum(prices.values())
+print(f"Total: {total:.2f}")`;
+
+const SEARCH = `# Binary search
+numbers = [2, 5, 8, 12, 16, 23, 38]
+low, high = 0, len(numbers) - 1
+while low < high:
+    middle = (low + high) // 2
+    if numbers[middle] < 23:
+        low = middle + 1
+    else:
+        high = middle
+print("Found at position", low)`;
+const PROOF = `(* There is no largest number. *)
+Theorem no_largest :
+  forall n, exists m, n < m.
 Proof.
   intros n.
-  induction n as [| n IH].
-  - reflexivity.
-  - simpl. rewrite IH. reflexivity.
+  exists (S n).
+  apply le_n.
 Qed.`;
 ---
 
 <div class="tiles" data-tiles>
-  <Tile title="Exercises that check themselves" icon="list-checks" colour="lime" columns={7} language="html"
+  <Tile title="Coding challenges" icon="list-checks" colour="lime" columns={7} language="html"
     source={`<paidia-playground language="python">
-  <pre><code>def leap(year):
-    return year % 4 == 0 and year % 100 != 0</code></pre>
-  <template data-tests>def test_2000():
-    assert leap(2000)</template>
-  <template data-hint>What is special about a year
-    that 400 divides?</template>
-  <template data-solution>def leap(year):
+  <pre><code>def balanced(text):
+    …</code></pre>
+  <template data-tests>def test_nested():
+    assert balanced("{[()]}")
+…</template>
+  <template data-hint>Compare the bracket that you pop …</template>
+  <template data-solution>def balanced(text):
     …</template>
 </paidia-playground>`}>
-    <Play id="leap" language="python" code={LEAP} tests={LEAP_TESTS} solution={LEAP_SOLUTION}
-      hints={["What is special about a year that 400 divides?"]} />
-  </Tile>
-
-  <Tile title="Results before Run" icon="zap" colour="navy" columns={5} language="md"
-    source={"```python playground precompute\nfor n in range(1, 6):\n    print(n, n ** 2, n ** 3)\n```\n\n<!-- The build runs it and writes\n     the output into the page. -->"}>
-    <div class="switch" data-tabs>
-      <div class="same">
-        <div data-pane="built"><Play id="powers-built" language="python" code={POWERS} precompute /></div>
-        <div data-pane="run" hidden><Play id="powers-run" language="python" code={POWERS} /></div>
-      </div>
-      <div class="choices" role="tablist" aria-label="When the page opens">
-        <button class="choice" type="button" role="tab" aria-selected="true" data-to="built">Built in</button>
-        <button class="choice" type="button" role="tab" aria-selected="false" tabindex="-1" data-to="run">On Run</button>
-      </div>
-    </div>
-  </Tile>
-
-  <Tile title="Charts, diagrams and web pages" icon="chart-line" colour="orange" columns={5} language="html"
-    source={`<paidia-playground language="r">
-  <pre><code>plot(women, pch = 19, col = "blue")</code></pre>
-</paidia-playground>`}>
-    <paidia-tabs label="Output" class="outputs">
-      <Play id="chart" label="Chart" language="r" tabs="run" code={'plot(women, pch = 19, col = "blue")'} precompute />
-      <Play id="table" label="Table" language="sql" tabs="run" code={"CREATE TABLE women (height, weight);\nINSERT INTO women VALUES\n  (58, 115), (59, 117), (60, 120), (61, 123);\n\nSELECT * FROM women;"} precompute />
-      <Play id="diagram" label="Diagram" language="dot" code={"digraph {\n  rankdir=LR\n  code -> tests -> release\n  tests -> code\n}"} precompute />
-      <Play id="web-page" label="Web page" language="html" tabs="page" code={"<h1>Hello</h1>\n<button>Press me</button>"} />
+    <paidia-tabs label="Challenge" class="wide even challenges">
+      {CHALLENGES.map((one) => <Demo {...one} language="python" tabs="check" toolbar="reset stop check" precompute={false} />)}
     </paidia-tabs>
   </Tile>
 
-  <Tile title="An editor that helps" icon="wand-sparkles" colour="pale" columns={7} language="html"
+  <Tile title="An editor that helps" icon="wand-sparkles" colour="pale" columns={5} language="html"
     source={`<!-- Nothing to turn on: a language brings its own help. -->
 <paidia-playground language="typescript">
-  <pre><code>const emma: Book = …</code></pre>
+  <pre><code>const pool = …</code></pre>
 </paidia-playground>`}>
     <div class="switch" data-tabs data-help>
      <div class="same">
@@ -113,12 +276,12 @@ Qed.`;
         <div class="same">
           {HELP.map(({ id, code }, n) => (
             <div data-pane={id} hidden={n > 0}>
-              <div class="drawn-code"><span class="numbers" aria-hidden="true">{"1\n2\n3"}</span><pre><code set:html={code} /></pre></div>
+              <div class="drawn-code"><span class="numbers" aria-hidden="true">{"1\n2\n3\n4"}</span><pre><code set:html={code} /></pre></div>
               <div class="drawn-help">
-                {id === "errors" && <p class="float bad">Property 'titel' does not exist on type 'Book'. Did you mean 'title'?</p>}
-                {id === "types" && <p class="float mono">const emma: Book</p>}
+                {id === "errors" && <p class="float bad">Property 'lenght' does not exist on type '&#123; length: number; width: number; &#125;'. Did you mean 'length'?</p>}
+                {id === "types" && <p class="float mono">const area: number</p>}
                 {id === "completion" && (
-                  <ul class="float list mono"><li>title<span>string</span></li><li>year<span>number</span></li></ul>
+                  <ul class="float list mono"><li>length<span>number</span></li><li>width<span>number</span></li></ul>
                 )}
               </div>
             </div>
@@ -126,7 +289,7 @@ Qed.`;
         </div>
       </div>
       <div class="real" data-real hidden>
-        <Play id="help" language="typescript" tabs="run" code={`${BOOKS}console.log(emma.titel);`} />
+        <Demo id="help" language="typescript" tabs="run" code={`${POOL}const area = pool.lenght * pool.width;\nconsole.log(area, "m²");`} precompute={false} autorun={false} />
       </div>
      </div>
       <div class="choices" role="tablist" aria-label="Kind of help">
@@ -137,7 +300,70 @@ Qed.`;
     </div>
   </Tile>
 
-  <Tile title="Your look" icon="palette" colour="pale" columns={4} language="html"
+  <Tile title="Save and share" icon="share-2" colour="lime" columns={4} language="html"
+    source={`<paidia-playground id="shopping"
+  language="python" toolbar="default share"
+  share storage="local">
+  <pre><code>…</code></pre>
+</paidia-playground>`}>
+    <Demo id="shopping" language="python" toolbar="share run stop" share storage="local" tabs="run" code={SHOPPING} />
+    <ul class="facts">
+      <li><Icon name="link" />The link holds the program</li>
+      <li><Icon name="save" />Edits stay in the reader's browser</li>
+    </ul>
+  </Tile>
+
+  <Tile title="Charts, diagrams, steps and proofs" icon="chart-line" colour="orange" columns={8} language="js"
+    source={`// Drag the chart: the page changes the angle
+// in the program, and R draws it again.
+const chart = document.querySelector("#chart");
+
+chart.addEventListener("pointermove", (event) => {
+  if (!event.buttons) return;
+  chart.value = chart.value.replace(
+    /theta = -?\\d+/,
+    \`theta = \${angle(event)}\`);
+  chart.run("run");
+});`}>
+    <paidia-tabs label="Output" class="wide even outputs">
+      <Demo id="chart" label="Chart" language="r" tabs="run" code={VOLCANO} />
+      <Demo id="table" label="Table" language="sql" tabs="run" code={VITAMIN} />
+      <Demo id="diagram" label="Diagram" language="dot" code={WATER} />
+      <Demo id="web-page" label="Web page" language="html" tabs="page" code={RATING} />
+      <Demo id="search" label="Steps" language="python" tabs="diagram" code={SEARCH} autorun={false} />
+      <Demo id="proof" label="Proof" language="rocq" tabs="goals" toolbar="step-back step" code={PROOF} states precompute={false} autorun={false} />
+    </paidia-tabs>
+    <div class="picture" aria-hidden="true" data-picture></div>
+  </Tile>
+
+  <Tile title="Your own controls" icon="sliders-horizontal" colour="pale" columns={7} language="js"
+    source={`const moon = document.querySelector("#moon");
+
+slider.oninput = () => {
+  moon.value = moon.value.replace(
+    /day = \\d+/, \`day = \${slider.value}\`);
+  moon.run("run");
+};`}>
+    <div class="moon">
+      <div class="sight">
+        <svg class="night" viewBox="-60 -60 120 120" aria-hidden="true">
+          <g fill="#ffffff"><circle cx="-128" cy="-30" r="1.4" /><circle cx="-96" cy="22" r="1" /><circle cx="-72" cy="-38" r="1" /><circle cx="86" cy="-24" r="1.2" /><circle cx="108" cy="34" r="1.5" /><circle cx="138" cy="-8" r="1" /><circle cx="-34" cy="-76" r="1.2" /><circle cx="24" cy="-68" r="0.9" /><circle cx="42" cy="72" r="1.2" /><circle cx="-46" cy="66" r="1" /><circle cx="-8" cy="80" r="0.8" /></g>
+          <circle class="dark" r="48" />
+          <clipPath id="lit"><path d={litMoon(DAY)} data-lit /></clipPath>
+          <g clip-path="url(#lit)">
+            <circle class="light" r="48" />
+            <g class="seas"><circle cx="17" cy="-19" r="11" /><circle cx="28" cy="-3" r="8" /><circle cx="-15" cy="-17" r="14" /><circle cx="-24" cy="6" r="10" /><circle cx="10" cy="26" r="5" /></g>
+          </g>
+        </svg>
+        <label class="slider only-scripts">
+          <span>Day</span><input type="range" min="0" max="29" value={DAY} data-slider /><output class="mono">{DAY}</output>
+        </label>
+      </div>
+      <Demo id="moon" language="python" tabs="run" code={MOON} />
+    </div>
+  </Tile>
+
+  <Tile title="Your look" icon="palette" colour="pale" columns={5} language="html"
     source={`<!-- one of 12 presets -->
 <link rel="stylesheet"
   href="/paidia/element/themes/nord.css">
@@ -150,7 +376,7 @@ Qed.`;
   }
 </style>`}>
     <div class="look" data-pg-theme="native" data-look>
-      <Play id="look" language="python" code={'# Two ages\nages = {"Ada": 36, "Alan": 41}\nfor name in ages:\n    print(name, ages[name])'} precompute />
+      <Demo id="look" language="python" tabs="run" code={CIRCLE} />
     </div>
     <fieldset class="presets only-scripts">
       <legend class="sr-only">Preset</legend>
@@ -160,7 +386,22 @@ Qed.`;
     </fieldset>
   </Tile>
 
-  <Tile title="Several languages" icon="layers" colour="navy" columns={4} language="html"
+  <Tile title="Notebooks" icon="notebook-pen" colour="pale" columns={4} language="html"
+    source={`<paidia-playground id="data"
+  session="lesson"
+  language="python">…
+
+<paidia-playground id="range"
+  session="lesson"
+  depends-on="data"
+  language="python">…`}>
+    <div class="cells">
+      <Demo id="data" language="python" session="lesson" toolbar="run" tabs="run" code={"data = [3, 5, 8, 13, 21]\nsum(data) / len(data)"} />
+      <Demo id="range" language="python" session="lesson" depends-on="data" toolbar="run" tabs="run" code={"max(data) - min(data)"} />
+    </div>
+  </Tile>
+
+  <Tile title="Several languages" icon="layers" colour="navy" columns={8} language="html"
     source={`<paidia-tabs label="Language" sync="language">
   <paidia-playground language="python">…
   <paidia-playground language="javascript">…
@@ -169,71 +410,18 @@ Qed.`;
 
 <!-- sync: the choice holds
      for the whole site -->`}>
-    <paidia-tabs label="Language" sync="language">
-      <Play id="sum-python" language="python" code={"total = 0\nfor n in range(1, 11):\n    total += n * n\nprint(total)"} precompute />
-      <Play id="sum-javascript" language="javascript" code={"let total = 0;\nfor (let n = 1; n <= 10; n++) {\n  total += n * n;\n}\nconsole.log(total);"} precompute />
-      <Play id="sum-ruby" language="ruby" tabs="run" code={"total = 0\n(1..10).each do |n|\n  total += n * n\nend\nputs total"} precompute />
-      <Play id="sum-r" language="r" tabs="run" code={"total <- 0\nfor (n in 1:10) {\n  total <- total + n^2\n}\nprint(total)"} precompute />
+    <paidia-tabs label="Language" sync="language" class="wide even several">
+      {Object.entries(SAVINGS).map(([language, code]) => <Demo id={`savings-${language}`} {language} tabs="run" {code} />)}
     </paidia-tabs>
   </Tile>
 
-  <Tile title="Your own controls" icon="sliders-horizontal" colour="pale" columns={4} language="js"
-    source={`const program = document.querySelector(
-  "paidia-playground");
-
-slider.oninput = () => {
-  program.value = \`n = \${slider.value}
-print(n * (n + 1) // 2)\`;
-  program.run("run");
-};`}>
-    <div class="dots" data-dots aria-hidden="true"></div>
-    <Play id="triangle" language="python" code={"n = 8\nprint(n * (n + 1) // 2)"} precompute />
-    <label class="slider only-scripts">
-      <span class="mono">n</span><input type="range" min="1" max="12" value="8" data-slider /><output class="mono">8</output>
-    </label>
-  </Tile>
-
-  <Tile title="Save and share" icon="share-2" colour="lime" columns={4} language="html"
-    source={`<paidia-playground id="tree"
-  language="python" toolbar="default share"
-  share storage="local">
-  <pre><code>…</code></pre>
-</paidia-playground>`}>
-    <Play id="tree" language="python" toolbar="share run stop" share storage="local" code={'for n in range(1, 8):\n    print("*" * n)'} precompute />
-    <ul class="facts">
-      <li><Icon name="link" />The link holds the program</li>
-      <li><Icon name="save" />Work stays in the reader's browser</li>
-    </ul>
-  </Tile>
-
-  <Tile title="Notebooks" icon="notebook-pen" colour="pale" columns={3} language="html"
-    source={`<paidia-playground id="prices"
-  session="lesson"
-  language="python">…
-
-<paidia-playground id="total"
-  session="lesson"
-  depends-on="prices"
-  language="python">…`}>
-    <div class="cells">
-      <Play id="prices" language="python" session="lesson" toolbar="run" code={"prices = [3, 5, 8]\nprices"} precompute />
-      <Play id="total" language="python" session="lesson" depends-on="prices" toolbar="run" code={"total = sum(prices)\ntotal"} precompute />
-    </div>
-  </Tile>
-
-  <Tile title="Step by step" icon="footprints" colour="pale" columns={5} language="md"
-    source={"```rocq playground states\nLemma add_0_r :\n  forall n, n + 0 = n.\nProof.\n  …\nQed.\n```\n\n<!-- The build writes the goals after\n     each sentence into the page. -->"}>
-    <paidia-tabs label="Kind">
-      <Play id="proof" label="Rocq proof" language="rocq" tabs="goals" toolbar="step-back step" code={PROOF} states />
-      <Play id="reduction" label="λ-calculus" language="lambda-template" tabs="trace" code="(λn. λf. λx. f (n f x)) (λf. λx. f x)" precompute />
-    </paidia-tabs>
-  </Tile>
 </div>
-<button class="button more only-scripts" type="button" data-more-tiles><Icon name="plus" />Show 5 more</button>
+<button class="button more only-scripts" type="button" data-more-tiles><Icon name="plus" />Show 3 more</button>
 
 <script>
   import "../../lib/ui/tile.ts";
   import "../../lib/ui/demos.ts";
+  import "../../lib/ui/ready.ts";
 </script>
 
 <style>
@@ -257,6 +445,82 @@ print(n * (n + 1) // 2)\`;
           display: flex;
         }
       }
+    }
+
+    /* The room of each group (styles/playground.css, `.even`): as many lines as make the tile as high as
+       the narrow one beside it. */
+    .challenges {
+      --lines: 10;
+      --beside: 12fr;
+    }
+    .outputs {
+      --lines: 12;
+      --beside: 12fr;
+    }
+    /* Its toolbar then stays one row when Stop joins it. */
+    :global(#shopping)::part(language) {
+      display: none;
+    }
+    :global(#shopping)::part(indicator) {
+      margin-inline-start: auto;
+    }
+    .outputs :global(#chart)::part(output) {
+      position: relative;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .outputs :global(#chart:active)::part(output) {
+      cursor: grabbing;
+    }
+    /* A copy of the chart, in its place while it turns (lib/ui/turn.ts). */
+    .picture {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .outputs:has(:global(#chart[data-driven])) + .picture:not(:empty) {
+      visibility: visible;
+    }
+    .outputs:has(+ .picture:not(:empty)) :global(#chart[data-driven])::part(item-svg) {
+      opacity: 0;
+    }
+    .picture :global(img) {
+      position: absolute;
+      max-width: none;
+    }
+    .outputs :global(#chart:state(mounted))::part(output)::after {
+      content: "Drag to turn";
+      position: absolute;
+      inset: auto 0.875rem 0.625rem auto;
+      color: var(--pgt-muted);
+      font-size: 0.875rem;
+    }
+    .several {
+      --lines: 13;
+      --least: 15.75rem;
+      --beside: 6fr;
+    }
+
+    .moon {
+      display: grid;
+      flex: 1;
+      gap: 0.75rem;
+    }
+    @container page (width >= 40rem) {
+      .moon {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+      .moon .night {
+        max-height: none;
+      }
+    }
+    .sight {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     .switch {
@@ -422,7 +686,7 @@ print(n * (n + 1) // 2)\`;
       appearance: none;
       width: 100%;
       height: 2rem;
-      background: linear-gradient(to right, var(--color-orange) var(--share, 63.6%), var(--color-line) 0) center / 100% 0.375rem no-repeat;
+      background: linear-gradient(to right, var(--color-orange) var(--share, 17.24%), var(--color-line) 0) center / 100% 0.375rem no-repeat;
       cursor: pointer;
     }
     .slider input::-webkit-slider-thumb {
@@ -446,16 +710,23 @@ print(n * (n + 1) // 2)\`;
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    .dots {
-      display: flex;
-      align-items: end;
-      gap: 5px;
-      height: 7.625rem;
+    .night {
+      display: block;
+      flex: 1;
+      width: 100%;
+      min-height: 11rem;
+      max-height: 11rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(#0b1f4b, #26407f);
     }
-    .dots :global(i) {
-      width: 10px;
-      height: calc(var(--n) * 10px - 4px);
-      background: repeating-linear-gradient(to top, var(--color-orange) 0 6px, transparent 6px 10px);
+    .night .dark {
+      fill: #1c3164;
+    }
+    .night .light {
+      fill: #fff6dc;
+    }
+    .night .seas {
+      fill: #e6d9b8;
     }
 
     .facts {
@@ -474,8 +745,7 @@ print(n * (n + 1) // 2)\`;
       display: grid;
       gap: 0.75rem;
     }
-    .cells :global(paidia-playground)::part(session),
-    .cells :global([depends-on])::part(language) {
+    .cells :global(paidia-playground)::part(session) {
       display: none;
     }
   }

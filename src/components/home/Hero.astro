@@ -3,48 +3,60 @@
 // first playground.
 import { languages } from "../../lib/languages";
 import Icon from "../Icon.astro";
-import Play from "../Play.astro";
+import Demo from "./Demo.astro";
 
 const HEADLINE = "Make code playable";
 const count = languages().length;
 
-const PYTHON = `coffee = 200
-for hour in range(8, 24, 2):
-    bar = "█" * round(coffee / 10)
-    print(f"{hour:>2} h {bar}")
-    coffee = coffee / 1.32`;
-const JAVASCRIPT = `const text = "the cat and the dog and the bird";
+// Four programs of about the same length: the panel has one size for all of them.
+const PYTHON = `from collections import Counter
 
-const words = Map.groupBy(text.split(" "), (word) => word);
+text = """
+It was the best of times, it was the worst of times,
+it was the age of wisdom, it was the age of
+foolishness, it was the epoch of belief, it was the
+epoch of incredulity, it was the season of Light
+"""
 
-for (const [word, list] of words) {
-  console.log(word, list.length);
+# The most frequent words
+words = text.lower().replace(",", "").split()
+for word, count in Counter(words).most_common(8):
+    print(f"{word:>6} {'█' * count} {count}")`;
+const JAVASCRIPT = `// The same date in ten languages
+const date = new Date("2027-01-01T12:00");
+const languages = [
+  "en", "de", "fr", "es", "el",
+  "uk", "hi", "ko", "ja", "ar",
+];
+const format = { dateStyle: "full" };
+
+for (const lang of languages) {
+  const text = date.toLocaleDateString(lang, format);
+  console.log(text);
 }`;
-const HTML = `<div class="rider">{</div>
-
+const HTML = `<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <style>
-  .rider {
-    font: 900 110px/0.8 monospace;
-    width: 80px;
-    text-align: center;
-    border-bottom: 10px solid #ff7a45;
-    border-radius: 6px;
-    animation: ride 2s ease-in-out infinite alternate;
-  }
-  @keyframes ride {
-    from { transform: rotate(-9deg); }
-    to { transform: translateX(150px); }
-  }
+  body { display: flex; justify-content: center;
+    gap: 0.6rem; padding-top: 8.5rem }
+  i { padding: 0.6rem; border-radius: 50%;
+    --n: sibling-index();
+    background: hsl(calc(var(--n) * 45) 85% 60%);
+    animation: wave 0.8s calc(var(--n) * 0.1s)
+      ease-in-out infinite alternate }
+  @keyframes wave { to { translate: 0 -5rem } }
+  @media (prefers-reduced-motion) {
+    i { animation: none } }
 </style>`;
-const SQL = `CREATE TABLE books (title TEXT, year INTEGER);
-INSERT INTO books VALUES
-  ('Emma', 1815),
-  ('Dracula', 1897),
-  ('Dubliners', 1914),
-  ('Frankenstein', 1818);
+const SQL = `CREATE TABLE sales (month, amount);
+INSERT INTO sales VALUES
+  ('January', 1200), ('February', 950),
+  ('March', 1430), ('April', 1710),
+  ('May', 1580), ('June', 2040);
 
-SELECT title, year FROM books
-ORDER BY year DESC;`;
+-- Sales with a running total
+SELECT month, amount,
+  sum(amount) OVER (ORDER BY rowid) AS total
+FROM sales;`;
 ---
 
 <div class="sky">
@@ -99,11 +111,11 @@ ORDER BY year DESC;`;
       </div>
     </div>
     <section class="first" aria-label="Playground">
-      <paidia-tabs label="Language" class="wide sized">
-        <Play id="first-python" language="python" code={PYTHON} live="run" precompute />
-        <Play id="first-javascript" language="javascript" code={JAVASCRIPT} live="run" precompute />
-        <Play id="first-html" language="html" code={HTML} tabs="page" />
-        <Play id="first-sql" language="sql" code={SQL} tabs="run" live="run" precompute />
+      <paidia-tabs label="Language" class="wide even sized">
+        <Demo id="first-python" language="python" code={PYTHON} tabs="run" live="run" />
+        <Demo id="first-javascript" language="javascript" code={JAVASCRIPT} tabs="run" live="run" />
+        <Demo id="first-html" language="html" code={HTML} tabs="page" />
+        <Demo id="first-sql" language="sql" code={SQL} tabs="run" live="run" />
       </paidia-tabs>
       <a class="others" href="/languages/">{count - 4} more</a>
     </section>
@@ -385,15 +397,11 @@ ORDER BY year DESC;`;
       --color-focus: light-dark(#c2410c, #ffb199);
     }
     paidia-tabs {
-      --pg-output-max-height: none;
       border: 0;
       border-radius: 0.875rem;
     }
     paidia-tabs::part(tabs) {
       anchor-name: --first-tabs;
-    }
-    paidia-tabs :global(paidia-playground) {
-      --pg-output-min-height: 12.25rem;
     }
     .others {
       position: absolute;
@@ -417,36 +425,6 @@ ORDER BY year DESC;`;
     .others:focus-visible {
       outline-offset: -3px;
     }
-    @container first (width >= 33rem) {
-      /* Before the editor stands there, only the first shows (Paidia's static.css hides the others). */
-      paidia-tabs :global(paidia-playground)::part(root),
-      paidia-tabs :global(paidia-playground:first-of-type:not(:state(mounted))) {
-        display: grid;
-        grid-template: auto auto 17.75rem / minmax(0, 19fr) minmax(16.5rem, 10fr);
-      }
-      paidia-tabs :global(paidia-playground:not(:state(mounted)))::before,
-      paidia-tabs :global(paidia-playground)::part(toolbar) {
-        grid-column: 1 / -1;
-      }
-      paidia-tabs :global(paidia-playground)::part(tabs) {
-        display: none;
-      }
-      paidia-tabs :global(paidia-playground)::part(editor),
-      paidia-tabs :global(paidia-playground:not(:state(mounted)) > pre) {
-        grid-area: 2 / 1 / 4;
-        border-right: 1px solid var(--pg-border);
-        background: var(--pg-code-bg);
-      }
-      paidia-tabs :global(paidia-playground)::part(editor-view) {
-        height: 100%;
-      }
-      paidia-tabs :global(paidia-playground)::part(output),
-      paidia-tabs :global(paidia-playground:not(:state(mounted)) > .pg-static-output) {
-        grid-area: 2 / 2 / 4;
-        min-height: 0;
-        border-top: 0;
-      }
-    }
     /* Here the tabs, the link and the bar are one row (styles/playground.css, `.wide`). */
     @container first (width >= 38rem) {
       .others {
@@ -457,6 +435,12 @@ ORDER BY year DESC;`;
         .others {
           display: none;
         }
+      }
+    }
+    /* Too narrow for the link beside a bar whose program runs. */
+    @container first (38rem <= width < 46rem) {
+      .others {
+        display: none;
       }
     }
     @container page (width < 40rem) {

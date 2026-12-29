@@ -359,6 +359,20 @@
     font-size: 0.8125rem;
     line-height: 1.0625rem;
   }
+  /* While a control of the page drives the program (lib/ui/follow.ts), the playground looks as it does at rest. */
+  paidia-playground[data-driven]::part(outdated) {
+    visibility: hidden;
+  }
+  paidia-playground[data-driven]::part(stop) {
+    display: none;
+  }
+  paidia-playground[data-driven]::part(run) {
+    opacity: 1;
+  }
+  /* One that starts by itself does not call the result in the page one of an earlier run meanwhile. */
+  paidia-playground[autorun]:state(running)::part(outdated) {
+    visibility: hidden;
+  }
   /* A shader runs until it is stopped, and the ring in the toolbar says so. */
   paidia-playground[language="glsl"]::part(running) {
     visibility: hidden;
@@ -380,11 +394,16 @@
   paidia-tabs paidia-playground::part(language) {
     visibility: hidden;
   }
+  /* One row, which scrolls on a phone: the room kept for it before the elements load is then right. */
   paidia-tabs::part(tabs) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     margin: 0;
     border-bottom: 1px solid var(--pg-border);
   }
   paidia-tabs::part(tab) {
+    flex: none;
     min-height: 3.25rem;
   }
   @container group (width < 20rem) {
@@ -429,6 +448,99 @@
     }
     paidia-tabs.wide:not(:state(mounted))::before {
       display: none;
+    }
+  }
+
+  /* A group whose playgrounds all have the same room, so the page stands still when the reader changes
+     tabs: `--lines` of code, and `--result` for what comes out. What is longer scrolls in its place. */
+  paidia-tabs.even {
+    --lines: 13;
+    --result: 16rem;
+    --code: calc(var(--lines) * 1.5rem + 2 * var(--pg-editor-padding-block));
+    --pg-output-min-height: 0rem;
+    --pg-output-max-height: none;
+    --picture: calc(var(--result) - 2.5rem);
+  }
+  .even paidia-playground::part(editor),
+  .even paidia-playground:not(:state(mounted)) > pre {
+    box-sizing: border-box;
+    height: var(--code);
+    contain: size;
+    background: var(--pg-code-bg);
+  }
+  .even paidia-playground::part(editor-view) {
+    height: 100%;
+  }
+  .even paidia-playground::part(output),
+  .even paidia-playground:not(:state(mounted)) > .pg-static-output {
+    box-sizing: border-box;
+    height: var(--result);
+    min-height: 0;
+    overflow: auto;
+  }
+  /* Before the editor: an exercise's row of hints below the code, and the line above a result. */
+  .even paidia-playground:has(> template[data-tests]):not(:state(mounted)) > pre {
+    margin-bottom: 3.3125rem;
+  }
+  @container group (width < 33rem) {
+    .even paidia-playground[tabs]:not([tabs*=" "], :state(mounted)) > .pg-static-output,
+    .even paidia-playground:not(:state(mounted))::after {
+      height: calc(var(--result) + 1px);
+    }
+  }
+  /* With room, the result stands beside the code. */
+  @container group (width >= 33rem) {
+    .even paidia-playground {
+      --picture: calc(var(--code) - 2.5rem);
+    }
+    /* Before the group is there, only its first playground shows (Paidia's static.css hides the others). */
+    .even paidia-playground::part(root),
+    .even paidia-playground:first-of-type:not(:state(mounted)),
+    .even:state(mounted) paidia-playground:not(:state(mounted)) {
+      display: grid;
+      grid-template: auto auto minmax(0, 1fr) / minmax(0, 19fr) minmax(
+          var(--least, 15rem),
+          var(--beside, 10fr)
+        );
+    }
+    .even paidia-playground:not(:state(mounted))::before,
+    .even paidia-playground::part(toolbar) {
+      grid-column: 1 / -1;
+    }
+    .even paidia-playground::part(editor),
+    .even paidia-playground:not(:state(mounted)) > pre {
+      grid-area: 2 / 1 / 4;
+      border-right: 1px solid var(--pg-border);
+    }
+    .even paidia-playground::part(tabs),
+    .even paidia-playground:not(:state(mounted)) > .pg-tabs-room {
+      grid-area: 2 / 2;
+    }
+    .even paidia-playground[tabs]:not([tabs*=" "])::part(tabs) {
+      display: none;
+    }
+    .even paidia-playground::part(output),
+    .even paidia-playground:not(:state(mounted)) > .pg-static-output {
+      grid-area: 3 / 2;
+      height: auto;
+      border-top: 0;
+      contain: size;
+    }
+    .even paidia-playground:not(:state(mounted))::after {
+      grid-area: 2 / 2 / 4;
+      height: auto;
+      border-top: 0;
+      contain: size;
+    }
+    /* Without a row of tabs the result takes that place too. An exercise's row of hints, which has no name until
+       its script is there, then comes below the code and not into the gap. */
+    .even
+      paidia-playground:is([tabs]:not([tabs*=" "]), :has(> template[data-tests]))::part(output) {
+      grid-row: 2 / 4;
+    }
+    .even paidia-playground::part(hints),
+    .even paidia-playground::part(hints-bar) {
+      grid-column: 1 / -1;
     }
   }
 }

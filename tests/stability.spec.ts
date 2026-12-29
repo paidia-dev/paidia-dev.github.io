@@ -9,6 +9,7 @@ const PAGES = [
   "/",
   "/examples/an-exercise-that-checks-itself/",
   "/examples/coding-challenges/",
+  "/examples/one-example-several-languages/",
   "/examples/the-steps-of-a-run/",
   "/examples/a-chart/",
   "/examples/a-chess-game/",
@@ -30,16 +31,19 @@ const PAGES = [
   "/languages/glsl/",
 ];
 
-/** Each visible playground's id and height, once the fonts are there. */
+/** Each visible group's and playground's name and height, once the fonts are there. */
 async function heights(page: Page): Promise<string[]> {
   // `document.fonts.ready` waits for the page's scripts too, in Firefox and WebKit.
   const loaded = () => page.evaluate(() => [...document.fonts].map((font) => font.status));
   await expect.poll(loaded).toContain("loaded");
   await expect.poll(loaded).not.toContain("loading");
   return page.evaluate(() =>
-    [...document.querySelectorAll("main paidia-playground")]
+    [...document.querySelectorAll("main :is(paidia-tabs, paidia-playground)")]
       .filter((element) => element.checkVisibility())
-      .map((element) => `${element.id} ${Math.round(element.getBoundingClientRect().height)}`),
+      .map((element) => {
+        const name = element.id || element.getAttribute("label");
+        return `${name} ${Math.round(element.getBoundingClientRect().height)}`;
+      }),
   );
 }
 

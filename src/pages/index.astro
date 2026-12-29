@@ -1,8 +1,8 @@
 ---
 // The front page: the brace's ride and a first playground, what Paidia can do,
 // the languages, the steps for a site, what the sandbox stops, and the way to
-// a language of one's own. Every playground is real; each language's download
-// starts at the reader's first Run of it.
+// a language of one's own. Every playground is real, and runs by itself once
+// the reader comes near it.
 import Code from "../components/Code.astro";
 import Hero from "../components/home/Hero.astro";
 import Tiles from "../components/home/Tiles.astro";
@@ -20,11 +20,11 @@ const SAFE = [
   { icon: "wifi-off", title: "No network", text: "A program cannot reach the internet, your server or other sites. You can open single addresses in the settings." },
   { icon: "app-window", title: "No way to your page", text: "Programs run in a frame of their own. They cannot read or change the page around them." },
   { icon: "hard-drive", title: "No cookies or storage", text: "The frame has no access to the cookies and the storage of your site." },
-  { icon: "square-play", title: "Nothing runs by itself", text: "A program starts when the reader presses Run, not before." },
+  { icon: "square-play", title: "You say what runs", text: "A program starts when the reader presses Run, or by itself where you mark it, as on this page." },
   { icon: "circle-person-arms-spread", title: "Keyboard and screen reader", text: "Every control works without a mouse, and results are announced. The target is WCAG 2.2 AA." },
 ];
 const LIMITS = [
-  { icon: "download", title: "Some languages are large", text: `SQL is ${size("sql")}, Haskell ${size("haskell")}. A language loads on the first Run, and the browser keeps it.` },
+  { icon: "download", title: "Some languages are large", text: `SQL is ${size("sql")}, Haskell ${size("haskell")}. A language loads on the first Run, unless you load it earlier, and the browser keeps it.` },
   { icon: "smartphone", title: "Heavy ones need a computer", text: "Go and Haskell need about 1 GB of memory, too much for most phones." },
   { icon: "server", title: "Lean needs a server", text: "Lean 4 and Rocq with MathComp run on a server of yours." },
 ];
