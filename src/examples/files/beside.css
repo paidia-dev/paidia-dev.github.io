@@ -1,0 +1,16 @@
+/* On a wide page the two editors stand on the left and the page on the right. */
+.beside {
+  display: grid;
+  gap: 1rem;
+}
+.beside > * {
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .beside {
+    grid-template-columns: 1fr 1fr;
+  }
+  .beside > paidia-output {
+    grid-area: 1 / 2 / span 2;
+  }
+}

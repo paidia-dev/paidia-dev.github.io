@@ -61,10 +61,22 @@ export const EXAMPLE_GROUPS: readonly ExampleGroup[] = [
     ["Homework that is handed in", "upload", "Python", "submit students"],
     ["Work that is still there tomorrow", "save", "Python", "storage save localstorage remember"],
     ["A worksheet to print", "printer", "Python", "paper pdf"],
-    ["The steps of a run", "footprints", "MIPS", "debugger trace visualize step registers"],
+    ["The steps of a run", "footprints", "RISC-V", "debugger trace visualize step registers stack"],
+    [
+      "An experiment with settings",
+      "flask-conical",
+      "OpenQASM",
+      "parameters seed inputs args fields shots noise quantum simulation",
+    ],
   ]),
   group("Articles and blogs", "articles", "newspaper", [
     ["A program in an article", "file-text", "Python", "blog post run code snippet"],
+    [
+      "Words that point at code",
+      "highlighter",
+      "Python",
+      "mark highlight lines explain annotate link",
+    ],
     ["A chart", "chart-line", "R", "plot graph matplotlib histogram picture"],
     [
       "A result with a slider",
@@ -75,6 +87,7 @@ export const EXAMPLE_GROUPS: readonly ExampleGroup[] = [
     ["Before and after", "git-compare", "JavaScript", "diff compare"],
     ["Something that moves", "clapperboard", "HTML", "animation css"],
     ["A program that asks", "message-square", "Python", "input prompt stdin"],
+    ["Music with its score", "guitar", "AlphaTex", "sound audio notes guitar tab play"],
     ["Code by somebody else", "shield-check", "Python", "comment ai llm answer untrusted foreign"],
   ]),
   group("Documentation", "documentation", "book-open", [
@@ -83,9 +96,11 @@ export const EXAMPLE_GROUPS: readonly ExampleGroup[] = [
     ["Results before Run", "zap", "Python", "precompute static build output seo"],
     ["Your library in every example", "package", "Python", "setup prelude import"],
     ["A page to try and share", "share-2", "TypeScript", "playground repl link permalink"],
+    ["A diagram", "workflow", "Graphviz", "graph mermaid dot d2 flowchart architecture picture"],
   ]),
   group("Data and the web", "data and the web", "database", [
     ["Questions to a database", "table", "SQL", "sqlite query"],
+    ["From a query to a chart", "chart-column", "SQL and R", "csv rows file data-from pipeline"],
     ["A web page beside its source", "app-window", "HTML", "css preview codepen live"],
     ["The reader's own file", "upload", "Python", "csv upload"],
   ]),
@@ -99,6 +114,7 @@ export const EXAMPLE_GROUPS: readonly ExampleGroup[] = [
   group("Special places", "special places", "globe", [
     ["On GitHub Pages", "globe", "HTML", "static host csp headers"],
     ["With no build", "cloud", "Python", "cdn jsdelivr script tag"],
+    ["One file, no server", "file-down", "Python", "pack offline disk usb zip single html"],
     ["On somebody else's page", "frame", "Python", "iframe embed notion lms moodle"],
     ["A heavy language", "download", "Haskell", "size megabytes lazy load"],
     ["In another language", "languages", "Python", "translation i18n japanese locale german"],

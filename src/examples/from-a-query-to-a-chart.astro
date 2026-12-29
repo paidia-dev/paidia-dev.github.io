@@ -1,0 +1,22 @@
+---
+// The query, and the program that reads its rows.
+import Play from "../components/Play.astro";
+import PlayWith from "../components/PlayWith.astro";
+import { CHART, QUERY, TABLES } from "./from-a-query-to-a-chart";
+---
+
+<div class="chain">
+  <Play id="sales" language="sql" code={QUERY} setup={TABLES} tabs="run" precompute />
+  <PlayWith id="chart" language="r" code={CHART} files={[{ name: "sales.csv", from: "sales", output: "run" }]}
+    attributes={{ precompute: true }} />
+</div>
+
+<style>
+  @layer components {
+    .chain {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+  }
+</style>

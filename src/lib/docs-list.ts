@@ -403,7 +403,7 @@ export const ELSEWHERE: Readonly<Record<string, string>> = {
   "docs/examples.md": "/examples/",
   "docs/examples.md#a-demo-of-a-language-from-a-paper": "/examples/a-demo-for-a-paper/",
   "docs/examples.md#a-page-and-its-stylesheet": "/examples/a-web-page-beside-its-source/",
-  "docs/examples.md#a-query-and-the-program-that-reads-it": "/examples/",
+  "docs/examples.md#a-query-and-the-program-that-reads-it": "/examples/from-a-query-to-a-chart/",
   // It plays a file of the author's, which this site does not have.
   "docs/examples.md#a-recording-with-its-words":
     "https://github.com/paidia-dev/paidia/blob/main/docs/examples.md#a-recording-with-its-words",

@@ -20,6 +20,10 @@ const PAGES = [
   "/languages/logic/",
   "/languages/rocq/",
   "/languages/rust/",
+  // A score that no build computes, fields above a result, and a story that goes on.
+  "/examples/music-with-its-score/",
+  "/examples/an-experiment-with-settings/",
+  "/languages/ink/",
 ];
 
 /** Each visible playground's id and height, once the fonts are there. */

@@ -1,0 +1,15 @@
+---
+// A playground that is given what Play.astro cannot give it: parameters (`args`), and files that other
+// playgrounds of the page make (`files`). Paidia's docs/playgrounds.md says what both do.
+import { type Extras, staticPlayground } from "../lib/static-playground";
+
+interface Props extends Extras {
+  id: string;
+  language: string;
+  code: string;
+}
+const { id, language, code, ...extras } = Astro.props;
+---
+
+<Fragment set:html={staticPlayground(id, language, code, extras)} />
+<script is:inline type="module" src="/paidia/element/define.js"></script>

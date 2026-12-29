@@ -90,6 +90,34 @@ test("a page stands beside its source, and nothing below the source", async ({ p
   const frame = page.frameLocator("paidia-output iframe");
   await expect(frame.locator("body")).toBeAttached();
   await expect.poll(async () => JSON.stringify(await card.output("page"))).toContain("Hi there");
+  // The style sheet is a playground of its own, and the page has its text where it links it.
+  await card.setCode('<link rel="stylesheet" href="card.css"><h1>Hi there</h1>');
+  const style = await ready(page, "#style");
+  await style.setCode("h1 { color: rebeccapurple }");
+  await expect
+    .poll(async () => JSON.stringify(await card.output("page")))
+    .toContain("rebeccapurple");
+});
+
+test("a chart is drawn from the rows of the query, also of a changed one", async ({ page }) => {
+  await page.goto("/examples/from-a-query-to-a-chart/");
+  const query = await ready(page, "#sales");
+  await query.setCode("SELECT 'scones' AS item, 7 AS sold;");
+  const chart = await ready(page, "#chart");
+  await chart.setCode('rows <- read.csv("sales.csv")\nprint(rows$item)');
+  await run(page, "#chart");
+  await expect(page.locator("#chart [part~=output]")).toContainText("scones", { timeout: 60_000 });
+});
+
+test("a part of the diagram leads to its places in the text", async ({ page }) => {
+  await page.goto("/examples/a-diagram/");
+  await ready(page, "#release");
+  await run(page, "#release");
+  await page
+    .locator("#release")
+    .getByRole("button", { name: /review/i })
+    .click();
+  await expect(page.locator("#release .cm-content .pg-linked").first()).toHaveText(/review/);
 });
 
 test("the page's own button runs the program, and the empty output names it", async ({ page }) => {

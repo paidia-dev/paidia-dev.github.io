@@ -1,11 +1,14 @@
 ---
-// The playground without outputs, and the page that it makes in an output of its own beside it.
+// The page and its style sheet, a playground each, and beside them the page as it is drawn.
 import Play from "../components/Play.astro";
-import { CODE } from "./a-web-page-beside-its-source";
+import PlayWith from "../components/PlayWith.astro";
+import { PAGE, STYLE } from "./a-web-page-beside-its-source";
 ---
 
 <div class="beside">
-  <Play id="card" language="html" code={CODE} tabs="none" precompute />
+  <PlayWith id="card" language="html" code={PAGE} files={[{ name: "card.css", from: "style" }]}
+    attributes={{ tabs: "none", precompute: true }} />
+  <Play id="style" language="css" code={STYLE} tabs="none" toolbar="reset" />
   <paidia-output class="only-scripts" for="card" output="page"></paidia-output>
 </div>
 
@@ -30,7 +33,10 @@ import { CODE } from "./a-web-page-beside-its-source";
     }
     @container page (width >= 48rem) {
       .beside {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+      }
+      paidia-output {
+        grid-area: 1 / 2 / span 2;
       }
     }
   }

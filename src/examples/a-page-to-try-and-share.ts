@@ -26,7 +26,7 @@ export default {
   wide: true,
   tries: [
     ["share-2", "Write your own age and press Share: the link holds your program"],
-    ["list", "Examples opens another program"],
+    ["list", "Examples opens another program, with its input, files and tests"],
     ["save", "Your program is still here when you come back"],
   ],
   sources: [

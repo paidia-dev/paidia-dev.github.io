@@ -62,11 +62,37 @@ test("the worksheet has lines and no buttons on paper, and is printed alone", as
 
 test("the steps of the run are there without a press", async ({ page }) => {
   await page.goto("/examples/the-steps-of-a-run/");
-  await ready(page, "#sum");
-  const sum = page.locator("#sum");
-  await expect(sum).toContainText("Step 1 of 15");
-  await sum.getByRole("button", { name: "Next" }).click();
-  await expect(sum).toContainText("Step 2 of 15");
+  await ready(page, "#fact");
+  const steps = page.locator("paidia-output");
+  await expect(steps).toContainText("Step 1 of");
+  await steps.getByRole("button", { name: "Next" }).click();
+  await expect(steps).toContainText("Step 2 of");
+});
+
+test("a phrase of the text marks its place in the code", async ({ page }) => {
+  await page.goto("/examples/words-that-point-at-code/");
+  await ready(page, "#gcd");
+  await page.getByRole("button", { name: "the remainder" }).focus();
+  await expect(page.locator("#gcd .cm-content .pg-linked")).toHaveText("a % b");
+});
+
+test("the experiment runs with the noise that the reader sets", async ({ page }) => {
+  await page.goto("/examples/an-experiment-with-settings/");
+  await ready(page, "#bell");
+  const noise = page.locator("#bell").getByLabel(/Noise/);
+  await expect(noise).toHaveValue("5");
+  await noise.fill("0");
+  await page.locator("#bell").getByRole("button", { name: /^Run/ }).click();
+  const output = page.locator("#bell [part~=output]");
+  await expect(output.getByRole("img", { name: /00/ })).toBeVisible();
+});
+
+test("a tune is drawn at once and sounds only on the reader's press", async ({ page }) => {
+  await page.goto("/examples/music-with-its-score/");
+  await ready(page, "#tune");
+  const output = page.locator("#tune [part~=output]").first();
+  await expect(output.getByRole("button", { name: "Play" })).toBeVisible();
+  await expect(page.locator("#tune").getByRole("button", { name: /^bar 1, beat 1/ })).toBeVisible();
 });
 
 test("the result follows the sliders after the reader's first Run", async ({ page }) => {

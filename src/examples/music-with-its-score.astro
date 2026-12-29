@@ -1,0 +1,23 @@
+---
+// The tune, which is drawn once the reader sees it: the engine is small.
+import Play from "../components/Play.astro";
+import { CODE } from "./music-with-its-score";
+---
+
+<div class="music">
+  <Play id="tune" language="alphatex" tabs="music" autorun code={CODE} />
+</div>
+
+<style>
+  @layer components {
+    /* The place of the player and the score. */
+    .music :global(#tune) {
+      --pg-output-min-height: 25.8125rem;
+    }
+    @container page (width < 28rem) {
+      .music :global(#tune) {
+        --pg-output-min-height: 19.75rem;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+// The text with its phrases, and the program that they point at.
+import Play from "../components/Play.astro";
+import { CODE, TEXT } from "./words-that-point-at-code";
+import "./files/words.css";
+---
+
+<div class="explained">
+  <Fragment set:html={TEXT} />
+  <Play id="gcd" language="python" code={CODE} precompute />
+</div>
+
+<style>
+  @layer components {
+    .explained {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+  }
+</style>

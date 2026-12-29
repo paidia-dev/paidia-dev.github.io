@@ -136,7 +136,7 @@ rides through the front page once.
 runs the browser tests in Chromium, Firefox and WebKit, with the languages really running. The
 `csp` check skips `/paidia/`, whose frames have their own, looser policy by design.
 
-### 5.9 Paidia as its documents tell a user: decided 2026-12-28
+### 5.9 Paidia as its documents tell a user: decided 2026-12-28, amended 2026-12-29
 
 - **The Astro integration** (`@paidia/astro`) copies the directory, loads the elements on pages
   that have one, completes the policy, computes results at the build and runs every program once.
@@ -145,9 +145,14 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
 - **Results before Run** (`precompute`, `states`) wherever a program's result is worth seeing at
   once: a page is not empty, and no engine loads before the reader asks for it.
 - **No engine starts by itself.** A demo that needs one says so with a press, and the slider of
-  the front page runs its program only after the reader's first Run. Two examples show `autorun`,
-  which is a setting of Paidia: "The steps of a run" (MIPS, a small engine) and "Something that
-  moves" (HTML, which the browser itself draws).
+  the front page runs its program only after the reader's first Run. Three examples show `autorun`,
+  which is a setting of Paidia: "The steps of a run" (RISC-V, a small engine), "Something that
+  moves" (HTML, which the browser itself draws) and "Music with its score". AlphaTex has it on its
+  own page too: a tune that is computed at the build takes 60 kB of the page for each second, and
+  the engine has 0.8 MB.
+- **A page in one HTML file is shown and not served.** What `paidia pack` writes has its scripts
+  inside, and a policy as strict as this site's (5.2) forbids them. So "One file, no server" gives the
+  page and the command, and no file to download.
 
 ### 5.10 Nothing moves when a playground loads: decided 2026-12-06, amended 2026-12-29
 
@@ -168,6 +173,8 @@ the reader.
   phone. The names wrap as the tabs do, and the element keeps their height until its own tabs stand.
 - **On a narrow page the front page's headline has a line for each word,** so that it breaks the
   same with the font that stands in for its own.
+- **What only the loaded playground has gets its place from the page:** a player with its score, a
+  graph, the fields of an experiment (`pages/languages/[id].astro`, `src/examples/`).
 - **Proved by `tests/stability.spec.ts`,** which holds the scripts back, measures, and compares with
   the loaded page, in three browsers. It also looks at each frame while two pages load.
 

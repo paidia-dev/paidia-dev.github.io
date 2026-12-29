@@ -13,19 +13,5 @@ import { CODE } from "./a-chart";
     .chart :global(#geyser) {
       --picture: 22rem;
     }
-    .chart :global(#geyser)::part(full-size) {
-      display: none;
-    }
-    /* By night R's black lines on white become light lines on the card. */
-    @media (prefers-color-scheme: dark) {
-      :global(:root:not([data-theme="light"])) .chart :global(#geyser)::part(item-svg) {
-        filter: invert(1) hue-rotate(180deg);
-        mix-blend-mode: screen;
-      }
-    }
-    :global(:root[data-theme="dark"]) .chart :global(#geyser)::part(item-svg) {
-      filter: invert(1) hue-rotate(180deg);
-      mix-blend-mode: screen;
-    }
   }
 </style>

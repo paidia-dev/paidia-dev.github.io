@@ -1,40 +1,72 @@
 import type { ExampleContent } from "../lib/example";
 
-export const CODE = `# The sum of 3, 2 and 1.
-        li   $t0, 3
-        li   $a0, 0
-loop:   add  $a0, $a0, $t0
-        addi $t0, $t0, -1
-        bnez $t0, loop
+export const CODE = `# 3! by recursion: each call keeps its number on the stack.
+        li   a0, 3
+        call fact
+        li   a7, 1          # print a0
+        ecall
+        li   a7, 10         # end
+        ecall
 
-        li   $v0, 1     # print $a0
-        syscall
-        li   $v0, 10    # end
-        syscall`;
+fact:   addi sp, sp, -8
+        sw   ra, 4(sp)      # where to go on afterwards
+        sw   a0, 0(sp)
+        addi a0, a0, -1
+        beqz a0, last
+        call fact
+        lw   t0, 0(sp)
+        mul  a0, a0, t0
+        j    back
+last:   li   a0, 1
+back:   lw   ra, 4(sp)
+        addi sp, sp, 8
+        ret`;
 
 export default {
   description:
-    "A small MIPS program that the reader goes through one instruction at a time, forward and back, with what each step changed.",
+    "A RISC-V program that the reader goes through one instruction at a time, forward and back, with the registers and the stack after each.",
+  wide: true,
   tries: [
-    ["footprints", "Go forward and back with the buttons or the slider"],
-    ["highlighter", "The instruction of each step is marked in the code"],
-    ["pencil-line", "Change 3 to 5 and press Run: the loop takes more steps"],
+    ["footprints", "Press Next, and see each call put its number on the stack"],
+    ["highlighter", "The instruction is marked in the code, and what it changed in the registers"],
+    ["pencil-line", "Change 3 to 4 and press Run: the stack grows higher"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<paidia-playground language="mips" tabs="steps" autorun>
-  <pre><code>${CODE}</code></pre>
-</paidia-playground>`,
+      code: `<link rel="stylesheet" href="/steps.css">
+<div class="steps">
+  <paidia-playground id="fact" language="riscv" tabs="none" autorun>
+    <pre><code>${CODE}</code></pre>
+  </paidia-playground>
+  <paidia-output for="fact" output="steps"></paidia-output>
+</div>`,
+    },
+    {
+      name: "steps.css",
+      language: "css",
+      code: `.steps {
+  display: grid;
+  gap: 1rem;
+}
+.steps > * {
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}`,
     },
     {
       name: "Markdown",
       language: "md",
-      code: `\`\`\`mips playground tabs="steps" autorun
+      code: `\`\`\`riscv playground tabs="steps" autorun
 ${CODE}
 \`\`\``,
     },
   ],
+  note: `The assembly of <a href="/languages/mips/">MIPS</a>, <a href="/languages/arm64/">ARM</a> and <a href="/languages/x86-64/">x86-64</a> has such steps too.`,
   docs: ["outputs"],
 } satisfies ExampleContent;
