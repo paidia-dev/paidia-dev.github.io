@@ -1,13 +1,21 @@
-; Rules add what is equal, and then two forms are found the same.
-(datatype Math
+; Simplify (a * 2) / 2 to a by
+; equality saturation
+(datatype Expr
   (Num i64)
   (Var String)
-  (Add Math Math)
-  (Mul Math Math))
-(rewrite (Mul a (Add b c)) (Add (Mul a b) (Mul a c)))
-(rewrite (Mul (Num a) (Num b)) (Num (* a b)))
+  (Mul Expr Expr)
+  (Div Expr Expr)
+  (Shl Expr Expr))
 
-(let $sum (Mul (Num 2) (Add (Var "x") (Num 3))))
-(run 5)
-(check (= $sum (Add (Mul (Num 2) (Var "x")) (Num 6))))
-(extract $sum 3)
+; A rewrite keeps the old form of a term: the first rule makes the
+; product a shift, and the second still finds the product.
+(rewrite (Mul x (Num 2)) (Shl x (Num 1)))
+(rewrite (Div (Mul x y) z) (Mul x (Div y z)))
+(rewrite (Div (Num n) (Num n)) (Num 1) :when ((!= n 0)))
+(rewrite (Mul x (Num 1)) x)
+
+(let $e (Div (Mul (Var "a") (Num 2)) (Num 2)))
+(run 3)
+(check (= $e (Var "a")))
+(extract $e)
+(extract $e 5)   ; other forms of it

@@ -13,6 +13,8 @@ const SHARED: Record<string, string> = {
   registers: "Each register at the end",
   memory: "What the program wrote to memory",
   steps: "The registers, the stack and the memory after each instruction",
+  diagram: "The registers, the stack and the memory, drawn at each step",
+  layout: "Each struct and class, byte by byte, with its padding",
   listing: "The machine code beside each line",
   drawing: "The proof as a picture to save",
   export: "The proof in LaTeX and Typst",
@@ -29,6 +31,8 @@ const QUANTUM = {
   steps: "The quantum state after each statement",
 };
 
+const VARIABLES = "The variables after each statement";
+
 /** The same for one language, before those above. */
 const OF: Record<string, Record<string, string>> = {
   abella: {
@@ -42,11 +46,12 @@ const OF: Record<string, Record<string, string>> = {
     normalise: "The normal form of an expression",
   },
   alphatex: {
-    music: "The sheet music, each note marked as it sounds",
+    music: "The sound as a wave, and the sheet music, each note marked as it sounds",
     files: "The piece as MIDI and for Guitar Pro",
   },
   beancount: {
     balances: "Each account, and what is in it",
+    expenses: "The expenses, as bars",
     journal: "The entries of the account at the cursor",
     query: "The answers to the ledger's queries",
   },
@@ -78,6 +83,7 @@ const OF: Record<string, Record<string, string>> = {
   clingo: {
     run: "What clingo prints",
     answers: "Each answer set as a table",
+    graph: "Each answer set, drawn as a graph",
     optimization: "Each better answer, up to the best",
     statistics: "How the solver got there",
     ground: "The program without variables",
@@ -108,7 +114,11 @@ const OF: Record<string, Record<string, string>> = {
     core: "The program in Core Erlang",
     beam: "The program in BEAM assembly",
   },
-  forth: { run: "What the program prints, and the stacks it leaves" },
+  forth: {
+    run: "What the program prints, and the stacks it leaves",
+    diagram: "The stacks and the arrays, drawn after each word",
+    steps: "The stacks and the variables after each word",
+  },
   fortran: { hlfir: "The compiler's own form of the program" },
   fsharp: { types: "The type of each definition" },
   gleam: {
@@ -123,6 +133,10 @@ const OF: Record<string, Record<string, string>> = {
   go: {
     assembly: "The compiler's assembly, linked to the lines",
     optimizer: "What was inlined, and what is on the heap",
+  },
+  glsl: {
+    run: "The picture, which moves",
+    translated: "The same shader in HLSL, Metal or SPIR-V",
   },
   "go-game": {
     position: "The board after the move at the cursor",
@@ -171,6 +185,8 @@ const OF: Record<string, Record<string, string>> = {
     passes: "The code after passes of your choice",
     optimized: "The code after -O2",
     graph: "The control flow of each function, drawn",
+    diagram: "The values and the memory, drawn at each step",
+    steps: "The values and the memory after each instruction",
   },
   logic: {
     run: "Whether it is valid",
@@ -189,6 +205,7 @@ const OF: Record<string, Record<string, string>> = {
   minizinc: {
     run: "What MiniZinc prints",
     solution: "Each solution as a table",
+    drawing: "What the model draws",
     optimization: "Each better solution, up to the best",
     statistics: "How the solver got there",
     flatzinc: "The model as the solver gets it",
@@ -202,7 +219,7 @@ const OF: Record<string, Record<string, string>> = {
   nix: {
     run: "The value of the expression",
     json: "The value as JSON",
-    derivations: "What Nix would build, with the store paths",
+    derivations: "What Nix would build, and which derivation needs which",
     parsed: "The expression as Nix reads it",
   },
   ocaml: { run: "The type and value of each definition, and what is printed" },
@@ -210,17 +227,31 @@ const OF: Record<string, Record<string, string>> = {
   oxcaml: { run: "The type and value of each definition, and what is printed" },
   php: { run: "What the program prints, web pages as pages" },
   prolog: {
-    run: "The answers to each query, as a table",
+    run: "The answers to each query, as a table or as trees",
     proof: "Why an answer holds, as a tree",
   },
-  python: { run: "What the program prints, and its charts" },
+  lua: { diagram: "The variables and the lists, drawn at each step", steps: VARIABLES },
+  python: {
+    run: "What the program prints, its charts and drawings",
+    diagram: "The variables and the lists, drawn at each step",
+    steps: VARIABLES,
+  },
+  "python-manim": {
+    run: "Each scene as an animation, and what the program prints",
+    diagram: "The variables and the lists, drawn at each step",
+    steps: VARIABLES,
+  },
   qsharp: QUANTUM,
   r: { run: "What the program prints, and its plots" },
   rocq: {
     goals: "What is left to prove after each step",
     run: "The answers to Compute, Check and Print",
   },
-  ruby: { types: "The types that TypeProf infers" },
+  ruby: {
+    types: "The types that TypeProf infers",
+    diagram: "The variables and the arrays, drawn at each step",
+    steps: VARIABLES,
+  },
   rust: { expand: "What the macro at the cursor becomes" },
   rzk: {
     run: "Errors, and the holes that are left",
@@ -252,7 +283,7 @@ const OF: Record<string, Record<string, string>> = {
   },
   sql: {
     run: "The result of each query, as a table",
-    schema: "The tables, their columns and types",
+    schema: "The tables, their columns, and the keys that join them",
   },
   twelf: {
     run: "Each declaration with its full type",

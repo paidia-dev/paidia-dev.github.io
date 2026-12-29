@@ -1,24 +1,28 @@
-// Each choice opens a way through the story.
-VAR lamp = false
+// A story that returns to the same place. The text at the platform
+// changes with each visit, and {platform} counts the visits.
+VAR key = false
 
--> path
+-> platform
 
-=== path ===
-The storm has put out the lighthouse. A path leads up to its door, another one down to the boats.
-*   [Climb to the lighthouse] -> door
-*   [Go down to the boats] -> boats
+=== platform ===
+{ stopping:
+- It is two minutes to midnight. You are waiting for the last train.
+- It is two minutes to midnight again.
+- It is still two minutes to midnight.
+}
++   [Wait for the train] -> wait
++   {not key} [Ask the guard] -> guard
++   {key} [Wind the station clock] -> clock
 
-=== boats ===
-Between two boats you find a lamp. It still burns.
-~ lamp = true
-+   [Take it up to the lighthouse] -> door
+=== wait ===
+You wait ten minutes. No train comes, and the clock has not moved.
+-> platform
 
-=== door ===
-The door stands open. Inside it is {lamp: bright enough to see the stairs|too dark to see your hand}.
-+   {lamp} [Climb the stairs] -> light
-+   {not lamp} [Go back and look for a light] -> boats
+=== guard ===
+"The clock has stopped," the guard says. "The train leaves at midnight." He gives you the key of the clock.
+~ key = true
+-> platform
 
-=== light ===
-You hold your lamp to the wick, and the great light turns again.
-Far out, a ship changes its course.
+=== clock ===
+You wind the clock. It strikes twelve, and the train comes in. You were on the platform {platform} times.
 -> END

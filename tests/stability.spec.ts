@@ -8,8 +8,10 @@ import { drawAll } from "./helpers.ts";
 const PAGES = [
   "/",
   "/examples/an-exercise-that-checks-itself/",
+  "/examples/coding-challenges/",
   "/examples/the-steps-of-a-run/",
   "/examples/a-chart/",
+  "/examples/a-chess-game/",
   "/examples/a-page-to-try-and-share/",
   "/examples/questions-to-a-database/",
   "/examples/what-a-compiler-makes/",
@@ -20,10 +22,12 @@ const PAGES = [
   "/languages/logic/",
   "/languages/rocq/",
   "/languages/rust/",
-  // A score that no build computes, fields above a result, and a story that goes on.
+  // A score that no build computes, fields above a result, a story that goes on, and a picture that
+  // the graphics card draws.
   "/examples/music-with-its-score/",
   "/examples/an-experiment-with-settings/",
   "/languages/ink/",
+  "/languages/glsl/",
 ];
 
 /** Each visible playground's id and height, once the fonts are there. */
@@ -45,7 +49,8 @@ for (const path of PAGES) {
     test(title, { tag: "@first" }, async ({ browser, baseURL }) => {
       const context = await browser.newContext({
         ...(baseURL ? { baseURL } : {}),
-        viewport: { width, height: 900 },
+        // An editor measures a wrapped line once it comes near the window, and guesses its rows before.
+        viewport: { width, height: 2400 },
       });
       const early = await context.newPage();
       await early.route("**/*.js", () => undefined);

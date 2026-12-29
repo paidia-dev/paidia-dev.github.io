@@ -1,14 +1,67 @@
-:root {
-  color-scheme: light;
-  font-family: Georgia, serif;
-  background: linear-gradient(160deg, peachpuff, white 60%);
+/* The list of the sample page, drawn as the orbits of Mercury,
+   Venus and Earth, to scale. One second is 30 days. */
+body {
+  background: #0b1026;
 }
-
-h1 {
-  color: darkslateblue;
-  text-decoration: underline wavy tomato 2px;
+header,
+p,
+form,
+table,
+footer {
+  display: none;
 }
-
-li:nth-child(odd) {
-  color: tomato;
+ul {
+  position: relative;
+  width: 18rem;
+  height: 18rem;
+  margin: auto;
+  padding: 0;
+  color: transparent;
+  list-style: none;
+  background: radial-gradient(gold 0 1rem, #f80a 1.1rem, transparent 2.2rem);
+}
+li {
+  position: absolute;
+  inset: calc(9rem - var(--radius));
+  border: 1px solid #fff3;
+  border-radius: 50%;
+  animation: turn calc(var(--days) / 30 * 1s) linear infinite;
+}
+li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  left: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--colour);
+}
+li:nth-child(1) {
+  /* Mercury */
+  --days: 88;
+  --radius: 3.25rem;
+  --colour: silver;
+}
+li:nth-child(2) {
+  /* Venus */
+  --days: 225;
+  --radius: 6.07rem;
+  --colour: orange;
+}
+li:nth-child(3) {
+  /* Earth */
+  --days: 365;
+  --radius: 8.4rem;
+  --colour: deepskyblue;
+}
+@keyframes turn {
+  to {
+    rotate: -360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  li {
+    animation: none;
+  }
 }

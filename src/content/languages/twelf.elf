@@ -1,15 +1,25 @@
+% A game of matches: take one or two
+% in turn, and the last one wins
 nat : type.
 z : nat.
 s : nat -> nat.
 
-plus : nat -> nat -> nat -> type.
-plus-z : plus z N N.
-plus-s : plus (s M) N (s K) <- plus M N K.
+win : nat -> type.        % the player whose turn it is can win
+lose : nat -> type.       % the other player can win
 
-% Which two numbers have the sum 2?
-%query 3 * plus X Y (s (s z)).
+none : lose z.
+one : lose N -> win (s N).
+two : lose N -> win (s (s N)).
+both : win (s N) -> win (s (s N)) -> lose (s (s (s N))).
 
-% Twelf proves that every two numbers have a sum.
-%mode plus +M +N -K.
-%worlds () (plus _ _ _).
-%total M (plus M _ _).
+% With 5 matches the first player wins: the proof is the strategy.
+%query 1 1 Strategy : win (s (s (s (s (s z))))).
+% With 6 matches there is no such proof.
+%query 0 1 Strategy : win (s (s (s (s (s (s z)))))).
+
+% For every N: if N matches lose, so do N + 3.
+more : lose N -> lose (s (s (s N))) -> type.
+%mode more +D -E.
+- : more D (both (one D) (two D)).
+%worlds () (more _ _).
+%total D (more D _).

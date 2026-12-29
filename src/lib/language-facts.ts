@@ -64,12 +64,21 @@ export function editorWords(line: string): string {
 }
 
 /** Those of which the README's column "Runs on" says more than the version does. */
-const BY_ENGINE = new Set(["python", "c", "cpp", "java", "scala", "typescript"]);
+const BY_ENGINE = new Set([
+  "python",
+  "python-manim",
+  "c",
+  "cpp",
+  "glsl",
+  "java",
+  "scala",
+  "typescript",
+]);
 
 /** What runs it, with a version. */
 export function engineWords(id: string, name: string, engine: string, version: string): string {
-  if (engine.startsWith("The browser")) return "The browser's own engine";
   if (BY_ENGINE.has(id)) return engine;
+  if (engine.startsWith("The browser")) return "The browser's own engine";
   if (/^\D/.test(version)) return version;
   return `${name}${/\d$/.test(name) ? ", version" : ""} ${version}`;
 }
@@ -101,11 +110,17 @@ function homeOf({ id, name }: Language): Link | undefined {
 }
 
 /** The entries whose "Editor" only refers to that of another language. */
-const EDITOR_AS: Record<string, string> = { cpp: "c", oxcaml: "ocaml", "x86-64-gas": "x86-64" };
+const EDITOR_AS: Record<string, string> = {
+  cpp: "c",
+  oxcaml: "ocaml",
+  "python-manim": "python",
+  "x86-64-gas": "x86-64",
+};
 
 /** How an exercise's tests are written. */
 const TESTS: Record<string, Written> = {
   python: ["Tests with assert or unittest", "with `assert`, or the methods of a `unittest"],
+  "python-manim": ["Tests with assert or unittest", "**Tests:** as for Python"],
   javascript: ["Tests with node:test", "of `node:test`"],
   typescript: ["Tests with node:test", "of `node:test`"],
   java: ["Tests with JUnit", "with JUnit 5's assertions"],
@@ -144,6 +159,10 @@ const TESTS: Record<string, Written> = {
 /** What the cells of a notebook share. */
 const SESSIONS: Record<string, Written> = {
   python: ["Notebook cells keep names, files and imports", "keeps names, imports, files"],
+  "python-manim": [
+    "A notebook cell shows the scenes it defines",
+    "A cell shows the scenes that it defines",
+  ],
   ocaml: ["Notebook cells keep definitions and files", "keeps definitions, the toplevel's"],
   oxcaml: ["Notebook cells keep definitions and files", "**Session:** as for OCaml"],
 };
@@ -151,6 +170,7 @@ const SESSIONS: Record<string, Written> = {
 /** The limit that most readers meet first. */
 const LIMITS: Record<string, Written> = {
   python: ["No threads, processes or network", "no threads, processes, network"],
+  "python-manim": ["Needs WebGPU, which not every browser has", "it is drawn by WebGPU"],
   javascript: ["No DOM, network or Node.js modules", "(the DOM), no network and none of Node.js"],
   typescript: ["No DOM, network or Node.js modules", "**Limits:** as for JavaScript"],
   java: ["No thread pools, virtual threads or network", "no thread pools, virtual threads"],
@@ -208,6 +228,7 @@ const LIMITS: Record<string, Written> = {
   d2: ["No icons or images from the web", "icons and images from the web are not loaded"],
   dbml: ["No SQL for SQLite", "DBML has no exporter for SQLite"],
   dot: ["Images from files are not drawn", "Images from files are not drawn"],
+  glsl: ["No textures, sound or vertex shaders", "no sound, no vertex shader"],
   english: ["Finds many mistakes, not all", "Harper finds many mistakes, not all"],
   "github-actions": ["Nothing of a workflow runs", "Nothing of it runs: no job starts"],
   "go-game": ["No score is counted", "no score is counted"],

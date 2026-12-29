@@ -1,18 +1,28 @@
 /**
  * "An editor in your app" (src/examples/an-editor-in-your-app.astro): the text
- * of the editor and the result of the last run are signals of the app, which
- * has buttons of its own that put another program in the editor.
+ * of the editor and what the program printed are signals of the app, which draws
+ * a meadow from the printed arrows and has buttons of its own that put another
+ * program in the editor.
  */
 import { itemsToText } from "@paidia/core/items";
 import { Playground } from "@paidia/solid";
 import { createSignal, For } from "solid-js";
+import { meadow } from "../examples/files/meadow";
+import "../lib/ui/sandbox";
 
 export function OwnApp(props: { programs: Readonly<Record<string, string>> }) {
   const [code, setCode] = createSignal(() => Object.values(props.programs)[0] ?? "");
-  const [result, setResult] = createSignal("");
+  const [printed, setPrinted] = createSignal("");
+  const words = () =>
+    meadow(printed()).includes("🍯")
+      ? "The bee has reached the flower"
+      : "A meadow: the bee is not at the flower yet";
 
   return (
     <div class="own-app">
+      <pre class="meadow" role="img" aria-label={words()}>
+        {meadow(printed())}
+      </pre>
       <div class="options">
         <For each={Object.entries(props.programs)}>
           {([name, program]) => (
@@ -34,20 +44,11 @@ export function OwnApp(props: { programs: Readonly<Record<string, string>> }) {
         tabs="run"
         value={code()}
         onInput={(value) => setCode(value)}
-        onItems={({ output, items, final }) => {
-          if (output === "run" && final) setResult(itemsToText(items).trim());
+        onItems={({ output, items }) => {
+          if (output === "run") setPrinted(itemsToText(items));
         }}
       />
-      <dl>
-        <div>
-          <dt>Characters</dt>
-          <dd>{code().length}</dd>
-        </div>
-        <div>
-          <dt>Last result</dt>
-          <dd class="mono">{result() || "none yet"}</dd>
-        </div>
-      </dl>
+      <p>{code().length} characters</p>
     </div>
   );
 }

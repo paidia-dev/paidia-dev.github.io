@@ -1,3 +1,4 @@
-% fragment: intuitionistic
-% One of De Morgan's laws, without the excluded middle
-~(a \/ b) |- ~a /\ ~b
+% Dummett's law: valid in classical
+% logic, not in `intuitionistic`
+% fragment: classical
+(p -> q) \/ (q -> p)

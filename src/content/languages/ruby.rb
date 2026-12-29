@@ -1,10 +1,17 @@
-def palindrome?(word) = word == word.reverse
+# Feedback for Wordle-style guesses
+def feedback(guess, answer)
+  pairs = guess.chars.zip(answer.chars)
+  unmatched = pairs.reject { |g, a| g == a }.map(&:last)
 
-words = %w[level ruby noon rails radar]
-palindromes, others = words.partition { |word| palindrome?(word) }
+  pairs.map do |g, a|
+    next "🟩" if g == a
+    next "⬜" unless unmatched.include?(g)
+    unmatched.delete_at(unmatched.index(g)) # each letter counts once
+    "🟨"
+  end
+end
 
-puts "Palindromes: #{palindromes.join(", ")}"
-puts "Others: #{others.map(&:capitalize).join(", ")}"
-
-3.downto(1) { |n| puts "#{n}…" }
-puts "Go"
+%w[apple salon melon lemon].each do |guess|
+  letters = guess.upcase.chars.join(" ")
+  puts "#{letters}   #{feedback(guess, "lemon").join}"
+end

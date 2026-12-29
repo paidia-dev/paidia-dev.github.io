@@ -1,2 +1,3 @@
-% What is true need not be necessarily true.
-p -> []p
+% ◇ does not distribute over ∧:
+% this sequent has a countermodel
+<>rain /\ <>sun |- <>(rain /\ sun)

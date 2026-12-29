@@ -16,7 +16,7 @@ export type Kind =
   | "Systems"
   | "Functional"
   | "Proofs and logic"
-  | "Diagrams"
+  | "Diagrams and pictures"
   | "Science"
   | "Games, music and prose";
 
@@ -85,6 +85,7 @@ export const ALSO: Record<string, string> = {
   "latex-math": "tex mathjax katex equation mathematics braille",
   smiles: "chemistry molecule rdkit",
   dot: "dot gv graph diagram",
+  glsl: "shader fragment frag webgl shadertoy graphics",
   d2: "diagram architecture flowchart",
   dbml: "database schema diagram",
   chess: "pgn fen",
@@ -102,6 +103,7 @@ export const ALSO: Record<string, string> = {
   qsharp: "qsharp q sharp quantum circuit",
   sql: "sqlite database postgres mysql",
   python: "pyodide numpy",
+  "python-manim": "manim manimgx mathematics animation video 3blue1brown",
   javascript: "js node",
   typescript: "ts",
   clojurescript: "clojure",
@@ -130,8 +132,8 @@ const KINDS: Record<Kind, string> = {
     "haskell ocaml oxcaml fsharp scala elixir erlang scheme common-lisp clojurescript sml koka effekt gleam lambda idris2 agda",
   "Proofs and logic":
     "rocq agda idris2 lean rocq-server abella twelf rzk smtlib prolog elpi logic modal-logic linear-logic calculus lambda egglog clingo",
-  Diagrams: "dot d2 dbml",
-  Science: "python r fortran latex-math smiles openqasm qsharp",
+  "Diagrams and pictures": "dot d2 dbml glsl python-manim logo smiles",
+  Science: "python python-manim r fortran latex-math smiles openqasm qsharp",
   "Games, music and prose": "chess go-game alphatex ink english typst logo",
 };
 

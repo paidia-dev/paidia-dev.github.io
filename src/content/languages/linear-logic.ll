@@ -1,3 +1,7 @@
-% fragment: ill
-% Every assumption is used once: a coin buys one tea, not two.
-coin, coin -o tea, tea -o joy |- joy
+% fragment: intuitionistic
+% Each resource is used once: two
+% euros buy a coffee and a cake
+euro, euro,
+euro -o coffee,
+euro -o cake
+|- coffee * cake

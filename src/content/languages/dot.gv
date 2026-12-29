@@ -1,19 +1,26 @@
-// Reads a binary number, digit by digit, and accepts the multiples
-// of three. A state is the remainder of what it has read so far.
+// How the word for tea spread: as "te" by sea from the ports of
+// Fujian, as "cha" by land
 digraph {
   rankdir=LR
-  node [shape=circle]
+  ranksep=0.9
+  nodesep=0.15
+  bgcolor="#fffaf0"
+  node [shape=box, style="rounded,filled", color=white, fontname="Helvetica"]
+  edge [arrowhead=none, penwidth=2]
+  "茶" [shape=circle, fillcolor="#c1121f", fontcolor=white, fontsize=28]
 
-  start [shape=point]
-  r0 [label="0", shape=doublecircle]
-  r1 [label="1"]
-  r2 [label="2"]
+  node [fillcolor="#bde0fe"]
+  edge [color="#3a86c8"]
+  te [label="te\nby sea", shape=ellipse]
+  "茶" -> te -> {"Malay teh" "Dutch thee"}
+  "Dutch thee" -> {"English tea" "French thé" "German Tee"}
 
-  start -> r0
-  r0 -> r0 [label="0"]
-  r0 -> r1 [label="1"]
-  r1 -> r2 [label="0"]
-  r1 -> r0 [label="1"]
-  r2 -> r1 [label="0"]
-  r2 -> r2 [label="1"]
+  node [fillcolor="#ffd6a5"]
+  edge [color="#e07a1f"]
+  cha [label="cha\nby land", shape=ellipse]
+  "茶" -> cha -> {"Persian chay" "Russian chai"}
+  "Persian chay" -> {"Hindi chai" "Arabic shay" "Turkish çay"}
+
+  // Portugal traded by sea too, but in Macao, where the word is cha.
+  cha -> "Portuguese chá" [color="#3a86c8", style=dashed]
 }

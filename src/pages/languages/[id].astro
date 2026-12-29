@@ -12,7 +12,7 @@ import Icon from "../../components/Icon.astro";
 import Note from "../../components/Note.astro";
 import Play from "../../components/Play.astro";
 import Recording from "../../components/Recording.astro";
-import TabNames from "../../components/TabNames.astro";
+import Setting from "../../components/Setting.astro";
 import Base from "../../layouts/Base.astro";
 import { enginesOf, WHY_RECORDED } from "../../lib/engines";
 import { fill, languageFills } from "../../lib/fills";
@@ -70,12 +70,12 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
         <section class="sized" aria-label="Playground" data-goal={firstGoalOf(language)} data-recorded={live ? undefined : ""} data-tabs={live ? undefined : ""}>
           {live ? (
             <div data-engine={recordings.length > 0 ? "" : undefined}>
-              <TabNames names={outputs.map(({ title }) => title)}><Play {...playOf(language)} /></TabNames>
+              <Play {...playOf(language)} />
             </div>
           ) : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
           {recordings.map(({ key, code, output, answers }) => (
             <div class="recorded-engine" data-engine={key} hidden>
-              <Recording name={fullName} language={id === "rocq" ? "coq" : id} {code} {output} {answers} start={7} />
+              <Recording name={fullName} language={id === "rocq" ? "coq" : id} {code} {output} {answers} />
               <Note>These are the results of an earlier run. {WHY_RECORDED[key]}</Note>
             </div>
           ))}
@@ -119,6 +119,7 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       <section aria-labelledby="add">
         <h2 class="display" id="add">Add it</h2>
         <Code code={add} language={install.language} file={install.file} />
+        <Setting language={id} />
         <p class="steps"><a class="link" href={`/start/?language=${id}`}>All steps for your site</a></p>
       </section>
     </div>
@@ -200,7 +201,7 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
     }
     /* The places of results that the copy before the editor does not have in full, so that nothing
        moves (styles/playground.css): a player and its score, a graph, the choices of a story, two web
-       pages, a typeset one, and the drawing of a model. */
+       pages, a typeset one, the drawing of a model, and what the graphics card draws. */
     .sized :global([language="alphatex"]) {
       --pg-output-min-height: 31.6875rem;
     }
@@ -211,10 +212,23 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       --pg-output-min-height: 11.5625rem;
     }
     .sized :global([language="html"]) {
-      --pg-output-min-height: 18.5rem;
+      --pg-output-min-height: 20.8125rem;
     }
     .sized :global([language="css"]) {
       --pg-output-min-height: 21.25rem;
+    }
+    /* 16 to 9 in the card, less its border and what stands beside the picture. Below it are the buttons. */
+    .sized {
+      container-type: inline-size;
+    }
+    .sized :global(paidia-playground) {
+      --picture-height: calc((100cqi - 2px - 2rem) * 9 / 16);
+    }
+    .sized :global([language="glsl"]) {
+      --pg-output-min-height: calc(var(--picture-height) + 3.5625rem);
+    }
+    .sized :global([language="python-manim"]) {
+      --pg-output-min-height: calc(var(--picture-height) + 3.1875rem);
     }
     @container page (width < 22rem) {
       .sized :global([language="css"]) {
@@ -230,7 +244,10 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
         --pg-output-min-height: 26.3125rem;
       }
       .sized :global([language="ink"]) {
-        --pg-output-min-height: 17.4375rem;
+        --pg-output-min-height: 15.9375rem;
+      }
+      .sized :global([language="html"]) {
+        --pg-output-min-height: 18.5rem;
       }
     }
     /* Here a line above the score wraps once more. */
@@ -276,9 +293,8 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       gap: 1.125rem;
       text-wrap: balance;
     }
-    /* Tabs in the page's own words, which look as those of a playground: those of a recorded program,
-       and the names that stand there before the editor comes (components/TabNames.astro). */
-    .sized :global(:is(.recorded-tabs, .tab-names)) {
+    /* The tabs of a recorded program are the page's own and look as those of a playground. */
+    .sized :global(.recorded-tabs) {
       display: flex;
       flex-wrap: wrap;
       gap: 0.125rem;
@@ -286,7 +302,7 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       border-top: 1px solid var(--pg-border);
       background: linear-gradient(var(--pg-border), var(--pg-border)) bottom / 100% 1px no-repeat;
     }
-    .sized :global(:is(.recorded-tabs, .tab-names) > *) {
+    .sized :global(.recorded-tabs > *) {
       position: relative;
       display: flex;
       align-items: center;
@@ -299,10 +315,10 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
     .sized :global(.recorded-tabs button:focus-visible) {
       outline-offset: -3px;
     }
-    .sized :global(:is(.recorded-tabs [aria-selected="true"], .tab-names > :first-child)) {
+    .sized :global(.recorded-tabs [aria-selected="true"]) {
       color: inherit;
     }
-    .sized :global(:is(.recorded-tabs [aria-selected="true"], .tab-names > :first-child)::after) {
+    .sized :global(.recorded-tabs [aria-selected="true"]::after) {
       position: absolute;
       inset: auto 0.75rem 0;
       height: 3px;
@@ -310,15 +326,11 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       background: currentColor;
       content: "";
     }
-    .sized :global(paidia-playground)::part(tabs) {
-      box-sizing: border-box;
-      min-height: var(--names-height, 0);
-    }
     .sized :global(.pg-static-output[data-pane]:not([hidden])) {
       display: block;
     }
     /* The view keeps a place for one row of tabs above a result; here the rows are real. */
-    .sized :global(:is(.recorded-tabs, .tab-names) ~ .pg-static-output) {
+    .sized :global(.recorded-tabs ~ .pg-static-output) {
       min-height: calc(var(--pg-output-min-height) + 1.5rem);
       max-height: calc(var(--pg-output-max-height) + 1.5rem);
       border-top: 0;

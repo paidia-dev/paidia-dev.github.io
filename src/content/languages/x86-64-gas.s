@@ -1,12 +1,15 @@
+# Reverses a word with bswap
         .globl  main
         .data
-word:   .ascii  "stressed\n"
+word:   .ascii  "stressed\n"            # 8 letters fill rax
+
         .text
 main:   movq    word(%rip), %rax
-        bswapq  %rax                    # turns the letters round
+        bswapq  %rax
         movq    %rax, word(%rip)
+
         movl    $1, %eax                # write
-        movl    $1, %edi                # to the output
+        movl    $1, %edi                # to standard output
         leaq    word(%rip), %rsi
         movl    $9, %edx                # nine bytes
         syscall

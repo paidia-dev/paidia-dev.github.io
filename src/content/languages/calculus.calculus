@@ -1,2 +1,6 @@
-% From "a or b" and what follows from each
-a \/ b, a -> c, b -> c |- c
+% Fault diagnosis of a car radio:
+% the headlights still work
+battery \/ fuse,    % one of them has failed
+battery -> dark,    % no headlights without a battery
+~dark
+|- fuse

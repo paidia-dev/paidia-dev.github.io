@@ -1,16 +1,19 @@
-/// Grover's search: finds 11 among the four numbers of
-/// two bits, and asks only once.
-operation Main() : Result[] {
-    use qubits = Qubit[2];
-    ApplyToEach(H, qubits);      // all four at once
+/// Quantum teleportation: a qubit's
+/// state moves to another qubit
+import Std.Math.PI;
 
-    CZ(qubits[0], qubits[1]);    // the question: marks 11
+operation Main() : Result {
+    use (message, here, there) = (Qubit(), Qubit(), Qubit());
+    Ry(PI() / 3.0, message);   // the state to send: 25 % One
 
-    within {                     // makes what is marked larger
-        ApplyToEachA(H, qubits);
-        ApplyToEachA(X, qubits);
-    } apply {
-        CZ(qubits[0], qubits[1]);
-    }
-    MResetEachZ(qubits)
+    H(here);                   // an entangled pair
+    CNOT(here, there);
+
+    CNOT(message, here);       // measure the message with one half
+    H(message);
+    let (x, z) = (MResetZ(here), MResetZ(message));
+
+    if x == One { X(there); }  // two bits correct the other half
+    if z == One { Z(there); }
+    return MResetZ(there);     // 25 % One again
 }

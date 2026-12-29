@@ -95,7 +95,7 @@ test("Rust's page marks the mistake in the program", async ({ page }) => {
     .click();
   await expect
     .poll(async () => JSON.stringify(await rust.diagnostics()), { timeout: 60_000 })
-    .toContain("expected String, found i32");
+    .toContain("missing match arm: `Docked { .. }` not covered");
 });
 
 test("a proof opens on its first goal, and steps without an engine", async ({ page }) => {
@@ -108,9 +108,9 @@ test("a proof opens on its first goal, and steps without an engine", async ({ pa
   await ready(page, "#program");
   const proof = page.locator("#program");
   const goals = proof.locator("[part~=output]");
-  await expect(goals).toContainText("forall n : nat, double n = n + n");
+  await expect(goals).toContainText(/forall n : nat,\s+let \(a, b\) := pay n in/);
   await proof.getByRole("button", { name: "Step", exact: true }).click();
-  await expect(goals).toContainText(/n : nat\s+double n = n \+ n/);
+  await expect(goals).toContainText(/let \(a, b\) := pay 0 in\s+3 \* a \+ 5 \* b = 8 \+ 0/);
   expect(engine).toEqual([]);
   await expect(page.locator("iframe")).toHaveCount(0);
 });
@@ -118,13 +118,14 @@ test("a proof opens on its first goal, and steps without an engine", async ({ pa
 test("a language that does not run here shows recorded results, and says so", async ({ page }) => {
   await page.goto("/languages/elixir/");
   const program = page.locator("main paidia-playground");
-  const printed = program.getByText("Right triangles: [");
+  const printed = program.getByText("Most first choices:");
   const tree = program.getByText(":__block__");
-  await expect(printed.last()).toBeVisible();
+  // The words are in the program too, in what it prints and in its tree.
+  await expect(printed.filter({ visible: true })).toHaveCount(2);
   await expect(tree.first()).toBeHidden();
   await program.getByRole("tab", { name: "Quoted expression" }).click();
   await expect(tree.first()).toBeVisible();
-  await expect(printed.last()).toBeHidden();
+  await expect(printed.nth(1)).toBeHidden();
   await expect(program.getByRole("button")).toHaveCount(0);
   await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
 });
@@ -151,8 +152,9 @@ test("an engine that needs a server shows its recording in the playground's plac
   await page.getByRole("button", { name: "See a run: On your server" }).click();
   await expect(page.getByRole("radio", { name: "On your server" })).toBeFocused();
   await expect(page.locator("#program")).toBeHidden();
-  await page.getByRole("tab", { name: "elim: n" }).click();
   await expect(page.getByText("Goal 2 of 2")).toBeVisible();
+  await page.getByRole("tab", { name: "exists p => //." }).click();
+  await expect(page.getByText("Goal 2 of 2")).toBeHidden();
   await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
   await page.getByRole("radio", { name: "In the browser" }).check();
   await expect(page.locator("#program")).toBeVisible();

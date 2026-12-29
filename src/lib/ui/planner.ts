@@ -41,6 +41,10 @@ if (form) {
     showHost(out ? (hosts.find((input) => input.checked)?.value ?? "") : "");
     for (const box of boxes("[data-hosts]")) box.hidden = !out;
     if (languages.length > 0) fill(languages, out ?? "");
+    for (const setting of boxes("[data-setting]"))
+      setting.hidden = !languages.some(
+        ({ checked, value }) => checked && value === setting.dataset["setting"],
+      );
   };
   const keeps = form.dataset["planner"] === "address";
   if (keeps) {

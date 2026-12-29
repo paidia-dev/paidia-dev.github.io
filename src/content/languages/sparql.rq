@@ -1,10 +1,15 @@
-# Everyone above Alan Turing: `+` follows the predicate once or more.
+# Academic genealogy: the doctoral students of each advisor, their
+# students, and so on
 PREFIX ex: <http://example.org/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-SELECT ?name ?born WHERE {
-  ex:turing ex:advisor+ ?ancestor .
-  ?ancestor foaf:name ?name ;
-    ex:born ?born .
+SELECT ?advisor (COUNT(?student) AS ?students)
+  (GROUP_CONCAT(?name; separator=", ") AS ?names)
+WHERE {
+  # `+` follows ex:advisor one or more times.
+  ?student ex:advisor+ ?person ;
+    foaf:name ?name .
+  ?person foaf:name ?advisor .
 }
-ORDER BY DESC(?born)
+GROUP BY ?advisor
+ORDER BY DESC(?students)

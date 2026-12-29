@@ -1,13 +1,27 @@
-<h1>Soup for two</h1>
-<p>Ready in <time datetime="PT25M">25 minutes</time>.</p>
-
-<details open>
-  <summary>You need</summary>
-  <ul>
-    <li>4 carrots</li>
-    <li>1 onion</li>
-    <li>2 cups of water</li>
-  </ul>
-</details>
-
-<p><label><input type="checkbox"> Everything is ready</label></p>
+<!-- A switch between day and night without a script: the rule with
+     :has() applies while the box is checked. -->
+<label><input type="checkbox"> Night</label>
+<svg viewBox="0 0 320 200" role="img" aria-label="A house on a hill">
+  <g class="sky">
+    <circle cx="235" cy="50" r="20" fill="gold" />
+    <path d="M85 320a22 22 0 1 0 22 30a18 18 0 1 1-22-30" fill="ivory" />
+  </g>
+  <path d="M-600 220Q160 60 920 220" fill="seagreen" />
+  <path d="M115 85h90v60h-90z" fill="peachpuff" />
+  <path d="M105 88 160 45 215 88Z" fill="firebrick" />
+  <path class="lamp" d="M130 100h22v20h-22zM168 100h22v20h-22z" />
+</svg>
+<style>
+  body { background: skyblue; color: black; overflow: hidden }
+  svg { display: block; width: 100%; max-height: 18rem; overflow: visible }
+  .lamp { fill: slategray }
+  .sky { transform-origin: 160px 200px }
+  body:has(:checked) {
+    background: midnightblue; color: white;
+    .lamp { fill: yellow }
+    .sky { rotate: 180deg }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body, .lamp, .sky { transition: 2s }
+  }
+</style>

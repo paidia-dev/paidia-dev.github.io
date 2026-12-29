@@ -46,7 +46,7 @@ in
     }:
     let
       directory =
-        name: languages:
+        name: flags: languages:
         pkgs.runCommand name
           {
             nativeBuildInputs = [ config.nodejs ];
@@ -54,17 +54,18 @@ in
           }
           ''
             paidia=${config.packages.node-modules}/node_modules/.bin/paidia
-            node $paidia site $out --base /paidia/ $languages
+            node $paidia site $out --base /paidia/ ${flags} $languages
             node $paidia verify $out
           '';
     in
     {
-      packages.playgrounds = directory "playgrounds" (
+      # The same as `sandbox' in astro.config.ts, whose integration compares the two.
+      packages.playgrounds = directory "playgrounds" "--canvas on --renderers python-manim" (
         map (inputs.paidia.lib.compactPackage pkgs) (
           lib.attrVals live inputs'.languages.packages ++ [ inputs'.paidia.packages.lambda-template ]
         )
       );
-      packages.recorded-playgrounds = directory "recorded-playgrounds" (
+      packages.recorded-playgrounds = directory "recorded-playgrounds" "" (
         lib.attrVals recorded inputs'.languages.packages
       );
       packages.recorded-server =
@@ -73,7 +74,7 @@ in
           framework = inputs.languages.inputs.paidia;
         in
         pkgs.linkFarm "recorded-server" {
-          playgrounds = directory "server-playgrounds" [ rocq-server ];
+          playgrounds = directory "server-playgrounds" "" [ rocq-server ];
           engines = framework.lib.mkRemoteEngines pkgs [ rocq-server ];
           remote = framework.packages.${system}.remote;
         };

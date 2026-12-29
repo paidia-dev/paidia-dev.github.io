@@ -1,12 +1,27 @@
-datatype 'a tree = Leaf | Node of 'a tree * 'a * 'a tree
+(* A compiler from expressions to
+   code for a stack machine *)
+datatype expr = Num of int | Plus of expr * expr | Times of expr * expr
+datatype instr = Push of int | Add | Multiply
 
-fun insert x Leaf = Node (Leaf, x, Leaf)
-  | insert x (Node (l, y, r)) =
-      if x < y then Node (insert x l, y, r)
-      else Node (l, y, insert x r)
+fun compile (Num n) = [Push n]
+  | compile (Plus (a, b)) = compile a @ compile b @ [Add]
+  | compile (Times (a, b)) = compile a @ compile b @ [Multiply]
 
-fun toList Leaf = []
-  | toList (Node (l, x, r)) = toList l @ [x] @ toList r
+fun step (Push n, stack) = n :: stack
+  | step (Add, b :: a :: rest) = a + b :: rest
+  | step (Multiply, b :: a :: rest) = a * b :: rest
 
-val tree = List.foldl (fn (x, t) => insert x t) Leaf [5, 2, 8, 1]
-val sorted = toList tree
+fun show (Push n) = "push " ^ Int.toString n
+  | show Add = "add"
+  | show Multiply = "multiply"
+
+(* Runs an instruction, and prints it with the stack after it. *)
+fun run (instr, stack) =
+  let val stack = step (instr, stack) in
+    print (StringCvt.padRight #" " 12 (show instr));
+    print (String.concatWith " " (map Int.toString (rev stack)) ^ "\n");
+    stack
+  end
+
+val code = compile (Plus (Num 2, Times (Num 3, Num 4)))
+val result = foldl run [] code

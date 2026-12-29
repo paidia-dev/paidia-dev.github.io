@@ -1,5 +1,5 @@
-.input {$count :number}
-.match $count
-0   {{You have no new messages.}}
-one {{You have {$count} new message.}}
-*   {{You have {$count} new messages.}}
+.input {$days :number}
+.match $days
+0 {{The exhibition opens today.}}
+1 {{The exhibition opens tomorrow.}}
+* {{The exhibition opens in {$days} days.}}

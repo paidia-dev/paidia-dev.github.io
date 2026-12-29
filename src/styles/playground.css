@@ -25,6 +25,14 @@
   }
 }
 
+/* How high a picture of 16 to 9 is in the card (pages/languages/[id].astro). A length, so that it is
+   worked out on the playground, and not again by the containers inside it. */
+@property --picture-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer components {
   :root {
     --pg-font: var(--font-text);
@@ -304,6 +312,25 @@
   :is(paidia-playground, paidia-tabs)::part(tab):focus-visible {
     outline-offset: -3px;
   }
+  /* The names that a build wrote stand there before the tabs do (`.pg-tabs-room`), and look the same. */
+  @media screen and (scripting: enabled) {
+    paidia-playground:not(:state(mounted)) > .pg-tabs-room {
+      gap: 0.125rem;
+      padding-inline: 0.25rem;
+      border-bottom: 0;
+      background: linear-gradient(var(--pg-border), var(--pg-border)) bottom / 100% 1px no-repeat;
+      > .pg-room {
+        margin: 0;
+        padding: 0 0.75rem;
+        color: var(--pg-muted, var(--pgt-muted));
+        font-weight: 600;
+        visibility: visible;
+      }
+      > .pg-room:first-child {
+        color: inherit;
+      }
+    }
+  }
   /* The name of an output that is alone says nothing: its row is the line between code and output.
      Rust's is no output of a run, so it has its name, and a bar with a button of its own. */
   paidia-playground:not([tabs="expand"])::part(caption) {
@@ -331,6 +358,10 @@
     margin-block: -0.625rem 0;
     font-size: 0.8125rem;
     line-height: 1.0625rem;
+  }
+  /* A shader runs until it is stopped, and the ring in the toolbar says so. */
+  paidia-playground[language="glsl"]::part(running) {
+    visibility: hidden;
   }
 
   /* A group is one card, and the playground in it has no frame of its own. */

@@ -1,13 +1,35 @@
-import gleam/int
+// Phantom types: a lift can move
+// only while its doors are `Shut`
 import gleam/io
-import gleam/list
 import gleam/string
 
+pub type Open
+
+pub type Shut
+
+pub type Lift(doors) {
+  Lift(floor: Int)
+}
+
+fn open(lift: Lift(Shut)) -> Lift(Open) {
+  draw(lift.floor, "[  ]")
+}
+
+fn shut(lift: Lift(Open)) -> Lift(Shut) {
+  draw(lift.floor, "[||]")
+}
+
+fn ride(_: Lift(Shut), to floor: Int) -> Lift(Shut) {
+  draw(floor, "[||]")
+}
+
+fn draw(floor: Int, lift: String) -> Lift(doors) {
+  let others = string.repeat(" .  ", _)
+  io.println(others(floor) <> lift <> others(5 - floor))
+  Lift(floor)
+}
+
+// It does not compile without each `|> shut`.
 pub fn main() {
-  [3, 1, 4, 1, 5, 9, 2, 6]
-  |> list.unique
-  |> list.sort(by: int.compare)
-  |> list.map(fn(n) { int.to_string(n * n) })
-  |> string.join(with: ", ")
-  |> io.println
+  Lift(0) |> open |> shut |> ride(to: 4) |> open |> shut |> ride(to: 1)
 }

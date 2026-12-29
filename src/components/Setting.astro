@@ -1,0 +1,27 @@
+---
+// What a site must switch on before a language shows all it can, with the two
+// places that say so: the build of the directory, and the script of the page.
+import { SETTINGS } from "../lib/sites";
+import Note from "./Note.astro";
+
+interface Props {
+  language: string;
+}
+const setting = SETTINGS[Astro.props.language];
+---
+
+{setting && (
+  <div class="setting"><Note icon="settings-2">{setting.what} Add <code>{setting.flag.split(" ").map((word, n) => <Fragment>{n > 0 && " "}<span>{word}</span></Fragment>)}</code> to <code>paidia site</code>, and load <code>element/sandbox.js</code> in place of <code>element/define.js</code>. <a href={setting.more}>What that opens</a></Note></div>
+)}
+
+<style>
+  @layer components {
+    .setting {
+      margin-top: 1rem;
+    }
+    /* A flag does not part from its dashes. */
+    .setting code span {
+      white-space: nowrap;
+    }
+  }
+</style>

@@ -1,41 +1,19 @@
 {
   "erlang.beam": {
     "version": "29.0.6",
-    "program": "0056aa83206d6c",
-    "output": "2^8 = 256\n2^300 = 2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376"
+    "program": "1bb200be3a5145",
+    "output": "1937879182969548657924573588246311772869968280920259081919328221979160197316087777210299202949181727505234266689252957611454420431644650393447536755967214066454351794192106381489127629976261005572771000945056987481861421893568968981694792418794360266563467825143473500383019556219850491946110061977534667755640876587552187089523146079765267\n\nMeet me at the old oak at nine."
   },
   "rocq.server": {
     "version": "9.3.1",
-    "program": "12bd80cb25f65b",
+    "program": "076c5561aac259",
     "answers": [
-      {
-        "line": 5,
-        "goals": [
-          {
-            "hypotheses": ["n : nat"],
-            "conclusion": "2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
-          }
-        ]
-      },
-      {
-        "line": 6,
-        "goals": [
-          {
-            "hypotheses": ["n : nat"],
-            "conclusion": "2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
-          }
-        ]
-      },
       {
         "line": 7,
         "goals": [
           {
-            "hypotheses": [],
-            "conclusion": "2 * \\sum_(0 <= i < 1) i = 0 * 1"
-          },
-          {
-            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
-            "conclusion": "2 * \\sum_(0 <= i < n.+2) i = n.+1 * n.+2"
+            "hypotheses": ["n : nat"],
+            "conclusion": "exists2 p : nat, prime p & n < p"
           }
         ]
       },
@@ -43,8 +21,8 @@
         "line": 8,
         "goals": [
           {
-            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
-            "conclusion": "2 * \\sum_(0 <= i < n.+2) i = n.+1 * n.+2"
+            "hypotheses": ["n : nat"],
+            "conclusion": "exists2 p : nat, prime p & n < p"
           }
         ]
       },
@@ -52,22 +30,91 @@
         "line": 9,
         "goals": [
           {
-            "hypotheses": ["n : nat", "IHn : 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"],
-            "conclusion": "n * n.+1 + 2 * n.+1 = n.+1 * n.+2"
+            "hypotheses": ["n : nat"],
+            "conclusion": "1 < n`! + 1"
+          },
+          {
+            "hypotheses": ["n : nat", "p : nat", "p_prime : prime p", "p_divides : p %| n`! + 1"],
+            "conclusion": "exists2 p0 : nat, prime p0 & n < p0"
           }
         ]
       },
       {
         "line": 10,
-        "text": "No goals."
+        "goals": [
+          {
+            "hypotheses": ["n : nat", "p : nat", "p_prime : prime p", "p_divides : p %| n`! + 1"],
+            "conclusion": "exists2 p0 : nat, prime p0 & n < p0"
+          }
+        ]
       },
       {
         "line": 11,
-        "text": "No proof is open here."
+        "goals": [
+          {
+            "hypotheses": ["n : nat", "p : nat", "p_prime : prime p", "p_divides : p %| n`! + 1"],
+            "conclusion": "n < p"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "goals": [
+          {
+            "hypotheses": [
+              "n : nat",
+              "p : nat",
+              "p_prime : prime p",
+              "p_divides : p %| n`! + 1",
+              "p_small : p <= n"
+            ],
+            "conclusion": "False"
+          }
+        ]
       },
       {
         "line": 13,
-        "output": "gauss\n     : forall n : nat, 2 * \\sum_(0 <= i < n.+1) i = n * n.+1"
+        "goals": [
+          {
+            "hypotheses": [
+              "n : nat",
+              "p : nat",
+              "p_prime : prime p",
+              "p_divides : p %| n`! + 1",
+              "p_small : p <= n",
+              "p_in_fact : p %| n`!"
+            ],
+            "conclusion": "False"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "goals": [
+          {
+            "hypotheses": [
+              "n : nat",
+              "p : nat",
+              "p_prime : prime p",
+              "p_small : p <= n",
+              "p_in_fact : p %| n`!",
+              "p_divides : p == 1"
+            ],
+            "conclusion": "False"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "text": "No goals."
+      },
+      {
+        "line": 16,
+        "text": "No proof is open here."
+      },
+      {
+        "line": 18,
+        "output": "= [:: 101; 103; 107; 109; 113; 127]\n     : seq nat"
       }
     ]
   }

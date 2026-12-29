@@ -1,12 +1,23 @@
+;; call/cc as a save point: `load`
+;; is the rest of the game
 (import (scheme base) (scheme write))
 
-;; call/cc makes the rest of the program a value. Here it is
-;; the way out of a loop.
-(define (find-first good? xs)
-  (call-with-current-continuation
-    (lambda (return)
-      (for-each (lambda (x) (if (good? x) (return x))) xs)
-      #f)))
+(define load #f)
 
-(find-first even? '(1 3 4 5 6))
-(find-first even? '(1 3 5))
+(define (save-point door)
+  (call/cc (lambda (rest) (set! load rest) door)))
+
+(define (say . words)
+  (for-each display words)
+  (newline))
+
+(define (play)
+  (say "Game saved")
+  (let ((door (save-point 1)))   ; (load 2) returns here with 2
+    (say "Door " door)
+    (case door
+      ((1) (say "  a dragon: game over") (load 2))
+      ((2) (say "  a pit: game over") (load 3))
+      (else (say "  the treasure")))))
+
+(play)

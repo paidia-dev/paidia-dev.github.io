@@ -1,18 +1,29 @@
-// A library. `ref: ?>` leads from any number of rows to one.
-Table books {
-  isbn text [pk]
-  title text [not null]
-  year int
+// The flights and tickets of an airline
+Table airports {
+  code char(3) [pk, note: 'IATA code, such as LIS']
+  city text [not null]
+  timezone text [not null]
 }
 
-Table copies {
-  id int [pk, increment]
-  book text [not null, ref: ?> books.isbn]
+Table aircraft {
+  registration text [pk]
+  model text [not null]
+  seats int [not null]
 }
 
-Table loans {
-  copy int [not null, ref: ?> copies.id]
-  reader text [not null]
-  due date [not null]
-  returned bool [default: false]
+Table flights {
+  id int [pk]
+  origin char(3) [not null, ref: ?> airports.code]
+  destination char(3) [not null, ref: ?> airports.code]
+  departure timestamp [not null]
+  aircraft text [ref: ?>? aircraft.registration]
+}
+
+Table tickets {
+  flight int [not null, ref: ?> flights.id]
+  seat text [not null]
+  passenger text [not null]
+
+  // Each seat of a flight is sold once.
+  indexes { (flight, seat) [pk] }
 }

@@ -5,10 +5,11 @@
 // are those of an HTML page.
 import Band from "../components/Band.astro";
 import Icon from "../components/Icon.astro";
+import Setting from "../components/Setting.astro";
 import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
 import { languages, sizeOf, type Language } from "../lib/languages";
-import { HOSTS, programFills, SITES } from "../lib/sites";
+import { HOSTS, programFills, SETTINGS, SITES } from "../lib/sites";
 
 const all = languages();
 const FIRST = 8;
@@ -62,6 +63,7 @@ const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
       </form>
       <div class="plan" id="steps">
         <Steps sites={SITES} hosts heading="h2" />
+        {Object.keys(SETTINGS).map((id) => <div data-setting={id} hidden><Setting language={id} /></div>)}
         <section class="after" aria-labelledby="next">
           <h2 class="title-small" id="next">It runs. What next?</h2>
           <ul>

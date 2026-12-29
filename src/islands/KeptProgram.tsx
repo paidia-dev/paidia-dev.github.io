@@ -8,6 +8,7 @@ import { httpStorage } from "@paidia/core";
 import { Playground } from "@paidia/solid";
 import { createSignal, For, Show } from "solid-js";
 import { programs } from "../lib/programs-server";
+import "../lib/ui/sandbox";
 
 interface Asked {
   method: string;
@@ -59,7 +60,7 @@ export function KeptProgram(props: { program: string; path: string }) {
           />
         </Show>
         <button class="button" type="button" onClick={() => setVisit((n) => n + 1)}>
-          Come back tomorrow
+          Open the page again
         </button>
       </div>
       <section class="code" aria-label="Your server">

@@ -1,13 +1,21 @@
-effect ask(): Int
+// All three-course menus for at
+// most 22 euros
+record Dish(name: String, price: Int)
 
-// The type says that `sum` asks, and not who answers.
-def sum(): Int / ask = do ask() + do ask() + do ask()
+effect choose(dishes: List[Dish]): Dish
+effect reject(): Nothing
 
-def main() = {
-  var n = 0
-  val total = try { sum() } with ask { () =>
-    n = n + 1
-    resume(n)
-  }
-  println("total = " ++ show(total))
+def menu(): String / { choose, reject } = {
+  val first = do choose([Dish("soup", 5), Dish("salad", 7)])
+  val main = do choose([Dish("pasta", 10), Dish("fish", 13)])
+  val last = do choose([Dish("fruit", 3), Dish("cake", 5)])
+  val price = first.price + main.price + last.price
+  if (price > 22) do reject()
+  s"${price.show} €  ${first.name}, ${main.name}, ${last.name}"
 }
+
+// `resume` runs the rest of `menu` once for each dish.
+def main() =
+  try { println(menu()) }
+  with choose { dishes => dishes.foreach { dish => resume(dish) } }
+  with reject { () }

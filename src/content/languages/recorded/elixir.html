@@ -1,94 +1,250 @@
-<paidia-playground language="elixir" base="/paidia/" tabs="run quoted" disable="line-numbers" data-pg-name="Elixir" data-build="untested"><pre class="pg-static"><code><span class="pg-t-string-expression">"the cat and the dog and the bird"</span>
-<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">String</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">split</span>()
-<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">frequencies</span>()
-<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">sort_by</span>(<span class="pg-t-keyword">fn</span> {word<span class="pg-t-punctuation">,</span> count} <span class="pg-t-keyword">-&gt;</span> {<span class="pg-t-keyword">-</span>count<span class="pg-t-punctuation">,</span> word} <span class="pg-t-keyword">end</span>)
-<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">each</span>(<span class="pg-t-keyword">fn</span> {word<span class="pg-t-punctuation">,</span> count} <span class="pg-t-keyword">-&gt;</span> <span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">puts</span>(<span class="pg-t-string-expression">"</span><span class="pg-t-string-expression">#{count}</span><span class="pg-t-string-expression"> </span><span class="pg-t-string-expression">#{word}</span><span class="pg-t-string-expression">"</span>) <span class="pg-t-keyword">end</span>)
+<paidia-playground language="elixir" base="/paidia/" tabs="run quoted" disable="line-numbers" data-pg-name="Elixir" data-build="untested"><pre class="pg-static"><code><span class="pg-t-comment"># Three voting methods: the same</span>
+<span class="pg-t-comment"># 21 ballots, three winners</span>
+ballots <span class="pg-t-keyword">=</span> [
+  {<span class="pg-t-constant">8</span><span class="pg-t-punctuation">,</span> <span class="pg-t-string-expression">~w(tea cocoa coffee)</span>}<span class="pg-t-punctuation">,</span>
+  {<span class="pg-t-constant">7</span><span class="pg-t-punctuation">,</span> <span class="pg-t-string-expression">~w(coffee cocoa tea)</span>}<span class="pg-t-punctuation">,</span>
+  {<span class="pg-t-constant">6</span><span class="pg-t-punctuation">,</span> <span class="pg-t-string-expression">~w(cocoa coffee tea)</span>}
+]
 
-<span class="pg-t-keyword">for</span> x <span class="pg-t-keyword">&lt;-</span> <span class="pg-t-constant">1</span><span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> y <span class="pg-t-keyword">&lt;-</span> x<span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> z <span class="pg-t-keyword">&lt;-</span> y<span class="pg-t-keyword">..</span><span class="pg-t-constant">15</span><span class="pg-t-punctuation">,</span> x <span class="pg-t-keyword">*</span> x <span class="pg-t-keyword">+</span> y <span class="pg-t-keyword">*</span> y <span class="pg-t-keyword">==</span> z <span class="pg-t-keyword">*</span> z <span class="pg-t-keyword">do</span>
-  {x<span class="pg-t-punctuation">,</span> y<span class="pg-t-punctuation">,</span> z}
+<span class="pg-t-keyword">defmodule</span> <span class="pg-t-function">Vote</span> <span class="pg-t-keyword">do</span>
+  <span class="pg-t-comment"># The drinks, sorted by votes. A ballot counts for the drink</span>
+  <span class="pg-t-comment"># that it ranks highest among them.</span>
+  <span class="pg-t-keyword">def</span> <span class="pg-t-function">order</span>(ballots<span class="pg-t-punctuation">,</span> drinks) <span class="pg-t-keyword">do</span>
+    best <span class="pg-t-keyword">=</span> <span class="pg-t-keyword">fn</span> likes <span class="pg-t-keyword">-&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">find</span>(likes<span class="pg-t-punctuation">,</span> <span class="pg-t-keyword">&amp;</span>(&amp;1 <span class="pg-t-keyword">in</span> drinks)) <span class="pg-t-keyword">end</span>
+    votes <span class="pg-t-keyword">=</span> <span class="pg-t-keyword">for</span> {n<span class="pg-t-punctuation">,</span> likes} <span class="pg-t-keyword">&lt;-</span> ballots<span class="pg-t-punctuation">,</span> <span class="pg-t-comment">_</span> <span class="pg-t-keyword">&lt;-</span> <span class="pg-t-constant">1</span><span class="pg-t-keyword">..</span><span class="pg-t-function">n</span><span class="pg-t-punctuation">,</span> <span class="pg-t-constant">do:</span> best<span class="pg-t-punctuation">.</span>(likes)
+    <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">sort_by</span>(drinks<span class="pg-t-punctuation">,</span> <span class="pg-t-keyword">&amp;</span><span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">count</span>(votes<span class="pg-t-punctuation">,</span> <span class="pg-t-keyword">fn</span> v <span class="pg-t-keyword">-&gt;</span> v <span class="pg-t-keyword">==</span> &amp;1 <span class="pg-t-keyword">end</span>)<span class="pg-t-punctuation">,</span> <span class="pg-t-constant">:desc</span>)
+  <span class="pg-t-keyword">end</span>
+
+  <span class="pg-t-keyword">def</span> <span class="pg-t-function">most</span>(ballots<span class="pg-t-punctuation">,</span> drinks)<span class="pg-t-punctuation">,</span> <span class="pg-t-constant">do:</span> ballots <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">order</span>(drinks) <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">hd</span>()
+
+  <span class="pg-t-comment"># Drops the last drink until one is left.</span>
+  <span class="pg-t-keyword">def</span> <span class="pg-t-function">runoff</span>(<span class="pg-t-comment">_</span><span class="pg-t-punctuation">,</span> [winner])<span class="pg-t-punctuation">,</span> <span class="pg-t-constant">do:</span> winner
+
+  <span class="pg-t-keyword">def</span> <span class="pg-t-function">runoff</span>(ballots<span class="pg-t-punctuation">,</span> drinks) <span class="pg-t-keyword">do</span>
+    <span class="pg-t-function">runoff</span>(ballots<span class="pg-t-punctuation">,</span> ballots <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">order</span>(drinks) <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">drop</span>(<span class="pg-t-keyword">-</span><span class="pg-t-constant">1</span>))
+  <span class="pg-t-keyword">end</span>
+
+  <span class="pg-t-comment"># The drink that beats every other one in a duel.</span>
+  <span class="pg-t-keyword">def</span> <span class="pg-t-function">duels</span>(ballots<span class="pg-t-punctuation">,</span> drinks) <span class="pg-t-keyword">do</span>
+    <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">find</span>(drinks<span class="pg-t-punctuation">,</span> <span class="pg-t-keyword">fn</span> a <span class="pg-t-keyword">-&gt;</span>
+      <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">all?</span>(drinks <span class="pg-t-keyword">--</span> [a]<span class="pg-t-punctuation">,</span> <span class="pg-t-keyword">fn</span> b <span class="pg-t-keyword">-&gt;</span> <span class="pg-t-function">most</span>(ballots<span class="pg-t-punctuation">,</span> [a<span class="pg-t-punctuation">,</span> b]) <span class="pg-t-keyword">==</span> a <span class="pg-t-keyword">end</span>)
+    <span class="pg-t-keyword">end</span>)
+  <span class="pg-t-keyword">end</span>
 <span class="pg-t-keyword">end</span>
-<span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">inspect</span>(<span class="pg-t-constant">label:</span> <span class="pg-t-string-expression">"Right triangles"</span>)
-</code></pre><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">3 the
-2 and
-1 bird
-1 cat
-1 dog
-Right triangles: [{3, 4, 5}, {5, 12, 13}, {6, 8, 10}, {9, 12, 15}]
+
+drinks <span class="pg-t-keyword">=</span> <span class="pg-t-string-expression">~w(tea coffee cocoa)</span>
+<span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">puts</span>(<span class="pg-t-string-expression">"Most first choices:  </span><span class="pg-t-string-expression">#{</span><span class="pg-t-function">Vote</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">most</span><span class="pg-t-string-expression">(ballots</span><span class="pg-t-punctuation">,</span><span class="pg-t-string-expression"> drinks)}</span><span class="pg-t-string-expression">"</span>)
+<span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">puts</span>(<span class="pg-t-string-expression">"Instant runoff:      </span><span class="pg-t-string-expression">#{</span><span class="pg-t-function">Vote</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">runoff</span><span class="pg-t-string-expression">(ballots</span><span class="pg-t-punctuation">,</span><span class="pg-t-string-expression"> drinks)}</span><span class="pg-t-string-expression">"</span>)
+<span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">puts</span>(<span class="pg-t-string-expression">"Wins every duel:     </span><span class="pg-t-string-expression">#{</span><span class="pg-t-function">Vote</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">duels</span><span class="pg-t-string-expression">(ballots</span><span class="pg-t-punctuation">,</span><span class="pg-t-string-expression"> drinks)}</span><span class="pg-t-string-expression">"</span>)
+</code></pre><div class="pg-tabs-room"><span class="pg-room" data-pg-room="Output"></span><span class="pg-room" data-pg-room="Quoted expression"></span></div><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">Most first choices:  tea
+Instant runoff:      coffee
+Wins every duel:     cocoa
 </pre></div><div slot="output-quoted" class="pg-static-output"><pre class="pg-item pg-item-code"><code class="language-elixir">{:__block__, [],
  [
-   {:|&gt;, [],
+   {:=, [],
     [
-      {:|&gt;, [],
+      {:ballots, [], nil},
+      [
+        {8, {:sigil_w, [], [{:&lt;&lt;&gt;&gt;, [], ["tea cocoa coffee"]}, []]}},
+        {7, {:sigil_w, [], [{:&lt;&lt;&gt;&gt;, [], ["coffee cocoa tea"]}, []]}},
+        {6, {:sigil_w, [], [{:&lt;&lt;&gt;&gt;, [], ["cocoa coffee tea"]}, []]}}
+      ]
+    ]},
+   {:defmodule, [],
+    [
+      {:__aliases__, [], [:Vote]},
+      [
+        do: {:__block__, [],
+         [
+           {:def, [],
+            [
+              {:order, [], [{:ballots, [], nil}, {:drinks, [], nil}]},
+              [
+                do: {:__block__, [],
+                 [
+                   {:=, [],
+                    [
+                      {:best, [], nil},
+                      {:fn, [],
+                       [
+                         {:-&gt;, [],
+                          [
+                            [{:likes, [], nil}],
+                            {{:., [], [{:__aliases__, [], [:Enum]}, :find]}, [],
+                             [
+                               {:likes, [], nil},
+                               {:&amp;, [],
+                                [{:in, [], [{:&amp;, [], [1]}, {:drinks, [], nil}]}]}
+                             ]}
+                          ]}
+                       ]}
+                    ]},
+                   {:=, [],
+                    [
+                      {:votes, [], nil},
+                      {:for, [],
+                       [
+                         {:&lt;-, [],
+                          [
+                            {{:n, [], nil}, {:likes, [], nil}},
+                            {:ballots, [], nil}
+                          ]},
+                         {:&lt;-, [],
+                          [{:_, [], nil}, {:.., [], [1, {:n, [], nil}]}]},
+                         [
+                           do: {{:., [], [{:best, [], nil}]}, [],
+                            [{:likes, [], nil}]}
+                         ]
+                       ]}
+                    ]},
+                   {{:., [], [{:__aliases__, [], [:Enum]}, :sort_by]}, [],
+                    [
+                      {:drinks, [], nil},
+                      {:&amp;, [],
+                       [
+                         {{:., [], [{:__aliases__, [], [:Enum]}, :count]}, [],
+                          [
+                            {:votes, [], nil},
+                            {:fn, [],
+                             [
+                               {:-&gt;, [],
+                                [
+                                  [{:v, [], nil}],
+                                  {:==, [], [{:v, [], nil}, {:&amp;, [], [1]}]}
+                                ]}
+                             ]}
+                          ]}
+                       ]},
+                      :desc
+                    ]}
+                 ]}
+              ]
+            ]},
+           {:def, [],
+            [
+              {:most, [], [{:ballots, [], nil}, {:drinks, [], nil}]},
+              [
+                do: {:|&gt;, [],
+                 [
+                   {:|&gt;, [],
+                    [{:ballots, [], nil}, {:order, [], [{:drinks, [], nil}]}]},
+                   {:hd, [], []}
+                 ]}
+              ]
+            ]},
+           {:def, [],
+            [
+              {:runoff, [], [{:_, [], nil}, [{:winner, [], nil}]]},
+              [do: {:winner, [], nil}]
+            ]},
+           {:def, [],
+            [
+              {:runoff, [], [{:ballots, [], nil}, {:drinks, [], nil}]},
+              [
+                do: {:runoff, [],
+                 [
+                   {:ballots, [], nil},
+                   {:|&gt;, [],
+                    [
+                      {:|&gt;, [],
+                       [{:ballots, [], nil}, {:order, [], [{:drinks, [], nil}]}]},
+                      {{:., [], [{:__aliases__, [], [:Enum]}, :drop]}, [],
+                       [{:-, [], [1]}]}
+                    ]}
+                 ]}
+              ]
+            ]},
+           {:def, [],
+            [
+              {:duels, [], [{:ballots, [], nil}, {:drinks, [], nil}]},
+              [
+                do: {{:., [], [{:__aliases__, [], [:Enum]}, :find]}, [],
+                 [
+                   {:drinks, [], nil},
+                   {:fn, [],
+                    [
+                      {:-&gt;, [],
+                       [
+                         [{:a, [], nil}],
+                         {{:., [], [{:__aliases__, [], [:Enum]}, :all?]}, [],
+                          [
+                            {:--, [], [{:drinks, [], nil}, [{:a, [], nil}]]},
+                            {:fn, [],
+                             [
+                               {:-&gt;, [],
+                                [
+                                  [{:b, [], nil}],
+                                  {:==, [],
+                                   [
+                                     {:most, [],
+                                      [
+                                        {:ballots, [], nil},
+                                        [{:a, [], nil}, {:b, [], nil}]
+                                      ]},
+                                     {:a, [], nil}
+                                   ]}
+                                ]}
+                             ]}
+                          ]}
+                       ]}
+                    ]}
+                 ]}
+              ]
+            ]}
+         ]}
+      ]
+    ]},
+   {:=, [],
+    [
+      {:drinks, [], nil},
+      {:sigil_w, [], [{:&lt;&lt;&gt;&gt;, [], ["tea coffee cocoa"]}, []]}
+    ]},
+   {{:., [], [{:__aliases__, [], [:IO]}, :puts]}, [],
+    [
+      {:&lt;&lt;&gt;&gt;, [],
        [
-         {:|&gt;, [],
+         "Most first choices:  ",
+         {:"::", [],
           [
-            {:|&gt;, [],
+            {{:., [], [Kernel, :to_string]}, [],
              [
-               "the cat and the dog and the bird",
-               {{:., [], [{:__aliases__, [], [:String]}, :split]}, [], []}
+               {{:., [], [{:__aliases__, [], [:Vote]}, :most]}, [],
+                [{:ballots, [], nil}, {:drinks, [], nil}]}
              ]},
-            {{:., [], [{:__aliases__, [], [:Enum]}, :frequencies]}, [], []}
-          ]},
-         {{:., [], [{:__aliases__, [], [:Enum]}, :sort_by]}, [],
-          [
-            {:fn, [],
-             [
-               {:-&gt;, [],
-                [
-                  [{{:word, [], nil}, {:count, [], nil}}],
-                  {{:-, [], [{:count, [], nil}]}, {:word, [], nil}}
-                ]}
-             ]}
-          ]}
-       ]},
-      {{:., [], [{:__aliases__, [], [:Enum]}, :each]}, [],
-       [
-         {:fn, [],
-          [
-            {:-&gt;, [],
-             [
-               [{{:word, [], nil}, {:count, [], nil}}],
-               {{:., [], [{:__aliases__, [], [:IO]}, :puts]}, [],
-                [
-                  {:&lt;&lt;&gt;&gt;, [],
-                   [
-                     {:"::", [],
-                      [
-                        {{:., [], [Kernel, :to_string]}, [],
-                         [{:count, [], nil}]},
-                        {:binary, [], nil}
-                      ]},
-                     " ",
-                     {:"::", [],
-                      [
-                        {{:., [], [Kernel, :to_string]}, [], [{:word, [], nil}]},
-                        {:binary, [], nil}
-                      ]}
-                   ]}
-                ]}
-             ]}
+            {:binary, [], nil}
           ]}
        ]}
     ]},
-   {:|&gt;, [],
+   {{:., [], [{:__aliases__, [], [:IO]}, :puts]}, [],
     [
-      {:for, [],
+      {:&lt;&lt;&gt;&gt;, [],
        [
-         {:&lt;-, [], [{:x, [], nil}, {:.., [], [1, 15]}]},
-         {:&lt;-, [], [{:y, [], nil}, {:.., [], [{:x, [], nil}, 15]}]},
-         {:&lt;-, [], [{:z, [], nil}, {:.., [], [{:y, [], nil}, 15]}]},
-         {:==, [],
+         "Instant runoff:      ",
+         {:"::", [],
           [
-            {:+, [],
+            {{:., [], [Kernel, :to_string]}, [],
              [
-               {:*, [], [{:x, [], nil}, {:x, [], nil}]},
-               {:*, [], [{:y, [], nil}, {:y, [], nil}]}
+               {{:., [], [{:__aliases__, [], [:Vote]}, :runoff]}, [],
+                [{:ballots, [], nil}, {:drinks, [], nil}]}
              ]},
-            {:*, [], [{:z, [], nil}, {:z, [], nil}]}
-          ]},
-         [do: {:{}, [], [{:x, [], nil}, {:y, [], nil}, {:z, [], nil}]}]
-       ]},
-      {{:., [], [{:__aliases__, [], [:IO]}, :inspect]}, [],
-       [[label: "Right triangles"]]}
+            {:binary, [], nil}
+          ]}
+       ]}
+    ]},
+   {{:., [], [{:__aliases__, [], [:IO]}, :puts]}, [],
+    [
+      {:&lt;&lt;&gt;&gt;, [],
+       [
+         "Wins every duel:     ",
+         {:"::", [],
+          [
+            {{:., [], [Kernel, :to_string]}, [],
+             [
+               {{:., [], [{:__aliases__, [], [:Vote]}, :duels]}, [],
+                [{:ballots, [], nil}, {:drinks, [], nil}]}
+             ]},
+            {:binary, [], nil}
+          ]}
+       ]}
     ]}
  ]}</code></pre></div></paidia-playground>

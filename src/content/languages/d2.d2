@@ -1,18 +1,24 @@
-# A shop on the web. The braces say what is inside of what.
-buyer: Buyer {shape: person}
+# The refrigeration cycle: a refrigerant takes up heat inside the
+# fridge and gives it off outside.
+style.fill: "#fffaf0"
+grid-columns: 2
+grid-gap: 110
 
-shop: Shop {
-  label.near: top-left
+evaporator: "Evaporator\n(inside the fridge)\nThe liquid boils\nand takes up heat"
+compressor: "Compressor\nPressure and\ntemperature rise"
+valve: "Expansion valve\nPressure and\ntemperature fall"
+condenser: "Condenser\n(behind the fridge)\nThe gas condenses\nand gives off heat"
 
-  site: Web site
-  orders: Orders {shape: queue}
-  stock: Stock {shape: cylinder}
+evaporator -> compressor: cold gas {class: cold}
+compressor -> condenser: hot gas {class: hot}
+condenser -> valve: warm liquid {class: hot}
+valve -> evaporator: cold liquid {class: cold}
 
-  site -> stock: looks up
-  site -> orders: puts in
+evaporator.class: blue
+condenser.class: red
+classes: {
+  blue.style: {fill: "#bfdbfe"; stroke: "#1d4ed8"; border-radius: 12}
+  red.style: {fill: "#fecaca"; stroke: "#b91c1c"; border-radius: 12}
+  cold.style: {stroke: "#1d4ed8"; stroke-width: 4; animated: true}
+  hot.style: {stroke: "#b91c1c"; stroke-width: 4; animated: true}
 }
-
-bank: Bank {shape: cloud}
-
-buyer -> shop.site: orders
-shop.orders -> bank: asks for the money {style.stroke-dash: 4}

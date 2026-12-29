@@ -13,13 +13,14 @@ interface Props {
   output?: string | undefined;
   /** Of a proof, in the order of their lines; between two of them it has at most an empty line. */
   answers?: readonly Answer[] | undefined;
-  /** The line of a proof that is chosen at first: where there is the most to see. */
-  start?: number;
 }
-const { name, language, code, output, answers = [], start } = Astro.props;
+const { name, language, code, output, answers = [] } = Astro.props;
 const lines = (await highlight(code, language)).split("\n");
 const numbers = lines.map((_, n) => n + 1).join("\n");
 const first = answers[0]?.line ?? lines.length + 1;
+// The line of a proof that is chosen at first: the one with the most goals.
+const goalsAt = answers.map(({ goals = [] }) => goals.length);
+const start = answers[goalsAt.indexOf(Math.max(...goalsAt))]?.line;
 ---
 
 <div class="recording" data-tabs>

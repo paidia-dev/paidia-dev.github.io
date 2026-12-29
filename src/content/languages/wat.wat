@@ -1,12 +1,28 @@
-;; WebAssembly's text format: the greatest common divisor, by Euclid
+;; The 10 PRINT maze: random ╱ and ╲
 (module
-  (func $gcd (param $a i32) (param $b i32) (result i32)
-    (if (i32.eqz (local.get $b))
-      (then (return (local.get $a))))
-    ;; The tail call needs no stack.
-    (return_call $gcd
-      (local.get $b)
-      (i32.rem_u (local.get $a) (local.get $b))))
+  (import "console" "write" (func $write (param i32 i32)))
+  (memory (export "memory") 1)
+  (data (i32.const 102) "\n") ;; ends a row of 34 characters
+  (global $seed (mut i32) (i32.const 2027))
 
-  (func (export "main") (result i32)
-    (call $gcd (i32.const 252) (i32.const 105))))
+  ;; A linear congruential generator; returns its top bit.
+  (func $random (result i32)
+    (global.set $seed
+      (i32.add (i32.const 12345)
+        (i32.mul (global.get $seed) (i32.const 1103515245))))
+    (i32.shr_u (global.get $seed) (i32.const 31)))
+
+  (func (export "main")
+    (local $row i32) (local $at i32)
+    (loop $rows
+      (local.set $at (i32.const 0))
+      (loop $cells
+        ;; In UTF-8, ╱ is the bytes E2 95 B1, and ╲ is E2 95 B2.
+        (i32.store16 (local.get $at) (i32.const 0x95E2))
+        (i32.store8 offset=2 (local.get $at)
+          (i32.add (i32.const 0xB1) (call $random)))
+        (local.set $at (i32.add (local.get $at) (i32.const 3)))
+        (br_if $cells (i32.lt_u (local.get $at) (i32.const 102))))
+      (call $write (i32.const 0) (i32.const 103))
+      (local.set $row (i32.add (local.get $row) (i32.const 1)))
+      (br_if $rows (i32.lt_u (local.get $row) (i32.const 14))))))

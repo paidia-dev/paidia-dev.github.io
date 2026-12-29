@@ -1,11 +1,19 @@
-(* [local_] says that a function keeps its argument only for the
-   call, so the caller may put it on the stack with [stack_]. *)
-let sum (local_ xs : int list) =
-  let rec go acc (local_ xs : int list) =
-    match xs with
-    | [] -> acc
-    | x :: rest -> go (acc + x) rest
-  in
-  go 0 xs
+(* Stack allocation: no work for
+   the garbage collector *)
+type point = { x : float; y : float }
 
-let () = Printf.printf "sum = %d\n" (sum (stack_ [ 1; 2; 3; 4 ]))
+(* [local]: the compiler checks that no point is kept. *)
+let distance (p @ local) (q @ local) =
+  Float.hypot (p.x -. q.x) (p.y -. q.y)
+
+(* The perimeter of a regular polygon in a circle of length π *)
+let perimeter corners =
+  let angle = 2. *. Float.pi /. float corners in
+  let p = stack_ { x = 0.5; y = 0. } in
+  let q = stack_ { x = 0.5 *. cos angle; y = 0.5 *. sin angle } in
+  float corners *. distance p q
+
+let () =
+  List.iter
+    (fun n -> Printf.printf "%5d corners  %.6f\n" n (perimeter n))
+    [3; 6; 12; 24; 48; 96; 1000]

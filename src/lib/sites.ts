@@ -76,6 +76,7 @@ const HELLO: Record<string, string> = {
   lambda: "(λx. x) y",
   dot: "digraph { you -> world }",
   d2: "you -> world: hello",
+  glsl: "void mainImage(out vec4 c, in vec2 p) { c = vec4(p / iResolution.xy, 1.0, 1.0); }",
   "latex-math": "a^2 + b^2 = c^2",
   chess: "1. e4 e5",
   messageformat: "Hello {$name}!",
@@ -136,6 +137,20 @@ const fence = (file: string, words = " playground"): Step => ({
 });
 
 const CDN = "https://cdn.jsdelivr.net/npm/@paidia/core@";
+
+/** The languages that need a site to switch something on, and what it is (components/Setting.astro). */
+export const SETTINGS: Record<string, { what: string; flag: string; more: string }> = {
+  glsl: {
+    what: "On your site the picture stands still until you let programs draw while they run.",
+    flag: "--canvas on",
+    more: "/docs/sandbox/#canvas",
+  },
+  "python-manim": {
+    what: "On your site the animations play once you let this package draw.",
+    flag: "--renderers python-manim",
+    more: "/docs/sandbox/#renderers",
+  },
+};
 
 export const SITES: readonly Site[] = [
   {

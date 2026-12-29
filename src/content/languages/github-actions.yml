@@ -1,3 +1,5 @@
+# Tests on three systems and a check of the documentation. Pushes to
+# main are published once both jobs have passed.
 name: CI
 on:
   push:
@@ -6,24 +8,24 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [22, 24]
+        system: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.system }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: ${{ matrix.node }}
-      - run: npm ci
-      - run: npm test
+      - run: make test
 
-  deploy:
-    needs: test
-    # Skipped for a pull request.
-    if: github.event_name == 'push'
+  docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: ./deploy.sh
+      - run: make docs
+
+  publish:
+    needs: [test, docs]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./publish.sh --from "${{ github.ref_name }}"

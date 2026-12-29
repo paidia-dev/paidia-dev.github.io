@@ -12,6 +12,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { createHash } from "node:crypto";
 import { policyFirst } from "./src/lib/csp-first.ts";
+import { SANDBOX } from "./src/lib/sandbox.ts";
 import { FONTS } from "./src/lib/fonts.ts";
 import { LAYERS } from "./src/lib/layers.ts";
 import { REDIRECTS } from "./src/lib/redirects.ts";
@@ -74,7 +75,13 @@ export default defineConfig({
     policyFirst(),
     // GitHub Pages sends no headers: `host: "none"` writes none, and holds the
     // pages' own policies to what Paidia needs.
-    paidia({ dir, base: "/paidia/", host: "none", tabGroups: true }),
+    paidia({
+      dir,
+      base: "/paidia/",
+      host: "none",
+      tabGroups: true,
+      sandbox: SANDBOX,
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],

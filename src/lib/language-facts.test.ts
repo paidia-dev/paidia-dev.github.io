@@ -78,6 +78,10 @@ test.each([
 test.each([
   [["python", "Python", "CPython 3.14 (Pyodide)", "3.14"], "CPython 3.14 (Pyodide)"],
   [["html", "HTML", "The browser", "current"], "The browser's own engine"],
+  [
+    ["glsl", "GLSL", "The browser's WebGL, checked by glslang", "ES 3.00, glslang 16.6.0"],
+    "The browser's WebGL, checked by glslang",
+  ],
   [["csharp", "C#", "Roslyn", "C# 15, .NET 11.0.1"], "C# 15, .NET 11.0.1"],
   [["idris2", "Idris 2", "Idris", "0.8.0"], "Idris 2, version 0.8.0"],
   [["lua", "Lua", "Lua", "5.5.1"], "Lua 5.5.1"],

@@ -132,15 +132,19 @@ const CHECKS = "Checks programs, does not run them";
     tbody th {
       font-weight: inherit;
       text-align: start;
+    }
+    /* Beside Rust stands a button. */
+    tbody th:has(button) {
       white-space: nowrap;
     }
     tbody th a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
+      display: inline-block;
+      padding-block: 0.75rem;
       font-size: 1rem;
       font-weight: 700;
+      line-height: 1.25rem;
       text-decoration: none;
+      vertical-align: middle;
     }
     tbody th a:hover {
       text-decoration: underline;
@@ -231,7 +235,7 @@ const CHECKS = "Checks programs, does not run them";
         gap: 1rem 2rem;
       }
       thead th:first-child {
-        width: max(10rem, 15.5cqi);
+        width: max(11rem, 15.5cqi);
       }
       .engine {
         display: table-cell;

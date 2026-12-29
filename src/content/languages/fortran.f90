@@ -1,13 +1,26 @@
-program system
+! Heat diffusion in a metal plate
+program heat
   implicit none
-  real :: a(3, 3), x(3)
-  integer :: i
+  integer, parameter :: n = 34
+  character(*), parameter :: shades(0:4) = & ! from cold to hot
+    ["[34m░", "[36m▒", "[32m▒", "[33m▓", "[31m█"]
+  real :: plate(0:n+1, 0:n+1)
+  logical :: source(n, n)
+  integer :: step, i, j
 
-  a = reshape([2, 1, 0, 1, 2, 1, 0, 1, 2], [3, 3])
-  x = matmul(a, [1.0, 2.0, 3.0])
+  source = .false.
+  source(9:12, 6:12) = .true.
+  source(21:25, 22:26) = .true.
 
-  do i = 1, 3
-    print '(3f5.1, a, f5.1)', a(i, :), "  | ", x(i)
+  plate = 0
+  do step = 1, 200
+    ! Each point takes the mean of its four neighbours.
+    plate(1:n, 1:n) = 0.25 * (plate(0:n-1, 1:n) + plate(2:n+1, 1:n) &
+                            + plate(1:n, 0:n-1) + plate(1:n, 2:n+1))
+    where (source) plate(1:n, 1:n) = 100
   end do
-  print '(a, f6.1)', "The sum of the squares:", sum(x**2)
-end program system
+
+  do i = 2, n, 2
+    print '(*(a))', (achar(27), shades(int(plate(i, j) / 21)), j = 1, n)
+  end do
+end program heat

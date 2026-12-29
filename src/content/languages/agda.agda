@@ -1,12 +1,31 @@
-module Sum where
+-- Cantor's diagonal argument: no
+-- list holds all binary sequences
+module Diagonal where
 
+open import Agda.Builtin.Bool
 open import Agda.Builtin.Equality
-open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
+open import Agda.Builtin.Nat using (Nat)
 
-next : {m n : Nat} → m ≡ n → suc m ≡ suc n
-next refl = refl
+Sequence = Nat → Bool
 
--- Adding zero changes nothing. What goes in the hole at the end?
-+-zero : (n : Nat) → n + zero ≡ n
-+-zero zero    = refl
-+-zero (suc n) = ?
+not : Bool → Bool
+not true  = false
+not false = true
+
+-- Differs from sequence n of the list at place n.
+diagonal : (Nat → Sequence) → Sequence
+diagonal list n = not (list n n)
+
+data ⊥ : Set where
+
+differ : (b : Bool) → not b ≡ b → ⊥
+differ true  ()
+differ false ()
+
+at : {r s : Sequence} (n : Nat) → r ≡ s → r n ≡ s n
+at n refl = refl
+
+-- The tab Goals shows the type of the hole.
+theorem : (list : Nat → Sequence) (n : Nat) →
+  diagonal list ≡ list n → ⊥
+theorem list n same = differ (list n n) ?

@@ -24,6 +24,8 @@ const RESULTS = import.meta.glob<string>("../content/languages/recorded/*.html",
 /** The attributes of Paidia's playground that differ between languages. */
 interface Options {
   toolbar?: string;
+  /** The outputs to show, where that is not each of them as a whole. */
+  tabs?: string;
   /** The build writes the result into the page. */
   precompute?: boolean;
   /** The build writes the goals after each step of a proof into the page. */
@@ -42,9 +44,13 @@ const PROOF: Options = { toolbar: "reset step-back step run", states: true, prec
 const RUN: Options = { precompute: true };
 const OPTIONS: Record<string, Options> = {
   rocq: { ...PROOF, opens: "Proof." },
-  abella: { ...PROOF, opens: "plus M (s N) (s K)." },
+  abella: { ...PROOF, opens: "even N \\/ odd N." },
   // Its sound would be a megabyte in the page, and its engine is smaller.
   alphatex: { autorun: true },
+  // The build has no graphics card to draw it with, and its engine is small too.
+  glsl: { autorun: true },
+  // The page that it makes comes before the text of it.
+  php: { ...RUN, tabs: "run.page run" },
   // Its button starts the editor's checks: nothing runs, here or in the build.
   rust: { untested: true },
 };
@@ -117,7 +123,7 @@ export function recordedOf({ id }: Language, version: string): string {
   if (!html) throw new Error(`${id}: no recorded result: scripts/record.ts`);
   const results = html.split(/<div slot="output-([\w-]+)"/);
   const titles = new Map(outputs.map((output) => [output.id, output.title]));
-  const [code, ...rest] = results;
+  const [code = "", ...rest] = results;
   const panes = rest.flatMap((name, n) =>
     n % 2 === 0 ? [{ name, title: titles.get(name) ?? name, html: rest[n + 1] }] : [],
   );
@@ -126,9 +132,10 @@ export function recordedOf({ id }: Language, version: string): string {
     ({ name, title }, n) =>
       `<button type="button" role="tab" aria-selected="${n === 0}" tabindex="${n === 0 ? 0 : -1}" data-to="${name}">${escapeHtml(title)}</button>`,
   );
+  const row = `<div class="recorded-tabs" role="tablist" aria-label="Outputs">${tabs.join("")}</div>`;
   return [
-    code,
-    `<div class="recorded-tabs" role="tablist" aria-label="Outputs">${tabs.join("")}</div>`,
+    // In place of the room that the view keeps for a playground's own tabs.
+    code.replace(/<div class="pg-tabs-room">.*?<\/div>/s, () => row),
     ...panes.map(
       ({ name, html }, n) =>
         `<div slot="output-${name}" data-pane="${name}" tabindex="0"${n === 0 ? "" : " hidden"}${html}`,

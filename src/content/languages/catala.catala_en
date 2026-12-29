@@ -1,41 +1,70 @@
-# The Parking Act
+# Compensation for a delayed flight
 
-## Article 1. The fee
-
-Parking costs $2 an hour.
-
-```catala
-declaration scope Parking:
-  input hours content integer
-  input is_resident content boolean
-  output rate content money
-  output price content money
-
-scope Parking:
-  definition rate equals $2.00
-  definition price equals rate * decimal of hours
-```
-
-## Article 2. Residents
-
-By way of exception from article 1, residents pay $1 an hour.
+Regulation (EC) No 261/2004 of the European Union sets what an airline
+pays a passenger who arrives at least three hours late. The tab **Why**
+shows which rule decided.
 
 ```catala
-scope Parking:
-  exception definition rate under condition is_resident
-  consequence equals $1.00
+declaration scope Claim:
+  input kilometres content integer
+  input within_the_union content boolean
+  input hours_late content decimal
+  input extraordinary content boolean
+  output euros content integer    # article 7
 ```
 
-## A resident who parks for three hours
+## €600 for any flight
+
+The airline may halve it for a delay of less than four hours (article 7,
+paragraph 2). This program leaves that out.
+
+```catala
+scope Claim:
+  label any definition euros equals 600
+```
+
+## €400 up to 3,500 km, and within the Union
+
+```catala
+scope Claim:
+  label middle exception any definition euros
+  under condition within_the_union or kilometres <= 3500
+  consequence equals 400
+```
+
+## €250 up to 1,500 km
+
+```catala
+scope Claim:
+  label short exception middle definition euros
+  under condition kilometres <= 1500
+  consequence equals 250
+```
+
+## Nothing for less than three hours or extraordinary circumstances
+
+The three hours come from the Court of Justice (Sturgeon, 2009).
+Extraordinary circumstances, such as a storm, are in article 5.
+
+```catala
+scope Claim:
+  exception short definition euros
+  under condition hours_late < 3.0 or extraordinary
+  consequence equals 0
+```
+
+## Example: Madrid to Helsinki, 3.5 hours late
 
 ```catala
 #[test]
-declaration scope Resident:
-  output parking content Parking
+declaration scope Helsinki:
+  output claim content Claim
 
-scope Resident:
-  definition parking equals output of Parking with {
-    -- hours: 3
-    -- is_resident: true
+scope Helsinki:
+  definition claim equals output of Claim with {
+    -- kilometres: 2950
+    -- within_the_union: true
+    -- hours_late: 3.5
+    -- extraordinary: false
   }
 ```

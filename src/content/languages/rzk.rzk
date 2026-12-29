@@ -1,11 +1,22 @@
 #lang rzk-1
 
--- An arrow from x to y is a path through an interval.
-#define hom (A : U) (x y : A)
-  : U
+-- Shapes in the cube 2 × 2 × 2, where 2 is the directed interval
+-- from 0₂ to 1₂. The tab Diagrams draws them.
+#define cube : (2 × 2 × 2) → TOPE
+  := \ ((t , s) , r) → TOP
+
+#define wedge : (2 × 2 × 2) → TOPE
+  := \ ((t , s) , r) → s ≤ t
+
+#define tetrahedron : (2 × 2 × 2) → TOPE
+  := \ ((t , s) , r) → r ≤ s ∧ s ≤ t
+
+-- An arrow of A from x to y is a map from 2 to A.
+#define arrow (A : U) (x y : A) : U
   := (t : 2) → A [t ≡ 0₂ ↦ x , t ≡ 1₂ ↦ y]
 
--- A function takes arrows to arrows. What goes in the hole?
-#define ap-hom (A B : U) (F : A → B) (x y : A) (f : hom A x y)
-  : hom B (F x) (F y)
+-- A function maps arrows to arrows. The tab Goals shows the type
+-- of the hole.
+#define map-arrow (A B : U) (F : A → B) (x y : A) (f : arrow A x y)
+  : arrow B (F x) (F y)
   := \ t → ?image

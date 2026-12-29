@@ -110,7 +110,8 @@ rides through the front page once.
 - **Layout:** a block of at most 80 rem, 105 rem on a very wide screen, and one left edge. The page
   is a container, and sizes follow its width. Steps are at 40, 62.5, 77.5 and 112.5 rem.
 - **Motion** is one ride of the brace when the front page opens, and otherwise an answer to a
-  press; one on the brace starts the ride again. It lasts less than five seconds, as WCAG asks of
+  press; one on the brace starts the ride again, and the hills of the first playground's HTML
+  program pass while its tab is open. The ride lasts less than five seconds, as WCAG asks of
   what moves by itself. With reduced motion the brace stands in its place.
 - **Things move as they would:** nothing jumps from one speed to another without a force that
   one sees, what has knees springs, and what follows from something else follows in the same time.
@@ -148,7 +149,7 @@ rides through the front page once.
 runs the browser tests in Chromium, Firefox and WebKit, with the languages really running. The
 `csp` check skips `/paidia/`, whose frames have their own, looser policy by design.
 
-### 5.9 Paidia as its documents tell a user: decided 2026-12-28, amended 2026-12-29
+### 5.9 Paidia as its documents tell a user: decided 2026-12-28, amended 2026-12-30
 
 - **The Astro integration** (`@paidia/astro`) copies the directory, loads the elements on pages
   that have one, completes the policy, computes results at the build and runs every program once.
@@ -158,10 +159,16 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
   once: a page is not empty, and no engine loads before the reader asks for it.
 - **No engine starts by itself.** A demo that needs one says so with a press, and the slider of
   the front page runs its program only after the reader's first Run. Three examples show `autorun`,
-  which is a setting of Paidia: "The steps of a run" (RISC-V, a small engine), "Something that
-  moves" (HTML, which the browser itself draws) and "Music with its score". AlphaTex has it on its
+  which is a setting of Paidia: "Something that moves" (HTML, which the browser itself draws),
+  "A story with choices" (Ink, a small engine) and "Music with its score". AlphaTex has it on its
   own page too: a tune that is computed at the build takes 60 kB of the page for each second, and
-  the engine has 0.8 MB.
+  the engine has 0.8 MB. So has GLSL, with 0.6 MB: the build has no graphics card to draw it with.
+- **Two switches of the sandbox are on:** `canvas`, so that a shader moves, and `renderers` for
+  `python-manim` alone, which draws its animations with its own code. **Why:** still pictures would
+  hide what the two languages are for. **What it opens** is in the framework's "The sandbox":
+  only programs of this site and of its reader get a canvas, never a stranger's; no program gets a
+  network; and the code that draws is the package's, not the program's. The pages of both languages
+  say what a site has to switch on.
 - **A page in one HTML file is shown and not served.** What `paidia pack` writes has its scripts
   inside, and a policy as strict as this site's (5.2) forbids them. So "One file, no server" gives the
   page and the command, and no file to download.
@@ -180,9 +187,9 @@ the reader.
   `src/styles/playground.css` takes that row from the static copy too.
 - **A language's only output is written out** (`tabs`, `components/Play.astro`), so that the page
   knows that no row of tabs will come.
-- **The names of several outputs are in the page before the tabs come** (`components/TabNames.astro`):
-  Paidia keeps the place of one row, and a language with eight outputs has two rows, or three on a
-  phone. The names wrap as the tabs do, and the element keeps their height until its own tabs stand.
+- **The names of several outputs are in the page before the tabs come:** Paidia writes them and
+  keeps their rows, two for a language with eight outputs, or three on a phone. This site shows them
+  too, in the look of its tabs (`src/styles/playground.css`).
 - **On a narrow page the front page's headline has a line for each word,** so that it breaks the
   same with the font that stands in for its own.
 - **What only the loaded playground has gets its place from the page:** a player with its score, a

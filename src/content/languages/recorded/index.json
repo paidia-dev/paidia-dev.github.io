@@ -1,7 +1,7 @@
 {
   "elixir": {
     "version": "1.20.5",
-    "program": "1181c3e057f83c",
+    "program": "14051b5dbb108c",
     "outputs": [
       {
         "id": "run",
@@ -22,8 +22,8 @@
         "needs": ["threads"],
         "asks": true,
         "lacks": [],
-        "runMegabytes": 3.555874,
-        "editorMegabytes": 0.269077
+        "runMegabytes": 3.557142,
+        "editorMegabytes": 0.270343
       }
     ]
   }

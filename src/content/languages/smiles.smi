@@ -1,5 +1,7 @@
-# One molecule a line: its SMILES, then its name.
-# The next line marks a group in each of them.
-# find: [OX2H] hydroxyl
-CC(=O)Oc1ccccc1C(=O)O         Aspirin
-CC(=O)Nc1ccc(O)cc1            Paracetamol
+# Four flavour compounds with the ring of guaiacol, which carries a
+# methoxy and a hydroxyl group. They differ in the side chain.
+# find: COc1ccccc1O Guaiacol
+O=Cc1ccc(O)c(OC)c1                          Vanillin, in vanilla
+C=CCc1ccc(O)c(OC)c1                         Eugenol, in cloves
+CCCCC[C@H](O)CC(=O)CCc1ccc(O)c(OC)c1        Gingerol, in ginger
+CC(C)/C=C/CCCCC(=O)NCc1ccc(O)c(OC)c1        Capsaicin, in chillies
