@@ -6,7 +6,9 @@
 # inline <style> of the page by its SHA-256, recomputed here apart from Astro,
 # which wrote them; no policy has 'unsafe-eval' or 'wasm-unsafe-eval' (only
 # the sandbox frame's own may), nor anything that would allow inline code
-# wholesale; and no data: URL is used, which default-src 'none' blocks.
+# wholesale; and no data: URL is used, which default-src 'none' blocks. The
+# results that Paidia keeps in a page as data are not looked at: a drawing among
+# them may hold a font of its own, which it uses as an image.
 # A page that only leads on to another (src/lib/redirects.ts) has no policy, and
 # therefore neither a script nor a style.
 # Usage: python3 csp.py SITE
@@ -188,12 +190,13 @@ for path in pages:
     counts[1] += len(page.styles)
 
 data_url = re.compile(r"url\(\s*[\"']?data:|(?:src|href)=[\"']?data:", re.I)
+kept_results = re.compile(r"<template data-outputs>.*?</template>", re.S)
 for path in sorted(
     p
     for p in [*site.rglob("*.css"), *site.rglob("*.html")]
     if p.relative_to(site).parts[0] != "paidia"
 ):
-    if data_url.search(path.read_text()):
+    if data_url.search(kept_results.sub("", path.read_text())):
         problems.append(
             f"{path.relative_to(site)}: a data: URL, which the policy blocks"
         )

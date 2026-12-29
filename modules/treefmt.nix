@@ -51,7 +51,11 @@
             indent_size = 2;
             simplify = true;
           };
-          shellcheck.enable = true;
+          shellcheck = {
+            enable = true;
+            # The example of Shell shows what ShellCheck finds.
+            excludes = [ "src/content/languages/*" ];
+          };
           ruff-format.enable = true;
         };
 

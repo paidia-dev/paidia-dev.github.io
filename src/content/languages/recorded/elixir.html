@@ -1,4 +1,4 @@
-<paidia-playground language="elixir" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Elixir" data-build="untested"><pre class="pg-static"><code><span class="pg-t-string-expression">"the cat and the dog and the bird"</span>
+<paidia-playground language="elixir" base="/paidia/" tabs="run quoted" disable="line-numbers" data-pg-name="Elixir" data-build="untested"><pre class="pg-static"><code><span class="pg-t-string-expression">"the cat and the dog and the bird"</span>
 <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">String</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">split</span>()
 <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">frequencies</span>()
 <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">Enum</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">sort_by</span>(<span class="pg-t-keyword">fn</span> {word<span class="pg-t-punctuation">,</span> count} <span class="pg-t-keyword">-&gt;</span> {<span class="pg-t-keyword">-</span>count<span class="pg-t-punctuation">,</span> word} <span class="pg-t-keyword">end</span>)
@@ -8,10 +8,87 @@
   {x<span class="pg-t-punctuation">,</span> y<span class="pg-t-punctuation">,</span> z}
 <span class="pg-t-keyword">end</span>
 <span class="pg-t-keyword">|&gt;</span> <span class="pg-t-function">IO</span><span class="pg-t-punctuation">.</span><span class="pg-t-function">inspect</span>(<span class="pg-t-constant">label:</span> <span class="pg-t-string-expression">"Right triangles"</span>)
-</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"elixir","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"3 the\n2 and\n1 bird\n1 cat\n1 dog\nRight triangles: [{3, 4, 5}, {5, 12, 13}, {6, 8, 10}, {9, 12, 15}]\n"}}],"status":"ok","firstLine":0,"documentHash":"1181c3e057f83c"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">3 the
+</code></pre><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">3 the
 2 and
 1 bird
 1 cat
 1 dog
 Right triangles: [{3, 4, 5}, {5, 12, 13}, {6, 8, 10}, {9, 12, 15}]
-</pre></div></paidia-playground>
+</pre></div><div slot="output-quoted" class="pg-static-output"><pre class="pg-item pg-item-code"><code class="language-elixir">{:__block__, [],
+ [
+   {:|&gt;, [],
+    [
+      {:|&gt;, [],
+       [
+         {:|&gt;, [],
+          [
+            {:|&gt;, [],
+             [
+               "the cat and the dog and the bird",
+               {{:., [], [{:__aliases__, [], [:String]}, :split]}, [], []}
+             ]},
+            {{:., [], [{:__aliases__, [], [:Enum]}, :frequencies]}, [], []}
+          ]},
+         {{:., [], [{:__aliases__, [], [:Enum]}, :sort_by]}, [],
+          [
+            {:fn, [],
+             [
+               {:-&gt;, [],
+                [
+                  [{{:word, [], nil}, {:count, [], nil}}],
+                  {{:-, [], [{:count, [], nil}]}, {:word, [], nil}}
+                ]}
+             ]}
+          ]}
+       ]},
+      {{:., [], [{:__aliases__, [], [:Enum]}, :each]}, [],
+       [
+         {:fn, [],
+          [
+            {:-&gt;, [],
+             [
+               [{{:word, [], nil}, {:count, [], nil}}],
+               {{:., [], [{:__aliases__, [], [:IO]}, :puts]}, [],
+                [
+                  {:&lt;&lt;&gt;&gt;, [],
+                   [
+                     {:"::", [],
+                      [
+                        {{:., [], [Kernel, :to_string]}, [],
+                         [{:count, [], nil}]},
+                        {:binary, [], nil}
+                      ]},
+                     " ",
+                     {:"::", [],
+                      [
+                        {{:., [], [Kernel, :to_string]}, [], [{:word, [], nil}]},
+                        {:binary, [], nil}
+                      ]}
+                   ]}
+                ]}
+             ]}
+          ]}
+       ]}
+    ]},
+   {:|&gt;, [],
+    [
+      {:for, [],
+       [
+         {:&lt;-, [], [{:x, [], nil}, {:.., [], [1, 15]}]},
+         {:&lt;-, [], [{:y, [], nil}, {:.., [], [{:x, [], nil}, 15]}]},
+         {:&lt;-, [], [{:z, [], nil}, {:.., [], [{:y, [], nil}, 15]}]},
+         {:==, [],
+          [
+            {:+, [],
+             [
+               {:*, [], [{:x, [], nil}, {:x, [], nil}]},
+               {:*, [], [{:y, [], nil}, {:y, [], nil}]}
+             ]},
+            {:*, [], [{:z, [], nil}, {:z, [], nil}]}
+          ]},
+         [do: {:{}, [], [{:x, [], nil}, {:y, [], nil}, {:z, [], nil}]}]
+       ]},
+      {{:., [], [{:__aliases__, [], [:IO]}, :inspect]}, [],
+       [[label: "Right triangles"]]}
+    ]}
+ ]}</code></pre></div></paidia-playground>

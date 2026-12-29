@@ -115,10 +115,15 @@ test("a proof opens on its first goal, and steps without an engine", async ({ pa
   await expect(page.locator("iframe")).toHaveCount(0);
 });
 
-test("a language that does not run here shows a recorded result, and says so", async ({ page }) => {
-  await page.goto("/languages/koka/");
+test("a language that does not run here shows recorded results, and says so", async ({ page }) => {
+  await page.goto("/languages/fsharp/");
   const program = page.locator("main paidia-playground");
-  await expect(program).toContainText("total = 6");
+  const types = program.getByText("val fall: time: float<s> -> float<m>");
+  await expect(program.getByText("2 s: 19.6 m")).toBeVisible();
+  await expect(types).toBeHidden();
+  await program.getByRole("tab", { name: "Types" }).click();
+  await expect(types).toBeVisible();
+  await expect(program.getByText("2 s: 19.6 m")).toBeHidden();
   await expect(program.getByRole("button")).toHaveCount(0);
-  await expect(page.getByText("This is the result of an earlier run.")).toBeVisible();
+  await expect(page.getByText("These are the results of an earlier run.")).toBeVisible();
 });

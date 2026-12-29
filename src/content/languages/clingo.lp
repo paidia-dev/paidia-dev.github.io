@@ -9,4 +9,7 @@ colour(red; green; blue).
 % Neighbours must differ.
 :- border(X,Y), paint(X,C), paint(Y,C).
 
+% As little red as can be, and blue rather for high numbers.
+#minimize { 9,X : paint(X,red); X,X : paint(X,green) }.
+
 #show paint/2.

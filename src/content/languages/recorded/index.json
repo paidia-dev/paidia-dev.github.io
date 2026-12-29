@@ -3,36 +3,120 @@
     "version": "2.9.0",
     "runMegabytes": 6.479565,
     "editorMegabytes": 0.051265,
-    "program": "07911399200916"
+    "program": "07911399200916",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Check"
+      },
+      {
+        "id": "goals",
+        "title": "Goals"
+      },
+      {
+        "id": "normalise",
+        "title": "Normal form"
+      }
+    ]
   },
   "elixir": {
     "version": "1.20.5",
     "runMegabytes": 3.55435,
     "editorMegabytes": 0.267544,
-    "program": "1181c3e057f83c"
+    "program": "1181c3e057f83c",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Output"
+      },
+      {
+        "id": "check",
+        "title": "Tests"
+      },
+      {
+        "id": "quoted",
+        "title": "Quoted expression"
+      }
+    ]
   },
   "fortran": {
     "version": "LLVM 23.1.8",
     "runMegabytes": 12.209833,
     "editorMegabytes": 0.051206,
-    "program": "1c920121d11ab8"
+    "program": "1c920121d11ab8",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Output"
+      },
+      {
+        "id": "tree",
+        "title": "Syntax tree"
+      },
+      {
+        "id": "hlfir",
+        "title": "Flang's IR"
+      },
+      {
+        "id": "llvm-ir",
+        "title": "LLVM IR"
+      },
+      {
+        "id": "wasm",
+        "title": "WebAssembly"
+      }
+    ]
   },
   "fsharp": {
     "version": "11, .NET 11.0.1",
     "runMegabytes": 14.313892,
     "editorMegabytes": 1.166277,
-    "program": "157e4fd2cab21d"
+    "program": "157e4fd2cab21d",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Output"
+      },
+      {
+        "id": "types",
+        "title": "Types"
+      },
+      {
+        "id": "il",
+        "title": "IL"
+      }
+    ]
   },
   "koka": {
     "version": "3.3.0-dev-d370c01",
     "runMegabytes": 2.737484,
     "editorMegabytes": 2.953569,
-    "program": "0da63826a03593"
+    "program": "0da63826a03593",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Output"
+      },
+      {
+        "id": "compile",
+        "title": "Compiler"
+      }
+    ]
   },
   "oxcaml": {
     "version": "5.4.0-ox9",
     "runMegabytes": 2.948189,
     "editorMegabytes": 4.480019,
-    "program": "04a6e58ac335a3"
+    "program": "04a6e58ac335a3",
+    "outputs": [
+      {
+        "id": "run",
+        "title": "Output"
+      },
+      {
+        "id": "check",
+        "title": "Tests"
+      }
+    ]
   }
 }

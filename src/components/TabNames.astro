@@ -1,0 +1,26 @@
+---
+// The names of a playground's outputs, in the page before the editor draws its tabs: a reader sees
+// them at once, and however many rows they take, nothing moves when the tabs come. The playground
+// itself is the slot; its element shows this row only until it has drawn its own (docs/stack-spec.md, 5.10).
+import { escapeHtml } from "../lib/escape";
+
+interface Props {
+  names: readonly string[];
+}
+const { names } = Astro.props;
+const html = await Astro.slots.render("default");
+const row = `<div class="tab-names" aria-hidden="true">${names.map((name) => `<span>${escapeHtml(name)}</span>`).join("")}</div>`;
+---
+
+<Fragment set:html={names.length > 1 ? html.replace("</paidia-playground>", `${row}</paidia-playground>`) : html} />
+
+<script>
+  // While its tabs are on their way, the element keeps a place for one row: it gets the height of these.
+  const rows = document.querySelectorAll<HTMLElement>(".tab-names");
+  for (const { parentElement, offsetHeight } of rows)
+    parentElement?.style.setProperty("--names-height", `${offsetHeight}px`);
+  const forget = () => {
+    for (const { parentElement } of rows) parentElement?.style.removeProperty("--names-height");
+  };
+  addEventListener("resize", forget, { once: true });
+</script>

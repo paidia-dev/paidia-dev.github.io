@@ -33,7 +33,7 @@ export interface Language {
   files: boolean;
   tests: boolean;
   session: boolean;
-  /** Runs on this site. The others show a recorded result (docs/stack-spec.md, 5.16) or need a server. */
+  /** Runs on this site. The others show recorded results (docs/stack-spec.md, 5.16) or need a server. */
   live: boolean;
 }
 
@@ -44,6 +44,8 @@ export interface Recorded {
   editorMegabytes: number;
   /** Paidia's hash of the program that ran. */
   program: string;
+  /** Every output of the language, also one that the page has no result of. */
+  outputs: { id: string; title: string }[];
 }
 export const RECORDED: Record<string, Recorded> = recorded;
 

@@ -13,11 +13,13 @@ const PAGES = [
   "/examples/a-page-to-try-and-share/",
   "/examples/questions-to-a-database/",
   "/examples/what-a-compiler-makes/",
-  // A web page, a typeset one, a drawing, and a proof that opens on its first goal.
+  // A web page, a typeset one, tabs in several rows, a proof that opens on its first goal, and an
+  // output with a button of its own.
   "/languages/html/",
   "/languages/typst/",
   "/languages/logic/",
   "/languages/rocq/",
+  "/languages/rust/",
 ];
 
 /** Each visible playground's id and height, once the fonts are there. */

@@ -149,7 +149,7 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
   which is a setting of Paidia: "The steps of a run" (MIPS, a small engine) and "Something that
   moves" (HTML, which the browser itself draws).
 
-### 5.10 Nothing moves when a playground loads: decided 2026-12-06, amended 2026-12-28
+### 5.10 Nothing moves when a playground loads: decided 2026-12-06, amended 2026-12-29
 
 A playground has its loaded height from the first paint, in every browser. **Why:** it loads as
 the reader scrolls near it (the framework's D110); a box that grew then would move the text under
@@ -163,6 +163,9 @@ the reader.
   `src/styles/playground.css` takes that row from the static copy too.
 - **A language's only output is written out** (`tabs`, `components/Play.astro`), so that the page
   knows that no row of tabs will come.
+- **The names of several outputs are in the page before the tabs come** (`components/TabNames.astro`):
+  Paidia keeps the place of one row, and a language with eight outputs has two rows, or three on a
+  phone. The names wrap as the tabs do, and the element keeps their height until its own tabs stand.
 - **On a narrow page the front page's headline has a line for each word,** so that it breaks the
   same with the font that stands in for its own.
 - **Proved by `tests/stability.spec.ts`,** which holds the scripts back, measures, and compares with
@@ -188,10 +191,10 @@ the flake input at the same version; `checks.framework-version` compares the two
 allowed by its hash. **Why:** the first mention of a layer decides its place, and Astro puts a
 component's sheet before the page's own, so an order written in `global.css` came too late.
 
-### 5.16 Six languages show a recorded result: decided 2026-12-28
+### 5.16 Six languages show recorded results: decided 2026-12-28, amended 2026-12-29
 
 Agda, Elixir, Fortran, F#, Koka and OxCaml do not run on this site. Their pages show a program with
-the result of a real run, and say so. `modules/playgrounds.nix` names them.
+the results of a real run, in tabs of this site's own (`lib/ui/tabs.ts`), and say so. `modules/playgrounds.nix` names them.
 
 - **Elixir** needs threads, which a browser gives only to a page with two headers that GitHub Pages
   cannot send.
@@ -204,3 +207,20 @@ the result of a real run, and say so. `modules/playgrounds.nix` names them.
 - **Not taken:** a second repository for the engines, whose site has the same origin; it would
   part one release into two deployments. It is the way to go if the languages grow further.
 - `pages-paths` fails above 1 GB, before a deployment would.
+
+### 5.17 A language's page shows every output: decided 2026-12-29
+
+A visitor asks of a language what readers will get to see. So its page shows each output with the
+result of a real program, and says in a few words what it is.
+
+- **All outputs stand in the playground's tabs,** computed at the build, so a click on a tab costs no
+  engine. The programs of `src/content/languages` are chosen so that most outputs have something to
+  show. What needs a place in the code (a macro, a hole) comes once the reader's cursor is there.
+- **The list beside it is a key to the tabs:** the name on the tab, then what it shows
+  (`lib/outputs.ts`). The names are the package's own; the build fails for an output without words and
+  for words without an output, so a new version of a language cannot leave the list behind.
+- **The tests' output is named and not shown:** it belongs to an exercise, and links to one.
+- **Not taken:** a picture or a copy of each output below the playground. It would repeat the tabs, and
+  some outputs are thousands of lines.
+- **Links** (`lib/links.ts`): to the language's homepage, and to the project that runs it here where that
+  is another one. The build fails when the words on the engine no longer name that project.

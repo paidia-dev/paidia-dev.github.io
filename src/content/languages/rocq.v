@@ -3,6 +3,7 @@ Fixpoint double (n : nat) : nat :=
   | O => O
   | S k => S (S (double k))
   end.
+Compute double 21.
 
 Lemma double_plus : forall n, double n = n + n.
 Proof.

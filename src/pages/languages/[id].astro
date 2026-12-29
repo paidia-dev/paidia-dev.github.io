@@ -1,18 +1,20 @@
 ---
-// One language: a program to run, what to know of the language, the commands
-// that add it to a site, and the libraries a site can add. Six languages do not
-// run on this site; their pages show a result that was recorded
-// (docs/stack-spec.md, 5.16).
+// One language: a program with the result of every output, what each output
+// shows, what else to know of the language, the commands that add it to a site,
+// and the libraries a site can add. Six languages do not run on this site;
+// their pages show results that were recorded (docs/stack-spec.md, 5.16).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Code from "../../components/Code.astro";
 import Icon from "../../components/Icon.astro";
 import Note from "../../components/Note.astro";
 import Play from "../../components/Play.astro";
+import TabNames from "../../components/TabNames.astro";
 import Base from "../../layouts/Base.astro";
 import { fill, languageFills } from "../../lib/fills";
 import { entriesOf, factsOf, librariesOf } from "../../lib/language-facts";
 import { languages } from "../../lib/languages";
+import { shownOf } from "../../lib/outputs";
 import { firstGoalOf, playOf, recordedOf } from "../../lib/programs";
 import { LANGUAGES_REPO } from "../../lib/site";
 import { SITES } from "../../lib/sites";
@@ -28,7 +30,8 @@ export function getStaticPaths() {
 }
 
 const { language, entry, facts } = Astro.props;
-const { id, name, fullName, live } = language;
+const { id, name, fullName, live, tests } = language;
+const outputs = shownOf(language);
 const libraries = librariesOf(entry);
 const install = SITES.find((site) => site.id === "html")?.steps[0];
 if (!install) throw new Error("lib/sites.ts: no steps for an HTML page");
@@ -44,30 +47,50 @@ const why =
       <p class="crumb"><a href="/languages/">Languages</a></p>
       <h1 class="display title-page">{name}</h1>
     </div>
-    <div class="top">
-      <section class="sized" aria-label="Playground" data-goal={firstGoalOf(language)} data-recorded={live ? undefined : ""}>
-        {live ? <Play {...playOf(language)} /> : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
-      </section>
-      <ul class="facts">
-        {facts.map(({ icon, text }) => <li><Icon name={icon} />{text}</li>)}
-      </ul>
-      {!live && <Note>This is the result of an earlier run. {why} On your site it runs.</Note>}
-    </div>
-    <div class="more">
+    <div class="parts">
+      <div class="shown">
+        <section class="sized" aria-label="Playground" data-goal={firstGoalOf(language)} data-recorded={live ? undefined : ""} data-tabs={live ? undefined : ""}>
+          {live ? <TabNames names={outputs.map(({ title }) => title)}><Play {...playOf(language)} /></TabNames> : <Fragment set:html={recordedOf(language, entry?.version ?? "")} />}
+        </section>
+        {!live && <Note>These are the results of an earlier run. {why} On your site it runs.</Note>}
+      </div>
+      <div class="beside">
+        <section aria-labelledby="outputs">
+          <h2 class="display" id="outputs">{outputs.length > 1 || tests ? "Outputs" : "Output"}</h2>
+          <dl class="outputs">
+            {outputs.map(({ title, text }) => (
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            ))}
+            {tests && (
+              <dt>Tests</dt>
+              <dd>Which tests of <a href="/examples/an-exercise-that-checks-itself/">an exercise</a> pass</dd>
+            )}
+          </dl>
+        </section>
+        <ul class="facts">
+          {facts.map(({ icon, words }) => (
+            <li>
+              <Icon name={icon} />
+              <span>{words.map((part) => typeof part === "string" ? part : <a href={part.url}>{part.text}</a>)}</span>
+            </li>
+          ))}
+        </ul>
+        {libraries && (
+          <section aria-labelledby="libraries">
+            <h2 class="display" id="libraries">Libraries</h2>
+            {libraries.names.length > 0 && (
+              <ul class="names">{libraries.names.map((library) => <li class="mono">{library}</li>)}</ul>
+            )}
+            <p>{libraries.text} <a href={`${LANGUAGES_REPO}/blob/main/docs/nix.md#${libraries.anchor}`}>Add libraries</a></p>
+          </section>
+        )}
+      </div>
       <section aria-labelledby="add">
         <h2 class="display" id="add">Add it</h2>
         <Code code={fill(install.code, languageFills([id]))} language={install.language} file={install.file} />
         <p class="steps"><a class="link" href={`/start/?language=${id}`}>All steps for your site</a></p>
       </section>
-      {libraries && (
-        <section aria-labelledby="libraries">
-          <h2 class="display" id="libraries">Libraries</h2>
-          {libraries.names.length > 0 && (
-            <ul class="names">{libraries.names.map((library) => <li class="mono">{library}</li>)}</ul>
-          )}
-          <p>{libraries.text} <a href={`${LANGUAGES_REPO}/blob/main/docs/nix.md#${libraries.anchor}`}>Add libraries</a></p>
-        </section>
-      )}
     </div>
   </main>
 </Base>
@@ -96,12 +119,16 @@ const why =
       color: var(--color-soft);
       font-size: 1rem;
     }
-    .top,
-    .more {
+    .parts,
+    .shown,
+    .beside {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem 2.5rem;
-      align-items: start;
+      gap: 2.5rem;
+      align-content: start;
+    }
+    .shown {
+      gap: 2rem;
     }
     /* The bar has one row: a long name takes what the buttons leave and shows the words that fit
        there, and on a phone Step back is its icon alone. */
@@ -145,12 +172,68 @@ const why =
         min-height: 10.375rem;
       }
     }
-    .top :global(.note) {
+    .shown :global(.note) {
       max-width: none;
+    }
+    /* The names stand as on the tabs, and what each shows beside its name. */
+    .outputs {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+      line-height: 1.4;
+    }
+    .outputs dt {
+      font-weight: 600;
     }
     .facts {
       gap: 1.125rem;
       text-wrap: balance;
+    }
+    /* Tabs in the page's own words, which look as those of a playground: those of a recorded program,
+       and the names that stand there before the editor comes (components/TabNames.astro). */
+    .sized :global(:is(.recorded-tabs, .tab-names)) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.125rem;
+      padding-inline: 0.25rem;
+      border-top: 1px solid var(--pg-border);
+      background: linear-gradient(var(--pg-border), var(--pg-border)) bottom / 100% 1px no-repeat;
+    }
+    .sized :global(:is(.recorded-tabs, .tab-names) > *) {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 2.75rem;
+      padding-inline: 0.75rem;
+      color: var(--pgt-muted);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .sized :global(.recorded-tabs button:focus-visible) {
+      outline-offset: -3px;
+    }
+    .sized :global(:is(.recorded-tabs [aria-selected="true"], .tab-names > :first-child)) {
+      color: inherit;
+    }
+    .sized :global(:is(.recorded-tabs [aria-selected="true"], .tab-names > :first-child)::after) {
+      position: absolute;
+      inset: auto 0.75rem 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: currentColor;
+      content: "";
+    }
+    .sized :global(.pg-static-output[data-pane]:not([hidden])) {
+      display: block;
+    }
+    /* The view keeps a place for one row of tabs above a result; here the rows are real. */
+    .sized :global(:is(.recorded-tabs, .tab-names) ~ .pg-static-output) {
+      min-height: calc(var(--pg-output-min-height) + 1.5rem);
+      max-height: calc(var(--pg-output-max-height) + 1.5rem);
+      border-top: 0;
+      &::before {
+        display: none;
+      }
     }
     h2 {
       margin-bottom: 1.25rem;
@@ -175,10 +258,13 @@ const why =
       font-weight: 600;
     }
     @container page (width >= 62.5rem) {
-      .top,
-      .more {
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        gap: 2rem 3.5rem;
+      .parts {
+        grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: 3.5rem;
+      }
+      /* Beside the program and the commands, however long the lists are. */
+      .beside {
+        grid-area: 1 / 2 / span 2;
       }
     }
   }

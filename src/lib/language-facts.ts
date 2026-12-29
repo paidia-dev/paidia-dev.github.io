@@ -1,5 +1,5 @@
 /**
- * What a language's page says of it: up to seven facts, and the libraries a
+ * What a language's page says of it beside its outputs (outputs.ts): up to seven facts, and the libraries a
  * site can add. Both come from the language's entry in the languages'
  * document (`docs/languages.md`), a list of lines such as "- **Editor:** …".
  * What has a fixed form is read from there. The rest is written by hand in the
@@ -7,10 +7,11 @@
  * fails once the entry says something else.
  */
 import { type Language, sizeOf } from "./languages.ts";
+import { ENGINES, HOMES, type Link } from "./links.ts";
 
 export interface Fact {
   icon: string;
-  text: string;
+  words: readonly (string | Link)[];
 }
 
 /** A fact written by hand, and the words of the language's entry that it rests on. */
@@ -73,81 +74,34 @@ export function engineWords(id: string, name: string, engine: string, version: s
   return `${name}${/\d$/.test(name) ? ", version" : ""} ${version}`;
 }
 
+/** The same, with a link on each project that is not the language's own (links.ts). */
+export function engineLinks(id: string, words: string): readonly (string | Link)[] {
+  const parts: (string | Link)[] = [words];
+  for (const { joined, ...link } of ENGINES[id] ?? []) {
+    if (joined) {
+      parts.push(`, ${joined} `, link);
+      continue;
+    }
+    const place = parts.findIndex((part) => typeof part === "string" && part.includes(link.text));
+    const part = parts[place];
+    if (typeof part !== "string")
+      throw new Error(`${id}: "${words}" does not name ${link.text} (src/lib/links.ts)`);
+    const start = part.indexOf(link.text);
+    const around = [part.slice(0, start), link, part.slice(start + link.text.length)];
+    parts.splice(place, 1, ...around.filter((piece) => piece !== ""));
+  }
+  return parts;
+}
+
+function homeOf({ id, name }: Language): Link | undefined {
+  const home = HOMES[id];
+  return typeof home === "string"
+    ? { text: `${name.replace(/ \d$/, "")}'s homepage`, url: home }
+    : home;
+}
+
 /** The entries whose "Editor" only refers to that of another language. */
 const EDITOR_AS: Record<string, string> = { cpp: "c", oxcaml: "ocaml", "x86-64-gas": "x86-64" };
-
-/** What a result looks like, where it is more than text. */
-const RESULTS: Record<string, readonly [icon: string, ...Written]> = {
-  python: [
-    "chart-line",
-    "Charts with matplotlib, which a site adds",
-    "matplotlib's figures as images",
-  ],
-  r: ["chart-line", "Plots as pictures", "with plots as SVG"],
-  logo: ["pen-tool", "Pictures that the turtle draws", "then the turtle's drawing"],
-  uiua: ["image", "Pictures of large arrays", "an image array is a picture"],
-  html: ["app-window", "The page, drawn as the reader types", "draws the page as the reader types"],
-  css: ["app-window", "The page, drawn as the reader types", "for, as the reader types"],
-  php: ["app-window", "Web pages that a program prints", "that a program prints is drawn"],
-  typst: ["file-text", "The pages of the document", "each page as SVG"],
-  sql: ["table-2", "Tables, and the schema", "shows each query's result as a table"],
-  prolog: ["table-2", "Tables of answers, and proof trees", "?- Goal.`, as a table"],
-  elpi: ["table-2", "Tables of answers", "in a table with the constraints"],
-  clingo: ["table-2", "Answer sets as tables", "Answer sets, each as a table"],
-  minizinc: ["table-2", "Solutions as tables", "Solution, each as a table"],
-  smtlib: ["table-2", "Answers, models and proofs", "Model, as a table; Unsat core"],
-  egglog: ["waypoints", "A drawing of the e-graph", "E-graph, drawn"],
-  rocq: ["footprints", "The goals after each step of a proof", "steps through a proof"],
-  abella: ["footprints", "The goals after each step of a proof", "steps through a proof"],
-  agda: ["target", "The goal of each hole", "a hole's goal and context"],
-  rzk: ["target", "The goal of each hole, and diagrams", "goal and context; Diagrams"],
-  idris2: ["target", "The goal of each hole", "Holes, the goal and context of each"],
-  twelf: ["eye", "What Twelf proved, and answers", "Theorems, what it proved"],
-  logic: ["waypoints", "Proofs, countermodels and truth tables", "Countermodel; Step by step"],
-  "linear-logic": ["waypoints", "Proofs and proof nets", "Proof net"],
-  "modal-logic": ["waypoints", "Proofs and Kripke models", "a Kripke model"],
-  lambda: ["waypoints", "Types, normal forms and derivations", "the type and the normal form"],
-  calculus: ["waypoints", "Proofs as trees and in Fitch's form", "Fitch proof"],
-  arm64: ["cpu", "Registers, memory and each step", "Registers; Memory; Steps"],
-  mips: ["cpu", "Registers, memory and each step", "Registers; Memory; Steps"],
-  riscv: ["cpu", "Registers, memory and each step", "Registers; Memory; Steps"],
-  "x86-64": ["cpu", "Registers, memory and machine code", "Registers; Memory; Machine code"],
-  "x86-64-gas": ["cpu", "Registers, memory and machine code", "Registers; Memory; Machine code"],
-  "llvm-ir": ["waypoints", "A drawing of the control flow", "Control flow, that of each function"],
-  wat: ["table-2", "A table of what functions return", "functions return, as a table"],
-  c: ["eye", "The LLVM IR and WebAssembly a program becomes", "WebAssembly; LLVM IR"],
-  cpp: ["eye", "The LLVM IR and WebAssembly a program becomes", "WebAssembly; LLVM IR"],
-  fortran: ["eye", "The LLVM IR and WebAssembly a program becomes", "LLVM IR; WebAssembly"],
-  zig: ["eye", "The WebAssembly beside the code", "WebAssembly, beside the code"],
-  go: ["eye", "The compiler's assembly beside the code", "Assembly, the compiler's"],
-  java: ["eye", "The bytecode of the class files", "Bytecode, that of the class files"],
-  csharp: ["eye", "The program in .NET's own code", "in .NET's intermediate language"],
-  fsharp: ["eye", "The types that F# infers", "Types, those that F# infers"],
-  lua: ["eye", "The bytecode of each line", "each instruction linked to its line"],
-  ruby: ["eye", "Inferred types, bytecode and syntax tree", "TypeProf infers; Bytecode; Syntax"],
-  typescript: [
-    "eye",
-    "The JavaScript a program becomes",
-    "JavaScript, what the program was turned into",
-  ],
-  gleam: [
-    "eye",
-    "The JavaScript and Erlang a program becomes",
-    "JavaScript and Erlang, the code that",
-  ],
-  erlang: ["eye", "Core Erlang and BEAM assembly", "Core Erlang; BEAM assembly"],
-  elixir: ["eye", "The program's syntax tree", "the program's syntax tree"],
-  rust: ["eye", "What a macro becomes", "Expand macro, for the macro at the cursor"],
-  scheme: ["eye", "What a macro becomes", "Expanded, the macro at the cursor"],
-  "common-lisp": ["eye", "What a macro becomes, and bytecode", "Expanded, the macro at the cursor"],
-  bqn: ["eye", "A drawing of how a line is read", "a drawing of how each statement is parsed"],
-  nix: ["eye", "Values as Nix or as JSON", "JSON, the value as that"],
-  shell: ["file-text", "Output, and the files a script leaves", "a script leaves are shown"],
-  sml: ["eye", "The type of each declaration", "each declaration's bindings"],
-  ocaml: ["eye", "The type and value of each definition", "with the toplevel's answers"],
-  oxcaml: ["eye", "The type and value of each definition", "with the toplevel's answers"],
-  forth: ["table-2", "The stacks that a program leaves", "then the stacks it leaves, as tables"],
-};
 
 /** How an exercise's tests are written. */
 const TESTS: Record<string, Written> = {
@@ -271,7 +225,6 @@ export function factsOf(language: Language, entries: ReadonlyMap<string, Entry>)
   const entry = entries.get(id);
   const editor = entries.get(EDITOR_AS[id] ?? id)?.lines.get("Editor");
   if (!entry || !editor) throw new Error(`the languages' document says nothing of ${id}`);
-  const results = RESULTS[id];
   const tests = written(TESTS, language, entry);
   const session = written(SESSIONS, language, entry);
   if (language.tests !== (tests !== undefined) || language.session !== (session !== undefined))
@@ -280,22 +233,20 @@ export function factsOf(language: Language, entries: ReadonlyMap<string, Entry>)
     );
   const limit = written(LIMITS, language, entry);
 
+  const home = homeOf(language);
   const facts: Fact[] = [
-    { icon: "package", text: engineWords(id, name, engine, entry.version) },
-    { icon: "download", text: downloadWords(language) },
-    { icon: "wand-sparkles", text: editorWords(editor) },
+    ...(home ? [{ icon: "house", words: [home] }] : []),
+    { icon: "package", words: engineLinks(id, engineWords(id, name, engine, entry.version)) },
+    { icon: "download", words: [downloadWords(language)] },
+    { icon: "wand-sparkles", words: [editorWords(editor)] },
   ];
-  if (results) {
-    const [icon, ...fact] = results;
-    facts.push({ icon, text: written({ [id]: fact }, language, entry) ?? "" });
-  }
-  if (tests) facts.push({ icon: "list-checks", text: tests });
-  if (session) facts.push({ icon: "notebook-pen", text: session });
+  if (tests) facts.push({ icon: "list-checks", words: [tests] });
+  if (session) facts.push({ icon: "notebook-pen", words: [session] });
   // Where there is room, what the symbols of the list say.
   const room = () => facts.length + (limit ? 1 : 0) < MOST;
-  if (input && room()) facts.push({ icon: "keyboard", text: "Programs can read input" });
-  if (files && room()) facts.push({ icon: "file-code", text: "Several files side by side" });
-  if (limit) facts.push({ icon: "unplug", text: limit });
+  if (input && room()) facts.push({ icon: "keyboard", words: ["Programs can read input"] });
+  if (files && room()) facts.push({ icon: "file-code", words: ["Several files side by side"] });
+  if (limit) facts.push({ icon: "unplug", words: [limit] });
   return facts;
 }
 

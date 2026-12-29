@@ -1,6 +1,7 @@
-words = %w[level ruby noon rails radar]
+def palindrome?(word) = word == word.reverse
 
-palindromes, others = words.partition { |word| word == word.reverse }
+words = %w[level ruby noon rails radar]
+palindromes, others = words.partition { |word| palindrome?(word) }
 
 puts "Palindromes: #{palindromes.join(", ")}"
 puts "Others: #{others.map(&:capitalize).join(", ")}"

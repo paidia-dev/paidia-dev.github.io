@@ -1,0 +1,226 @@
+/**
+ * The outputs of each language, for its page: the words on each tab, with what the tab shows. The
+ * titles are the package's own (`outputsOf`, or the recorded ones of `RECORDED`). What each shows is
+ * written here, and the build fails for an output that has no words, or for words of an output that
+ * is not there.
+ */
+import { type Language, RECORDED } from "./languages.ts";
+import { type Output, outputsOf, TESTS } from "./playgrounds.ts";
+
+/** What an output shows, by its id: for every language with an output of that id. */
+const SHARED: Record<string, string> = {
+  run: "What the program prints",
+  registers: "Each register at the end",
+  memory: "What the program wrote to memory",
+  listing: "The machine code beside each line",
+  drawing: "The proof as a picture to save",
+  export: "The proof in LaTeX and Typst",
+  bytecode: "The bytecode, linked to the lines",
+  tree: "The program as it was parsed",
+  wasm: "The WebAssembly that the program becomes",
+  "llvm-ir": "The LLVM IR that the program becomes",
+  il: "The program in .NET's intermediate language",
+};
+
+/** The same for one language, before those above. */
+const OF: Record<string, Record<string, string>> = {
+  abella: {
+    goals: "What is left to prove after each step",
+    run: "The answers to Query and Show",
+    theorems: "Each theorem, and whether it is proved",
+  },
+  agda: {
+    run: "Errors, and the holes that are left",
+    goals: "The goal and the context at a hole",
+    normalise: "The normal form of an expression",
+  },
+  arm64: { steps: "Each instruction, and what it changed" },
+  bqn: { explain: "How each statement is read, as a drawing" },
+  c: {
+    compile: "The warnings and errors of clang",
+    preprocessed: "The source after the preprocessor",
+  },
+  calculus: {
+    run: "Whether the rules derive the conclusion",
+    proof: "The proof as a tree",
+    steps: "A proof that readers build themselves",
+    fitch: "The proof in Fitch's form",
+  },
+  clingo: {
+    run: "What clingo prints",
+    answers: "Each answer set as a table",
+    optimization: "Each better answer, up to the best",
+    statistics: "How the solver got there",
+    ground: "The program without variables",
+  },
+  "common-lisp": {
+    expand: "What the macro at the cursor becomes",
+    bytecode: "The bytecode of the function at the cursor",
+  },
+  cpp: {
+    compile: "The warnings and errors of clang",
+    preprocessed: "The source after the preprocessor",
+  },
+  css: { page: "The page, drawn as readers type" },
+  egglog: { graph: "The e-graph, drawn" },
+  elixir: { quoted: "The program's syntax tree" },
+  elpi: { run: "The answers to each query, as a table" },
+  erlang: {
+    core: "The program in Core Erlang",
+    beam: "The program in BEAM assembly",
+  },
+  forth: { run: "What the program prints, and the stacks it leaves" },
+  fortran: { hlfir: "The compiler's own form of the program" },
+  fsharp: { types: "The type of each definition" },
+  gleam: {
+    javascript: "The JavaScript that Gleam makes",
+    erlang: "The Erlang that Gleam makes",
+  },
+  go: {
+    assembly: "The compiler's assembly, linked to the lines",
+    optimizer: "What was inlined, and what is on the heap",
+  },
+  haskell: { compile: "The warnings and errors of GHC" },
+  html: {
+    page: "The page, drawn as readers type",
+    tree: "What the browser made of the text",
+  },
+  idris2: {
+    holes: "The goal and the context of each hole",
+    type: "The type of what is selected",
+    value: "The value of what is selected",
+    javascript: "The JavaScript that Idris makes",
+  },
+  koka: { compile: "The warnings and errors of the compiler" },
+  lambda: {
+    run: "The normal form and the type, or the terms of a type",
+    countermodel: "Why no term has the type",
+    steps: "Each step to the normal form",
+    derivation: "The type derivation as a tree",
+    drawing: "The derivation as a picture to save",
+    export: "The derivation in LaTeX and Typst",
+  },
+  "linear-logic": {
+    run: "Whether it can be proved",
+    proof: "The proof as a tree",
+    steps: "A proof that readers build themselves",
+    net: "The proof as a proof net",
+    term: "The proof as a λ-term",
+    export: "The proof in LaTeX, Typst and plain text",
+  },
+  "llvm-ir": {
+    interpreter: "Each instruction that ran, with its result",
+    passes: "The code after passes of your choice",
+    optimized: "The code after -O2",
+    graph: "The control flow of each function, drawn",
+  },
+  logic: {
+    run: "Whether it is valid",
+    proof: "The proof as a tree",
+    countermodel: "Where it is false, if it is not valid",
+    steps: "A proof that readers build themselves",
+    table: "True or false, for all values of the atoms",
+    tableau: "The search for a case where it is false",
+    export: "The proof in LaTeX, Typst and plain text",
+  },
+  logo: { run: "The turtle's drawing, and what the program prints" },
+  minizinc: {
+    run: "What MiniZinc prints",
+    solution: "Each solution as a table",
+    optimization: "Each better solution, up to the best",
+    statistics: "How the solver got there",
+    flatzinc: "The model as the solver gets it",
+  },
+  mips: { steps: "Each instruction, and what it changed" },
+  "modal-logic": {
+    run: "Whether it is valid",
+    proof: "The proof as a tree",
+    countermodel: "Where it is false, if it is not valid",
+    drawing: "The proof or the countermodel as a picture to save",
+  },
+  nix: {
+    run: "The value of the expression",
+    json: "The value as JSON",
+    derivations: "What Nix would build, with the store paths",
+    parsed: "The expression as Nix reads it",
+  },
+  ocaml: { run: "The type and value of each definition, and what is printed" },
+  oxcaml: { run: "The type and value of each definition, and what is printed" },
+  php: { run: "What the program prints, web pages as pages" },
+  prolog: {
+    run: "The answers to each query, as a table",
+    proof: "Why an answer holds, as a tree",
+  },
+  python: { run: "What the program prints, and its charts" },
+  r: { run: "What the program prints, and its plots" },
+  riscv: { steps: "Each instruction, and what it changed" },
+  rocq: {
+    goals: "What is left to prove after each step",
+    run: "The answers to Compute, Check and Print",
+  },
+  ruby: { types: "The types that TypeProf infers" },
+  rust: { expand: "What the macro at the cursor becomes" },
+  rzk: {
+    run: "Errors, and the holes that are left",
+    goals: "The goal and the context at a hole",
+    diagrams: "The shapes of the definitions, drawn",
+  },
+  scheme: {
+    run: "What the program prints, and the value of each expression",
+    expand: "What the macro at the cursor becomes",
+  },
+  shell: {
+    run: "What the script prints, and the files it leaves",
+    check: "What to improve in the script",
+  },
+  sml: { types: "The type of each declaration" },
+  smtlib: {
+    run: "The answer to each command",
+    model: "Values that satisfy the assertions",
+    core: "The assertions that exclude each other",
+    proof: "Why nothing satisfies them",
+  },
+  sql: {
+    run: "The result of each query, as a table",
+    schema: "The tables, their columns and types",
+  },
+  twelf: {
+    run: "Each declaration with its full type",
+    answers: "The answers to the queries",
+    theorems: "What Twelf proved of the relations",
+  },
+  typescript: { js: "The JavaScript that the program becomes" },
+  typst: {
+    run: "The pages, drawn as readers type",
+    text: "The words alone",
+    outline: "The headings",
+  },
+  uiua: { run: "The values that are left, images as pictures" },
+  wat: {
+    run: "What each exported function returns",
+    binary: "Each byte, linked to the text",
+  },
+  zig: {
+    air: "The typed form inside the compiler",
+    zir: "The untyped form before it",
+  },
+};
+
+export interface Shown extends Output {
+  text: string;
+}
+
+/** The outputs on a language's page, each with what it shows; that of the tests is not among them. */
+export function shownOf({ id }: Language): readonly Shown[] {
+  const outputs = (RECORDED[id]?.outputs ?? outputsOf(id)).filter(({ title }) => title !== TESTS);
+  const own = OF[id] ?? {};
+  const unknown = Object.keys(own).filter((name) => !outputs.some((output) => output.id === name));
+  if (unknown.length > 0)
+    throw new Error(`${id} has no output ${unknown.join(", ")}: src/lib/outputs.ts`);
+  return outputs.map((output) => {
+    const text = own[output.id] ?? SHARED[output.id];
+    if (!text)
+      throw new Error(`${id}: nothing says what "${output.title}" shows: src/lib/outputs.ts`);
+    return { ...output, text };
+  });
+}

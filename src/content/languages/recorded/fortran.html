@@ -1,4 +1,4 @@
-<paidia-playground language="fortran" base="/paidia/" tabs="run" disable="line-numbers" data-pg-name="Fortran" data-build="untested"><pre class="pg-static"><code><span class="pg-t-keyword">program</span> system
+<paidia-playground language="fortran" base="/paidia/" tabs="run tree hlfir llvm-ir wasm" disable="line-numbers" data-pg-name="Fortran" data-build="untested"><pre class="pg-static"><code><span class="pg-t-keyword">program</span> system
   <span class="pg-t-keyword">implicit</span> <span class="pg-t-keyword">none</span>
   <span class="pg-t-keyword">real</span> <span class="pg-t-keyword">::</span> a(<span class="pg-t-constant">3</span>, <span class="pg-t-constant">3</span>), x(<span class="pg-t-constant">3</span>)
   <span class="pg-t-keyword">integer</span> <span class="pg-t-keyword">::</span> i
@@ -11,8 +11,1136 @@
   <span class="pg-t-keyword">end do</span>
   <span class="pg-t-keyword">print</span> <span class="pg-t-string-expression">'(a, f6.1)'</span>, <span class="pg-t-string-expression">"The sum of the squares:"</span>, <span class="pg-t-function">sum</span>(x<span class="pg-t-keyword">**</span><span class="pg-t-constant">2</span>)
 <span class="pg-t-keyword">end program</span> system
-</code></pre><template data-outputs>[{"snapshot":1,"output":"run","language":"fortran","items":[{"kind":"text/x-ansi","data":{"stream":"stdout","text":"  2.0  1.0  0.0  |   4.0\n  1.0  2.0  1.0  |   8.0\n  0.0  1.0  2.0  |   8.0\nThe sum of the squares: 144.0\n"}}],"status":"ok","firstLine":0,"documentHash":"1c920121d11ab8"}]</template><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">  2.0  1.0  0.0  |   4.0
+</code></pre><div slot="output-run" class="pg-static-output"><pre class="pg-item pg-item-ansi pg-stdout">  2.0  1.0  0.0  |   4.0
   1.0  2.0  1.0  |   8.0
   0.0  1.0  2.0  |   8.0
 The sum of the squares: 144.0
-</pre></div></paidia-playground>
+</pre></div><div slot="output-tree" class="pg-static-output"><ul class="pg-item pg-item-tree"><li><details open><summary>Program</summary><ul><li><details open><summary>ProgramUnit -&gt; MainProgram</summary><ul><li><span class="pg-tree-leaf">ProgramStmt -&gt; Name = 'SYSTEM'</span></li><li><details open><summary>SpecificationPart</summary><ul><li><span class="pg-tree-leaf">ImplicitPart -&gt; ImplicitPartStmt -&gt; ImplicitStmt</span></li><li><details open><summary>DeclarationConstruct -&gt; SpecificationConstruct -&gt; TypeDeclarationStmt</summary><ul><li><span class="pg-tree-leaf">DeclarationTypeSpec -&gt; IntrinsicTypeSpec -&gt; Real</span></li><li><details open><summary>EntityDecl</summary><ul><li><span class="pg-tree-leaf">Name = 'a'</span></li><li><details open><summary>ArraySpec -&gt; ExplicitShapeSpec</summary><ul><li><details open><summary>SpecificationExpr -&gt; Scalar -&gt; Integer -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li></ul></details></li><li><details open><summary>ExplicitShapeSpec</summary><ul><li><details open><summary>SpecificationExpr -&gt; Scalar -&gt; Integer -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>EntityDecl</summary><ul><li><span class="pg-tree-leaf">Name = 'x'</span></li><li><details open><summary>ArraySpec -&gt; ExplicitShapeSpec</summary><ul><li><details open><summary>SpecificationExpr -&gt; Scalar -&gt; Integer -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>DeclarationConstruct -&gt; SpecificationConstruct -&gt; TypeDeclarationStmt</summary><ul><li><span class="pg-tree-leaf">DeclarationTypeSpec -&gt; IntrinsicTypeSpec -&gt; IntegerTypeSpec</span></li><li><details open><summary>EntityDecl</summary><ul><li><span class="pg-tree-leaf">Name = 'i'</span></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>ExecutionPart -&gt; Block</summary><ul><li><details open><summary>ExecutionPartConstruct -&gt; ExecutableConstruct -&gt; ActionStmt -&gt; AssignmentStmt = 'a=reshape([REAL(4)::2._4,1._4,0._4,1._4,2._4,1._4,0._4,1._4,2._4],shape=[3,3])'</summary><ul><li><details open><summary>Variable = 'a'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'a'</span></li></ul></details></li><li><details open><summary>Expr = 'reshape([INTEGER(4)::2_4,1_4,0_4,1_4,2_4,1_4,0_4,1_4,2_4],shape=[3,3])'</summary><ul><li><details open><summary>FunctionReference -&gt; Call</summary><ul><li><span class="pg-tree-leaf">ProcedureDesignator -&gt; Name = 'reshape'</span></li><li><details open><summary>ActualArgSpec</summary><ul><li><details open><summary>ActualArg -&gt; Expr = '[INTEGER(4)::2_4,1_4,0_4,1_4,2_4,1_4,0_4,1_4,2_4]'</summary><ul><li><details open><summary>ArrayConstructor -&gt; AcSpec</summary><ul><li><details open><summary>AcValue -&gt; Expr = '2_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '2'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '1_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '1'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '0_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '0'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '1_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '1'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '2_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '2'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '1_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '1'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '0_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '0'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '1_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '1'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '2_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '2'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>ActualArgSpec</summary><ul><li><details open><summary>ActualArg -&gt; Expr = '[INTEGER(4)::3_4,3_4]'</summary><ul><li><details open><summary>ArrayConstructor -&gt; AcSpec</summary><ul><li><details open><summary>AcValue -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>ExecutionPartConstruct -&gt; ExecutableConstruct -&gt; ActionStmt -&gt; AssignmentStmt = 'x=matmul(a,[REAL(4)::1._4,2._4,3._4])'</summary><ul><li><details open><summary>Variable = 'x'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'x'</span></li></ul></details></li><li><details open><summary>Expr = 'matmul(a,[REAL(4)::1._4,2._4,3._4])'</summary><ul><li><details open><summary>FunctionReference -&gt; Call</summary><ul><li><span class="pg-tree-leaf">ProcedureDesignator -&gt; Name = 'matmul'</span></li><li><details open><summary>ActualArgSpec</summary><ul><li><details open><summary>ActualArg -&gt; Expr = 'a'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'a'</span></li></ul></details></li></ul></details></li><li><details open><summary>ActualArgSpec</summary><ul><li><details open><summary>ActualArg -&gt; Expr = '[REAL(4)::1._4,2._4,3._4]'</summary><ul><li><details open><summary>ArrayConstructor -&gt; AcSpec</summary><ul><li><details open><summary>AcValue -&gt; Expr = '1._4'</summary><ul><li><details open><summary>LiteralConstant -&gt; RealLiteralConstant</summary><ul><li><span class="pg-tree-leaf">Real = '1.0'</span></li></ul></details></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '2._4'</summary><ul><li><details open><summary>LiteralConstant -&gt; RealLiteralConstant</summary><ul><li><span class="pg-tree-leaf">Real = '2.0'</span></li></ul></details></li></ul></details></li><li><details open><summary>AcValue -&gt; Expr = '3._4'</summary><ul><li><details open><summary>LiteralConstant -&gt; RealLiteralConstant</summary><ul><li><span class="pg-tree-leaf">Real = '3.0'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>ExecutionPartConstruct -&gt; ExecutableConstruct -&gt; DoConstruct</summary><ul><li><details open><summary>NonLabelDoStmt</summary><ul><li><details open><summary>LoopControl -&gt; LoopBounds</summary><ul><li><span class="pg-tree-leaf">Scalar -&gt; Name = 'i'</span></li><li><details open><summary>Scalar -&gt; Expr = '1_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '1'</span></li></ul></details></li><li><details open><summary>Scalar -&gt; Expr = '3_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '3'</span></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary>Block</summary><ul><li><details open><summary>ExecutionPartConstruct -&gt; ExecutableConstruct -&gt; ActionStmt -&gt; PrintStmt</summary><ul><li><details open><summary>Format -&gt; Expr = '"(3f5.1, a, f5.1)"'</summary><ul><li><details open><summary>LiteralConstant -&gt; CharLiteralConstant</summary><ul><li><span class="pg-tree-leaf">string = '(3f5.1, a, f5.1)'</span></li></ul></details></li></ul></details></li><li><details open><summary>OutputItem -&gt; Expr = 'a(__builtin_int(i,kind=8),::1_8)'</summary><ul><li><details open><summary>Designator -&gt; DataRef -&gt; ArrayElement</summary><ul><li><span class="pg-tree-leaf">DataRef -&gt; Name = 'a'</span></li><li><details open><summary>SectionSubscript -&gt; Integer -&gt; Expr = 'i'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'i'</span></li></ul></details></li><li><span class="pg-tree-leaf">SectionSubscript -&gt; SubscriptTriplet</span></li></ul></details></li></ul></details></li><li><details open><summary>OutputItem -&gt; Expr = '"  | "'</summary><ul><li><details open><summary>LiteralConstant -&gt; CharLiteralConstant</summary><ul><li><span class="pg-tree-leaf">string = '  | '</span></li></ul></details></li></ul></details></li><li><details open><summary>OutputItem -&gt; Expr = 'x(__builtin_int(i,kind=8))'</summary><ul><li><details open><summary>Designator -&gt; DataRef -&gt; ArrayElement</summary><ul><li><span class="pg-tree-leaf">DataRef -&gt; Name = 'x'</span></li><li><details open><summary>SectionSubscript -&gt; Integer -&gt; Expr = 'i'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'i'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><span class="pg-tree-leaf">EndDoStmt</span></li></ul></details></li><li><details open><summary>ExecutionPartConstruct -&gt; ExecutableConstruct -&gt; ActionStmt -&gt; PrintStmt</summary><ul><li><details open><summary>Format -&gt; Expr = '"(a, f6.1)"'</summary><ul><li><details open><summary>LiteralConstant -&gt; CharLiteralConstant</summary><ul><li><span class="pg-tree-leaf">string = '(a, f6.1)'</span></li></ul></details></li></ul></details></li><li><details open><summary>OutputItem -&gt; Expr = '"The sum of the squares:"'</summary><ul><li><details open><summary>LiteralConstant -&gt; CharLiteralConstant</summary><ul><li><span class="pg-tree-leaf">string = 'The sum of the squares:'</span></li></ul></details></li></ul></details></li><li><details open><summary>OutputItem -&gt; Expr = 'sum(x**2_4)'</summary><ul><li><details open><summary>FunctionReference -&gt; Call</summary><ul><li><span class="pg-tree-leaf">ProcedureDesignator -&gt; Name = 'sum'</span></li><li><details open><summary>ActualArgSpec</summary><ul><li><details open><summary>ActualArg -&gt; Expr = 'x**2_4'</summary><ul><li><details open><summary>Power</summary><ul><li><details open><summary>Expr = 'x'</summary><ul><li><span class="pg-tree-leaf">Designator -&gt; DataRef -&gt; Name = 'x'</span></li></ul></details></li><li><details open><summary>Expr = '2_4'</summary><ul><li><span class="pg-tree-leaf">LiteralConstant -&gt; IntLiteralConstant = '2'</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><span class="pg-tree-leaf">EndProgramStmt -&gt; Name = 'SYSTEM'</span></li></ul></details></li></ul></details></li></ul></div><div slot="output-hlfir" class="pg-static-output"><pre class="pg-item pg-item-code"><code class="language-text">module {
+  func.func @_QQmain() attributes {fir.bindc_name = "SYSTEM"} {
+    %0 = fir.dummy_scope : !fir.dscope
+    %1 = fir.address_of(@_QFEa) : !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;
+    %c3 = arith.constant 3 : index
+    %c3_0 = arith.constant 3 : index
+    %2 = fir.shape %c3, %c3_0 : (index, index) -&gt; !fir.shape&lt;2&gt;
+    %3:2 = hlfir.declare %1(%2) {uniq_name = "_QFEa"} : (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.shape&lt;2&gt;) -&gt; (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;)
+    %4 = fir.alloca i32 {bindc_name = "i", uniq_name = "_QFEi"}
+    %5:2 = hlfir.declare %4 {uniq_name = "_QFEi"} : (!fir.ref&lt;i32&gt;) -&gt; (!fir.ref&lt;i32&gt;, !fir.ref&lt;i32&gt;)
+    %c3_1 = arith.constant 3 : index
+    %6 = fir.alloca !fir.array&lt;3xf32&gt; {bindc_name = "x", uniq_name = "_QFEx"}
+    %7 = fir.shape %c3_1 : (index) -&gt; !fir.shape&lt;1&gt;
+    %8:2 = hlfir.declare %6(%7) {uniq_name = "_QFEx"} : (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, !fir.shape&lt;1&gt;) -&gt; (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;)
+    %9 = fir.address_of(@_QQro.3x3xr4.0) : !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;
+    %c3_2 = arith.constant 3 : index
+    %c3_3 = arith.constant 3 : index
+    %10 = fir.shape %c3_2, %c3_3 : (index, index) -&gt; !fir.shape&lt;2&gt;
+    %11:2 = hlfir.declare %9(%10) {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQro.3x3xr4.0"} : (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.shape&lt;2&gt;) -&gt; (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;)
+    hlfir.assign %11#0 to %3#0 : !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;
+    %12 = fir.address_of(@_QQro.3xr4.1) : !fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;
+    %c3_4 = arith.constant 3 : index
+    %13 = fir.shape %c3_4 : (index) -&gt; !fir.shape&lt;1&gt;
+    %14:2 = hlfir.declare %12(%13) {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQro.3xr4.1"} : (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, !fir.shape&lt;1&gt;) -&gt; (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;)
+    %15 = hlfir.matmul %3#0 %14#0 {fastmath = #arith.fastmath&lt;contract&gt;} : (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, !fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;) -&gt; !hlfir.expr&lt;3xf32&gt;
+    hlfir.assign %15 to %8#0 : !hlfir.expr&lt;3xf32&gt;, !fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;
+    hlfir.destroy %15 : !hlfir.expr&lt;3xf32&gt;
+    %c1_i32 = arith.constant 1 : i32
+    %16 = fir.convert %c1_i32 : (i32) -&gt; index
+    %c3_i32 = arith.constant 3 : i32
+    %17 = fir.convert %c3_i32 : (i32) -&gt; index
+    %c1 = arith.constant 1 : index
+    %18 = fir.convert %16 : (index) -&gt; i32
+    %19 = fir.do_loop %arg0 = %16 to %17 step %c1 iter_args(%arg1 = %18) -&gt; (i32) {
+      fir.store %arg1 to %5#0 : !fir.ref&lt;i32&gt;
+      %37 = fir.address_of(@_QQclX283366352E312C20612C2066352E3129) : !fir.ref&lt;!fir.char&lt;1,16&gt;&gt;
+      %c16 = arith.constant 16 : index
+      %38:2 = hlfir.declare %37 typeparams %c16 {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQclX283366352E312C20612C2066352E3129"} : (!fir.ref&lt;!fir.char&lt;1,16&gt;&gt;, index) -&gt; (!fir.ref&lt;!fir.char&lt;1,16&gt;&gt;, !fir.ref&lt;!fir.char&lt;1,16&gt;&gt;)
+      %39 = fir.convert %38#0 : (!fir.ref&lt;!fir.char&lt;1,16&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+      %40 = fir.convert %c16 : (index) -&gt; i32
+      %41 = fir.zero_bits !fir.box&lt;none&gt;
+      %c6_i32_5 = arith.constant 6 : i32
+      %42 = fir.address_of(@_QQclX2F6D61696E2E66393000) : !fir.ref&lt;!fir.char&lt;1,10&gt;&gt;
+      %43 = fir.convert %42 : (!fir.ref&lt;!fir.char&lt;1,10&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+      %c10_i32 = arith.constant 10 : i32
+      %44 = fir.call @_FortranAioBeginExternalFormattedOutput(%39, %40, %41, %c6_i32_5, %43, %c10_i32) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, i32, !fir.box&lt;none&gt;, i32, !fir.ref&lt;i8&gt;, i32) -&gt; !fir.ref&lt;i8&gt;
+      %45 = fir.load %5#0 : !fir.ref&lt;i32&gt;
+      %46 = fir.convert %45 : (i32) -&gt; i64
+      %c1_6 = arith.constant 1 : index
+      %c1_7 = arith.constant 1 : index
+      %c3_8 = arith.constant 3 : index
+      %47 = fir.shape %c3_8 : (index) -&gt; !fir.shape&lt;1&gt;
+      %48 = hlfir.designate %3#0 (%46, %c1_6:%c3_0:%c1_7)  shape %47 : (!fir.ref&lt;!fir.array&lt;3x3xf32&gt;&gt;, i64, index, index, index, !fir.shape&lt;1&gt;) -&gt; !fir.box&lt;!fir.array&lt;3xf32&gt;&gt;
+      %49 = fir.convert %48 : (!fir.box&lt;!fir.array&lt;3xf32&gt;&gt;) -&gt; !fir.box&lt;none&gt;
+      %50 = fir.call @_FortranAioOutputDescriptor(%44, %49) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, !fir.box&lt;none&gt;) -&gt; i1
+      %51 = fir.address_of(@_QQclX20207C20) : !fir.ref&lt;!fir.char&lt;1,4&gt;&gt;
+      %c4 = arith.constant 4 : index
+      %52:2 = hlfir.declare %51 typeparams %c4 {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQclX20207C20"} : (!fir.ref&lt;!fir.char&lt;1,4&gt;&gt;, index) -&gt; (!fir.ref&lt;!fir.char&lt;1,4&gt;&gt;, !fir.ref&lt;!fir.char&lt;1,4&gt;&gt;)
+      %53 = fir.convert %52#0 : (!fir.ref&lt;!fir.char&lt;1,4&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+      %54 = fir.convert %c4 : (index) -&gt; i32
+      %55 = fir.call @_FortranAioOutputAscii(%44, %53, %54) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, !fir.ref&lt;i8&gt;, i32) -&gt; i1
+      %56 = fir.load %5#0 : !fir.ref&lt;i32&gt;
+      %57 = fir.convert %56 : (i32) -&gt; i64
+      %58 = hlfir.designate %8#0 (%57)  : (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, i64) -&gt; !fir.ref&lt;f32&gt;
+      %59 = fir.load %58 : !fir.ref&lt;f32&gt;
+      %60 = fir.call @_FortranAioOutputReal32(%44, %59) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, f32) -&gt; i1
+      %61 = fir.call @_FortranAioEndIoStatement(%44) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;) -&gt; i32
+      %62 = fir.convert %c1 : (index) -&gt; i32
+      %63 = fir.load %5#0 : !fir.ref&lt;i32&gt;
+      %64 = arith.addi %63, %62 overflow&lt;nsw&gt; : i32
+      fir.result %64 : i32
+    }
+    fir.store %19 to %5#0 : !fir.ref&lt;i32&gt;
+    %20 = fir.address_of(@_QQclX28612C2066362E3129) : !fir.ref&lt;!fir.char&lt;1,9&gt;&gt;
+    %c9 = arith.constant 9 : index
+    %21:2 = hlfir.declare %20 typeparams %c9 {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQclX28612C2066362E3129"} : (!fir.ref&lt;!fir.char&lt;1,9&gt;&gt;, index) -&gt; (!fir.ref&lt;!fir.char&lt;1,9&gt;&gt;, !fir.ref&lt;!fir.char&lt;1,9&gt;&gt;)
+    %22 = fir.convert %21#0 : (!fir.ref&lt;!fir.char&lt;1,9&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+    %23 = fir.convert %c9 : (index) -&gt; i32
+    %24 = fir.zero_bits !fir.box&lt;none&gt;
+    %c6_i32 = arith.constant 6 : i32
+    %25 = fir.address_of(@_QQclX2F6D61696E2E66393000) : !fir.ref&lt;!fir.char&lt;1,10&gt;&gt;
+    %26 = fir.convert %25 : (!fir.ref&lt;!fir.char&lt;1,10&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+    %c12_i32 = arith.constant 12 : i32
+    %27 = fir.call @_FortranAioBeginExternalFormattedOutput(%22, %23, %24, %c6_i32, %26, %c12_i32) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, i32, !fir.box&lt;none&gt;, i32, !fir.ref&lt;i8&gt;, i32) -&gt; !fir.ref&lt;i8&gt;
+    %28 = fir.address_of(@_QQclX5468652073756D206F662074686520737175617265733A) : !fir.ref&lt;!fir.char&lt;1,23&gt;&gt;
+    %c23 = arith.constant 23 : index
+    %29:2 = hlfir.declare %28 typeparams %c23 {fortran_attrs = #fir.var_attrs&lt;parameter&gt;, uniq_name = "_QQclX5468652073756D206F662074686520737175617265733A"} : (!fir.ref&lt;!fir.char&lt;1,23&gt;&gt;, index) -&gt; (!fir.ref&lt;!fir.char&lt;1,23&gt;&gt;, !fir.ref&lt;!fir.char&lt;1,23&gt;&gt;)
+    %30 = fir.convert %29#0 : (!fir.ref&lt;!fir.char&lt;1,23&gt;&gt;) -&gt; !fir.ref&lt;i8&gt;
+    %31 = fir.convert %c23 : (index) -&gt; i32
+    %32 = fir.call @_FortranAioOutputAscii(%27, %30, %31) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, !fir.ref&lt;i8&gt;, i32) -&gt; i1
+    %c2_i32 = arith.constant 2 : i32
+    %33 = hlfir.elemental %7 unordered : (!fir.shape&lt;1&gt;) -&gt; !hlfir.expr&lt;3xf32&gt; {
+    ^bb0(%arg0: index):
+      %37 = hlfir.designate %8#0 (%arg0)  : (!fir.ref&lt;!fir.array&lt;3xf32&gt;&gt;, index) -&gt; !fir.ref&lt;f32&gt;
+      %38 = fir.load %37 : !fir.ref&lt;f32&gt;
+      %39 = math.fpowi %38, %c2_i32 fastmath&lt;contract&gt; : f32, i32
+      hlfir.yield_element %39 : f32
+    }
+    %34 = hlfir.sum %33 {fastmath = #arith.fastmath&lt;contract&gt;} : (!hlfir.expr&lt;3xf32&gt;) -&gt; f32
+    %35 = fir.call @_FortranAioOutputReal32(%27, %34) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;, f32) -&gt; i1
+    hlfir.destroy %33 : !hlfir.expr&lt;3xf32&gt;
+    %36 = fir.call @_FortranAioEndIoStatement(%27) fastmath&lt;contract&gt; : (!fir.ref&lt;i8&gt;) -&gt; i32
+    return
+  }
+  fir.global internal @_QFEa {alignment = 64 : i64} : !fir.array&lt;3x3xf32&gt; {
+    %0 = fir.zero_bits !fir.array&lt;3x3xf32&gt;
+    fir.has_value %0 : !fir.array&lt;3x3xf32&gt;
+  }
+  fir.global internal @_QQro.3x3xr4.0(dense&lt;[[2.000000e+00, 1.000000e+00, 0.000000e+00], [1.000000e+00, 2.000000e+00, 1.000000e+00], [0.000000e+00, 1.000000e+00, 2.000000e+00]]&gt; : tensor&lt;3x3xf32&gt;) {alignment = 64 : i64} constant : !fir.array&lt;3x3xf32&gt;
+  fir.global internal @_QQro.3xr4.1(dense&lt;[1.000000e+00, 2.000000e+00, 3.000000e+00]&gt; : tensor&lt;3xf32&gt;) {alignment = 64 : i64} constant : !fir.array&lt;3xf32&gt;
+  func.func private @_FortranAioBeginExternalFormattedOutput(!fir.ref&lt;i8&gt;, i32, !fir.box&lt;none&gt;, i32, !fir.ref&lt;i8&gt;, i32) -&gt; !fir.ref&lt;i8&gt; attributes {fir.io, fir.runtime}
+  func.func private @_FortranAioOutputDescriptor(!fir.ref&lt;i8&gt;, !fir.box&lt;none&gt;) -&gt; i1 attributes {fir.io, fir.runtime}
+  func.func private @_FortranAioOutputAscii(!fir.ref&lt;i8&gt;, !fir.ref&lt;i8&gt;, i32) -&gt; i1 attributes {fir.io, fir.runtime}
+  func.func private @_FortranAioOutputReal32(!fir.ref&lt;i8&gt;, f32) -&gt; i1 attributes {fir.io, fir.runtime}
+  func.func private @_FortranAioEndIoStatement(!fir.ref&lt;i8&gt;) -&gt; i32 attributes {fir.io, fir.runtime}
+  func.func private @_FortranAProgramStart(i32, !llvm.ptr, !llvm.ptr, !llvm.ptr)
+  func.func private @_FortranAProgramEndStatement()
+  func.func @main(%arg0: i32, %arg1: !llvm.ptr, %arg2: !llvm.ptr) -&gt; i32 {
+    %0 = fir.zero_bits !fir.ref&lt;tuple&lt;i32, !fir.ref&lt;!fir.array&lt;0xtuple&lt;!fir.ref&lt;i8&gt;, !fir.ref&lt;i8&gt;&gt;&gt;&gt;&gt;&gt;
+    fir.call @_FortranAProgramStart(%arg0, %arg1, %arg2, %0) fastmath&lt;contract&gt; : (i32, !llvm.ptr, !llvm.ptr, !fir.ref&lt;tuple&lt;i32, !fir.ref&lt;!fir.array&lt;0xtuple&lt;!fir.ref&lt;i8&gt;, !fir.ref&lt;i8&gt;&gt;&gt;&gt;&gt;&gt;) -&gt; ()
+    fir.call @_QQmain() fastmath&lt;contract&gt; : () -&gt; ()
+    %c0_i32 = arith.constant 0 : i32
+    fir.call @_FortranAProgramEndStatement() fastmath&lt;contract&gt; : () -&gt; ()
+    return %c0_i32 : i32
+  }
+}
+</code></pre></div><div slot="output-llvm-ir" class="pg-static-output"><pre class="pg-item pg-item-code"><code class="language-text">target triple = "wasm32-wasip1"
+
+@_QFEa = internal global [3 x [3 x float]] zeroinitializer, align 64
+@_QQroX3x3xr4X0 = internal constant [3 x [3 x float]] [[3 x float] [float 2.000000e+00, float 1.000000e+00, float 0.000000e+00], [3 x float] [float 1.000000e+00, float 2.000000e+00, float 1.000000e+00], [3 x float] [float 0.000000e+00, float 1.000000e+00, float 2.000000e+00]], align 64
+@_QQroX3xr4X1 = internal constant [3 x float] [float 1.000000e+00, float 2.000000e+00, float 3.000000e+00], align 64
+@_QQclX283366352E312C20612C2066352E3129 = linkonce constant [16 x i8] c"(3f5.1, a, f5.1)", comdat
+@_QQclX2F6D61696E2E66393000 = linkonce constant [10 x i8] c"/main.f90\00", comdat
+@_QQclX20207C20 = linkonce constant [4 x i8] c"  | ", comdat
+@_QQclX28612C2066362E3129 = linkonce constant [9 x i8] c"(a, f6.1)", comdat
+@_QQclX5468652073756D206F662074686520737175617265733A = linkonce constant [23 x i8] c"The sum of the squares:", comdat
+declare ptr @fortran_malloc(i64)
+declare void @free(ptr)
+
+define void @_QQmain() {
+  %1 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %2 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %3 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %4 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %5 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %6 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %7 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %8 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %9 = alloca { ptr, i32, i32, i8, i8, i8, i8, [2 x [3 x i32]] }, align 8
+  %10 = alloca { ptr, i32, i32, i8, i8, i8, i8, [2 x [3 x i32]] }, align 8
+  %11 = alloca [3 x float], align 4
+  %12 = alloca i32, align 4
+  %13 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  %14 = alloca { ptr, i32, i32, i8, i8, i8, i8, [2 x [3 x i32]] }, align 8
+  %15 = alloca { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, align 8
+  store { ptr, i32, i32, i8, i8, i8, i8, [2 x [3 x i32]] } { ptr @_QQroX3x3xr4X0, i32 4, i32 20240719, i8 2, i8 27, i8 0, i8 0, [2 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 4], [3 x i32] [i32 1, i32 3, i32 12]] }, ptr %10, align 4
+  store { ptr, i32, i32, i8, i8, i8, i8, [2 x [3 x i32]] } { ptr @_QFEa, i32 4, i32 20240719, i8 2, i8 27, i8 0, i8 0, [2 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 4], [3 x i32] [i32 1, i32 3, i32 12]] }, ptr %9, align 4
+  call void @llvm.memcpy.p0.p0.i32(ptr %14, ptr %9, i32 40, i1 false)
+  call void @_FortranAAssign(ptr %14, ptr %10, ptr @_QQclX2F6D61696E2E66393000, i32 6)
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr @_QQroX3xr4X1, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 0, [1 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 4]] }, ptr %8, align 4
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr null, i32 4, i32 20240719, i8 1, i8 27, i8 2, i8 0, [1 x [3 x i32]] [[3 x i32] [i32 1, i32 0, i32 4]] }, ptr %7, align 4
+  call void @llvm.memcpy.p0.p0.i32(ptr %13, ptr %7, i32 28, i1 false)
+  call void @_FortranAMatmulReal4Real4(ptr %13, ptr %9, ptr %8, ptr @_QQclX2F6D61696E2E66393000, i32 7)
+  call void @llvm.memcpy.p0.p0.i32(ptr align 4 %6, ptr align 4 %13, i32 28, i1 false)
+  %16 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %6, i32 0, i32 7, i32 0, i32 0
+  %17 = load i32, ptr %16, align 4
+  %18 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %6, i32 0, i32 7, i32 0, i32 1
+  %19 = load i32, ptr %18, align 4
+  %20 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %6, i32 0, i32 7, i32 0, i32 2
+  %21 = load i32, ptr %20, align 4
+  %22 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %6, i32 0, i32 0
+  %23 = load ptr, ptr %22, align 4
+  %24 = sext i32 %19 to i64
+  %25 = sext i32 %17 to i64
+  %26 = icmp eq i64 %24, 0
+  %27 = select i1 %26, i64 1, i64 %25
+  %28 = trunc i64 %27 to i32
+  %29 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr undef, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 0, [1 x [3 x i32]] undef }, i32 %28, 7, 0, 0
+  %30 = trunc i64 %24 to i32
+  %31 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %29, i32 %30, 7, 0, 1
+  %32 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %31, i32 4, 7, 0, 2
+  %33 = mul i64 4, %24
+  %34 = mul i64 1, %24
+  %35 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %32, ptr %23, 0
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %35, ptr %5, align 4
+  %36 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %5, i32 0, i32 6
+  %37 = load i8, ptr %36, align 1
+  %38 = and i8 %37, -2
+  %39 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr undef, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 undef, [1 x [3 x i32]] undef }, i8 %38, 6
+  %40 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %5, i32 0, i32 7, i32 0, i32 0
+  %41 = load i32, ptr %40, align 4
+  %42 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %5, i32 0, i32 7, i32 0, i32 1
+  %43 = load i32, ptr %42, align 4
+  %44 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %5, i32 0, i32 7, i32 0, i32 2
+  %45 = load i32, ptr %44, align 4
+  %46 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %5, i32 0, i32 0
+  %47 = load ptr, ptr %46, align 4
+  %48 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %39, i32 1, 7, 0, 0
+  %49 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %48, i32 %43, 7, 0, 1
+  %50 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %49, i32 %45, 7, 0, 2
+  %51 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %50, ptr %47, 0
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %51, ptr %4, align 4
+  %52 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr undef, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 0, [1 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 4]] }, ptr %11, 0
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %52, ptr %3, align 4
+  call void @llvm.memcpy.p0.p0.i32(ptr %15, ptr %3, i32 28, i1 false)
+  call void @_FortranAAssign(ptr %15, ptr %4, ptr @_QQclX2F6D61696E2E66393000, i32 7)
+  %53 = getelementptr { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] }, ptr %4, i32 0, i32 0
+  %54 = load ptr, ptr %53, align 4
+  call void @free(ptr %54)
+  br label %55
+
+55:                                               ; preds = %59, %0
+  %56 = phi i32 [ %80, %59 ], [ 1, %0 ]
+  %57 = phi i32 [ %81, %59 ], [ 3, %0 ]
+  %58 = icmp sgt i32 %57, 0
+  br i1 %58, label %59, label %82
+
+59:                                               ; preds = %55
+  store i32 %56, ptr %12, align 4
+  %60 = call ptr @_FortranAioBeginExternalFormattedOutput(ptr @_QQclX283366352E312C20612C2066352E3129, i32 16, ptr null, i32 6, ptr @_QQclX2F6D61696E2E66393000, i32 10)
+  %61 = load i32, ptr %12, align 4
+  %62 = sext i32 %61 to i64
+  %63 = sub i64 %62, 1
+  %64 = getelementptr [3 x [3 x float]], ptr @_QFEa, i64 0, i64 0, i64 %63
+  %65 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr undef, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 0, [1 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 12]] }, ptr %64, 0
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %65, ptr %2, align 4
+  %66 = call i1 @_FortranAioOutputDescriptor(ptr %60, ptr %2)
+  %67 = call i1 @_FortranAioOutputAscii(ptr %60, ptr @_QQclX20207C20, i32 4)
+  %68 = load i32, ptr %12, align 4
+  %69 = sext i32 %68 to i64
+  %70 = trunc i64 %69 to i32
+  %71 = sub nuw nsw i32 %70, 1
+  %72 = mul nuw nsw i32 %71, 1
+  %73 = mul nuw nsw i32 %72, 1
+  %74 = add nuw nsw i32 %73, 0
+  %75 = getelementptr nusw nuw float, ptr %11, i32 %74
+  %76 = load float, ptr %75, align 4
+  %77 = call i1 @_FortranAioOutputReal32(ptr %60, float %76)
+  %78 = call i32 @_FortranAioEndIoStatement(ptr %60)
+  %79 = load i32, ptr %12, align 4
+  %80 = add nsw i32 %79, 1
+  %81 = sub i32 %57, 1
+  br label %55
+
+82:                                               ; preds = %55
+  store i32 %56, ptr %12, align 4
+  %83 = call ptr @_FortranAioBeginExternalFormattedOutput(ptr @_QQclX28612C2066362E3129, i32 9, ptr null, i32 6, ptr @_QQclX2F6D61696E2E66393000, i32 12)
+  %84 = call i1 @_FortranAioOutputAscii(ptr %83, ptr @_QQclX5468652073756D206F662074686520737175617265733A, i32 23)
+  %85 = call ptr @fortran_malloc(i64 12)
+  br label %86
+
+86:                                               ; preds = %90, %82
+  %87 = phi i32 [ %103, %90 ], [ 1, %82 ]
+  %88 = phi i32 [ %104, %90 ], [ 3, %82 ]
+  %89 = icmp sgt i32 %88, 0
+  br i1 %89, label %90, label %105
+
+90:                                               ; preds = %86
+  %91 = sub nuw nsw i32 %87, 1
+  %92 = mul nuw nsw i32 %91, 1
+  %93 = mul nuw nsw i32 %92, 1
+  %94 = add nuw nsw i32 %93, 0
+  %95 = getelementptr nusw nuw float, ptr %11, i32 %94
+  %96 = load float, ptr %95, align 4
+  %97 = call contract float @llvm.powi.f32.i32(float %96, i32 2)
+  %98 = sub nuw nsw i32 %87, 1
+  %99 = mul nuw nsw i32 %98, 1
+  %100 = mul nuw nsw i32 %99, 1
+  %101 = add nuw nsw i32 %100, 0
+  %102 = getelementptr nusw nuw float, ptr %85, i32 %101
+  store float %97, ptr %102, align 4
+  %103 = add nsw i32 %87, 1
+  %104 = sub i32 %88, 1
+  br label %86
+
+105:                                              ; preds = %86
+  %106 = insertvalue { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } { ptr undef, i32 4, i32 20240719, i8 1, i8 27, i8 0, i8 0, [1 x [3 x i32]] [[3 x i32] [i32 1, i32 3, i32 4]] }, ptr %85, 0
+  store { ptr, i32, i32, i8, i8, i8, i8, [1 x [3 x i32]] } %106, ptr %1, align 4
+  %107 = call contract float @_FortranASumReal4(ptr %1, ptr @_QQclX2F6D61696E2E66393000, i32 12, i32 0, ptr null)
+  call void @free(ptr %85)
+  %108 = call i1 @_FortranAioOutputReal32(ptr %83, float %107)
+  %109 = call i32 @_FortranAioEndIoStatement(ptr %83)
+  ret void
+}
+
+declare ptr @_FortranAioBeginExternalFormattedOutput(ptr, i32, ptr, i32, ptr, i32)
+declare zeroext i1 @_FortranAioOutputDescriptor(ptr, ptr)
+declare zeroext i1 @_FortranAioOutputAscii(ptr, ptr, i32)
+declare zeroext i1 @_FortranAioOutputReal32(ptr, float)
+declare i32 @_FortranAioEndIoStatement(ptr)
+declare void @_FortranAProgramStart(i32, ptr, ptr, ptr)
+declare void @_FortranAProgramEndStatement()
+
+define i32 @main(i32 %0, ptr %1, ptr %2) {
+  call void @_FortranAProgramStart(i32 %0, ptr %1, ptr %2, ptr null)
+  call void @_QQmain()
+  call void @_FortranAProgramEndStatement()
+  ret i32 0
+}
+
+declare float @_FortranASumReal4(ptr, ptr, i32, i32, ptr)
+declare void @_FortranAMatmulReal4Real4(ptr, ptr, ptr, ptr, i32)
+declare void @_FortranAAssign(ptr, ptr, ptr, i32)
+declare void @llvm.memcpy.p0.p0.i32(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i32, i1 immarg)
+declare float @llvm.powi.f32.i32(float, i32)
+</code></pre></div><div slot="output-wasm" class="pg-static-output"><pre class="pg-item pg-item-code"><code class="language-text">    .globaltype __stack_pointer, i32
+    .globaltype __memory_base, i32, immutable
+    .functype   fortran_malloc (i64) -&gt; (i32)
+    .functype   free (i32) -&gt; ()
+    .functype   _FortranAioBeginExternalFormattedOutput (i32, i32, i32, i32, i32, i32) -&gt; (i32)
+    .functype   _FortranAioOutputDescriptor (i32, i32) -&gt; (i32)
+    .functype   _FortranAioOutputAscii (i32, i32, i32) -&gt; (i32)
+    .functype   _FortranAioOutputReal32 (i32, f32) -&gt; (i32)
+    .functype   _FortranAioEndIoStatement (i32) -&gt; (i32)
+    .functype   _FortranAProgramStart (i32, i32, i32, i32) -&gt; ()
+    .functype   _FortranAProgramEndStatement () -&gt; ()
+    .functype   _FortranASumReal4 (i32, i32, i32, i32, i32) -&gt; (f32)
+    .functype   _FortranAMatmulReal4Real4 (i32, i32, i32, i32, i32) -&gt; ()
+    .functype   _FortranAAssign (i32, i32, i32, i32) -&gt; ()
+
+_QQmain:
+    .functype   _QQmain () -&gt; ()
+    .local      i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i64, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, f32, f32, i32, i32, i32, i32, i32, i32, i32, i32, f32
+    global.get  __stack_pointer
+    i32.const   464
+    i32.sub
+    local.set   0
+    local.get   0
+    global.set  __stack_pointer
+    i32.const   12
+    local.set   1
+    local.get   0
+    local.get   1
+    i32.store   164
+    i32.const   3
+    local.set   2
+    local.get   0
+    local.get   2
+    i32.store   160
+    i32.const   1
+    local.set   3
+    local.get   0
+    local.get   3
+    i32.store   156
+    i32.const   4
+    local.set   4
+    local.get   0
+    local.get   4
+    i32.store   152
+    local.get   0
+    local.get   2
+    i32.store   148
+    local.get   0
+    local.get   3
+    i32.store   144
+    i32.const   0
+    local.set   5
+    local.get   0
+    local.get   5
+    i32.store8  143
+    local.get   0
+    local.get   5
+    i32.store8  142
+    i32.const   27
+    local.set   6
+    local.get   0
+    local.get   6
+    i32.store8  141
+    i32.const   2
+    local.set   7
+    local.get   0
+    local.get   7
+    i32.store8  140
+    i32.const   20240719
+    local.set   8
+    local.get   0
+    local.get   8
+    i32.store   136
+    local.get   0
+    local.get   4
+    i32.store   132
+    i32.const   _QQroX3x3xr4X0@MBREL
+    local.set   9
+    global.get  __memory_base
+    local.set   10
+    local.get   0
+    local.get   10
+    local.get   9
+    i32.add
+    i32.store   128
+    local.get   0
+    local.get   1
+    i32.store   204
+    local.get   0
+    local.get   2
+    i32.store   200
+    local.get   0
+    local.get   3
+    i32.store   196
+    local.get   0
+    local.get   4
+    i32.store   192
+    local.get   0
+    local.get   2
+    i32.store   188
+    local.get   0
+    local.get   3
+    i32.store   184
+    local.get   0
+    local.get   5
+    i32.store8  183
+    local.get   0
+    local.get   5
+    i32.store8  182
+    local.get   0
+    local.get   6
+    i32.store8  181
+    local.get   0
+    local.get   7
+    i32.store8  180
+    local.get   0
+    local.get   8
+    i32.store   176
+    local.get   0
+    local.get   4
+    i32.store   172
+    local.get   0
+    local.get   10
+    i32.const   _QFEa@MBREL
+    i32.add
+    i32.store   168
+    local.get   0
+    local.get   0
+    i64.load    200
+    i64.store   72
+    local.get   0
+    local.get   0
+    i64.load    192
+    i64.store   64
+    local.get   0
+    local.get   0
+    i64.load    184
+    i64.store   56
+    local.get   0
+    local.get   0
+    i64.load    176
+    i64.store   48
+    local.get   0
+    local.get   0
+    i64.load    168
+    i64.store   40
+    global.get  _QQclX2F6D61696E2E66393000@GOT
+    local.set   11
+    i32.const   6
+    local.set   12
+    local.get   0
+    i32.const   40
+    i32.add
+    local.get   0
+    i32.const   128
+    i32.add
+    local.get   11
+    local.get   12
+    call        _FortranAAssign
+    local.get   0
+    local.get   4
+    i32.store   232
+    local.get   0
+    local.get   2
+    i32.store   228
+    local.get   0
+    local.get   3
+    i32.store   224
+    local.get   0
+    local.get   5
+    i32.store8  223
+    local.get   0
+    local.get   5
+    i32.store8  222
+    local.get   0
+    local.get   6
+    i32.store8  221
+    local.get   0
+    local.get   3
+    i32.store8  220
+    local.get   0
+    local.get   8
+    i32.store   216
+    local.get   0
+    local.get   4
+    i32.store   212
+    local.get   0
+    local.get   10
+    i32.const   _QQroX3xr4X1@MBREL
+    i32.add
+    i32.store   208
+    local.get   0
+    local.get   4
+    i32.store   264
+    local.get   0
+    local.get   5
+    i32.store   260
+    local.get   0
+    local.get   3
+    i32.store   256
+    local.get   0
+    local.get   5
+    i32.store8  255
+    local.get   0
+    local.get   7
+    i32.store8  254
+    local.get   0
+    local.get   6
+    i32.store8  253
+    local.get   0
+    local.get   3
+    i32.store8  252
+    local.get   0
+    local.get   8
+    i32.store   248
+    local.get   0
+    local.get   4
+    i32.store   244
+    local.get   0
+    local.get   5
+    i32.store   240
+    local.get   0
+    local.get   0
+    i32.load    264
+    i32.store   104
+    local.get   0
+    local.get   0
+    i64.load    256
+    i64.store   96
+    local.get   0
+    local.get   0
+    i64.load    248
+    i64.store   88
+    local.get   0
+    local.get   0
+    i64.load    240
+    i64.store   80
+    i32.const   7
+    local.set   13
+    local.get   0
+    i32.const   80
+    i32.add
+    local.get   0
+    i32.const   168
+    i32.add
+    local.get   0
+    i32.const   208
+    i32.add
+    local.get   11
+    local.get   13
+    call        _FortranAMatmulReal4Real4
+    i32.const   16
+    local.set   14
+    local.get   14
+    local.get   0
+    i32.const   272
+    i32.add
+    i32.add
+    local.set   15
+    local.get   15
+    local.get   0
+    i64.load    96
+    i64.store   0
+    local.get   0
+    local.get   0
+    i32.load    104
+    i32.store   296
+    local.get   0
+    local.get   0
+    i64.load    88
+    i64.store   280
+    local.get   0
+    local.get   0
+    i64.load    80
+    i64.store   272
+    i32.const   20
+    local.set   16
+    local.get   16
+    local.get   0
+    i32.const   272
+    i32.add
+    i32.add
+    i32.load    0
+    local.set   17
+    local.get   0
+    i32.load    272
+    local.set   18
+    local.get   15
+    i64.load32_u 0
+    i64.const   1
+    local.get   17
+    i64.select
+    local.set   19
+    local.get   0
+    i32.const   328
+    i32.add
+    local.set   20
+    local.get   20
+    local.get   4
+    i32.store   0
+    local.get   16
+    local.get   0
+    i32.const   304
+    i32.add
+    i32.add
+    local.set   21
+    local.get   21
+    local.get   17
+    i32.store   0
+    local.get   0
+    i32.const   319
+    i32.add
+    local.set   22
+    local.get   22
+    local.get   5
+    i32.store8  0
+    local.get   14
+    local.get   0
+    i32.const   304
+    i32.add
+    i32.add
+    local.get   19
+    i64.store32 0
+    local.get   0
+    local.get   5
+    i32.store8  318
+    local.get   0
+    local.get   6
+    i32.store8  317
+    local.get   0
+    local.get   3
+    i32.store8  316
+    local.get   0
+    local.get   8
+    i32.store   312
+    local.get   0
+    local.get   4
+    i32.store   308
+    local.get   0
+    local.get   18
+    i32.store   304
+    local.get   22
+    i32.load8_u 0
+    i32.const   254
+    i32.and
+    local.set   23
+    local.get   21
+    i32.load    0
+    local.set   24
+    local.get   20
+    i32.load    0
+    local.set   25
+    local.get   0
+    i32.load    304
+    local.set   26
+    local.get   0
+    local.get   25
+    i32.store   360
+    local.get   0
+    local.get   24
+    i32.store   356
+    local.get   0
+    local.get   3
+    i32.store   352
+    local.get   0
+    local.get   5
+    i32.store8  350
+    local.get   0
+    local.get   6
+    i32.store8  349
+    local.get   0
+    local.get   3
+    i32.store8  348
+    local.get   0
+    local.get   8
+    i32.store   344
+    local.get   0
+    local.get   4
+    i32.store   340
+    local.get   0
+    local.get   26
+    i32.store   336
+    local.get   0
+    local.get   23
+    i32.store8  351
+    local.get   0
+    local.get   4
+    i32.store   392
+    local.get   0
+    local.get   2
+    i32.store   388
+    local.get   0
+    local.get   3
+    i32.store   384
+    local.get   0
+    local.get   5
+    i32.store8  383
+    local.get   0
+    local.get   5
+    i32.store8  382
+    local.get   0
+    local.get   6
+    i32.store8  381
+    local.get   0
+    local.get   3
+    i32.store8  380
+    local.get   0
+    local.get   8
+    i32.store   376
+    local.get   0
+    local.get   4
+    i32.store   372
+    local.get   0
+    local.get   0
+    i32.const   116
+    i32.add
+    i32.store   368
+    local.get   0
+    local.get   0
+    i32.load    392
+    i32.store   32
+    local.get   0
+    local.get   0
+    i64.load    384
+    i64.store   24
+    local.get   0
+    local.get   0
+    i64.load    376
+    i64.store   16
+    local.get   0
+    local.get   0
+    i64.load    368
+    i64.store   8
+    local.get   0
+    i32.const   8
+    i32.add
+    drop
+    local.get   0
+    i32.const   336
+    i32.add
+    drop
+    global.get  _QQclX2F6D61696E2E66393000@GOT
+    local.set   27
+    i32.const   7
+    local.set   28
+    local.get   0
+    i32.const   8
+    i32.add
+    local.get   0
+    i32.const   336
+    i32.add
+    local.get   27
+    local.get   28
+    call        _FortranAAssign
+    local.get   0
+    i32.const   336
+    i32.add
+    i32.load    0
+    call        free
+    i32.const   1
+    local.set   29
+    i32.const   3
+    local.set   30
+    local.get   29
+    local.set   31
+    local.get   30
+    local.set   32
+.LBB0_1:  # =&gt;This Inner Loop Header: Depth=1
+    block
+    loop  # label1:
+    local.get   32
+    local.set   33
+    local.get   31
+    local.set   34
+    local.get   33
+    i32.const   0
+    i32.gt_s
+    i32.const   1
+    i32.and
+    i32.eqz
+    br_if       1  # 1: down to label0
+    local.get   0
+    local.get   34
+    i32.store   112
+    global.get  _QQclX2F6D61696E2E66393000@GOT
+    local.set   35
+    global.get  _QQclX283366352E312C20612C2066352E3129@GOT
+    local.set   36
+    i32.const   10
+    local.set   37
+    i32.const   6
+    local.set   38
+    i32.const   0
+    local.set   39
+    local.get   36
+    i32.const   16
+    local.get   39
+    local.get   38
+    local.get   35
+    local.get   37
+    call        _FortranAioBeginExternalFormattedOutput
+    local.set   40
+    local.get   0
+    i32.load    112
+    local.set   41
+    i32.const   _QFEa@MBREL
+    global.get  __memory_base
+    i32.add
+    local.get   41
+    i32.const   2
+    i32.shl
+    i32.add
+    i32.const   -4
+    i32.add
+    local.set   42
+    local.get   0
+    i32.const   12
+    i32.store   424
+    local.get   0
+    i32.const   3
+    i32.store   420
+    i32.const   1
+    local.set   43
+    local.get   0
+    local.get   43
+    i32.store   416
+    local.get   0
+    local.get   39
+    i32.store8  415
+    local.get   0
+    local.get   39
+    i32.store8  414
+    local.get   0
+    i32.const   27
+    i32.store8  413
+    local.get   0
+    local.get   43
+    i32.store8  412
+    local.get   0
+    i32.const   20240719
+    i32.store   408
+    local.get   0
+    i32.const   4
+    i32.store   404
+    local.get   0
+    local.get   42
+    i32.store   400
+    local.get   40
+    local.get   0
+    i32.const   400
+    i32.add
+    call        _FortranAioOutputDescriptor
+    drop
+    local.get   40
+    global.get  _QQclX20207C20@GOT
+    i32.const   4
+    call        _FortranAioOutputAscii
+    drop
+    local.get   0
+    i64.load32_s 112
+    i32.wrap_i64
+    i32.const   1
+    i32.sub
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.add
+    local.set   44
+    local.get   40
+    local.get   0
+    i32.const   116
+    i32.add
+    local.get   44
+    i32.const   2
+    i32.shl
+    i32.add
+    f32.load    0
+    call        _FortranAioOutputReal32
+    drop
+    local.get   40
+    call        _FortranAioEndIoStatement
+    drop
+    local.get   0
+    i32.load    112
+    i32.const   1
+    i32.add
+    local.set   45
+    local.get   33
+    i32.const   1
+    i32.sub
+    local.set   46
+    local.get   45
+    local.set   31
+    local.get   46
+    local.set   32
+    br          0  # 0: up to label1
+.LBB0_3:
+    end_loop
+    end_block  # label0:
+    local.get   0
+    local.get   34
+    i32.store   112
+    global.get  _QQclX2F6D61696E2E66393000@GOT
+    local.set   47
+    global.get  _QQclX28612C2066362E3129@GOT
+    local.set   48
+    i32.const   12
+    local.set   49
+    i32.const   6
+    local.set   50
+    i32.const   0
+    local.set   51
+    local.get   48
+    i32.const   9
+    local.get   51
+    local.get   50
+    local.get   47
+    local.get   49
+    call        _FortranAioBeginExternalFormattedOutput
+    local.set   52
+    local.get   52
+    global.get  _QQclX5468652073756D206F662074686520737175617265733A@GOT
+    i32.const   23
+    call        _FortranAioOutputAscii
+    drop
+    i64.const   12
+    call        fortran_malloc
+    local.set   53
+    i32.const   1
+    local.set   54
+    i32.const   3
+    local.set   55
+    local.get   54
+    local.set   56
+    local.get   55
+    local.set   57
+.LBB0_4:  # =&gt;This Inner Loop Header: Depth=1
+    block
+    loop  # label3:
+    local.get   57
+    local.set   58
+    local.get   56
+    local.set   59
+    local.get   58
+    i32.const   0
+    i32.gt_s
+    i32.const   1
+    i32.and
+    i32.eqz
+    br_if       1  # 1: down to label2
+    local.get   59
+    i32.const   1
+    i32.sub
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.add
+    local.set   60
+    local.get   0
+    i32.const   116
+    i32.add
+    local.get   60
+    i32.const   2
+    i32.shl
+    i32.add
+    f32.load    0
+    local.set   61
+    local.get   61
+    local.get   61
+    f32.mul
+    local.set   62
+    local.get   53
+    local.get   59
+    i32.const   1
+    i32.sub
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.shl
+    i32.const   0
+    i32.add
+    i32.const   2
+    i32.shl
+    i32.add
+    local.get   62
+    f32.store   0
+    local.get   59
+    i32.const   1
+    i32.add
+    local.set   63
+    local.get   58
+    i32.const   1
+    i32.sub
+    local.set   64
+    local.get   63
+    local.set   56
+    local.get   64
+    local.set   57
+    br          0  # 0: up to label3
+.LBB0_6:
+    end_loop
+    end_block  # label2:
+    i32.const   4
+    local.set   65
+    local.get   0
+    local.get   65
+    i32.store   456
+    local.get   0
+    i32.const   3
+    i32.store   452
+    i32.const   1
+    local.set   66
+    local.get   0
+    local.get   66
+    i32.store   448
+    i32.const   0
+    local.set   67
+    local.get   0
+    local.get   67
+    i32.store8  447
+    local.get   0
+    local.get   67
+    i32.store8  446
+    local.get   0
+    i32.const   27
+    i32.store8  445
+    local.get   0
+    local.get   66
+    i32.store8  444
+    local.get   0
+    i32.const   20240719
+    i32.store   440
+    local.get   0
+    local.get   65
+    i32.store   436
+    local.get   0
+    local.get   53
+    i32.store   432
+    local.get   0
+    i32.const   432
+    i32.add
+    drop
+    global.get  _QQclX2F6D61696E2E66393000@GOT
+    local.set   68
+    i32.const   0
+    local.set   69
+    i32.const   12
+    local.set   70
+    local.get   0
+    i32.const   432
+    i32.add
+    local.get   68
+    local.get   70
+    local.get   69
+    local.get   69
+    call        _FortranASumReal4
+    local.set   71
+    local.get   53
+    call        free
+    local.get   52
+    local.get   71
+    call        _FortranAioOutputReal32
+    drop
+    local.get   52
+    call        _FortranAioEndIoStatement
+    drop
+    local.get   0
+    i32.const   464
+    i32.add
+    global.set  __stack_pointer
+    return
+    end_function
+
+main:
+    .functype   main (i32, i32, i32) -&gt; (i32)
+    local.get   0
+    local.get   1
+    local.get   2
+    i32.const   0
+    call        _FortranAProgramStart
+    call        _QQmain
+    call        _FortranAProgramEndStatement
+    i32.const   0
+    return
+    end_function
+
+_QFEa:
+    .skip       36
+
+_QQroX3x3xr4X0:
+    .int32      0x40000000  # float 2
+    .int32      0x3f800000  # float 1
+    .int32      0x00000000  # float 0
+    .int32      0x3f800000  # float 1
+    .int32      0x40000000  # float 2
+    .int32      0x3f800000  # float 1
+    .int32      0x00000000  # float 0
+    .int32      0x3f800000  # float 1
+    .int32      0x40000000  # float 2
+
+_QQroX3xr4X1:
+    .int32      0x3f800000  # float 1
+    .int32      0x40000000  # float 2
+    .int32      0x40400000  # float 3
+
+_QQclX283366352E312C20612C2066352E3129:
+    .ascii      "(3f5.1, a, f5.1)"
+
+_QQclX2F6D61696E2E66393000:
+    .asciz      "/main.f90"
+
+_QQclX20207C20:
+    .ascii      "  | "
+
+_QQclX28612C2066362E3129:
+    .ascii      "(a, f6.1)"
+
+_QQclX5468652073756D206F662074686520737175617265733A:
+    .ascii      "The sum of the squares:"
+</code></pre></div></paidia-playground>

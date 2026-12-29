@@ -5,6 +5,8 @@
  */
 import { documentHash } from "@paidia/core/data";
 import { type Language, RECORDED } from "./languages.ts";
+import { escapeHtml } from "./escape.ts";
+import { outputsOf, TESTS } from "./playgrounds.ts";
 
 const PROGRAMS = import.meta.glob<string>("../content/languages/*.*", {
   eager: true,
@@ -19,8 +21,6 @@ const RESULTS = import.meta.glob<string>("../content/languages/recorded/*.html",
 
 /** The attributes of Paidia's playground that differ between languages. */
 interface Options {
-  /** The outputs that the page shows; the others stay in Paidia's documentation. */
-  tabs?: string;
   toolbar?: string;
   /** The build writes the result into the page. */
   precompute?: boolean;
@@ -33,27 +33,14 @@ interface Options {
 }
 
 /** A proof has steps in place of a run: its goals are there before an engine is. */
-const PROOF: Options = { tabs: "goals", toolbar: "reset step-back step", states: true };
-/** What Run shows, when nothing else is said. */
-const RUN: Options = { tabs: "run", precompute: true };
+const PROOF: Options = { toolbar: "reset step-back step run", states: true, precompute: true };
+/** When nothing else is said. */
+const RUN: Options = { precompute: true };
 const OPTIONS: Record<string, Options> = {
-  html: { tabs: "page", precompute: true },
-  css: { tabs: "page", precompute: true },
   rocq: { ...PROOF, opens: "Proof." },
   abella: { ...PROOF, opens: "plus M (s N) (s K)." },
   // Its button starts the editor's checks: nothing runs, here or in the build.
-  rust: { tabs: "none", untested: true },
-  clingo: { tabs: "answers", precompute: true },
-  egglog: { tabs: "run graph", precompute: true },
-  logic: { tabs: "countermodel", precompute: true },
-  "modal-logic": { tabs: "countermodel", precompute: true },
-  calculus: { tabs: "proof", precompute: true },
-  "linear-logic": { tabs: "proof", precompute: true },
-  arm64: { tabs: "registers", precompute: true },
-  mips: { tabs: "run steps", precompute: true },
-  riscv: { tabs: "run registers", precompute: true },
-  "x86-64": { tabs: "registers", precompute: true },
-  "x86-64-gas": { tabs: "run registers", precompute: true },
+  rust: { untested: true },
 };
 
 function programOf(id: string) {
@@ -63,10 +50,15 @@ function programOf(id: string) {
   return code.trimEnd();
 }
 
-/** The language's playground, as the properties of components/Play.astro. */
+/**
+ * The language's playground, as the properties of components/Play.astro. It names every output, so that the
+ * build writes the result of each. Tests need an exercise, and so has their tab.
+ */
 export function playOf({ id }: Language) {
   const { opens: _, ...options } = OPTIONS[id] ?? RUN;
-  return { id: "program", language: id, code: programOf(id), ...options };
+  const tabs = outputsOf(id).filter((output) => output.title !== TESTS);
+  const ids = tabs.map((output) => output.id).join(" ");
+  return { id: "program", language: id, code: programOf(id), tabs: ids, ...options };
 }
 
 /** Where a proof's first goal stands, as "line character" (lib/ui/proof.ts). */
@@ -80,8 +72,9 @@ export function firstGoalOf({ id }: Language): string | undefined {
 }
 
 /**
- * The program of a language that does not run on this site, with the result of a
- * run that was made before, as Paidia's static view drew it (scripts/record.ts).
+ * The program of a language that does not run on this site, with the results of a run that was made
+ * before, as Paidia's static view drew them (scripts/record.ts). Several have tabs (lib/ui/tabs.ts):
+ * the view itself shows the first alone.
  */
 export function recordedOf({ id }: Language, version: string): string {
   const recorded = RECORDED[id];
@@ -90,5 +83,23 @@ export function recordedOf({ id }: Language, version: string): string {
     throw new Error(
       `${id}: its recorded result is not of this program and version: scripts/record.ts`,
     );
-  return html;
+  const results = html.split(/<div slot="output-([\w-]+)"/);
+  const titles = new Map(recorded.outputs.map((output) => [output.id, output.title]));
+  const [code, ...rest] = results;
+  const panes = rest.flatMap((name, n) =>
+    n % 2 === 0 ? [{ name, title: titles.get(name) ?? name, html: rest[n + 1] }] : [],
+  );
+  if (panes.length < 2) return html;
+  const tabs = panes.map(
+    ({ name, title }, n) =>
+      `<button type="button" role="tab" aria-selected="${n === 0}" tabindex="${n === 0 ? 0 : -1}" data-to="${name}">${escapeHtml(title)}</button>`,
+  );
+  return [
+    code,
+    `<div class="recorded-tabs" role="tablist" aria-label="Outputs">${tabs.join("")}</div>`,
+    ...panes.map(
+      ({ name, html }, n) =>
+        `<div slot="output-${name}" data-pane="${name}" tabindex="0"${n === 0 ? "" : " hidden"}${html}`,
+    ),
+  ].join("");
 }

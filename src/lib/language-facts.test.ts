@@ -1,7 +1,7 @@
 // What is read from the lines of the languages' document. The build itself holds
 // the facts written by hand against it.
 import { expect, test } from "vitest";
-import { editorWords, engineWords, entriesOf, librariesOf } from "./language-facts.ts";
+import { editorWords, engineLinks, engineWords, entriesOf, librariesOf } from "./language-facts.ts";
 
 const DOCUMENT = `Words before the entries.
 
@@ -83,4 +83,16 @@ test.each([
   [["lua", "Lua", "Lua", "5.5.1"], "Lua 5.5.1"],
 ] as const)("%s run on %s", ([id, name, engine, version], words) => {
   expect(engineWords(id, name, engine, version)).toBe(words);
+});
+
+test("the project that runs a language is a link in the words on its version", () => {
+  const Pyodide = { text: "Pyodide", url: "https://pyodide.org/" };
+  expect(engineLinks("python", "CPython 3.14 (Pyodide)")).toEqual(["CPython 3.14 (", Pyodide, ")"]);
+  expect(engineLinks("rust", "Rust 1.101.0")).toEqual([
+    "Rust 1.101.0",
+    ", checked by ",
+    { text: "rust-analyzer", url: "https://rust-analyzer.github.io/" },
+  ]);
+  expect(engineLinks("go", "Go 1.27.5")).toEqual(["Go 1.27.5"]);
+  expect(() => engineLinks("python", "CPython 3.15")).toThrow("does not name Pyodide");
 });

@@ -3,9 +3,9 @@
  * (docs/stack-spec.md, 5.16): runs their programs of src/content/languages with
  * Paidia, as `paidia pages` does, and writes into src/content/languages/recorded
  *
- *   <id>.html     the program and its result, as Paidia's static view draws them
- *   index.json    of each the version that ran, its sizes in MB and a hash of
- *                 the program
+ *   <id>.html     the program and its results, as Paidia's static view draws them
+ *   index.json    of each the version that ran, its sizes in MB, a hash of the
+ *                 program and the titles of its outputs
  *
  *   nix build .#recorded-playgrounds --out-link .cache/recorded
  *   node scripts/record.ts
@@ -29,6 +29,7 @@ interface Index {
   packages: {
     id: string;
     path: string;
+    outputs: { id: string; title: string }[];
     variants: { runBytes: number; roles: { outputs: number } }[];
   }[];
 }
@@ -41,7 +42,7 @@ const index: Record<string, Recorded> = {};
 const programs = new Map<string, string>();
 const site = await mkdtemp(join(tmpdir(), "recorded-"));
 
-for (const { id, path, variants } of packages) {
+for (const { id, path, outputs, variants } of packages) {
   const file = files.get(id);
   const [variant] = variants;
   if (!file || !variant)
@@ -53,9 +54,12 @@ for (const { id, path, variants } of packages) {
     runMegabytes: variant.roles.outputs / 1e6,
     editorMegabytes: (variant.runBytes - variant.roles.outputs) / 1e6,
     program: documentHash(code),
+    outputs: outputs.map(({ id, title }) => ({ id, title })),
   };
   programs.set(id, code);
-  const html = fences.component({ language: id, code, precompute: true });
+  // An output that is made on demand is computed only where it is named.
+  const tabs = outputs.map((output) => output.id).join(" ");
+  const html = fences.component({ language: id, code, tabs, precompute: true });
   await writeFile(join(site, `${id}.html`), html);
 }
 
@@ -66,15 +70,19 @@ await mkdir(OUT);
 for (const [id, code] of programs) {
   const html = await readFile(join(site, `${id}.html`), "utf8");
   const found = /<template data-outputs>([\s\S]*?)<\/template>/.exec(html)?.[1] ?? "[]";
+  // An output that needs a place in the code has no result, nor have the tests without an exercise.
   const outputs = (JSON.parse(found) as { output: string; status: string }[]).filter(
-    ({ output, status }) => output === "run" && status === "ok",
+    ({ status }) => status === "ok",
   );
-  if (outputs.length === 0) throw new Error(`${id}: the program did not run`);
+  if (outputs[0]?.output !== "run") throw new Error(`${id}: the program did not run`);
   // `untested`: the site's build has no package to run it with. The line numbers are the editor's,
   // which does not start: without them no place is kept for them.
   const still = { untested: true, disable: "line-numbers" };
-  const drawn = fences.component({ language: id, code, tabs: "run", outputs, ...still });
-  await writeFile(join(OUT, `${id}.html`), `${drawn}\n`);
+  const tabs = outputs.map(({ output }) => output).join(" ");
+  const drawn = fences.component({ language: id, code, tabs, outputs, ...still });
+  // The page shows the results as they are drawn, and has no use for them as data.
+  const page = drawn.replace(/<template data-outputs>[\s\S]*?<\/template>/, "");
+  await writeFile(join(OUT, `${id}.html`), `${page}\n`);
 }
 await writeFile(join(OUT, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
 await rm(site, { recursive: true });
