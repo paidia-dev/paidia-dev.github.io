@@ -113,6 +113,12 @@ export const MENDS: Readonly<Record<string, readonly Mend[]>> = {
   "docs/hosts.md": [
     { from: "For whoever serves a site with playgrounds. This page says", to: "This page says" },
   ],
+  "docs/offline.md": [
+    {
+      from: "For somebody whose page is opened as a file: from a disk or a zip archive, as one HTML file that is handed in, or at a place with no network. Browsers let",
+      to: "A page can be opened as a file: from a disk or a zip archive, as one HTML file that is handed in, or at a place with no network. Browsers let",
+    },
+  ],
   "docs/remote.md": [{ from: "For an operator. A *remote*", to: "A *remote*" }],
   "docs/troubleshooting.md": [
     {

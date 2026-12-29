@@ -84,8 +84,10 @@ export const DOC_GROUPS: readonly DocGroup[] = [
         slug: "editor",
         title: "The editor",
         summary: "What the editor shows, its keys, and how to show less.",
-        words: "keys completion hover diagnostics vim full screen reset undo",
-        from: [playgrounds("The editor", "Show less", "What can be turned off")],
+        words: "keys completion hover diagnostics vim full screen reset undo menu examples",
+        from: [
+          playgrounds("The editor", "Show less", "The menu of examples", "What can be turned off"),
+        ],
       },
       {
         slug: "exercises",
@@ -98,14 +100,17 @@ export const DOC_GROUPS: readonly DocGroup[] = [
       {
         slug: "outputs",
         title: "Outputs",
-        summary: "Where results stand, and results that are pictures, pages, steps and proofs.",
-        words: "table picture tree text html chart animation proof steps marks",
+        summary:
+          "Where results stand, and results that are pictures, pages, steps, sounds and proofs.",
+        words:
+          "table picture tree text html chart animation proof steps marks sound music audio registers state",
         from: [
           playgrounds(
             "Outputs apart, marks and comparisons",
             "An output that is a web page",
             "A program that moves",
             "The steps of a run",
+            "Sounds",
             "Proof states",
           ),
         ],
@@ -114,7 +119,7 @@ export const DOC_GROUPS: readonly DocGroup[] = [
         slug: "input-and-files",
         title: "Input and files",
         summary: "Programs that read input, arguments and files, the reader's own among them.",
-        words: "stdin argv csv upload slider live form",
+        words: "stdin argv csv upload slider live form args parameters seed data-from",
         from: [
           playgrounds(
             "Input",
@@ -286,8 +291,16 @@ export const DOC_GROUPS: readonly DocGroup[] = [
         slug: "hosts",
         title: "Headers for your host",
         summary: "What each host must send, and what one without headers gives up.",
-        words: "csp headers nginx caddy netlify cloudflare apache github pages",
+        words:
+          "csp headers nginx caddy netlify vercel firebase cloudflare apache github pages compact size",
         from: [{ file: "docs/hosts.md" }],
+      },
+      {
+        slug: "offline",
+        title: "Without a server",
+        summary: "A page that opens from a disk, one HTML file to hand out, and a desktop app.",
+        words: "pack offline disk usb zip single file double click electron tauri extension",
+        from: [{ file: "docs/offline.md" }],
       },
       {
         slug: "sandbox",
@@ -307,7 +320,7 @@ export const DOC_GROUPS: readonly DocGroup[] = [
         slug: "troubleshooting",
         title: "When it does not work",
         summary: "What you see, why, and what to do.",
-        words: "troubleshooting error problem broken debug offline",
+        words: "troubleshooting error problem broken debug",
         from: [{ file: "docs/troubleshooting.md" }],
       },
     ],
@@ -378,8 +391,8 @@ export const DOC_GROUPS: readonly DocGroup[] = [
 export const DOCS = DOC_GROUPS.flatMap((group) => group.docs);
 
 /**
- * What no page holds, by file or by chapter (`<file>#<chapter>`), and the page that says the same.
- * A link to it leads there.
+ * What no page holds, by file, by chapter (`<file>#<chapter>`) or by the anchor of a heading in one, and the
+ * page that says the same. A link to it leads there.
  */
 export const ELSEWHERE: Readonly<Record<string, string>> = {
   // Tables of the documents, which /docs/ is.
@@ -388,6 +401,12 @@ export const ELSEWHERE: Readonly<Record<string, string>> = {
   "docs/sites.md": "/docs/first-playground/",
   // Whole pages to copy: the site's examples are the same, and live.
   "docs/examples.md": "/examples/",
+  "docs/examples.md#a-demo-of-a-language-from-a-paper": "/examples/a-demo-for-a-paper/",
+  "docs/examples.md#a-page-and-its-stylesheet": "/examples/a-web-page-beside-its-source/",
+  "docs/examples.md#a-query-and-the-program-that-reads-it": "/examples/",
+  // It plays a file of the author's, which this site does not have.
+  "docs/examples.md#a-recording-with-its-words":
+    "https://github.com/paidia-dev/paidia/blob/main/docs/examples.md#a-recording-with-its-words",
 };
 
 /** Documents for whoever works on the framework, and old names: links lead to its repository. */

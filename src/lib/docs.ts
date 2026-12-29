@@ -258,7 +258,10 @@ function target(url: string, file: string, doc: Doc, absolute: boolean): Target 
       ? chaptersIn(other).find(({ anchors }) => anchors.includes(anchor))
       : undefined;
   const elsewhere =
-    ELSEWHERE[`${other}#${chapter?.title}`] ?? (anchor ? undefined : ELSEWHERE[other]);
+    ELSEWHERE[`${other}#${anchor}`] ??
+    ELSEWHERE[`${other}#${chapter?.title}`] ??
+    (anchor ? undefined : ELSEWHERE[other]);
+  if (elsewhere?.startsWith("https:")) return { href: elsewhere };
   if (elsewhere) {
     const name = DOCS.find(({ slug }) => elsewhere === `/docs/${slug}/`)?.title;
     return { href: addressOf(elsewhere, absolute), ...(name && { name }) };
