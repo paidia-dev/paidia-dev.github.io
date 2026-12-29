@@ -112,16 +112,22 @@ rides through the front page once.
 - **Motion** is one ride of the brace when the front page opens, and otherwise an answer to a
   press; one on the brace starts the ride again. It lasts less than five seconds, as WCAG asks of
   what moves by itself. With reduced motion the brace stands in its place.
+- **Things move as they would:** nothing jumps from one speed to another without a force that
+  one sees, what has knees springs, and what follows from something else follows in the same time.
+- **One ride in eight is a rare one** (the author, 2026-12-29): the brace pushes itself off the ramp
+  and flies over the headline with two somersaults. Sparks, a comet's tail, dust, the characters of
+  a program and a shock through the letters go with it (`src/lib/ui/ride-effects.ts`), from the same
+  simulation. It is rare so that it stays a surprise, and never comes twice in a row.
 - **Day becomes night** as a layer over the sky that fades, while the sun sets and the moon rises.
   The rest of the page changes at once. A view transition of the whole page was tried: it takes
   pictures of everything that moves meanwhile, and stood still for up to half a second on a fast
   computer.
 - **The ride is a simulation** (`src/lib/ui/ride-motion.ts`): wheels on the ground and the ramp,
   gravity, a body that leans and bends its knees. The brace flies out of the ramp with one of five
-  tricks, by chance and never the same twice in a row, comes back looking to the left, and hops
-  around in its place. **Why:** a skateboard whose speed jumps, or that turns with no cause, looks
+  usual tricks, by chance and never the same twice in a row, comes back looking to the left, and
+  hops around in its place. **Why:** a skateboard whose speed jumps, or that turns with no cause, looks
   wrong at once. A trick is a line of the table `TRICK`. The browser plays the ride as animations of
-  `transform`, so the playgrounds that load meanwhile do not make it stutter.
+  `transform` and `opacity`, so the playgrounds that load meanwhile do not make it stutter.
 - **Light or dark:** a button in the header. Until it is pressed the page follows the system; a
   choice is kept in `localStorage`, and an inline script in the head (`src/lib/theme.ts`, allowed
   by its hash) sets it before the first paint.

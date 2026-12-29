@@ -133,14 +133,34 @@ test("the brace rides once by itself, again at a press, and not with reduced mot
       if (ride) for (const animation of document.getAnimations()) animation.finish();
       return long;
     });
+  /** By chance the next ride is one of the usual ones, or the rare one with its effects. */
+  const chance = (value: number) =>
+    page.evaluate((value) => {
+      Math.random = () => value;
+    }, value);
+  await page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  const effects = page.locator(".effects");
   await page.goto("/");
   await expect.poll(ended).toBeGreaterThan(2000);
   const place = await rider.boundingBox();
-  await rider.press("Enter");
-  const long = await ended();
-  expect(long).toBeGreaterThan(2000);
-  expect(long).toBeLessThan(5000);
-  expect(await rider.boundingBox()).toEqual(place);
+  for (const [value, rare] of [
+    [0.6, 0],
+    [0.01, 1],
+  ] as const) {
+    await chance(value);
+    await rider.press("Enter");
+    await expect(effects).toHaveCount(rare);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    const long = await ended();
+    expect(long).toBeGreaterThan(2000);
+    expect(long).toBeLessThan(5000);
+    expect(await rider.boundingBox()).toEqual(place);
+    await expect(effects).toHaveCount(0);
+  }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();

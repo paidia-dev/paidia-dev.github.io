@@ -1,9 +1,10 @@
 // How the brace rides: a small simulation, from which ride.ts makes the
 // animation. The wheels follow the ground and the ramp, whose top is upright,
 // so the brace flies straight up from it, does a trick in the air (TRICKS), and
-// gravity brings it back down the same way. The body is a pair of springs on
-// the board: it leans into a change of speed, and its knees bend under load.
-// All lengths are in pixels, with x to the right and y up.
+// gravity brings it back down the same way. Now and then it pushes itself off the
+// ramp instead and flies in an arc over the headline (`over`). The body is a pair
+// of springs on the board: it leans into a change of speed, and its knees bend
+// under load. All lengths are in pixels, with x to the right and y up.
 
 /** The place of the ride: its width, the ramp's radius, and the brace's width and place at rest. */
 export interface Park {
@@ -14,6 +15,8 @@ export interface Park {
   home: number;
   /** The middle of each letter above. */
   letters: readonly number[];
+  /** From the ground to the top of the page. */
+  room: number;
 }
 
 /** One moment: the board against its place at rest, the body on it, and how high each letter is. */
@@ -35,7 +38,12 @@ export interface Moment {
   wheels: number;
   /** How far the board is from the feet. */
   apart: number;
+  /** How high each letter is; below 0 it ducks. */
   letters: number[];
+  /** Whether it flies over the headline. */
+  over: boolean;
+  /** How fast its time goes: below 1 in slow motion. */
+  pace: number;
 }
 
 /** What it does in the air, where a part of the flight is a number from 0 to 1. */
@@ -54,6 +62,8 @@ interface Trick {
   knees: number;
   /** How far it is from the wall, in widths of the brace. */
   out: number;
+  /** It flies over the headline, with somersaults backwards, and lands near its place. */
+  over?: boolean;
 }
 
 const TRICK = {
@@ -62,10 +72,13 @@ const TRICK = {
   flip: { turns: 1, between: [0.3, 0.8], flips: 1, knees: 0.3, out: 0.09 },
   kickflip: { turns: 1, between: [0.45, 0.95], rolls: 1, knees: 0.28, out: 0.2 },
   grab: { turns: 1, between: [0.5, 0.95], tilt: 0.7, knees: 0.42, out: 0.2 },
+  comet: { turns: 3, between: [0.06, 0.94], flips: 2, knees: 0.4, out: 0, over: true },
 } satisfies Record<string, Trick>;
 
 export type TrickName = keyof typeof TRICK;
 export const TRICKS = Object.keys(TRICK) as TrickName[];
+/** The one that is rare: ride.ts adds its effects (ride-effects.ts). */
+export const RARE = "comet" satisfies TrickName;
 
 /** Moments for each second of the ride. */
 export const RATE = 60;
@@ -88,6 +101,18 @@ const GRAVITY = 17;
 const FLIGHT = 0.75;
 const HOP = 0.2;
 const CROUCH = 0.16;
+
+// Of the flight over the headline: the least and the most it rises above the ramp, the height of
+// the middle of the body, around which it turns, how long its legs push it off, the part of the way
+// home that is left to roll, and how slow its time goes at the top.
+const LEAST = 0.8;
+const MOST = 2.2;
+const MIDDLE = 0.42;
+const PUSH = 0.07;
+const ROLL = 0.3;
+const SLOW = 0.55;
+/** How fast the shock of the landing runs along the letters. */
+const SHOCK = 15;
 
 const clamp = (value: number, least: number, most: number) =>
   Math.min(most, Math.max(least, value));
@@ -145,41 +170,83 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
   };
 
   // As fast as it must be on the level to fly that high, and what is left of it at the ramp's top.
-  const speed = Math.sqrt(2 * gravity * (radius + FLIGHT * size));
-  const leaving = Math.sqrt(2 * gravity * FLIGHT * size);
+  const flight = trick.over ? clamp(park.room / size - 1.05 - radius / size, LEAST, MOST) : FLIGHT;
+  const speed = Math.sqrt(2 * gravity * (radius + flight * size));
+  const leaving = Math.sqrt(2 * gravity * flight * size);
   const hop = Math.sqrt((8 * HOP * size) / gravity);
   const rest = home - foot;
   const kick = (speed * speed) / (1.7 * (-rest - axles));
   const braking = 0.6 * -rest;
 
+  // Over the headline the middle of the body flies as a ball does, from where the board leaves the
+  // ramp to where it lands, and the board turns around it.
+  const middle = MIDDLE * size;
+  const landing = Math.min(ROLL * -rest + rest, -axles);
+  const above = radius + axles;
+  const up = Math.sqrt(Math.max(0, leaving * leaving - 2 * gravity * axles));
+  const long = (up + Math.sqrt(up * up + 2 * gravity * (above - middle))) / gravity;
+  const across = (radius - middle - landing) / (long - PUSH / 2);
+  const flying = (since: number) => {
+    const part = clamp(since / long, 0, 1);
+    const over = trick.flips ? 2 * Math.PI * trick.flips - Math.PI / 2 : 0;
+    // It leaves the ramp and lands turning slowly, and fast between them, as it is small then.
+    const turned = part * (0.25 + part * (2.25 - 1.5 * part));
+    const slope = Math.PI / 2 + over * turned;
+    const pushed = since < PUSH ? (since * since) / (2 * PUSH) : since - PUSH / 2;
+    return {
+      x: radius - middle - across * pushed + middle * Math.sin(slope),
+      y: above + up * since - (gravity * since * since) / 2 - middle * Math.cos(slope),
+      slope,
+    };
+  };
+
   let way = from === "rest" ? rest : -foot - size / 2;
   let velocity = from === "rest" ? 0 : speed;
   let back = false;
+  let brake = 0;
+  let off = Number.POSITIVE_INFINITY;
+  let landed = Number.POSITIVE_INFINITY;
   let stood = Number.POSITIVE_INFINITY;
   const lean = new Spring(2.1, 0.42);
   const bend = new Spring(4.2, 0.45);
   const letters = park.letters.map(() => new Spring(4.4, 0.4));
   const moments: Moment[] = [];
-  const dt = 1 / (RATE * FINE);
+  let time = 0;
+  let pace = 1;
 
   for (let n = 0; n < 12 * RATE * FINE; n++) {
-    const time = n * dt;
+    const dt = pace / (RATE * FINE);
+    time += dt;
+    if (trick.over && off > time && way - axles >= top) off = time;
+    const over = time >= off && landed > time;
 
     // Along the way: a kick from rest, gravity on the ramp, and the brake at the end.
     let push = 0;
     if (!back && way < -axles && velocity < speed) push = kick * smooth((time - 0.12) / 0.16);
-    if (time >= stood) velocity = 0;
+    if (time >= stood || over) velocity = 0;
     else if (back && way < -axles && way - rest < braking) {
-      push = (speed * speed) / (2 * braking);
+      brake ||= (velocity * velocity) / (2 * (way - rest));
+      push = brake;
       velocity = -Math.sqrt(2 * push * Math.max(0, way - rest));
       if (way - rest < 0.4) stood = time;
     } else velocity += (push - gravity * Math.sin(board(way).slope)) * dt;
     way += velocity * dt;
     if (velocity < 0) back = true;
-    let { x, y, slope } = board(way);
+    if (over && time - off >= long) {
+      // Its knees take the fall.
+      landed = time;
+      back = true;
+      way = landing;
+      velocity = -across;
+      bend.speed += 9 * Math.sqrt((up * up) / (gravity * size) + 1);
+    }
+    const away = over && landed > time;
+    let { x, y, slope } = away ? flying(time - off) : board(way);
 
     // In the air it does its trick, a little away from the wall. In the hop at the end it turns.
-    const air = way > top ? clamp((leaving - velocity) / (2 * leaving), 0, 1) : 0;
+    let air = way > top ? clamp((leaving - velocity) / (2 * leaving), 0, 1) : 0;
+    if (away) air = clamp((time - off) / long, 0, 1);
+    pace = away ? 1 - (1 - SLOW) * Math.sin(Math.PI * air) ** 2 : 1;
     const spot = time - stood;
     const hopping = clamp((spot - CROUCH) / hop, 0, 1);
     let about = back ? Math.PI : 0;
@@ -192,10 +259,12 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
       rolled = rolls * 2 * Math.PI * smooth((air - 0.1) / 0.6);
       apart = rolls ? 0.26 * size * Math.sin(Math.PI * clamp(air / 0.8, 0, 1)) : 0;
       // A somersault and a tilt go around the middle of the body, not around the wheels.
-      const over = flips * 2 * Math.PI * smooth((air - 0.05) / 0.87) + tilt * swing * swing;
-      x += (Math.sin(slope - over) - Math.sin(slope)) * 0.4 * size - out * size * swing;
-      y += (Math.cos(slope) - Math.cos(slope - over)) * 0.4 * size;
-      slope -= over;
+      const around = away
+        ? 0
+        : flips * 2 * Math.PI * smooth((air - 0.05) / 0.87) + tilt * swing * swing;
+      x += (Math.sin(slope - around) - Math.sin(slope)) * 0.4 * size - out * size * swing * swing;
+      y += (Math.cos(slope) - Math.cos(slope - around)) * 0.4 * size;
+      slope -= around;
     } else if (hopping > 0) {
       about = Math.PI * (1 - smooth(hopping));
       y = 4 * HOP * size * hopping * (1 - hopping);
@@ -208,8 +277,14 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
     const load = Math.cos(slope) + (curved * velocity * velocity) / (radius * gravity) - 1;
     let knees = clamp(0.1 * load, -0.1, 0.24);
     if (air > 0) knees = air < 0.8 ? trick.knees : 0;
+    if (trick.over && !back) {
+      // It crouches on the ramp, pushes itself off, and opens again before it lands.
+      if (way > top * 0.45) knees = 0.32;
+      if (away && (air < 0.09 || air > 0.86)) knees = -0.12;
+    }
     if (spot >= 0 && spot < CROUCH) knees = 0.22;
     if (hopping > 0 && hopping < 1) knees = hopping < 0.2 ? -0.1 : 0.1;
+    if (hopping === 1 && spot - dt < CROUCH + hop) bend.speed += 4;
     if (from === "rest" && time < 0.16) knees = 0.16;
     bend.step(knees, dt);
     const upright = air > 0 && !trick.flips ? 0.5 * Math.sin(Math.PI * air) : 0;
@@ -219,10 +294,15 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
     const tilt = slope - lean.value;
     const head = x - Math.sin(tilt) * TALL * size;
     const high = Math.max(0, y - (1 - Math.cos(tilt)) * TALL * size);
-    const pace = smooth(Math.abs(velocity) / (0.6 * speed));
+    const rolling = smooth(Math.abs(velocity) / (0.6 * speed));
     letters.forEach((letter, index) => {
-      const away = Math.abs((park.letters[index] ?? 0) - foot - head) / (size * 1.25);
-      letter.step(Math.max(0, 1 - away) ** 2 * (0.2 * size * pace + 0.35 * high), dt);
+      const middleOf = (park.letters[index] ?? 0) - foot;
+      const near = Math.max(0, 1 - Math.abs(middleOf - head) / (size * 1.25)) ** 2;
+      // Under the flight they duck. The shock of the landing runs through all of them.
+      const shock = landed + Math.abs(middleOf - landing) / (SHOCK * size);
+      if (time - dt < shock && shock <= time)
+        letter.speed += (9 * size) / (1 + Math.abs(middleOf - landing) / (5 * size));
+      letter.step(away ? -0.55 * size * near : near * (0.2 * size * rolling + 0.35 * high), dt);
     });
 
     if (n % FINE === 0)
@@ -238,6 +318,8 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
         wheels: Math.cos(rolled),
         apart,
         letters: letters.map((letter) => letter.value),
+        over: away,
+        pace,
       });
     const still = lean.still() && bend.still() && letters.every((letter) => letter.still(size));
     if (hopping === 1 && still) break;
@@ -254,6 +336,8 @@ export function ride(park: Park, from: "outside" | "rest", name: TrickName): Mom
     wheels: 1,
     apart: 0,
     letters: letters.map(() => 0),
+    over: false,
+    pace: 1,
   });
   return moments;
 }

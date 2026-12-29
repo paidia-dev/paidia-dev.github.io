@@ -1,10 +1,23 @@
 // The logo's brace rides through the front page once, when it opens, and again
 // when it is pressed: out of the ramp with one of its tricks, back down, and to
-// its place (ride-motion.ts). The letters above it make room as it passes. The
-// browser plays the ride as animations of `transform`, so it stays smooth while
-// the playgrounds load. With reduced motion the brace stands in its place and
-// is no button.
-import { type Moment, type Park, ride, seconds, TRICKS, type TrickName } from "./ride-motion.ts";
+// its place (ride-motion.ts). The letters above it make room as it passes. One
+// ride in eight is a rare one: it flies over the headline, with effects
+// (ride-effects.ts). The browser plays all of it as animations of `transform`
+// and `opacity`, so it stays smooth while the playgrounds load. With reduced
+// motion the brace stands in its place and is no button.
+import { effects } from "./ride-effects.ts";
+import {
+  type Moment,
+  type Park,
+  RARE,
+  ride,
+  seconds,
+  TRICKS,
+  type TrickName,
+} from "./ride-motion.ts";
+
+/** How likely a ride is the rare one. */
+const RARELY = 1 / 8;
 
 const park = document.querySelector<HTMLElement>("[data-park]");
 const rider = document.querySelector<HTMLElement>("[data-rider]");
@@ -13,11 +26,12 @@ const wheels = document.querySelector<SVGElement>("[data-wheels]");
 const brace = document.querySelector<SVGElement>("[data-brace]");
 const ramp = document.querySelector<HTMLElement>("[data-ramp]");
 const letters = [...document.querySelectorAll<HTMLElement>("[data-letter]")];
+const lights = [...document.querySelectorAll<HTMLElement>("[data-light]")];
 
 if (park && rider && deck && wheels && brace && ramp) {
   let running: Animation[] = [];
   const measure = (): Park => {
-    const { left } = park.getBoundingClientRect();
+    const { left, bottom } = park.getBoundingClientRect();
     return {
       width: park.offsetWidth,
       ramp: ramp.offsetWidth,
@@ -27,15 +41,56 @@ if (park && rider && deck && wheels && brace && ramp) {
         const box = letter.getBoundingClientRect();
         return box.left - left + box.width / 2;
       }),
+      room: bottom + scrollY,
     };
   };
 
   /** One of the tricks, by chance, but never the same twice in a row. */
   let last: TrickName | undefined;
   const trick = () => {
-    const others = TRICKS.filter((name) => name !== last);
-    last = others[Math.floor(Math.random() * others.length)] ?? "turn";
+    const others = TRICKS.filter((name) => name !== last && name !== RARE);
+    const rare = last !== RARE && Math.random() < RARELY;
+    last = rare ? RARE : (others[Math.floor(Math.random() * others.length)] ?? "turn");
     return last;
+  };
+
+  /** The specks of a rare ride, on a layer of their own that goes with the last of them. */
+  const show = (place: Park, moments: readonly Moment[], duration: number): Animation[] => {
+    const specks = effects(place, moments);
+    if (specks.length === 0) return [];
+    const each = duration / (moments.length - 1);
+    const layer = document.createElement("div");
+    layer.className = "effects";
+    layer.setAttribute("aria-hidden", "true");
+    const playing = specks
+      .filter(({ frames }) => frames.length > 1)
+      .map(({ kind, text, colour, size, from, frames }) => {
+        const speck = document.createElement("span");
+        speck.className = `${kind} colour-${colour}`;
+        speck.textContent = text;
+        speck.style.setProperty("--size", `${size}px`);
+        layer.append(speck);
+        return () =>
+          speck.animate(
+            frames.map(({ x, y, turn, scale, opacity }) => ({
+              opacity,
+              transform: `translate(${x}px, ${-y}px) translate(-50%, 50%) rotate(${turn}deg) scale(${scale})`,
+            })),
+            { delay: from * each, duration: (frames.length - 1) * 2 * each },
+          );
+      });
+    park.prepend(layer);
+    const animations = playing.map((play) => play());
+    Promise.allSettled(animations.map(({ finished }) => finished)).then(() => layer.remove());
+    // The sun or the moon feels the landing.
+    const landing = moments.findLastIndex(({ over }) => over) * each;
+    const shaken = Array.from({ length: 31 }, (_, n) => {
+      const swing = 0.07 * Math.exp(-n / 6) * Math.sin((n / 30) * 6 * Math.PI);
+      return { scale: `${1 + swing} ${1 - swing}` };
+    });
+    for (const light of lights)
+      animations.push(light.animate(shaken, { delay: landing + 120, duration: 900 }));
+    return animations;
   };
 
   const start = (from: "outside" | "rest") => {
@@ -75,9 +130,10 @@ if (park && rider && deck && wheels && brace && ramp) {
         play(letter, ({ letters: heights }) => {
           const up = heights[n] ?? 0;
           const part = up / place.rider;
-          return `translateY(${-up}px) scale(${1 - part * 0.2}, ${1 + part * 0.4})`;
+          return `translateY(${-Math.max(0, up)}px) scale(${1 - part * 0.2}, ${1 + part * 0.4})`;
         }),
       ),
+      ...show(place, moments, timing.duration),
     ];
     rider.classList.add("seen");
   };

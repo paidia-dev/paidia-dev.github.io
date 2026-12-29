@@ -50,8 +50,8 @@ ORDER BY year DESC;`;
 <div class="sky">
   <div class="behind" aria-hidden="true">
     <div class="night"><div class="stars"></div></div>
-    <div class="sun"></div>
-    <div class="moon"></div>
+    <div class="sun" data-light></div>
+    <div class="moon" data-light></div>
   </div>
   <div class="wrap">
     <h1 class="display">
@@ -73,6 +73,7 @@ ORDER BY year DESC;`;
           <rect x="96" y="390" width="320" height="30" rx="15"></rect>
         </svg>
         <svg class="brace layer" viewBox="84 118 344 350" aria-hidden="true" data-brace>
+          <path class="around" d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
           <path d="M276 150Q246 150 246 180V242Q246 260 222 260Q246 260 246 278V340Q246 370 276 370"></path>
         </svg>
       </span>
@@ -237,10 +238,12 @@ ORDER BY year DESC;`;
       position: absolute;
       inset: 0;
     }
-    /* It bends its knees about its foot, and a little when it can be pressed. */
+    /* It bends its knees about its foot, and a little when it can be pressed: with the spring of
+       `bend` in lib/ui/ride-motion.ts. */
     .brace {
       transform-origin: 51.7% 78.3%;
-      transition: transform 0.15s;
+      transition: transform 0.5s
+        linear(0, 0.126, 0.406, 0.715, 0.969, 1.132, 1.2, 1.195, 1.147, 1.083, 1.025, 0.984, 0.962, 0.958, 0.965, 0.978, 0.99, 1, 1.006, 1.009, 1.008, 1.006, 1.003, 1.001, 1);
     }
     .rider:hover .brace {
       transform: scale(1.04, 0.9);
@@ -270,6 +273,11 @@ ORDER BY year DESC;`;
       stroke-linejoin: round;
       transition: stroke var(--dusk);
     }
+    /* The sky around it, so that it is seen before the letters, which have its colour. */
+    .rider .around {
+      stroke: light-dark(#c6f432, #0f2459);
+      stroke-width: 74;
+    }
     .rider circle {
       fill: light-dark(#0b1f4b, #ffffff);
     }
@@ -278,6 +286,63 @@ ORDER BY year DESC;`;
       fill: var(--color-orange);
       stroke: light-dark(#0b1f4b, transparent);
       stroke-width: 9;
+    }
+    /* What flies on the brace's rare flight (lib/ui/ride-effects.ts), from the left end of the
+       ground. */
+    .park :global(.effects) {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .park :global(.effects > *) {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      color: light-dark(#0b1f4b, #c6f432);
+    }
+    .park :global(.effects > .colour-1) {
+      color: var(--color-orange);
+    }
+    .park :global(.effects > .colour-2) {
+      color: #ffffff;
+    }
+    .park :global(:is(.spark, .tail, .core, .dust)) {
+      width: var(--size);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .park :global(:is(.tail, .core, .dust)) {
+      background: radial-gradient(closest-side, currentColor 25%, transparent);
+    }
+    /* By day the sky is lime. */
+    .park :global(.effects > .tail) {
+      color: light-dark(#ffffff, #c6f432);
+    }
+    .park :global(.effects > .core) {
+      color: light-dark(#ff7a45, #ffffff);
+    }
+    .park :global(.effects > .dust) {
+      color: light-dark(#ffffff, #b9c5e6);
+    }
+    .park :global(:is(.glyph, .score)) {
+      font-size: var(--size);
+      line-height: 1;
+      white-space: nowrap;
+      -webkit-text-stroke: 0.16em light-dark(#0b1f4b, #0f2459);
+      paint-order: stroke fill;
+    }
+    .park :global(.glyph) {
+      font-family: var(--font-code);
+      font-weight: 700;
+    }
+    .park :global(.glyph.colour-0) {
+      -webkit-text-stroke-color: light-dark(#c6f432, #0f2459);
+    }
+    .park :global(.score) {
+      font-family: var(--font-display);
+      font-weight: 900;
     }
     .edge {
       height: 2px;

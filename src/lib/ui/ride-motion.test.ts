@@ -8,7 +8,8 @@ const parkOf = (width: number): Park => {
   const rider = Math.min(width * 0.16, between(62, width * 0.065, 104));
   const ramp = Math.min(width * 0.165, between(64, width * 0.1, 144));
   const left = Math.min(width * 0.36, width - ramp - 1.4 * rider);
-  return { width, ramp, rider, home: left + rider / 2, letters: [width * 0.1, width * 0.9] };
+  const letters = [width * 0.1, width * 0.9];
+  return { width, ramp, rider, home: left + rider / 2, letters, room: ramp + 2.2 * rider };
 };
 
 test("every trick flies out of the ramp, comes back looking left, and ends in its place", () => {
