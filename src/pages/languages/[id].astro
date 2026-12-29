@@ -222,14 +222,21 @@ const add = fill(install.code, languageFills([id])).replace(" node_modules/", " 
       }
     }
     @container page (width < 28rem) {
+      /* On a phone the score is as wide as the screen, and as high in proportion. */
       .sized :global([language="alphatex"]) {
-        --pg-output-min-height: 29.5rem;
+        --pg-output-min-height: calc(11.3125rem + 71.4vw);
       }
       .sized :global([language="github-actions"]) {
         --pg-output-min-height: 26.3125rem;
       }
       .sized :global([language="ink"]) {
         --pg-output-min-height: 17.4375rem;
+      }
+    }
+    /* Here a line above the score wraps once more. */
+    @container page (width < 21rem) {
+      .sized :global([language="alphatex"]) {
+        --pg-output-min-height: calc(12.625rem + 71.4vw);
       }
     }
     @media screen and (scripting: enabled) {
