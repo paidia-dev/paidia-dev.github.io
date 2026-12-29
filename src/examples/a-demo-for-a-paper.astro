@@ -1,0 +1,43 @@
+---
+// The language with the paper's programs in a menu, and one of its outputs in a pane of its own beside it.
+import Play from "../components/Play.astro";
+import { PROGRAM, TOOLBAR } from "./a-demo-for-a-paper";
+---
+
+<div class="demo">
+  <Play id="term" language="lambda-template" code={PROGRAM} tabs="run trace" toolbar={TOOLBAR} start="focus" precompute />
+  <section class="only-scripts" aria-labelledby="core">
+    <h2 class="title-small" id="core">Without names</h2>
+    <paidia-output for="term" output="debruijn"></paidia-output>
+  </section>
+</div>
+
+<style>
+  @layer components {
+    .demo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap);
+    }
+    h2 {
+      margin-bottom: 0.75rem;
+    }
+    paidia-output {
+      overflow: clip;
+      min-height: 6rem;
+      border: 1px solid var(--pg-border);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+    }
+    paidia-output::part(root) {
+      border: 0;
+      border-radius: 0;
+    }
+    @container page (width >= 48rem) {
+      .demo {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
+    }
+  }
+</style>

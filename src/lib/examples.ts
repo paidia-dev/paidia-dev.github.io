@@ -105,6 +105,12 @@ export const EXAMPLE_GROUPS: readonly ExampleGroup[] = [
   ]),
   group("Languages and proofs", "languages and proofs", "braces", [
     ["Your own language", "wand-sparkles", "TypeScript", "interpreter compiler dsl lsp"],
+    [
+      "A demo for a paper",
+      "scroll-text",
+      "λ-calculus",
+      "research researcher artifact pl type system semantics calculus experimental supplementary conference",
+    ],
     ["What a compiler makes", "cpu", "LLVM IR", "assembly compiler explorer godbolt"],
     ["A proof, step by step", "sigma", "Rocq", "coq goals theorem"],
     ["A language on your server", "server", "Lean 4", "remote backend jail"],

@@ -31,6 +31,8 @@ test.each([
   ["matplotlib", "A chart"],
   ["slider", "A result with a slider"],
   ["own language", "Your own language"],
+  ["research", "A demo for a paper"],
+  ["type system", "A demo for a paper"],
   ["dark mode", "Look and themes"],
   ["csp", "Headers for your host"],
   ["security", "The sandbox"],

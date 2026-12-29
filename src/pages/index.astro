@@ -113,8 +113,11 @@ const LIMITS = [
       <div class="wrap own">
         <div>
           <h2 class="display title-section" id="own">Bring your own language</h2>
-          <p class="lead">A grammar and a worker are enough. Start from a template.</p>
-          <a class="button dark" href="/docs/guide/">Read the guide</a>
+          <p class="lead">A grammar and a worker are enough. Start from a template. If the language is from your paper, its readers try it in the page and install nothing.</p>
+          <p class="own-links">
+            <a class="button dark" href="/docs/guide/">Read the guide</a>
+            <a class="link" href="/examples/a-demo-for-a-paper/"><Icon name="scroll-text" />A demo for a paper</a>
+          </p>
         </div>
         <Code file="Terminal" language="sh" code={"mkdir my-language && cd my-language\nnix flake init -t github:paidia-dev/paidia#typescript\nnpm install\nnpm run build"} />
       </div>
@@ -239,6 +242,12 @@ const LIMITS = [
     }
     .own .lead {
       margin-block: 1.25rem 1.75rem;
+    }
+    .own-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.75rem;
     }
 
     @container page (width >= 40rem) {

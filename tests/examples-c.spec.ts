@@ -32,6 +32,23 @@ test("an exercise speaks the language of the page around it", async ({ page }) =
   }
 });
 
+test("a demo for a paper has its programs in a menu, its steps, and an output beside it that follows the code", async ({
+  page,
+}) => {
+  await page.goto("/examples/a-demo-for-a-paper/");
+  await ready(page, "#term");
+  const term = page.locator("#term");
+  await term.locator(".cm-content").click();
+  await expect(page.locator("paidia-output")).toContainText("λ 0");
+  await term.getByRole("button", { name: /^Run/ }).click();
+  await expect(term.locator("[part~=output]")).toContainText("λx. x");
+  await term.getByRole("tab", { name: "Reduction" }).click();
+  await expect(term.locator("[part~=output]")).toContainText("Step 1 of");
+  await term.getByRole("button", { name: /^Examples/ }).click();
+  await term.getByRole("menuitem", { name: "Identity" }).click();
+  await expect(term.locator(".cm-content")).not.toContainText("two id");
+});
+
 test("the compiler's output stands beside the code and follows it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/what-a-compiler-makes/");
