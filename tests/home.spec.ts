@@ -124,42 +124,43 @@ test("the brace rides once by itself, again at a press, and not with reduced mot
   page,
 }) => {
   const rider = page.getByRole("button", { name: "Ride again" });
-  /** The milliseconds of the ride that is running, which this ends; 0 for none. */
-  const ended = () =>
-    page.locator("[data-rider]").evaluate((element) => {
+  /**
+   * The ride that is running, or that a press begins where chance gives `value`: its milliseconds, 0 for
+   * none, whether it has the effects of the rare one, and whether the page then scrolls sideways. All in
+   * one go, since a slow machine may see the end of a ride before the next question. It ends the ride.
+   */
+  const ride = (value?: number) =>
+    page.locator("[data-rider]").evaluate((element, value) => {
+      if (value !== undefined) {
+        Math.random = () => value;
+        (element as HTMLElement).click();
+      }
       const ride = element.getAnimations().find((animation) => !("animationName" in animation));
-      const long = Number(ride?.effect?.getComputedTiming().duration ?? 0);
+      const seen = {
+        long: Number(ride?.effect?.getComputedTiming().duration ?? 0),
+        rare: document.querySelector(".effects") !== null,
+        wide: document.documentElement.scrollWidth > innerWidth,
+      };
       // The body and the letters are animations of their own.
       if (ride) for (const animation of document.getAnimations()) animation.finish();
-      return long;
-    });
-  /** By chance the next ride is one of the usual ones, or the rare one with its effects. */
-  const chance = (value: number) =>
-    page.evaluate((value) => {
-      Math.random = () => value;
+      return seen;
     }, value);
   await page.addInitScript(() => {
     Math.random = () => 0.5;
   });
-  const effects = page.locator(".effects");
   await page.goto("/");
-  await expect.poll(ended).toBeGreaterThan(2000);
+  await expect.poll(async () => (await ride()).long).toBeGreaterThan(2000);
   const place = await rider.boundingBox();
   for (const [value, rare] of [
-    [0.6, 0],
-    [0.01, 1],
+    [0.6, false],
+    [0.01, true],
   ] as const) {
-    await chance(value);
-    await rider.press("Enter");
-    await expect(effects).toHaveCount(rare);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-      true,
-    );
-    const long = await ended();
-    expect(long).toBeGreaterThan(2000);
-    expect(long).toBeLessThan(5000);
+    const seen = await ride(value);
+    expect(seen).toEqual({ long: expect.any(Number), rare, wide: false });
+    expect(seen.long).toBeGreaterThan(2000);
+    expect(seen.long).toBeLessThan(5000);
     expect(await rider.boundingBox()).toEqual(place);
-    await expect(effects).toHaveCount(0);
+    await expect(page.locator(".effects")).toHaveCount(0);
   }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -167,5 +168,5 @@ test("the brace rides once by itself, again at a press, and not with reduced mot
   await expect(page.locator("[data-rider]")).toBeVisible();
   await expect(page.locator("[data-rider]")).toHaveAttribute("inert");
   await page.waitForTimeout(500);
-  expect(await ended()).toBe(0);
+  expect((await ride()).long).toBe(0);
 });
