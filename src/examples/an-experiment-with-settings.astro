@@ -10,13 +10,22 @@ import { ARGS, CODE } from "./an-experiment-with-settings";
 
 <style>
   @layer components {
-    /* The place of the fields, in one row or two, until they stand there. */
+    /* The place of the fields, in one row or two: above the output of the page's copy and of the
+       playground, which draws its fields a moment after itself. Once they stand there, they take
+       it back. */
     @media screen and (scripting: enabled) {
-      .experiment :global(#bell:not(:state(mounted)) > .pg-static-output) {
-        margin-top: 5rem;
+      .experiment {
+        --fields: 5rem;
         @container page (width < 28rem) {
-          margin-top: 9.625rem;
+          --fields: 9.625rem;
         }
+      }
+      .experiment :global(#bell:not(:state(mounted)) > .pg-static-output),
+      .experiment :global(#bell::part(output)) {
+        margin-top: var(--fields);
+      }
+      .experiment :global(#bell::part(input)) {
+        margin-bottom: calc(-1 * var(--fields));
       }
     }
   }

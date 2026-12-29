@@ -82,7 +82,12 @@ test("a playground keeps its height while it is drawn", { tag: "@first" }, async
     Object.assign(window, { heights });
   });
   await page.setViewportSize({ width: 390, height: 900 });
-  for (const path of ["/languages/logic/", "/languages/typst/"]) {
+  for (const path of [
+    "/languages/logic/",
+    "/languages/typst/",
+    // Its fields come after the playground itself.
+    "/examples/an-experiment-with-settings/",
+  ]) {
     await page.goto(path);
     await drawAll(page);
     await page.waitForTimeout(500);
