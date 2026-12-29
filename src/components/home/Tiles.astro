@@ -86,13 +86,14 @@ Qed.`;
     </div>
   </Tile>
 
-  <Tile title="Charts, tables and web pages" icon="chart-line" colour="orange" columns={5} language="html"
+  <Tile title="Charts, diagrams and web pages" icon="chart-line" colour="orange" columns={5} language="html"
     source={`<paidia-playground language="r">
   <pre><code>plot(women, pch = 19, col = "blue")</code></pre>
 </paidia-playground>`}>
     <paidia-tabs label="Output" class="outputs">
       <Play id="chart" label="Chart" language="r" tabs="run" code={'plot(women, pch = 19, col = "blue")'} precompute />
       <Play id="table" label="Table" language="sql" tabs="run" code={"CREATE TABLE women (height, weight);\nINSERT INTO women VALUES\n  (58, 115), (59, 117), (60, 120), (61, 123);\n\nSELECT * FROM women;"} precompute />
+      <Play id="diagram" label="Diagram" language="dot" code={"digraph {\n  rankdir=LR\n  code -> tests -> release\n  tests -> code\n}"} precompute />
       <Play id="web-page" label="Web page" language="html" tabs="page" code={"<h1>Hello</h1>\n<button>Press me</button>"} />
     </paidia-tabs>
   </Tile>
@@ -467,21 +468,6 @@ print(n * (n + 1) // 2)\`;
       width: 1.25rem;
       height: 1.25rem;
       color: inherit;
-    }
-
-    /* By night R's black lines on white become light lines on the card. */
-    @media (prefers-color-scheme: dark) {
-      :global(:root:not([data-theme="light"])) .tiles :global(#chart)::part(item-svg) {
-        filter: invert(1) hue-rotate(180deg);
-        mix-blend-mode: screen;
-      }
-    }
-    :global(:root[data-theme="dark"]) .tiles :global(#chart)::part(item-svg) {
-      filter: invert(1) hue-rotate(180deg);
-      mix-blend-mode: screen;
-    }
-    .tiles :global(#chart)::part(full-size) {
-      display: none;
     }
 
     .cells {
