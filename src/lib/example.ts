@@ -26,6 +26,8 @@ export interface ExampleContent {
   sources: readonly Source[];
   /** A limit to know about, as HTML. */
   note?: string;
+  /** On a wide page the note stands under the program, where the source is the higher of the two. */
+  noteUnderProgram?: boolean;
   /** The playground takes the page's full width, and the source stands below it. */
   wide?: boolean;
   /** Documents that say more: the slugs of lib/docs-list.ts. */

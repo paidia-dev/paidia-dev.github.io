@@ -50,7 +50,7 @@ const docs = (content.docs ?? []).map((slug) => {
       <p class="crumb"><a href="/examples/">Examples</a></p>
       <h1 class="display title-page">{example.title}</h1>
     </div>
-    <div class:list={["duo", { wide: content.wide }]}>
+    <div class:list={["duo", { wide: content.wide, noted: content.note && !content.wide, turned: content.noteUnderProgram }]}>
       <section aria-label="Try it">
         {View ? <View /> : content.play && <Play {...content.play} />}
         <ul class="facts tries">
@@ -65,8 +65,8 @@ const docs = (content.docs ?? []).map((slug) => {
           </p>
         )}
       </section>
+      {content.note && <Note><Fragment set:html={content.note} /></Note>}
     </div>
-    {content.note && <Note><Fragment set:html={content.note} /></Note>}
     <section aria-labelledby="more">
       <h2 class="title-small" id="more">More for {group.more}</h2>
       <ExampleRows examples={more} />
@@ -84,7 +84,7 @@ const docs = (content.docs ?? []).map((slug) => {
       padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
     }
     .crumb {
-      margin-bottom: 0.5rem;
+      margin-bottom: clamp(0.5rem, 1.4cqi, 1.25rem);
       color: var(--color-soft);
       font-size: 1rem;
     }
@@ -110,6 +110,31 @@ const docs = (content.docs ?? []).map((slug) => {
     @container page (width >= 62.5rem) {
       .duo:not(.wide) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      /* The note goes under the shorter of the two, which is the source on most pages. */
+      .noted {
+        grid-template-rows: auto 1fr;
+        row-gap: 1.75rem;
+      }
+      .noted > :first-child {
+        grid-area: 1 / 1 / 3;
+      }
+      .noted > :global(.note) {
+        grid-area: 2 / 2;
+        max-width: none;
+      }
+      .noted.turned > :first-child {
+        grid-area: 1 / 1;
+      }
+      .noted.turned > :nth-child(2) {
+        grid-area: 1 / 2 / 3;
+      }
+      .noted.turned > :global(.note) {
+        grid-area: 2 / 1;
+      }
+      /* The source's bar is as high as the playground's beside it. */
+      .duo:not(.wide) :global(.code-tabs button) {
+        height: 3.25rem;
       }
     }
   }

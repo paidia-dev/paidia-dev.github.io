@@ -82,6 +82,7 @@ export function Sheep() {
 }`,
     },
   ],
+  noteUnderProgram: true,
   note: "A program that came by a link runs only when the reader presses. These buttons count as that press, a script that calls <code>run()</code> does not.",
   docs: ["scripts"],
 } satisfies ExampleContent;

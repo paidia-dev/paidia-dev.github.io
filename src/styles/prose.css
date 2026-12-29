@@ -30,7 +30,7 @@
   }
   .prose :where(h2) {
     margin: 4rem 0 1rem;
-    font: 800 1.875rem / 1.15 var(--font-display);
+    font: 850 clamp(1.625rem, 2.6cqi, 1.875rem) / 1.15 var(--font-display);
     letter-spacing: -0.012em;
   }
   .prose :where(h3) {
@@ -50,7 +50,6 @@
     padding: 0.12em 0.36em;
     border-radius: 4px;
     background: var(--color-wash);
-    font-size: 0.88em;
     overflow-wrap: anywhere;
   }
   .prose :is(h2, h3, h4) code {

@@ -12,7 +12,7 @@ function moved(places: readonly string[]): string {
     const doc = DOCS.find(({ slug }) => slug === place);
     return doc ? `[${doc.title}](${SITE}/docs/${doc.slug}.md)` : `[${place}](${onGitHub(place)})`;
   });
-  return `This document is now ${new Intl.ListFormat("en").format(links)}.\n`;
+  return `This document is now ${new Intl.ListFormat("en-GB").format(links)}.\n`;
 }
 
 export const getStaticPaths = (() => [

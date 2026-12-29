@@ -412,6 +412,10 @@ function breakable(code: Element): Element {
   };
 }
 
+/** A number and its unit stay on one line. */
+const unbroken = (text: string) =>
+  text.replace(/(\d) (?=(?:[KMG]i?B|kB|ms|s|px|rem|em|%)(?!\w))/g, "$1\u00a0");
+
 const ROLES: Readonly<Record<string, string>> = {
   table: "table",
   thead: "rowgroup",
@@ -504,7 +508,7 @@ export function render(doc: Doc): Rendered {
         continue;
       }
       if (node.type !== "element") {
-        result.push(node);
+        result.push(node.type === "text" ? { ...node, value: unbroken(node.value) } : node);
         continue;
       }
       const [only, more] = elementsOf(node);

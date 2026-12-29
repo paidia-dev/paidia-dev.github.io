@@ -17,18 +17,28 @@ import { PROGRAM, TOOLBAR } from "./a-demo-for-a-paper";
     .demo {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      align-items: start;
       gap: var(--gap);
     }
-    h2 {
-      margin-bottom: 0.75rem;
-    }
-    paidia-output {
+    /* A card with a bar, as the playground beside it. */
+    section {
+      --line: light-dark(#c9d3ec, #33488a);
+      display: grid;
+      grid-template-rows: auto 1fr;
       overflow: clip;
-      min-height: 6rem;
-      border: 1px solid var(--pg-border);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       background: var(--pgt-bg);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      min-height: 3.25rem;
+      padding-inline: 1rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 1rem;
+    }
+    paidia-output {
+      min-height: 4rem;
     }
     paidia-output::part(root) {
       border: 0;

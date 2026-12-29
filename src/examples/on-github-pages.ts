@@ -93,6 +93,7 @@ export default defineConfig({
 });`,
     },
   ],
+  noteUnderProgram: true,
   note: `GitHub Pages lets a site send no headers of its own. The sandbox holds without them, and <a href="/about/">a few other protections are missing</a>.`,
   docs: ["hosts", "course"],
 } satisfies ExampleContent;

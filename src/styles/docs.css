@@ -58,7 +58,11 @@
   }
   .table-box .num {
     text-align: right;
-    font-variant-numeric: tabular-nums;
+  }
+  /* The text's font has no digits of one width. */
+  .table-box td.num {
+    font-family: var(--font-code);
+    font-size: 0.88em;
   }
   /* A word that breaks anywhere would let its column shrink to a letter. */
   .doc .table-box code {

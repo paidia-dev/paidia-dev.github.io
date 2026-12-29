@@ -42,6 +42,10 @@
     font-variant-ligatures: none;
     font-feature-settings: "calt" 0;
   }
+  /* As high as the words around it. */
+  :not(pre) > code {
+    font-size: 0.88em;
+  }
   kbd {
     padding: 0.25rem 0.4375rem;
     border: 1.5px solid currentColor;

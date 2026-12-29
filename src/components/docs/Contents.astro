@@ -42,7 +42,9 @@ const long = contents.length + contents.flatMap(({ under }) => under).length > 1
 <style>
   @layer components {
     p {
-      min-height: 2.25rem;
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
       font-size: 1rem;
       font-weight: 700;
     }
@@ -50,7 +52,7 @@ const long = contents.length + contents.flatMap(({ under }) => under).length > 1
       display: flex;
       align-items: center;
       min-height: 2.25rem;
-      padding-block: 0.25rem;
+      padding-block: 0.45rem;
       color: var(--color-soft);
       font-size: 1rem;
       line-height: 1.35;
@@ -70,6 +72,7 @@ const long = contents.length + contents.flatMap(({ under }) => under).length > 1
     }
     li ol a {
       min-height: 2rem;
+      padding-block: 0.36rem;
       font-size: 0.9375rem;
     }
     .deep {

@@ -133,6 +133,7 @@ export function App() {
 }`,
     },
   ],
+  noteUnderProgram: true,
   note: 'The languages are files of your site, at <code>/paidia/</code>. <a href="/start/">Add it to your site</a> shows the command that puts them there.',
   docs: ["frameworks", "scripts"],
 } satisfies ExampleContent;

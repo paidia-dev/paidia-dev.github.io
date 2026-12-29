@@ -84,7 +84,7 @@ const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
+      gap: 3.5rem;
       padding-block: clamp(2rem, 4cqi, 3.5rem) var(--section);
     }
     .planner {
@@ -164,8 +164,10 @@ const tip = (language: Language) => sizeOf(language.megabytes ?? 0);
       .below {
         display: none;
       }
+      /* The first step's name is on one line with "Your site". */
       .plan {
         grid-column: 2;
+        margin-top: -0.5rem;
       }
     }
   }

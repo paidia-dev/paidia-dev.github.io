@@ -162,6 +162,11 @@ const markdown = `/docs/${doc.slug}.md`;
     .see span {
       color: var(--color-soft);
     }
+    @container page (width < 40rem) {
+      .see span {
+        flex-basis: 100%;
+      }
+    }
     .aside:has(.long) {
       margin-top: 1.75rem;
     }

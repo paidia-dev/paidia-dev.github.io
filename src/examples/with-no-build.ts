@@ -50,6 +50,7 @@ export default {
       ),
     },
   ],
+  noteUnderProgram: true,
   note: "This site's own policy allows no other host, so the playground above comes from this site. The source is a page of your own, which takes the same files from the CDN.",
   docs: ["cdn"],
 } satisfies ExampleContent;
