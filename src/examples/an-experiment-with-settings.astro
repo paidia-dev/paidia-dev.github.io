@@ -1,31 +1,20 @@
 ---
 // The program with its fields, which the page fills first.
-import PlayWith from "../components/PlayWith.astro";
+import Play from "../components/Play.astro";
 import { ARGS, CODE } from "./an-experiment-with-settings";
 ---
 
 <div class="experiment">
-  <PlayWith id="bell" language="openqasm" code={CODE} args={ARGS} attributes={{ inputs: true, precompute: true }} />
+  <Play id="ghz" language="openqasm" code={CODE} tabs="run" args={ARGS} inputs precompute />
 </div>
 
 <style>
   @layer components {
-    /* The place of the fields, in one row or two: above the output of the page's copy and of the
-       playground, which draws its fields a moment after itself. Once they stand there, they take
-       it back. */
-    @media screen and (scripting: enabled) {
-      .experiment {
-        --fields: 5rem;
-        @container page (width < 28rem) {
-          --fields: 9.625rem;
-        }
-      }
-      .experiment :global(#bell:not(:state(mounted)) > .pg-static-output),
-      .experiment :global(#bell::part(output)) {
-        margin-top: var(--fields);
-      }
-      .experiment :global(#bell::part(input)) {
-        margin-bottom: calc(-1 * var(--fields));
+    /* The place of the fields, in one row or two. */
+    .experiment {
+      --pg-input-min-height: 5rem;
+      @container page (width < 28rem) {
+        --pg-input-min-height: 9.625rem;
       }
     }
   }

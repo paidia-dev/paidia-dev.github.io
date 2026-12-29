@@ -5,7 +5,7 @@ import Play from "../components/Play.astro";
 import { CODE } from "./work-that-is-still-there-tomorrow";
 ---
 
-<Play id="project" language="python" storage="local" code={CODE} />
+<Play id="words" language="python" tabs="run" storage="local" code={CODE} />
 <a class="link again" href={Astro.url.pathname}><Icon name="refresh-cw" />Load this page again</a>
 
 <style>

@@ -1,0 +1,22 @@
+/* On a wide page the board stands beside the moves. */
+@media (min-width: 60rem) {
+  #immortal::part(root) {
+    display: grid;
+    grid-template: auto auto 1fr / 1fr 1fr;
+  }
+  #immortal::part(toolbar) {
+    grid-column: 1 / -1;
+  }
+  #immortal::part(editor) {
+    grid-area: 2 / 1 / 4;
+  }
+  #immortal::part(tabs) {
+    grid-area: 2 / 2;
+  }
+  #immortal::part(output) {
+    grid-area: 3 / 2;
+  }
+  #immortal {
+    --pg-output-max-height: none;
+  }
+}

@@ -5,10 +5,10 @@ import { GROUPS } from "./one-example-several-languages";
 ---
 
 <div class="article">
-  {GROUPS.map(({ question, programs }) => (
-    <p>{question}</p>
+  {GROUPS.map(({ task, programs }) => (
+    <h2 class="title-small">{task}</h2>
     <paidia-tabs label="Language" sync="language">
-      {programs.map(([id, language, code]) => <Play id={id} language={language} code={code} precompute />)}
+      {programs.map(([id, language, code]) => <Play id={id} language={language} tabs="run" code={code} precompute />)}
     </paidia-tabs>
   ))}
 </div>
@@ -20,7 +20,7 @@ import { GROUPS } from "./one-example-several-languages";
       grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
-    paidia-tabs + p {
+    paidia-tabs + h2 {
       margin-top: 1rem;
     }
   }

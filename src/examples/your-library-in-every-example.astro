@@ -6,7 +6,7 @@ import { EXAMPLES, withLibrary } from "./your-library-in-every-example";
 
 <div class="article">
   {EXAMPLES.map(({ id, code }) => (
-    <Play id={id} language="python" code={withLibrary(code)} notes precompute />
+    <Play id={id} language="python" tabs="run" code={withLibrary(code)} notes precompute />
   ))}
 </div>
 

@@ -2,25 +2,27 @@ import type { ExampleContent } from "../lib/example";
 import js from "./files/answer.js?raw";
 
 /** What a model answered, as Markdown. */
-export const ANSWER = `A dictionary counts the words:
+export const ANSWER = `Yes. The area of a pizza grows with the square of its diameter:
 
 \`\`\`python
-text = "to be or not to be"
-count = {}
-for word in text.split():
-    count[word] = count.get(word, 0) + 1
-print(count)
+from math import pi
+
+def area(diameter):
+    return pi * (diameter / 2) ** 2
+
+print(f"1 × 45 cm: {area(45):,.0f} cm²")
+print(f"2 × 30 cm: {2 * area(30):,.0f} cm²")
 \`\`\`
 
-Each word is a key, and its number the value.`;
+The large pizza is 12.5 % larger than the two small ones together.`;
 
 export default {
   description:
-    "The answer of an AI, with its code as a playground. The page knows that the code is not its own, and nothing of it runs before the reader presses Run.",
+    "The answer of an AI, with its code as a playground. The page marks the code as foreign, so it runs only when the reader presses Run.",
   tries: [
     ["bot", "The page turns the code in an answer into a playground"],
-    ["square-play", "Only your press of Run starts it"],
-    ["ban", "Before that no script of the page can: try the button"],
+    ["square-play", "Press Run to start the code"],
+    ["ban", "Press the button below the answer: a script of the page cannot start the code"],
   ],
   sources: [
     {

@@ -1,0 +1,35 @@
+---
+// The story, whose place is kept from the start, and its source.
+import Play from "../components/Play.astro";
+import { CODE } from "./a-story-with-choices";
+---
+
+<div class="story">
+  <paidia-output class="only-scripts" for="flood" output="story"></paidia-output>
+  <Play id="flood" language="ink" tabs="none" code={CODE} wrap={false} autorun />
+</div>
+
+<style>
+  @layer components {
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap);
+    }
+    paidia-output {
+      min-height: 22rem;
+      border: 1px solid var(--pg-border);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+    }
+    paidia-output::part(root) {
+      border: 0;
+    }
+    @container page (width >= 48rem) {
+      .story {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

@@ -1,36 +1,36 @@
 ---
-// A playground without a bar, and three buttons of the page's own.
+// A playground without a toolbar, and three buttons of the page's own.
 import Icon from "../components/Icon.astro";
 import Play from "../components/Play.astro";
 import { CODE } from "./a-button-of-your-own";
 ---
 
-<div class="sheep">
+<div class="roll">
   <div class="buttons only-scripts">
-    <paidia-control for="sheep" name="run">
-      <button class="button lime" type="button"><Icon name="moon" />Count sheep</button>
+    <paidia-control for="dice" name="run">
+      <button class="button lime" type="button"><Icon name="dices" />Roll the dice</button>
     </paidia-control>
-    <paidia-control for="sheep" name="reset">
+    <paidia-control for="dice" name="reset">
       <button class="button" type="button"><Icon name="rotate-ccw" />Start over</button>
     </paidia-control>
-    <paidia-control for="sheep" name="copy">
+    <paidia-control for="dice" name="copy">
       <button class="button" type="button"><Icon name="copy" />Copy the program</button>
     </paidia-control>
   </div>
-  <Play id="sheep" language="python" code={CODE} toolbar="none" />
+  <Play id="dice" language="python" tabs="run" code={CODE} toolbar="none" />
 </div>
 
 <script>
   import type { PaidiaPlaygroundElement } from "@paidia/core/element";
 
-  // The text of an output that is still empty names the button that there is.
-  const playground = document.querySelector<PaidiaPlaygroundElement>("#sheep");
-  if (playground) playground.messages = { pressRun: "Press Count sheep." };
+  // The text of the empty output names the button that there is.
+  const playground = document.querySelector<PaidiaPlaygroundElement>("#dice");
+  if (playground) playground.messages = { pressRun: "Press Roll the dice." };
 </script>
 
 <style>
   @layer components {
-    .sheep {
+    .roll {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;

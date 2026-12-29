@@ -1,17 +1,37 @@
 ---
-// The program and its picture, whose place is kept from the start.
+// The picture, whose place is kept from the start, and the code that draws it.
 import Play from "../components/Play.astro";
 import { CODE } from "./something-that-moves";
 ---
 
 <div class="moving">
-  <Play id="planet" language="html" tabs="page" code={CODE} autorun />
+  <paidia-output class="only-scripts" for="pendulums" output="page"></paidia-output>
+  <Play id="pendulums" language="html" tabs="none" code={CODE} autorun />
 </div>
 
 <style>
   @layer components {
-    .moving :global(#planet) {
-      --pg-output-min-height: 15.3125rem;
+    .moving {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap);
+    }
+    paidia-output {
+      overflow: clip;
+      min-height: 19.5rem;
+      border: 1px solid var(--pg-border);
+      border-radius: var(--radius-lg);
+      background: var(--pgt-bg);
+    }
+    paidia-output::part(root) {
+      border: 0;
+      border-radius: 0;
+    }
+    @container page (width >= 48rem) {
+      .moving {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   }
 </style>

@@ -10,13 +10,20 @@ import { CODE } from "./music-with-its-score";
 
 <style>
   @layer components {
-    /* The place of the player and the score. */
+    /* The place of the player, the wave and the score, which is as wide as the page on a phone. */
     .music :global(#tune) {
-      --pg-output-min-height: 25.8125rem;
+      --pg-output-max-height: none;
+      --pg-output-min-height: 37.5625rem;
     }
     @container page (width < 28rem) {
       .music :global(#tune) {
-        --pg-output-min-height: 19.75rem;
+        --pg-output-min-height: calc(22.5625rem + 53.5vw);
+      }
+    }
+    /* Here the tune's name takes two lines. */
+    @container page (width < 23.5rem) {
+      .music :global(#tune) {
+        --pg-output-min-height: calc(24.0625rem + 53.5vw);
       }
     }
   }

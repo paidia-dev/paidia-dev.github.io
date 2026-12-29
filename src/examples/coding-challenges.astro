@@ -1,0 +1,17 @@
+---
+// The challenges, one tab each, with the tests beside the code where there is room.
+import Play from "../components/Play.astro";
+import { CHALLENGES } from "./coding-challenges";
+---
+
+<paidia-tabs label="Challenge" class="wide even challenges">
+  {CHALLENGES.map((one) => <Play {...one} language="python" tabs="check" toolbar="reset stop check" />)}
+</paidia-tabs>
+
+<style>
+  @layer components {
+    .challenges {
+      --lines: 10;
+    }
+  }
+</style>

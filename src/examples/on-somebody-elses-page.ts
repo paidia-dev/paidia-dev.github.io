@@ -1,24 +1,30 @@
 import type { ExampleContent } from "../lib/example";
 
-const PROGRAM = "print(6 * 7)";
+const PROGRAM = `// The wheat and chessboard problem: one grain on
+// the first square, twice as many on each next one
+let grains = 0n;
+for (let square = 0n; square < 64n; square++) {
+  grains += 2n ** square;
+}
+console.log(grains.toLocaleString("en"), "grains");`;
 
 export default {
   description:
-    "A playground in a frame, for a wiki, a learning platform or a blog that takes a piece of HTML and no script.",
+    "A playground in an iframe, for a wiki, a learning platform or a blog that accepts HTML but no scripts.",
   // The bar that a framed playground has by default.
-  play: { id: "framed", language: "python", code: PROGRAM, toolbar: "run stop" },
+  play: { id: "framed", language: "javascript", code: PROGRAM, toolbar: "run stop" },
   tries: [
-    ["frame", "A wiki or a course page needs to take one iframe and no script"],
-    ["link", "The program stands in the frame's address, behind the #"],
-    ["shield-check", "It runs only once the reader presses Run"],
+    ["frame", "The wiki or course page only has to accept an iframe, not a script"],
+    ["link", "The program is part of the frame's address, after the #"],
+    ["shield-check", "The program runs only when the reader presses Run"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
       code: `<iframe
-  src="https://play.example.org/paidia/embed/#language=python&amp;code=${encodeURIComponent(PROGRAM)}"
-  title="A Python playground"
+  src="https://play.example.org/paidia/embed/#language=javascript&amp;code=${encodeURIComponent(PROGRAM)}"
+  title="The wheat and chessboard problem"
   width="100%"
   height="400"
 ></iframe>`,
@@ -28,9 +34,9 @@ export default {
       language: "sh",
       code: `# On play.example.org, a site of yours: --embed-page adds the page
 # that the frame shows.
-npm install @paidia/core @paidia/lang-python
+npm install @paidia/core @paidia/lang-javascript
 npx paidia site public/paidia --base /paidia/ --embed-page \\
-  node_modules/@paidia/lang-python`,
+  node_modules/@paidia/lang-javascript`,
     },
     {
       name: "With a script",
@@ -41,14 +47,14 @@ import { embedFrame } from "@paidia/core/embed-frame";
 
 const playground = embedFrame("#here", {
   page: "https://play.example.org/paidia/embed/",
-  language: "python",
-  code: "${PROGRAM}",
+  language: "javascript",
+  code: \`${PROGRAM}\`,
 });
 playground.addEventListener("input", (event) => {
   console.log(event.detail.value);
 });`,
     },
   ],
-  note: "The playground above is part of this page. In a frame it has Paidia's own look, light or dark as the reader's system is.",
+  note: "The playground above is part of this page. In a frame it has Paidia's own look, light or dark like the reader's system.",
   docs: ["framed-embed"],
 } satisfies ExampleContent;

@@ -1,0 +1,14 @@
+/* The story stands above its source, on a wide page beside it. */
+.story {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.story > * {
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .story {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -7,7 +7,7 @@ import { PROGRAM, TOOLBAR } from "./a-demo-for-a-paper";
 <div class="demo">
   <Play id="term" language="lambda-template" code={PROGRAM} tabs="run trace" toolbar={TOOLBAR} start="focus" precompute />
   <section class="only-scripts" aria-labelledby="core">
-    <h2 class="title-small" id="core">Without names</h2>
+    <h2 class="title-small" id="core">De Bruijn indices</h2>
     <paidia-output for="term" output="debruijn"></paidia-output>
   </section>
 </div>
@@ -43,6 +43,15 @@ import { PROGRAM, TOOLBAR } from "./a-demo-for-a-paper";
     paidia-output::part(root) {
       border: 0;
       border-radius: 0;
+    }
+    /* On a phone the bar's one row is for the two buttons. */
+    @container page (width < 28rem) {
+      .demo :global(#term)::part(language) {
+        display: none;
+      }
+      .demo :global(#term)::part(toolbar) {
+        justify-content: flex-end;
+      }
     }
     @container page (width >= 48rem) {
       .demo {

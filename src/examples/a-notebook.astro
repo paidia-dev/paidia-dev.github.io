@@ -7,7 +7,7 @@ import { CELLS } from "./a-notebook";
 <div class="notebook">
   {CELLS.map((cell) => (
     <p>{cell.text}</p>
-    <Play id={cell.id} language="python" session="weather" code={cell.code} precompute {...("needs" in cell ? { "depends-on": cell.needs } : {})} />
+    <Play id={cell.id} language="python" tabs="run" session="earth" code={cell.code} precompute {...("needs" in cell ? { "depends-on": cell.needs } : {})} />
   ))}
 </div>
 

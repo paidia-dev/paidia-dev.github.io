@@ -3,7 +3,7 @@ import { escapeHtml } from "../lib/escape";
 import css from "./files/words.css?raw";
 
 export const CODE = `def gcd(a, b):
-    while b > 0:
+    while b != 0:
         a, b = b, a % b
     return a
 
@@ -11,24 +11,23 @@ print(gcd(252, 105))`;
 
 /** The text: each button is a phrase, and `markers` the place in the code that it is about. */
 export const TEXT = `<p>
-  Euclid's way to the greatest common divisor: as long as
+  Euclid's algorithm finds the greatest common divisor of two numbers.
   <paidia-control for="gcd" name="mark" markers="{2}">
-    <button type="button">something is left</button></paidia-control>,
-  the smaller number takes the place of the larger one, and
+    <button type="button">Until b is 0</button></paidia-control>,
+  it replaces a with b, and b with
   <paidia-control for="gcd" name="mark" markers='"a % b"'>
     <button type="button">the remainder</button></paidia-control>
-  that of the smaller.
+  of a divided by b. Then
   <paidia-control for="gcd" name="mark" markers="{4}">
-    <button type="button">The last number</button></paidia-control>
-  is the answer.
+    <button type="button">a is the result</button></paidia-control>.
 </p>`;
 
 export default {
   description:
-    "A text whose phrases show the place in the code that they are about: it is marked while the reader points at the words.",
+    "An explanation of Euclid's algorithm whose phrases are linked to the code: while the reader points at one, its place in the program is marked.",
   tries: [
-    ["mouse-pointer-click", "Point at an underlined phrase, or press it"],
-    ["pencil-line", "Write a comment above the loop: the phrases still find their lines"],
+    ["mouse-pointer-click", "Point at an underlined phrase: its place in the code is marked"],
+    ["pencil-line", "Add a line above the loop: the phrases still mark the right places"],
   ],
   sources: [
     {
@@ -36,7 +35,7 @@ export default {
       language: "html",
       code: `<link rel="stylesheet" href="/words.css">
 ${TEXT}
-<paidia-playground id="gcd" language="python" precompute>
+<paidia-playground id="gcd" language="python" tabs="run" precompute>
   <pre><code>${escapeHtml(CODE)}</code></pre>
 </paidia-playground>`,
     },
@@ -55,17 +54,16 @@ const Mark = ({ at, children }: { at: string; children: ReactNode }) => (
   </PlaygroundControl>
 );
 
-export function Euclid() {
+export function Gcd() {
   return (
     <>
       <p>
-        Euclid's way to the greatest common divisor: as long
-        as <Mark at="{2}">something is left</Mark>, the smaller number
-        takes the place of the larger one,
-        and <Mark at='"a % b"'>the remainder</Mark> that of the
-        smaller. <Mark at="{4}">The last number</Mark> is the answer.
+        Euclid's algorithm finds the greatest common divisor of two
+        numbers. <Mark at="{2}">Until b is 0</Mark>, it replaces a with b,
+        and b with <Mark at='"a % b"'>the remainder</Mark> of a divided by b.
+        Then <Mark at="{4}">a is the result</Mark>.
       </p>
-      <Playground id="gcd" language="python" defaultValue={gcd} />
+      <Playground id="gcd" language="python" tabs="run" defaultValue={gcd} />
     </>
   );
 }`,

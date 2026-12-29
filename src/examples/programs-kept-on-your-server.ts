@@ -2,9 +2,10 @@ import type { ExampleContent } from "../lib/example";
 import server from "../lib/programs-server.ts?raw";
 
 /** The program that the page has for a reader who comes for the first time. */
-export const PROGRAM = `# Lesson 3: write your name
-name = "…"
-print("Hello", name)`;
+export const PROGRAM = `# Lesson 3: loops
+# Print the squares of the numbers from 1 to 10.
+for n in range(1, 6):
+    print(n, n * n)`;
 /** What the editor asks the server for. */
 export const PATH = "/api/programs/lesson-3";
 
@@ -12,12 +13,12 @@ const start = `const start = \`${PROGRAM}\`;`;
 
 export default {
   description:
-    "The editor saves the reader's program to your server while they type, so it is there again tomorrow and on another computer.",
+    "The editor saves the reader's program to your server while they type, so it is there on the next visit and on another computer.",
   wide: true,
   tries: [
-    ["pencil", "Write your name: the server gets it"],
-    ["calendar-clock", "Come back tomorrow opens the page anew, with your program in it"],
-    ["rotate-ccw", "Reset brings the page's program back, and the server forgets yours"],
+    ["pencil", "Change the program: the server receives it"],
+    ["rotate-cw", "Press Open the page again: the editor comes back with your program"],
+    ["rotate-ccw", "Press Reset: the original program is back, and the server deletes yours"],
   ],
   sources: [
     {
@@ -34,6 +35,7 @@ export function Lesson() {
   return (
     <Playground
       language="python"
+      tabs="run"
       defaultValue={start}
       storage={storage}
       storageKey="lesson-3"
@@ -56,6 +58,7 @@ const storage = httpStorage("/api/");
 <template>
   <Playground
     language="python"
+    tabs="run"
     :default-value="start"
     :storage="storage"
     storage-key="lesson-3"
@@ -74,7 +77,13 @@ const storage = httpStorage("/api/");
   const storage = httpStorage("/api/");
 </script>
 
-<Playground language="python" defaultValue={start} {storage} storageKey="lesson-3" />`,
+<Playground
+  language="python"
+  tabs="run"
+  defaultValue={start}
+  {storage}
+  storageKey="lesson-3"
+/>`,
     },
     {
       name: "Solid",
@@ -90,6 +99,7 @@ export function Lesson() {
   return (
     <Playground
       language="python"
+      tabs="run"
       defaultValue={start}
       storage={storage}
       storageKey="lesson-3"
@@ -99,6 +109,6 @@ export function Lesson() {
     },
     { name: "server.ts", language: "ts", code: server },
   ],
-  note: "This site has no server. A stand-in in the page answers with the code of server.ts, and forgets all once you leave. On a real one, find the user by your site's session and keep the programs in a database.",
+  note: "This site has no server: the code of server.ts answers in the page itself and stores nothing after you leave. On a real server, identify the user by your site's session and store the programs in a database.",
   docs: ["scripts", "frameworks"],
 } satisfies ExampleContent;

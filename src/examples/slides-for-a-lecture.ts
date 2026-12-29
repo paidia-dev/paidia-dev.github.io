@@ -2,21 +2,21 @@ import type { ExampleContent } from "../lib/example";
 import css from "./files/slides.css?raw";
 import js from "./files/slides.js?raw";
 
-export const CODE = `def ways(steps):
-    if steps in (0, 1):
-        return 1
-    return ways(steps - 1) + ways(steps - 2)
+export const CODE = `numbers = [2**n for n in range(1000)]
+first = [str(number)[0] for number in numbers]
 
-print(ways(10))`;
+for digit in "123456789":
+    share = first.count(digit) / len(first)
+    print(digit, "█" * round(60 * share), f"{share:.0%}")`;
 
 export default {
   description:
-    "A deck of three slides, one of which holds a Python program that runs in front of the audience.",
+    "Three slides on Benford's law. One of them contains a Python program that runs during the lecture.",
   wide: true,
   tries: [
-    ["arrow-left-right", "Go on with Next, the arrow keys or a swipe"],
-    ["play", "Run the program on the second slide, and change it"],
-    ["maximize", "Full screen makes the text and the code as large as the room needs"],
+    ["arrow-left-right", "Press Next or an arrow key, or swipe, to change the slide"],
+    ["play", "Run the program on the second slide. Change 2**n to 3**n and run it again"],
+    ["maximize", "Full screen enlarges the text and the code for a projector"],
   ],
   sources: [
     {
@@ -26,19 +26,19 @@ export default {
 <div class="deck">
   <section class="slides" tabindex="0" aria-label="Slides">
     <section>
-      <h2>Recursion</h2>
-      <p>A function that calls itself</p>
+      <h2>First digits</h2>
+      <p>In many data sets, 30 % of the numbers begin with the digit 1. This is Benford's law.</p>
     </section>
     <section>
-      <h2>How many ways up the stairs?</h2>
-      <p>You take one step at a time, or two.</p>
-      <paidia-playground language="python" editor="basic">
+      <h2>Powers of two</h2>
+      <p>The first digits of 1, 2, 4, 8, 16 and so on, up to 2<sup>999</sup></p>
+      <paidia-playground language="python" editor="basic" tabs="run">
         <pre><code>${CODE}</code></pre>
       </paidia-playground>
     </section>
     <section>
-      <h2>What does it cost?</h2>
-      <p>Each call makes two more. Go back, and try 25 steps.</p>
+      <h2>Where it is used</h2>
+      <p>The amounts on invoices follow Benford's law too. Invented amounts often do not, so auditors test for it.</p>
     </section>
   </section>
   <div class="deck-bar">
@@ -53,6 +53,6 @@ export default {
     { name: "slides.css", language: "css", code: css },
     { name: "slides.js", language: "js", code: js },
   ],
-  note: 'On a page that you show yourself, write <code>preload="engine"</code> on the playground: Python then starts while you talk about the first slide, and Run answers at once.',
+  note: 'On a page that you show yourself, write <code>preload="engine"</code> on the playground: Python then starts when the page opens, and the program runs at once.',
   docs: ["styling", "elements"],
 } satisfies ExampleContent;

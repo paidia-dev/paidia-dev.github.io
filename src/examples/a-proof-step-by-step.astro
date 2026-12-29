@@ -4,10 +4,10 @@ import Play from "../components/Play.astro";
 import { PROOF, TOOLBAR } from "./a-proof-step-by-step";
 ---
 
-<Play id="add-zero" language="rocq" code={PROOF} tabs="goals" toolbar={TOOLBAR} states />
+<Play id="commutative" language="rocq" code={PROOF} tabs="goals" toolbar={TOOLBAR} states />
 
 <script>
   import { openProof } from "../lib/ui/proof.ts";
 
-  openProof("#add-zero", { line: 2, character: 11 });
+  openProof("#commutative", { line: 2, character: 6 });
 </script>

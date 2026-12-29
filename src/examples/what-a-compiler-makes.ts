@@ -2,24 +2,25 @@ import type { ExampleContent } from "../lib/example";
 
 export const PROGRAM = `#include <stdio.h>
 
-static int sum(int n) {
-  int total = 0;
-  for (int i = 1; i <= n; i++)
-    total += i;
-  return total;
+// Count the set bits (Kernighan's algorithm)
+int popcount(unsigned n) {
+  int count = 0;
+  for (; n != 0; n &= n - 1)
+    count++;
+  return count;
 }
 
 int main(void) {
-  printf("%d\\n", sum(100));
+  printf("%d\\n", popcount(0b10110101));
 }`;
 
 export default {
   description:
-    "C code and the LLVM IR that Clang makes of it, side by side: the compiler runs in the browser and answers as the reader types.",
+    "C code and the LLVM IR that Clang generates from it, side by side. The compiler runs in the browser, and its output follows as the reader types.",
   tries: [
-    ["calculator", "Look for 5050: Clang did the sum, and no loop is left"],
-    ["repeat", "Write volatile before int total, and the loop has to stay"],
-    ["mouse-pointer-click", "Click a line of C to see what became of it"],
+    ["mouse-pointer-click", "Click the loop: Clang replaced it with a single instruction, ctpop"],
+    ["lightbulb", "Click printf: Clang has already computed the result, 5"],
+    ["repeat", "Write volatile before int count: the loop stays"],
   ],
   sources: [
     {
@@ -27,7 +28,7 @@ export default {
       language: "html",
       code: `<link rel="stylesheet" href="/compiler.css">
 
-<paidia-playground id="sum" language="c" tabs="llvm-ir"
+<paidia-playground id="bits" language="c" tabs="llvm-ir"
   toolbar="default -run" start="focus" precompute>
   <pre><code>${PROGRAM.replaceAll("<", "&lt;")}</code></pre>
 </paidia-playground>`,
@@ -36,24 +37,24 @@ export default {
       name: "compiler.css",
       language: "css",
       code: `/* The output stands beside the code where there is room. */
-#sum {
+#bits {
   container-type: inline-size;
 }
 @container (min-width: 760px) {
-  #sum::part(root) {
+  #bits::part(root) {
     display: grid;
     grid-template: auto auto minmax(8rem, 1fr) / 2fr 3fr;
   }
-  #sum::part(toolbar) {
+  #bits::part(toolbar) {
     grid-column: 1 / -1;
   }
-  #sum::part(editor) {
+  #bits::part(editor) {
     grid-area: 2 / 1 / 4;
   }
-  #sum::part(tabs) {
+  #bits::part(tabs) {
     grid-area: 2 / 2;
   }
-  #sum::part(output) {
+  #bits::part(output) {
     grid-area: 3 / 2 / span 8;
   }
 }`,
@@ -61,7 +62,7 @@ export default {
     {
       name: "Others",
       language: "html",
-      code: `<!-- C also has tabs="wasm": its WebAssembly. -->
+      code: `<!-- C also has tabs="wasm", for WebAssembly. -->
 
 <paidia-playground id="types" language="typescript" tabs="js">
   <pre><code>const name: string = "Ada";

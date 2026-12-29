@@ -6,9 +6,9 @@ import { BLOCKS } from "./code-blocks-that-run";
 
 <div class="article">
   <h2 class="title-small mono">toSorted()</h2>
-  <p><code>toSorted()</code> gives a sorted copy. The list itself stays as it is.</p>
+  <p><code>toSorted()</code> returns a sorted copy. The array itself does not change.</p>
   <Play id="sorted-numbers" language="javascript" code={BLOCKS[0]} precompute />
-  <p>Without a function it compares the values as texts:</p>
+  <p>Without a function, the values are compared as strings:</p>
   <Play id="sorted-texts" language="javascript" code={BLOCKS[1]} precompute />
 </div>
 

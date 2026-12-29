@@ -1,63 +1,97 @@
 import type { ExampleContent } from "../lib/example";
 
 interface Group {
-  question: string;
+  task: string;
   programs: readonly (readonly [id: string, language: string, code: string])[];
 }
 
-/** Two questions, each answered in three languages (one-example-several-languages.astro draws them). */
+/** Two tasks, each in three languages (one-example-several-languages.astro draws them). */
 export const GROUPS: readonly Group[] = [
   {
-    question: "How many words are there?",
+    task: "Read JSON",
     programs: [
-      ["words-python", "python", `text = "to be or not to be"\nprint(len(text.split()))`],
       [
-        "words-javascript",
-        "javascript",
-        `const text = "to be or not to be";\nconsole.log(text.split(" ").length);`,
+        "read-python",
+        "python",
+        `import json
+
+text = '{"name": "Ada", "born": 1815}'
+person = json.loads(text)
+print(person["name"], person["born"])`,
       ],
-      ["words-ruby", "ruby", `text = "to be or not to be"\nputs text.split.size`],
+      [
+        "read-javascript",
+        "javascript",
+        `const text = '{"name": "Ada", "born": 1815}';
+const person = JSON.parse(text);
+console.log(person.name, person.born);`,
+      ],
+      [
+        "read-ruby",
+        "ruby",
+        `require "json"
+
+text = '{"name": "Ada", "born": 1815}'
+person = JSON.parse(text)
+puts "#{person["name"]} #{person["born"]}"`,
+      ],
     ],
   },
   {
-    question: "And how many different ones?",
+    task: "Write JSON",
     programs: [
-      ["different-python", "python", `text = "to be or not to be"\nprint(len(set(text.split())))`],
       [
-        "different-javascript",
-        "javascript",
-        `const text = "to be or not to be";\nconsole.log(new Set(text.split(" ")).size);`,
+        "write-python",
+        "python",
+        `import json
+
+person = {"name": "Ada", "born": 1815}
+print(json.dumps(person, indent=2))`,
       ],
-      ["different-ruby", "ruby", `text = "to be or not to be"\nputs text.split.uniq.size`],
+      [
+        "write-javascript",
+        "javascript",
+        `const person = { name: "Ada", born: 1815 };
+console.log(JSON.stringify(person, null, 2));`,
+      ],
+      [
+        "write-ruby",
+        "ruby",
+        `require "json"
+
+person = { name: "Ada", born: 1815 }
+puts JSON.pretty_generate(person)`,
+      ],
     ],
   },
 ];
 
-const html = ({ question, programs }: Group) => `<p>${question}</p>
+const html = ({ task, programs }: Group) => `<h2>${task}</h2>
 <paidia-tabs label="Language" sync="language">
 ${programs
   .map(
-    ([, language, code]) => `  <paidia-playground language="${language}" precompute>
+    ([, language, code]) => `  <paidia-playground language="${language}" tabs="run" precompute>
     <pre><code>${code}</code></pre>
   </paidia-playground>`,
   )
   .join("\n")}
 </paidia-tabs>`;
-const markdown = ({ question, programs }: Group) =>
+const markdown = ({ task, programs }: Group) =>
   [
-    question,
+    `## ${task}`,
     ...programs.map(
-      ([, language, code]) => `\`\`\`${language} playground tab precompute\n${code}\n\`\`\``,
+      ([, language, code]) =>
+        `\`\`\`${language} playground tab tabs="run" precompute\n${code}\n\`\`\``,
     ),
   ].join("\n\n");
 
 export default {
   description:
-    "The same example in Python, JavaScript and Ruby under a row of tabs. A choice of language holds for every example of the site.",
+    "The same program in Python, JavaScript and Ruby, one tab each. The choice of a language holds for every example of the site.",
   tries: [
-    ["layers", "Choose JavaScript: the second example follows"],
-    ["download", "A language downloads once you run it"],
-    ["pencil", "Each tab keeps what you type in it"],
+    ["layers", "Choose JavaScript: the second example changes too"],
+    ["download", "A language is downloaded when you run it for the first time"],
+    ["pencil", "Edit a program and switch tabs: each tab keeps your changes"],
   ],
   sources: [
     {
@@ -88,13 +122,13 @@ export function Example({ programs }: { programs: Record<string, string> }) {
   return (
     <PlaygroundTabs label="Language" sync="language">
       {Object.entries(programs).map(([language, code]) => (
-        <Playground key={language} language={language} defaultValue={code} />
+        <Playground key={language} language={language} tabs="run" defaultValue={code} />
       ))}
     </PlaygroundTabs>
   );
 }`,
     },
   ],
-  note: "The reader's choice is kept in their browser, in <code>localStorage</code>. Say so where your site lists what it stores.",
+  note: "The reader's choice is stored in their browser, in <code>localStorage</code>. Mention it where your site lists what it stores.",
   docs: ["tabs"],
 } satisfies ExampleContent;

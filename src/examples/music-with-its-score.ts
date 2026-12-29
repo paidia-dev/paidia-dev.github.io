@@ -2,18 +2,24 @@ import type { ExampleContent } from "../lib/example";
 
 export const CODE = `\\title "Ode to Joy"
 \\tempo 120
-\\instrument "Acoustic Grand Piano"
 
-E4.4 E4.4 F4.4 G4.4 | G4.4 F4.4 E4.4 D4.4 |
-C4.4 C4.4 D4.4 E4.4 | E4.4 {d} D4.8 D4.2`;
+\\track "Flute"
+\\instrument Flute
+:4 E5 E5 F5 G5 | G5 F5 E5 D5 |
+C5 C5 D5 E5 | E5 {d} D5.8 D5.2
+
+\\track "Cello"
+\\instrument Cello
+\\clef bass
+:2 C3 E3 | G3 G2 | C3 E3 | G3 G2`;
 
 export default {
   description:
-    "A tune that is written as text, with its sheet music. Each note is marked in the score and in the text while it sounds.",
+    "A melody written as text, with its sheet music and its sound. Each note is marked in the score and in the text while it plays.",
   tries: [
-    ["play", "Press Play, and follow the notes"],
-    ["mouse-pointer-click", "Press a note in the score: it leads to its place in the text"],
-    ["pencil-line", "Change E4 to C5, and the score is drawn again"],
+    ["play", "Press Play: each note is marked while it plays"],
+    ["mouse-pointer-click", "Press a note in the score to find it in the text"],
+    ["pencil-line", "Change the first E5 to C5: the score is drawn again"],
   ],
   sources: [
     {
@@ -31,6 +37,6 @@ ${CODE}
 \`\`\``,
     },
   ],
-  note: "Nothing sounds before the reader presses Play.",
+  note: "The page makes no sound before the reader presses Play.",
   docs: ["outputs"],
 } satisfies ExampleContent;

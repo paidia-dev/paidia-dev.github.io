@@ -1,18 +1,19 @@
 import type { ExampleContent } from "../lib/example";
 import css from "./files/worksheet.css?raw";
 
-export const TASK = "What does each program print? Write it down first, then run it.";
+export const TASK = "Write down the output, then run the program to check it.";
 export const PROGRAMS = [
-  "numbers = [3, 1, 2]\nprint(sorted(numbers), numbers)",
-  "numbers = [3, 1, 2]\nprint(numbers.sort(), numbers)",
+  'print(3 * 7, "3" * 7)',
+  "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+  "print(round(1.5), round(2.5))",
 ] as const;
 
 export default {
   description:
-    "Python exercises that run on the screen. On paper each has its code and lines to write on, with no buttons and no results.",
+    "A worksheet of three short Python programs that run on the screen. On paper each has its code and lines to write on, with no buttons and no results.",
   tries: [
-    ["file-text", "On paper there are lines to write on, and no buttons"],
-    ["printer", "Print opens your browser's window for printing"],
+    ["file-text", "Choose On paper: lines to write on take the place of the buttons"],
+    ["printer", "Press Print to open the browser's print dialog"],
   ],
   sources: [
     {
@@ -20,12 +21,12 @@ export default {
       language: "html",
       code: `<link rel="stylesheet" href="/worksheet.css">
 <div class="worksheet">
-  <h2>Lists</h2>
+  <h2>What does it print?</h2>
   <p>${TASK}</p>
   <ol>
 ${PROGRAMS.map(
   (code) => `    <li>
-      <paidia-playground language="python" editor="none">
+      <paidia-playground language="python" editor="none" tabs="run">
         <pre><code>${code}</code></pre>
       </paidia-playground>
       <div class="lines"></div>

@@ -26,6 +26,22 @@
 .slides paidia-playground {
   --pg-font-size-code: 0.8em;
 }
+@media (min-width: 60rem) {
+  /* The result beside the code. */
+  .slides paidia-playground::part(root) {
+    display: grid;
+    grid-template: auto auto 1fr / 3fr 2fr;
+  }
+  .slides paidia-playground::part(toolbar) {
+    grid-column: 1 / -1;
+  }
+  .slides paidia-playground::part(editor) {
+    grid-area: 2 / 1 / 4;
+  }
+  .slides paidia-playground::part(output) {
+    grid-area: 2 / 2 / span 8;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .slides {
     scroll-behavior: smooth;

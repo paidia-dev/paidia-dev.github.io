@@ -1,12 +1,17 @@
 import type { ExampleContent } from "../lib/example";
 import { languageOf, sizeOf } from "../lib/languages";
 
-export const PROOF = `Lemma add_zero : forall n : nat, n + 0 = n.
+export const PROOF = `(* Addition is commutative. *)
+Theorem add_comm : forall n m : nat, n + m = m + n.
 Proof.
-  intros n.
-  induction n as [| k IH].
-  - reflexivity.
-  - simpl. rewrite IH. reflexivity.
+  intros n m.
+  induction n as [| n IH].
+  - rewrite <- plus_n_O.
+    reflexivity.
+  - simpl.
+    rewrite IH.
+    rewrite <- plus_n_Sm.
+    reflexivity.
 Qed.`;
 export const TOOLBAR = "step-back step reset";
 
@@ -14,17 +19,17 @@ const size = sizeOf(languageOf("rocq").runMegabytes ?? 0);
 
 export default {
   description:
-    "A Rocq proof that the reader goes through a sentence at a time. The goals of each step are in the site, so nothing is downloaded.",
+    "A Rocq proof that the reader goes through one step at a time. The goals of each step are part of the site, so nothing is downloaded.",
   tries: [
-    ["chevron-right", "Step goes on by a sentence and shows what is left to prove"],
-    ["zap", "The build wrote every goal, so the steps download no Rocq"],
-    ["pencil", `Change the proof, and Rocq itself checks it (${size})`],
+    ["chevron-right", "Press Step: the output shows what is left to prove"],
+    ["zap", "The goals were computed when the site was built, so Rocq is not downloaded"],
+    ["pencil", `Edit the proof: Rocq (${size}) is downloaded and checks it`],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<paidia-playground id="add-zero" language="rocq" tabs="goals"
+      code: `<paidia-playground id="commutative" language="rocq" tabs="goals"
   toolbar="${TOOLBAR}" data-build="states">
   <pre><code>${PROOF.replaceAll("<", "&lt;")}</code></pre>
 </paidia-playground>
@@ -36,7 +41,7 @@ export default {
     {
       name: "Markdown",
       language: "md",
-      code: `\`\`\`rocq playground id="add-zero" tabs="goals" toolbar="${TOOLBAR}" states
+      code: `\`\`\`rocq playground id="commutative" tabs="goals" toolbar="${TOOLBAR}" states
 ${PROOF}
 \`\`\`
 
@@ -47,12 +52,11 @@ ${PROOF}
     {
       name: "The first goal",
       language: "js",
-      code: `// A script of your site: the proof opens where there is something
-// to see, not before its first sentence.
-const proof = document.querySelector("#add-zero");
+      code: `// A script of your site: the proof opens on its first goal.
+const proof = document.querySelector("#commutative");
 const playground = await proof.ready;
 const steps = await playground.feature("steps");
-await steps.step({ line: 2, character: 11 });`,
+await steps.step({ line: 2, character: 6 });`,
     },
   ],
   docs: ["outputs"],

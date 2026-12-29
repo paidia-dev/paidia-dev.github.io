@@ -14,17 +14,17 @@ test("the page with no build shows the CDN's own addresses and hashes", async ({
 
 test("a heavy language has its result and the size of its download", async ({ page }) => {
   await page.goto("/examples/a-heavy-language/");
-  await ready(page, "#primes");
-  const primes = page.locator("#primes");
-  await expect(primes).toContainText("[2,3,5,7,11,13,17,19,23,29]");
-  await expect(primes.getByRole("button", { name: /^Run/ })).toContainText("36 MB");
+  await ready(page, "#triangles");
+  const triangles = page.locator("#triangles");
+  await expect(triangles).toContainText("(20,21,29)");
+  await expect(triangles.getByRole("button", { name: /^Run/ })).toContainText("36 MB");
 });
 
 test("an exercise speaks the language of the page around it", async ({ page }) => {
   await page.goto("/examples/in-another-language/");
   for (const [id, check, passed] of [
-    ["#total-de", "Prüfen", "Erwartet"],
-    ["#total-ja", "チェック", "期待値"],
+    ["#animal-de", "Prüfen", "Erwartet"],
+    ["#animal-ja", "チェック", "期待値"],
   ] as const) {
     await ready(page, id);
     await page.locator(id).getByRole("button", { name: check }).click();
@@ -39,29 +39,29 @@ test("a demo for a paper has its programs in a menu, its steps, and an output be
   await ready(page, "#term");
   const term = page.locator("#term");
   await term.locator(".cm-content").click();
-  await expect(page.locator("paidia-output")).toContainText("λ 0");
+  await expect(page.locator("paidia-output")).toContainText("(λ λ 1 (1 0))");
   await term.getByRole("button", { name: /^Run/ }).click();
-  await expect(term.locator("[part~=output]")).toContainText("λx. x");
+  await expect(term.locator("[part~=output]")).toContainText("λf. λx. f (f (f (f (f (f x)))))");
   await term.getByRole("tab", { name: "Reduction" }).click();
   await expect(term.locator("[part~=output]")).toContainText("Step 1 of");
   await term.getByRole("button", { name: /^Examples/ }).click();
-  await term.getByRole("menuitem", { name: "Identity" }).click();
-  await expect(term.locator(".cm-content")).not.toContainText("two id");
+  await term.getByRole("menuitem", { name: "True, false, and, not" }).click();
+  await expect(term.locator(".cm-content")).not.toContainText("times two three");
 });
 
 test("the compiler's output stands beside the code and follows it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/examples/what-a-compiler-makes/");
-  const sum = await ready(page, "#sum");
-  const output = page.locator("#sum").locator("[part~=output]");
-  await expect(output).toContainText("i32 noundef 5050");
+  const bits = await ready(page, "#bits");
+  const output = page.locator("#bits").locator("[part~=output]");
+  await expect(output).toContainText("@llvm.ctpop.i32");
   await expect(output).not.toContainText("br ");
-  const code = await page.locator("#sum").locator("[part~=editor]").boundingBox();
+  const code = await page.locator("#bits").locator("[part~=editor]").boundingBox();
   const beside = await output.boundingBox();
   expect(beside?.x).toBeGreaterThanOrEqual((code?.x ?? 0) + (code?.width ?? 0));
 
-  await page.locator("#sum .cm-content").click();
-  await sum.setCode((await sum.code()).replace("int total", "volatile int total"));
+  await page.locator("#bits .cm-content").click();
+  await bits.setCode((await bits.code()).replace("int count", "volatile int count"));
   await expect(output).toContainText("br i1");
 });
 
@@ -71,10 +71,12 @@ test("the proof opens on its first goal and goes on without an engine", async ({
     if (request.url().includes("/paidia/blobs/")) engine.push(request.url());
   });
   await page.goto("/examples/a-proof-step-by-step/");
-  await ready(page, "#add-zero");
-  const proof = page.locator("#add-zero");
-  await expect(proof).toContainText("n + 0 = n");
-  await proof.getByRole("button", { name: "Step", exact: true }).click();
+  await ready(page, "#commutative");
+  const proof = page.locator("#commutative");
+  await expect(proof).toContainText("forall n m : nat, n + m = m + n");
+  const step = proof.getByRole("button", { name: "Step", exact: true });
+  await step.click();
+  await step.click();
   await expect(proof).toContainText("Goal 2 of 2");
   expect(engine).toEqual([]);
 });

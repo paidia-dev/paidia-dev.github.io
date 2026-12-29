@@ -14,12 +14,12 @@ import "./files/worksheet.css";
     <label><input type="radio" name="sheet" value="paper" />On paper</label>
   </fieldset>
   <div class="worksheet">
-    <h2>Lists</h2>
+    <h2>What does it print?</h2>
     <p>{TASK}</p>
     <ol>
       {PROGRAMS.map((code, n) => (
         <li>
-          <Play id={`list-${n + 1}`} language="python" editor="none" code={code} />
+          <Play id={`task-${n + 1}`} language="python" editor="none" tabs="run" code={code} />
           <div class="lines"></div>
         </li>
       ))}

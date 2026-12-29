@@ -44,14 +44,12 @@ export const LOOKS: readonly Look[] = [
   },
 ];
 
-export const CODE = `# The greeting for each hour
-def greeting(hour):
-    if hour < 12:
-        return "Good morning"
-    return "Good evening"
+export const CODE = `# Convert Fahrenheit to Celsius
+def celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
 
-for hour in [9, 21]:
-    print(hour, greeting(hour))`;
+for degrees in range(0, 101, 20):
+    print(f"{degrees:3} °F = {celsius(degrees):5.1f} °C")`;
 
 const css = ({ about, preset, tokens }: Look) =>
   preset
@@ -67,12 +65,12 @@ ${Object.entries(tokens ?? {})
 
 export default {
   description:
-    "Four looks for the same playground, from a preset in one line to colours, corners and light and dark of your own.",
+    "Four looks for the same playground: two presets, each in one line, and two with their own colours and corners.",
   tries: [
-    ["palette", "Choose a look to see its style sheet"],
-    ["sun-moon", "Switch between light and dark"],
+    ["palette", "Choose a look: the playground and its style sheet change"],
+    ["sun-moon", "Switch the page between light and dark"],
   ],
   sources: LOOKS.map((look) => ({ name: look.name, language: "css", code: css(look) })),
-  note: "The presets have enough contrast, in light and in dark. Check yours.",
+  note: "The presets have enough contrast in light and dark mode. Check the contrast of your own colours.",
   docs: ["styling"],
 } satisfies ExampleContent;

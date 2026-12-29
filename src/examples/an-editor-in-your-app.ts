@@ -1,18 +1,28 @@
 import type { ExampleContent } from "../lib/example";
+import meadow from "./files/meadow.ts?raw";
 
-/** The programs of the small app, by the names of its buttons. */
+/** The programs of the small app, by the names of its buttons. Neither moves the bee to the flower yet. */
 export const PROGRAMS = {
-  Squares: "print(sum(n * n for n in range(1, 11)))",
-  Countdown: 'print(*range(5, 0, -1), "Go")',
+  Arrows: `from time import sleep
+
+for arrow in "→→→↑":
+    print(arrow)
+    sleep(0.3)`,
+  "A staircase": `from time import sleep
+
+for stair in range(3):
+    for arrow in "→↑":
+        print(arrow)
+        sleep(0.3)`,
 } as const;
 
 export default {
   description:
-    "An app holds the text of the editor and the result of the last run as its own state, in React, Vue, Svelte or Solid.",
+    "A small game around an editor, in React, Vue, Svelte or Solid. The reader's Python program prints arrows, and the app moves a bee over a grid.",
   tries: [
-    ["keyboard", "Type: the app counts the characters"],
-    ["play", "Run: the app has the result"],
-    ["square-pen", "Countdown changes the program"],
+    ["play", "Press Run: the bee moves with each arrow that the program prints"],
+    ["flower-2", "Change the program so that the bee reaches the flower"],
+    ["keyboard", "The app counts the characters of the program as you type"],
   ],
   sources: [
     {
@@ -22,27 +32,27 @@ export default {
 import { itemsToText } from "@paidia/core/items";
 import { Playground } from "@paidia/react";
 import { useState } from "react";
-
-const squares = "${PROGRAMS.Squares}";
-const countdown = '${PROGRAMS.Countdown}';
+import { meadow } from "./meadow.ts";
+import { arrows, staircase } from "./programs.ts";
 
 export function App() {
-  const [code, setCode] = useState(squares);
-  const [result, setResult] = useState("none yet");
+  const [code, setCode] = useState(arrows);
+  const [printed, setPrinted] = useState("");
   return (
     <main>
-      <button onClick={() => setCode(squares)}>Squares</button>
-      <button onClick={() => setCode(countdown)}>Countdown</button>
+      <pre>{meadow(printed)}</pre>
+      <button onClick={() => setCode(arrows)}>Arrows</button>
+      <button onClick={() => setCode(staircase)}>A staircase</button>
       <Playground
         language="python"
+        tabs="run"
         value={code}
         onChange={(value) => setCode(value)}
-        onItems={({ output, items, final }) => {
-          if (output === "run" && final) setResult(itemsToText(items));
+        onItems={({ output, items }) => {
+          if (output === "run") setPrinted(itemsToText(items));
         }}
       />
-      <p>Characters: {code.length}</p>
-      <p>Last result: {result}</p>
+      <p>{code.length} characters</p>
     </main>
   );
 }`,
@@ -56,23 +66,22 @@ import { itemsToText } from "@paidia/core/items";
 import type { ItemsDetail } from "@paidia/core/element";
 import { Playground } from "@paidia/vue";
 import { ref } from "vue";
+import { meadow } from "./meadow.ts";
+import { arrows, staircase } from "./programs.ts";
 
-const squares = "${PROGRAMS.Squares}";
-const countdown = '${PROGRAMS.Countdown}';
-
-const code = ref(squares);
-const result = ref("none yet");
-function show({ output, items, final }: ItemsDetail) {
-  if (output === "run" && final) result.value = itemsToText(items);
+const code = ref(arrows);
+const printed = ref("");
+function show({ output, items }: ItemsDetail) {
+  if (output === "run") printed.value = itemsToText(items);
 }
 </script>
 
 <template>
-  <button @click="code = squares">Squares</button>
-  <button @click="code = countdown">Countdown</button>
-  <Playground language="python" v-model="code" @items="show" />
-  <p>Characters: {{ code.length }}</p>
-  <p>Last result: {{ result }}</p>
+  <pre>{{ meadow(printed) }}</pre>
+  <button @click="code = arrows">Arrows</button>
+  <button @click="code = staircase">A staircase</button>
+  <Playground language="python" tabs="run" v-model="code" @items="show" />
+  <p>{{ code.length }} characters</p>
 </template>`,
     },
     {
@@ -83,22 +92,21 @@ function show({ output, items, final }: ItemsDetail) {
   import { itemsToText } from "@paidia/core/items";
   import type { ItemsDetail } from "@paidia/core/element";
   import { Playground } from "@paidia/svelte";
+  import { meadow } from "./meadow.ts";
+  import { arrows, staircase } from "./programs.ts";
 
-  const squares = "${PROGRAMS.Squares}";
-  const countdown = '${PROGRAMS.Countdown}';
-
-  let code = $state(squares);
-  let result = $state("none yet");
-  function show({ output, items, final }: ItemsDetail) {
-    if (output === "run" && final) result = itemsToText(items);
+  let code = $state(arrows);
+  let printed = $state("");
+  function show({ output, items }: ItemsDetail) {
+    if (output === "run") printed = itemsToText(items);
   }
 </script>
 
-<button onclick={() => (code = squares)}>Squares</button>
-<button onclick={() => (code = countdown)}>Countdown</button>
-<Playground language="python" bind:value={code} onitems={show} />
-<p>Characters: {code.length}</p>
-<p>Last result: {result}</p>`,
+<pre>{meadow(printed)}</pre>
+<button onclick={() => (code = arrows)}>Arrows</button>
+<button onclick={() => (code = staircase)}>A staircase</button>
+<Playground language="python" tabs="run" bind:value={code} onitems={show} />
+<p>{code.length} characters</p>`,
     },
     {
       name: "Solid",
@@ -107,33 +115,44 @@ function show({ output, items, final }: ItemsDetail) {
 import { itemsToText } from "@paidia/core/items";
 import { Playground } from "@paidia/solid";
 import { createSignal } from "solid-js";
-
-const squares = "${PROGRAMS.Squares}";
-const countdown = '${PROGRAMS.Countdown}';
+import { meadow } from "./meadow.ts";
+import { arrows, staircase } from "./programs.ts";
 
 export function App() {
-  const [code, setCode] = createSignal(squares);
-  const [result, setResult] = createSignal("none yet");
+  const [code, setCode] = createSignal(arrows);
+  const [printed, setPrinted] = createSignal("");
   return (
     <main>
-      <button onClick={() => setCode(squares)}>Squares</button>
-      <button onClick={() => setCode(countdown)}>Countdown</button>
+      <pre>{meadow(printed())}</pre>
+      <button onClick={() => setCode(arrows)}>Arrows</button>
+      <button onClick={() => setCode(staircase)}>A staircase</button>
       <Playground
         language="python"
+        tabs="run"
         value={code()}
         onInput={(value) => setCode(value)}
-        onItems={({ output, items, final }) => {
-          if (output === "run" && final) setResult(itemsToText(items));
+        onItems={({ output, items }) => {
+          if (output === "run") setPrinted(itemsToText(items));
         }}
       />
-      <p>Characters: {code().length}</p>
-      <p>Last result: {result()}</p>
+      <p>{code().length} characters</p>
     </main>
   );
 }`,
     },
+    { name: "meadow.ts", language: "ts", code: meadow },
+    {
+      name: "programs.ts",
+      language: "ts",
+      code: Object.entries(PROGRAMS)
+        .map(
+          ([name, code]) =>
+            `export const ${name === "Arrows" ? "arrows" : "staircase"} = \`${code}\`;`,
+        )
+        .join("\n\n"),
+    },
   ],
   noteUnderProgram: true,
-  note: 'The languages are files of your site, at <code>/paidia/</code>. <a href="/start/">Add it to your site</a> shows the command that puts them there.',
+  note: 'The languages are files on your site, under <code>/paidia/</code>. <a href="/start/">Add it to your site</a> shows the command that puts them there.',
   docs: ["frameworks", "scripts"],
 } satisfies ExampleContent;

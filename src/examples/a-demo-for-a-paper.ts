@@ -1,18 +1,20 @@
 import type { ExampleContent } from "../lib/example";
 
-export const PROGRAM = `id = \\x. x;
+export const PROGRAM = `-- Church numerals: two times three
 two = \\f. \\x. f (f x);
-two id`;
+three = \\f. \\x. f (f (f x));
+times = \\m. \\n. \\f. m (n f);
+times two three`;
 export const TOOLBAR = "examples run stop";
 
 export default {
   description:
-    "A language from a paper that readers try without installing it: its programs in a menu, its evaluation step by step, and what the elaborator makes of the code beside it.",
+    "The language of a paper, which readers try without installing it: its example programs in a menu, the evaluation step by step, and the elaborated term beside the code.",
   wide: true,
   tries: [
-    ["list", "Choose a program under Examples, as your readers would choose one of the paper's"],
-    ["footprints", "Open Reduction and go through the evaluation a step at a time"],
-    ["pencil", "Click into the code and change it: the term without names follows"],
+    ["list", "Press Examples to choose one of the programs of the paper"],
+    ["footprints", "Open Reduction to go through the evaluation step by step"],
+    ["pencil", "Edit the code: the term with De Bruijn indices changes as you type"],
   ],
   sources: [
     {
@@ -28,7 +30,7 @@ export default {
     <pre><code>${PROGRAM}</code></pre>
   </paidia-playground>
   <section aria-labelledby="core">
-    <h2 id="core">Without names</h2>
+    <h2 id="core">De Bruijn indices</h2>
     <paidia-output for="term" output="debruijn"></paidia-output>
   </section>
 </div>`,
@@ -84,6 +86,6 @@ npm run check
 npx paidia site public/paidia --base /paidia/ dist`,
     },
   ],
-  note: "The λ-calculus of the template stands in for your language. A first demo needs a short grammar and one output; errors in the code, hover and completion can come later. For a blind review, look for names in the package: its <code>name</code>, <code>license</code> and examples are readable.",
+  note: "The λ-calculus of the template takes the place of your language. A first demo needs a short grammar and one output. Errors, hover and completion can come later. For a blind review, remove your name from the package: its <code>name</code>, <code>license</code> and examples are readable.",
   docs: ["guide", "outputs"],
 } satisfies ExampleContent;

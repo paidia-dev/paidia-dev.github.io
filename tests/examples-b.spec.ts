@@ -7,19 +7,19 @@ import { ready } from "./helpers.ts";
 const run = (page: Page, id: string) =>
   page.locator(id).getByRole("button", { name: /^Run/ }).click();
 
-test("the app has the editor's text and its result, and changes the program", async ({ page }) => {
+test("the app draws what the program prints, and changes the program", async ({ page }) => {
   await page.goto("/examples/an-editor-in-your-app/");
   const app = page.locator(".own-app");
-  const countdown = app.getByRole("button", { name: "Countdown" });
-  await countdown.click();
-  await expect(countdown).toHaveAttribute("aria-pressed", "true");
+  const staircase = app.getByRole("button", { name: "A staircase" });
+  await staircase.click();
+  await expect(staircase).toHaveAttribute("aria-pressed", "true");
   const editor = await ready(page, "#own-app");
-  await expect.poll(() => editor.code()).toContain("range(5, 0, -1)");
-  await editor.setCode("print(6 * 7)");
-  await expect(app.locator("dd").first()).toHaveText("12");
-  await expect(countdown).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => editor.code()).toContain("range(3)");
+  await editor.setCode('print("→→→→→↑↑")');
+  await expect(app).toContainText("16 characters");
+  await expect(staircase).toHaveAttribute("aria-pressed", "false");
   await run(page, "#own-app");
-  await expect(app.locator("dd").last()).toHaveText("42");
+  await expect(app.getByRole("img", { name: /reached the flower/ })).toBeVisible();
 });
 
 test("a program is kept over HTTP, comes back, and is forgotten", async ({ page }) => {
@@ -27,13 +27,13 @@ test("a program is kept over HTTP, comes back, and is forgotten", async ({ page 
   const asked = page.locator(".kept li");
   await expect(asked.first()).toContainText("GET 404");
   await ready(page, "#lesson");
-  const line = page.locator("#lesson .cm-line", { hasText: "print" });
+  const line = page.locator("#lesson .cm-line", { hasText: "for n in" });
   await line.click();
   await page.keyboard.press("End");
   await page.keyboard.type("  # mine");
   await expect(asked.last()).toContainText("PUT 200");
   await expect(page.locator(".kept .code pre")).toContainText("# mine");
-  await page.getByRole("button", { name: "Come back tomorrow" }).click();
+  await page.getByRole("button", { name: "Open the page again" }).click();
   await expect(asked.last()).toContainText("GET 200");
   await ready(page, "#lesson");
   await expect(line).toContainText("# mine");
@@ -51,7 +51,7 @@ test("the program reads the file that the reader chooses", async ({ page }) => {
     buffer: Buffer.from("tree,metres\noak,30\nfir,60\n"),
   });
   await expect(page.locator("[data-file-name]")).toHaveText("trees.csv");
-  await expect(page.locator("#table [part~=output]")).toContainText("metres: 90 in all");
+  await expect(page.locator("#table [part~=output]")).toContainText("metres: 30 to 60, mean 45");
 });
 
 test("a look and its style sheet are chosen together", async ({ page }) => {
@@ -83,48 +83,48 @@ test("two editors have one text and one result", async ({ page }) => {
 
 test("a page stands beside its source, and nothing below the source", async ({ page }) => {
   await page.goto("/examples/a-web-page-beside-its-source/");
-  const card = await ready(page, "#card");
-  await expect(page.locator("#card [part~=output]")).toBeHidden();
-  await card.setCode("<h1>Hi there</h1>");
-  await run(page, "#card");
+  const ticket = await ready(page, "#ticket");
+  await expect(page.locator("#ticket [part~=output]")).toBeHidden();
+  await ticket.setCode("<h1>Hi there</h1>");
+  await run(page, "#ticket");
   const frame = page.frameLocator("paidia-output iframe");
   await expect(frame.locator("body")).toBeAttached();
-  await expect.poll(async () => JSON.stringify(await card.output("page"))).toContain("Hi there");
+  await expect.poll(async () => JSON.stringify(await ticket.output("page"))).toContain("Hi there");
   // The style sheet is a playground of its own, and the page has its text where it links it.
-  await card.setCode('<link rel="stylesheet" href="card.css"><h1>Hi there</h1>');
+  await ticket.setCode('<link rel="stylesheet" href="ticket.css"><h1>Hi there</h1>');
   const style = await ready(page, "#style");
   await style.setCode("h1 { color: rebeccapurple }");
   await expect
-    .poll(async () => JSON.stringify(await card.output("page")))
+    .poll(async () => JSON.stringify(await ticket.output("page")))
     .toContain("rebeccapurple");
 });
 
 test("a chart is drawn from the rows of the query, also of a changed one", async ({ page }) => {
   await page.goto("/examples/from-a-query-to-a-chart/");
-  const query = await ready(page, "#sales");
-  await query.setCode("SELECT 'scones' AS item, 7 AS sold;");
+  const query = await ready(page, "#winners");
+  await query.setCode("SELECT 'Ann' AS winner, 10.65 AS seconds;");
   const chart = await ready(page, "#chart");
-  await chart.setCode('rows <- read.csv("sales.csv")\nprint(rows$item)');
+  await chart.setCode('rows <- read.csv("speed.csv")\nprint(rows$seconds)');
   await run(page, "#chart");
-  await expect(page.locator("#chart [part~=output]")).toContainText("scones", { timeout: 60_000 });
+  await expect(page.locator("#chart [part~=output]")).toContainText("10.65", { timeout: 60_000 });
 });
 
 test("a part of the diagram leads to its places in the text", async ({ page }) => {
   await page.goto("/examples/a-diagram/");
-  await ready(page, "#release");
-  await run(page, "#release");
+  await ready(page, "#lamp");
+  await run(page, "#lamp");
   await page
-    .locator("#release")
-    .getByRole("button", { name: /review/i })
+    .locator("#lamp")
+    .getByRole("button", { name: /bulb work/i })
     .click();
-  await expect(page.locator("#release .cm-content .pg-linked").first()).toHaveText(/review/);
+  await expect(page.locator("#lamp .cm-content .pg-linked").first()).toHaveText(/bulb/);
 });
 
 test("the page's own button runs the program, and the empty output names it", async ({ page }) => {
   await page.goto("/examples/a-button-of-your-own/");
-  await ready(page, "#sheep");
-  const output = page.locator("#sheep [part~=output]");
-  await expect(output).toContainText("Press Count sheep.");
-  await page.getByRole("button", { name: "Count sheep" }).click();
-  await expect(output).toContainText("Good night");
+  await ready(page, "#dice");
+  const output = page.locator("#dice [part~=output]");
+  await expect(output).toContainText("Press Roll the dice.");
+  await page.getByRole("button", { name: "Roll the dice" }).click();
+  await expect(output).toContainText(/\d \+ \d = \d+/);
 });

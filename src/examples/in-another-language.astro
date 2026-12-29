@@ -10,7 +10,7 @@ import { PAGES, SOLUTION, START, TESTS } from "./in-another-language";
     <section lang={id} aria-labelledby={`name-${id}`}>
       <h2 class="title-small" id={`name-${id}`}>{name}</h2>
       <p>{task}</p>
-      <Play id={`total-${id}`} language="python" code={START} tests={TESTS} hints={[hint]} solution={SOLUTION} toolbar="run stop check" />
+      <Play id={`animal-${id}`} language="python" tabs="run check" code={START} tests={TESTS} hints={[hint]} solution={SOLUTION} toolbar="run stop check" />
     </section>
   ))}
 </div>

@@ -1,14 +1,19 @@
 ---
 // The query, and the program that reads its rows.
 import Play from "../components/Play.astro";
-import PlayWith from "../components/PlayWith.astro";
 import { CHART, QUERY, TABLES } from "./from-a-query-to-a-chart";
 ---
 
 <div class="chain">
-  <Play id="sales" language="sql" code={QUERY} setup={TABLES} tabs="run" precompute />
-  <PlayWith id="chart" language="r" code={CHART} files={[{ name: "sales.csv", from: "sales", output: "run" }]}
-    attributes={{ precompute: true }} />
+  <Play id="winners" language="sql" code={QUERY} setup={TABLES} tabs="run" precompute />
+  <Play
+    id="chart"
+    language="r"
+    code={CHART}
+    files={[{ name: "speed.csv", from: "winners", output: "run" }]}
+    tabs="run"
+    precompute
+  />
 </div>
 
 <style>

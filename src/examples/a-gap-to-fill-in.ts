@@ -1,18 +1,19 @@
 import type { ExampleContent } from "../lib/example";
 
-const BEFORE = `def largest(numbers):
-    result = numbers[0]`;
-const GAP = "    # Look at each number here.";
-const AFTER = `    return result
-
-print(largest([3, 41, 12, 9]))`;
+const BEFORE = `# An 8 × 8 chessboard
+for row in range(8):
+    for column in range(8):`;
+const GAP = "        dark = column % 2 == 1";
+const AFTER = `        print("🟫" if dark else "⬜", end="")
+    print()`;
 
 export default {
   description:
-    "A Python program with a gap. The lines around it are fixed, and the reader writes the ones that are missing.",
+    "A Python program with one line to edit, which turns stripes into a chessboard. The lines around it are fixed.",
   play: {
-    id: "largest",
+    id: "board",
     language: "python",
+    tabs: "run",
     shown: ["prelude", "after"],
     prelude: BEFORE,
     code: GAP,
@@ -20,15 +21,14 @@ export default {
     precompute: true,
   },
   tries: [
-    ["lock", "The lines around the gap cannot be changed"],
-    ["pencil-line", "Write the loop that finds the largest number"],
-    ["target", "It is right when the program prints 41"],
+    ["pencil-line", "Change the line so that the stripes become a chessboard"],
+    ["lock", "The lines around it cannot be edited"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<paidia-playground language="python" shown="prelude after">
+      code: `<paidia-playground language="python" tabs="run" shown="prelude after">
   <template data-prelude>
 ${BEFORE}
   </template>
@@ -47,7 +47,7 @@ ${BEFORE}
 ${AFTER}
 \`\`\`
 
-\`\`\`python playground
+\`\`\`python playground tabs="run"
 ${GAP}
 \`\`\``,
     },
@@ -55,12 +55,13 @@ ${GAP}
       name: "React",
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
-import { after, before, gap } from "./largest.ts";
+import { after, before, gap } from "./board.ts";
 
-export function Largest() {
+export function Board() {
   return (
     <Playground
       language="python"
+      tabs="run"
       shown="prelude after"
       prelude={before}
       defaultValue={gap}

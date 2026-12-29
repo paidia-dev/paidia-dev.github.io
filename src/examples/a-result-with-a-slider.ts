@@ -1,30 +1,45 @@
 import type { ExampleContent } from "../lib/example";
-import js from "./files/savings.js?raw";
+import js from "./files/sunflower.js?raw";
 
-export const CODE = `monthly = 100
-rate = 3
-years = 10
+export const CODE = `; Sunflower: the angle between one seed and the next
+make "angle 137.5
+make "seeds 400
 
-paid = total = 0
-for month in range(years * 12):
-    paid += monthly
-    total = (total + monthly) * (1 + rate / 1200)
-print(f"You pay in{paid:>9,} " + "█" * round(15 * paid / total))
-print(f"You have  {total:>9,.0f} " + "█" * 15)`;
+to petals :colour
+  setpencolor :colour
+  repeat 21 [
+    penup forward 130 left 45 pendown
+    filled :colour [repeat 2 [repeat 9 [forward 16 right 10] right 90]]
+    penup right 45 back 130 right 360 / 21
+  ]
+end
+
+to dot :size :colour
+  setpensize :size setpencolor :colour
+  pendown forward 0 penup
+end
+
+setbackground "#17324d hideturtle
+petals "darkorange right 180 / 21 petals "gold
+dot 306 "#5b2e12
+repeat :seeds [
+  forward 7.2 * sqrt repcount
+  dot 5 + repcount / 80 "khaki
+  back 7.2 * sqrt repcount right :angle
+]`;
 
 /** The sliders: each has the name of the variable that it sets. */
 export const SLIDERS = [
-  { name: "monthly", label: "Euros a month", min: 10, max: 500, value: 100 },
-  { name: "rate", label: "Percent a year", min: 0, max: 10, value: 3 },
-  { name: "years", label: "Years", min: 1, max: 40, value: 10 },
+  { name: "angle", label: "Angle", min: 120, max: 145, step: 0.1, value: 137.5 },
+  { name: "seeds", label: "Seeds", min: 10, max: 400, step: 1, value: 400 },
 ] as const;
 
 export default {
   description:
-    "Three sliders and a result that follows them. A Python program that the reader does not see works it out.",
+    "Two sliders set the angle between the seeds of a sunflower and their number. A hidden Logo program draws the flower.",
   tries: [
-    ["play", "Press Run once: Python is downloaded then"],
-    ["sliders-horizontal", "Move a slider, and the result follows"],
+    ["sliders-horizontal", "Move Angle: the seeds fill the head without gaps only near 137.5°"],
+    ["sprout", "Move Seeds from 10 to 400: the head fills from the centre"],
   ],
   sources: [
     {
@@ -32,22 +47,23 @@ export default {
       language: "html",
       code: `<div class="sliders">
 ${SLIDERS.map(
-  ({ name, label, min, max, value }) => `  <label>${label}
-    <input name="${name}" type="range" min="${min}" max="${max}" value="${value}">
+  ({ name, label, min, max, step, value }) => `  <label>${label}
+    <input name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
     <output>${value}</output></label>`,
 ).join("\n")}
 </div>
-<paidia-output for="savings" output="run" controls></paidia-output>
+<paidia-output for="sunflower" output="run"></paidia-output>
 
 <div hidden>
-  <paidia-playground id="savings" language="python" editor="none"
+  <paidia-playground id="sunflower" language="logo" editor="none"
     load="eager" precompute>
     <pre><code>${CODE}</code></pre>
   </paidia-playground>
 </div>
-<script type="module" src="/savings.js"></script>`,
+<script type="module" src="/sunflower.js"></script>`,
     },
-    { name: "savings.js", language: "js", code: js },
+    { name: "sunflower.js", language: "js", code: js },
   ],
+  note: "The picture is in the page from the start, and Logo (70 KB) is downloaded when a slider moves. For a larger language, write <code>controls</code> on the output: it then has a Run button.",
   docs: ["input-and-files", "scripts"],
 } satisfies ExampleContent;

@@ -15,6 +15,7 @@ for (let i = 0; i < parts.length; i += 3) {
     const playground = document.createElement("paidia-playground");
     playground.language = language;
     playground.title = "By an AI";
+    playground.tabs = "run";
     playground.toolbar = "copy run stop";
     place.append(playground);
     const model = await playground.ready;

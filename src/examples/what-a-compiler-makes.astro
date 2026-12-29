@@ -7,13 +7,16 @@ import { PROGRAM } from "./what-a-compiler-makes";
 ---
 
 <div class="compiler">
-  <Play id="sum" language="c" code={PROGRAM} tabs="llvm-ir" toolbar="reset" start="focus" precompute />
+  <Play id="bits" language="c" code={PROGRAM} tabs="llvm-ir" toolbar="reset" start="focus" precompute />
 </div>
 
 <style>
   @layer components {
+    .compiler {
+      --pg-output-max-height: none;
+    }
     /* Elsewhere the name of an output that is alone is hidden. Here it says what the reader sees. */
-    .compiler :global(#sum)::part(caption) {
+    .compiler :global(#bits)::part(caption) {
       display: flex;
       padding-inline: 0.75rem;
       color: var(--pg-muted, var(--pgt-muted));
@@ -21,13 +24,13 @@ import { PROGRAM } from "./what-a-compiler-makes";
     }
     /* Until the playground is drawn, the build's copy of each output is there, the program's own
        output first. Its place is for the one that has the tab, with the name above it. */
-    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output) {
+    .compiler :global(#bits:not(:state(mounted)) > .pg-static-output) {
       display: none;
     }
-    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output[slot="output-llvm-ir"]) {
+    .compiler :global(#bits:not(:state(mounted)) > .pg-static-output[slot="output-llvm-ir"]) {
       display: block;
     }
-    .compiler :global(#sum:not(:state(mounted)) > .pg-static-output)::before {
+    .compiler :global(#bits:not(:state(mounted)) > .pg-static-output)::before {
       content: "LLVM IR";
       display: flex;
       align-items: center;
@@ -38,39 +41,36 @@ import { PROGRAM } from "./what-a-compiler-makes";
       font-weight: 600;
     }
     @container page (width >= 62.5rem) {
-      .compiler {
-        --pg-output-max-height: none;
-      }
-      .compiler :global(#sum)::part(root),
-      .compiler :global(#sum:not(:state(mounted))) {
+      .compiler :global(#bits)::part(root),
+      .compiler :global(#bits:not(:state(mounted))) {
         display: grid;
         box-sizing: content-box;
         grid-template: 3.3125rem auto minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 13fr);
-        height: 31rem;
+        height: 34rem;
       }
 
-      .compiler :global(#sum)::part(toolbar),
-      .compiler :global(#sum:not(:state(mounted)))::before {
+      .compiler :global(#bits)::part(toolbar),
+      .compiler :global(#bits:not(:state(mounted)))::before {
         grid-column: 1 / -1;
       }
-      .compiler :global(#sum)::part(editor),
-      .compiler :global(#sum:not(:state(mounted)) > pre) {
+      .compiler :global(#bits)::part(editor),
+      .compiler :global(#bits:not(:state(mounted)) > pre) {
         grid-area: 2 / 1 / 4;
         border-right: 1px solid var(--pg-border);
         background: var(--pg-code-bg);
       }
-      .compiler :global(#sum)::part(editor-view) {
+      .compiler :global(#bits)::part(editor-view) {
         height: 100%;
       }
-      .compiler :global(#sum)::part(tabs) {
+      .compiler :global(#bits)::part(tabs) {
         grid-area: 2 / 2;
         border-top: 0;
       }
-      .compiler :global(#sum)::part(output) {
+      .compiler :global(#bits)::part(output) {
         grid-area: 3 / 2;
         min-height: 0;
       }
-      .compiler :global(#sum:not(:state(mounted)) > .pg-static-output) {
+      .compiler :global(#bits:not(:state(mounted)) > .pg-static-output) {
         grid-area: 2 / 2 / 4;
         min-height: 0;
         border-top: 0;

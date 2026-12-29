@@ -1,32 +1,41 @@
 import type { ExampleContent } from "../lib/example";
 
 /** The program that the page opens with. */
-export const CODE = `interface Planet {
-  name: string;
-  days: number;
-}
-const planets: Planet[] = [
-  { name: "Mercury", days: 88 },
-  { name: "Venus", days: 225 },
-  { name: "Mars", days: 687 },
-  { name: "Jupiter", days: 4333 },
-];
+export const CODE = `// The area of a shape, with a discriminated union
+type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "square"; side: number }
+  | { kind: "rectangle"; width: number; height: number };
 
-const age = 30;
-for (const { name, days } of planets) {
-  const years = (age * 365.25) / days;
-  console.log(name.padEnd(8), years.toFixed(1), "years");
+function area(shape: Shape): number {
+  switch (shape.kind) {
+    case "circle":
+      return Math.PI * shape.radius ** 2;
+    case "square":
+      return shape.side ** 2;
+    case "rectangle":
+      return shape.width * shape.height;
+  }
+}
+
+const shapes: Shape[] = [
+  { kind: "circle", radius: 3 },
+  { kind: "square", side: 5 },
+  { kind: "rectangle", width: 4, height: 6 },
+];
+for (const shape of shapes) {
+  console.log(shape.kind, area(shape).toFixed(1));
 }`;
 
 const attributes = 'share storage="local"\n  toolbar="share examples expand reset run stop"';
 
 export default {
   description:
-    "One large playground to try things in. Share gives a link that opens the page with the reader's program in it.",
+    "One large playground, here for TypeScript. Share gives a link that opens the page with the reader's program in it.",
   wide: true,
   tries: [
-    ["share-2", "Write your own age and press Share: the link holds your program"],
-    ["list", "Examples opens another program, with its input, files and tests"],
+    ["share-2", "Change the program and press Share: the link contains your program"],
+    ["list", "Press Examples to open another program, with its input, files and tests"],
     ["save", "Your program is still here when you come back"],
   ],
   sources: [
@@ -87,6 +96,6 @@ export function Try() {
 }`,
     },
   ],
-  note: "Your server neither sees nor stores the program: it is in the link itself, after the #. A link holds up to 8000 characters.",
+  note: "The program is in the link itself, after the #, so your server neither receives nor stores it. A link can have up to 8000 characters.",
   docs: ["save-and-share", "editor"],
 } satisfies ExampleContent;

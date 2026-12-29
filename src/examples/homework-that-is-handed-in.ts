@@ -1,13 +1,16 @@
 import type { ExampleContent } from "../lib/example";
 
-export const CODE = "# Print even numbers up to 20.";
+export const CODE = `# Homework 3: print the prime numbers below 50.
+for n in range(2, 50):
+    if n % 2 != 0:
+        print(n, end=" ")`;
 
 export default {
   description:
-    "A form with a playground in it. The student writes and runs a Python program, then hands it in with their name.",
+    "A form with a playground in it. The student writes a Python program, runs it and hands it in with their name.",
   tries: [
-    ["pencil-line", "Write the program, and run it as often as you like"],
-    ["send", "Hand in sends it like any other field of the form"],
+    ["pencil-line", "Correct the program and run it again: 9 and 15 are not prime"],
+    ["send", "Enter a name and press Hand in: the form sends the program"],
   ],
   sources: [
     {
@@ -15,7 +18,7 @@ export default {
       language: "html",
       code: `<form method="post" action="/hand-in">
   <label>Your name <input name="student" required></label>
-  <paidia-playground id="homework" name="program" language="python">
+  <paidia-playground id="homework" name="program" language="python" tabs="run">
     <pre><code>${CODE}</code></pre>
   </paidia-playground>
   <button>Hand in</button>
@@ -26,6 +29,7 @@ export default {
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
 import { handIn } from "./actions.ts";
+import { primes } from "./programs.ts";
 
 export function Homework() {
   return (
@@ -37,7 +41,8 @@ export function Homework() {
         id="homework"
         name="program"
         language="python"
-        defaultValue="${CODE}"
+        tabs="run"
+        defaultValue={primes}
       />
       <button>Hand in</button>
     </form>
@@ -61,6 +66,6 @@ def hand_in():
     return "Thank you."`,
     },
   ],
-  note: "This site has no server, so the page shows what yours would get. For a grade, run the tests on your server.",
+  note: "This site has no server, so the page shows what yours would receive. For a grade, run the tests on your server.",
   docs: ["input-and-files", "exercises"],
 } satisfies ExampleContent;

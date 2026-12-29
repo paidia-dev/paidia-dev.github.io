@@ -1,19 +1,20 @@
 import type { ExampleContent } from "../lib/example";
 
-const PROGRAM = `import sys
+const PROGRAM = `# Version and platform of Python
+import platform
 
-version = sys.version.split()[0]
-print("Hello from GitHub Pages")
-print("Python", version, "runs in your browser")`;
+print("Python: ", platform.python_version())
+print("Machine:", platform.machine())
+print("System: ", platform.system())`;
 
 export default {
   description:
-    "A Python playground on GitHub Pages, which sends no headers: the page, and the workflow that builds and deploys it.",
-  play: { id: "hello", language: "python", code: PROGRAM },
+    "A Python playground on GitHub Pages: the page, and the workflow that builds and deploys it.",
+  play: { id: "platform", language: "python", tabs: "run", code: PROGRAM },
   tries: [
-    ["globe", "This page is on GitHub Pages too. Press Run"],
-    ["server-off", "The program runs in the browser, so files are all you host"],
-    ["shield-check", "The page carries its policy itself, first in its head"],
+    ["globe", "Press Run: this page is on GitHub Pages too"],
+    ["server-off", "The program runs in the browser, so your host only serves files"],
+    ["shield-check", "The page sets its content security policy in its own head"],
   ],
   sources: [
     {
@@ -28,12 +29,12 @@ export default {
         style-src 'self'; connect-src 'self';
         frame-src 'self'; img-src 'self' blob:">
     <meta name="viewport" content="width=device-width">
-    <title>Hello</title>
+    <title>Python</title>
     <link rel="stylesheet" href="paidia/element/static.css">
     <script type="module" src="paidia/element/define.js"></script>
   </head>
   <body>
-    <paidia-playground id="hello" language="python">
+    <paidia-playground id="platform" language="python" tabs="run">
       <pre><code>${PROGRAM}</code></pre>
     </paidia-playground>
   </body>
@@ -94,6 +95,6 @@ export default defineConfig({
     },
   ],
   noteUnderProgram: true,
-  note: `GitHub Pages lets a site send no headers of its own. The sandbox holds without them, and <a href="/about/">a few other protections are missing</a>.`,
+  note: `A site on GitHub Pages cannot send headers of its own. The sandbox works without them, but <a href="/about/">a few other protections are missing</a>.`,
   docs: ["hosts", "course"],
 } satisfies ExampleContent;

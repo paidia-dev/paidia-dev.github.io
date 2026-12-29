@@ -1,0 +1,13 @@
+/* The picture stands above the code, on a wide page beside it. */
+.moving {
+  display: grid;
+  gap: 1rem;
+}
+.moving > * {
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .moving {
+    grid-template-columns: 1fr 1fr;
+  }
+}

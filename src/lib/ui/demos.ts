@@ -1,7 +1,8 @@
 // The demos of the front page that a script of the page drives: the presets, the
-// slider that changes a program, the drawn editor that gives way to a real one,
+// slider that changes a program and the moon, the drawn editor that gives way to a real one,
 // and the proof.
 import type { PaidiaPlaygroundElement } from "@paidia/core/element";
+import { litMoon } from "../moon.ts";
 import { openProof } from "./proof.ts";
 
 const look = document.querySelector<HTMLElement>("[data-look]");
@@ -11,32 +12,22 @@ for (const preset of document.querySelectorAll<HTMLInputElement>('input[name="pr
   });
 
 const slider = document.querySelector<HTMLInputElement>("[data-slider]");
-const program = document.querySelector<PaidiaPlaygroundElement>("#triangle");
-const dots = document.querySelector<HTMLElement>("[data-dots]");
-if (slider && program && dots) {
+const program = document.querySelector<PaidiaPlaygroundElement>("#moon");
+const lit = document.querySelector("[data-lit]");
+if (slider && program && lit) {
   // The first Run is the reader's: until then the slider only writes the program.
   let ran = false;
   program.addEventListener("playground-items", () => {
     ran = true;
   });
-  const show = () => {
-    const n = slider.valueAsNumber;
-    dots.replaceChildren(
-      ...Array.from({ length: n }, (_, column) => {
-        const bar = document.createElement("i");
-        bar.style.setProperty("--n", String(column + 1));
-        return bar;
-      }),
-    );
-    slider.style.setProperty("--share", `${((n - 1) / 11) * 100}%`);
-    if (slider.nextElementSibling) slider.nextElementSibling.textContent = String(n);
-    return n;
-  };
   slider.addEventListener("input", () => {
-    program.value = `n = ${show()}\nprint(n * (n + 1) // 2)`;
+    const night = slider.valueAsNumber;
+    lit.setAttribute("d", litMoon(night));
+    slider.style.setProperty("--share", `${(night / 29) * 100}%`);
+    if (slider.nextElementSibling) slider.nextElementSibling.textContent = String(night);
+    program.value = program.value.replace(/night = \d+/, `night = ${night}`);
     if (ran) void program.run("run");
   });
-  show();
 }
 
 const drawn = document.querySelector<HTMLElement>("[data-drawn]");
@@ -59,4 +50,4 @@ if (drawn && real && kinds) {
   for (const kind of kinds) kind.addEventListener("click", () => swap(false));
 }
 
-openProof("#proof", { line: 2, character: 11 });
+openProof("#proof", { line: 3, character: 6 });

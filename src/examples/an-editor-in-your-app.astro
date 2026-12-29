@@ -4,21 +4,20 @@
 import { OwnApp } from "../islands/OwnApp.tsx";
 import { staticPlayground } from "../lib/static-playground";
 import { PROGRAMS } from "./an-editor-in-your-app";
+import { meadow } from "./files/meadow";
 
-const code = PROGRAMS.Squares;
+const code = PROGRAMS.Arrows;
 ---
 
 <div class="app">
   <OwnApp client:only="solid-js" programs={PROGRAMS}>
     <div class="own-app" slot="fallback">
+      <pre class="meadow" role="img" aria-label="A meadow with a bee and a flower">{meadow("")}</pre>
       <div class="options">
         {Object.keys(PROGRAMS).map((name) => <span class="choice">{name}</span>)}
       </div>
       <Fragment set:html={staticPlayground("own-app", "python", code)} />
-      <dl>
-        <div><dt>Characters</dt><dd>{code.length}</dd></div>
-        <div><dt>Last result</dt><dd class="mono">none yet</dd></div>
-      </dl>
+      <p>{code.length} characters</p>
     </div>
   </OwnApp>
 </div>
@@ -36,22 +35,13 @@ const code = PROGRAMS.Squares;
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
     }
-    .app :global(dl) {
-      display: grid;
-      gap: 0.25rem;
+    .app :global(.meadow) {
+      font-size: clamp(1.75rem, 9cqi, 3rem);
+      line-height: 1.2;
     }
-    .app :global(dl > div) {
-      display: grid;
-      grid-template-columns: 7rem minmax(0, 1fr);
-      gap: 1rem;
-    }
-    .app :global(dt) {
+    .app :global(p) {
       color: var(--color-soft);
-    }
-    .app :global(dd) {
       font-variant-numeric: tabular-nums;
-      font-weight: 600;
-      overflow-wrap: anywhere;
     }
   }
 </style>

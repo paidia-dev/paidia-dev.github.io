@@ -1,35 +1,53 @@
 import type { ExampleContent } from "../lib/example";
 
-const LIBRARY = `def area(width, height):
-    return width * height
+const LIBRARY = `BARS = "▁▂▃▄▅▆▇█"
 
 
-def draw(width, height):
-    return "\\n".join(["▒▒" * width] * height)`;
+def spark(numbers):
+    """Return the numbers as a sparkline."""
+    step = max(numbers) / 7
+    return "".join(BARS[round(n / step)] for n in numbers)
+
+
+def progress(done, whole, width=20):
+    """Return a progress bar with its percentage."""
+    full = round(width * done / whole)
+    return "█" * full + "░" * (width - full) + f" {done / whole:.0%}"`;
 
 /** The examples of the page, in reading order (your-library-in-every-example.astro draws them). */
 export const EXAMPLES = [
-  { id: "area", code: "from shapes import area\n\nprint(area(6, 3))" },
-  { id: "draw", code: "from shapes import draw\n\nprint(draw(6, 3))" },
+  {
+    id: "spark",
+    code: `from bars import spark
+
+steps = [4200, 8100, 3900, 12400, 6000, 9800, 2100]
+print("Steps this week:", spark(steps))`,
+  },
+  {
+    id: "progress",
+    code: `from bars import progress
+
+print("Pages:", progress(212, 320))`,
+  },
 ] as const;
 
 /** An example with the library as a file beside it, in the notation of the notes. */
 export const withLibrary = (code: string) =>
-  `# @filename: shapes.py\n${LIBRARY}\n# @filename: main.py\n${code}`;
+  `# @filename: bars.py\n${LIBRARY}\n# @filename: main.py\n${code}`;
 
 export default {
   description:
-    "Every example of a library's documentation can import the library, and its source is there to open and read.",
+    "Every example in the documentation of a library can import the library, and the reader can open its source.",
   tries: [
-    ["file-code", "Open shapes.py above the code to read the library"],
-    ["pencil", "Write another call: the editor knows area and draw"],
+    ["file-code", "Open bars.py above the code to read the source of the library"],
+    ["pencil", "Type progress( in an example: the editor shows its parameters"],
   ],
   sources: [
     {
       name: "index.html",
       language: "html",
       code: `${EXAMPLES.map(
-        ({ code }) => `<paidia-playground class="shapes" language="python">
+        ({ code }) => `<paidia-playground class="bars" language="python" tabs="run">
   <pre><code>${code}</code></pre>
 </paidia-playground>`,
       ).join("\n")}
@@ -38,24 +56,24 @@ export default {
     {
       name: "library.js",
       language: "js",
-      code: `const answer = await fetch("/shapes.py");
-const files = [{ name: "shapes.py", text: await answer.text() }];
+      code: `const answer = await fetch("/bars.py");
+const files = [{ name: "bars.py", text: await answer.text() }];
 
-for (const playground of document.querySelectorAll(".shapes")) {
+for (const playground of document.querySelectorAll(".bars")) {
   playground.files = files;
 }`,
     },
-    { name: "shapes.py", language: "python", code: LIBRARY },
+    { name: "bars.py", language: "python", code: LIBRARY },
     {
       name: "React",
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
-import shapes from "./shapes.py?raw"; // the file's text, with Vite
+import bars from "./bars.py?raw"; // the file's text, with Vite
 
-const files = [{ name: "shapes.py", text: shapes }];
+const files = [{ name: "bars.py", text: bars }];
 
 export function Example({ code }: { code: string }) {
-  return <Playground language="python" defaultValue={code} files={files} />;
+  return <Playground language="python" tabs="run" defaultValue={code} files={files} />;
 }`,
     },
   ],

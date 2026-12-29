@@ -10,17 +10,17 @@ import "./files/slides.css";
   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must take the keyboard's focus */}
   <section class="slides" tabindex="0" aria-label="Slides">
     <section class="first">
-      <h2>Recursion</h2>
-      <p>A function that calls itself</p>
+      <h2>First digits</h2>
+      <p>In many data sets, 30 % of the numbers begin with the digit 1. This is Benford's law.</p>
     </section>
     <section>
-      <h2>How many ways up the stairs?</h2>
-      <p>You take one step at a time, or two.</p>
-      <Play id="stairs" language="python" editor="basic" code={CODE} />
+      <h2>Powers of two</h2>
+      <p>The first digits of 1, 2, 4, 8, 16 and so on, up to 2<sup>999</sup></p>
+      <Play id="first-digit" language="python" editor="basic" tabs="run" code={CODE} />
     </section>
     <section>
-      <h2>What does it cost?</h2>
-      <p>Each call makes two more. Go back, and try 25 steps.</p>
+      <h2>Where it is used</h2>
+      <p>The amounts on invoices follow Benford's law too. Invented amounts often do not, so auditors test for it.</p>
     </section>
   </section>
   <div class="deck-bar only-scripts">
@@ -60,6 +60,23 @@ import "./files/slides.css";
     h2 {
       font: 850 2em / 1.05 var(--font-display);
       letter-spacing: -0.012em;
+    }
+    /* The places beside each other, until the editor is there. */
+    @media (width >= 60rem) {
+      .deck :global(#first-digit:not(:state(mounted))) {
+        display: grid;
+        grid-template: auto auto 1fr / 3fr 2fr;
+        padding-bottom: 1px;
+      }
+      .deck :global(#first-digit:not(:state(mounted)))::before {
+        grid-column: 1 / -1;
+      }
+      .deck :global(#first-digit:not(:state(mounted)) > pre) {
+        grid-area: 2 / 1 / 4;
+      }
+      .deck :global(#first-digit:not(:state(mounted)))::after {
+        grid-area: 2 / 2 / span 2;
+      }
     }
     .first {
       background: light-dark(var(--color-lime), #0d1b3a);

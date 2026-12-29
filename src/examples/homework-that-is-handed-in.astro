@@ -13,7 +13,7 @@ import { CODE } from "./homework-that-is-handed-in";
   <button class="button dark only-scripts" type="submit">Hand in</button>
 </form>
 <section class="server only-scripts" aria-labelledby="server" data-server>
-  <h2 class="title-small" id="server">What your server gets</h2>
+  <h2 class="title-small" id="server">What your server receives</h2>
   <p data-waiting>Nothing yet.</p>
   <dl hidden>
     <dt class="mono">student</dt>
@@ -22,7 +22,7 @@ import { CODE } from "./homework-that-is-handed-in";
     <dd class="mono" data-field="program"></dd>
   </dl>
 </section>
-<script is:inline type="module" src="/paidia/element/define.js"></script>
+<script is:inline type="module" src="/paidia/element/sandbox.js"></script>
 <script>
   import "../lib/ui/hand-in.ts";
 </script>

@@ -1,24 +1,25 @@
 import type { ExampleContent } from "../lib/example";
 
-const TABLES = `CREATE TABLE book (title TEXT, author TEXT, year INTEGER);
-INSERT INTO book VALUES
-  ('Emma', 'Austen', 1815),
-  ('Persuasion', 'Austen', 1817),
-  ('Middlemarch', 'Eliot', 1871),
-  ('Dracula', 'Stoker', 1897);`;
-const QUERY = `SELECT author, count(*) AS books, min(year) AS earliest
-FROM book
-GROUP BY author
-ORDER BY books DESC, earliest;`;
+const TABLES = `CREATE VIEW animal (name, bpm, years) AS VALUES
+  ('hamster', 450, 3), ('rabbit', 205, 9), ('cat', 150, 15),
+  ('human', 65, 80), ('cow', 65, 22), ('elephant', 30, 70),
+  ('whale', 20, 80);`;
+const QUERY = `-- Heartbeats in a lifetime
+-- bpm: beats per minute, years: life expectancy
+SELECT name, bpm, years,
+  round(bpm * 60.0 * 24 * 365 * years / 1e9, 1)
+    AS billions
+FROM animal
+ORDER BY bpm DESC;`;
 
 export default {
   description:
-    "The reader asks a small database questions in SQL and sees each answer as a table. The tables are made by code of yours that runs first.",
-  play: { id: "books", language: "sql", code: QUERY, setup: TABLES, precompute: true },
+    "The reader queries a small database in SQL and sees each result as a table. Code of yours, which runs first, creates the tables.",
+  play: { id: "hearts", language: "sql", code: QUERY, setup: TABLES, precompute: true },
   tries: [
-    ["table", "Schema shows the table's columns"],
-    ["eye", "The line above the code opens what makes the table"],
-    ["rotate-ccw", "Delete rows without harm: each Run begins anew"],
+    ["heart-pulse", "Change the last line to ORDER BY billions DESC: humans come first"],
+    ["eye", "Open the line above the code to see how the table is created"],
+    ["table", "Open Schema to see the tables and their columns"],
   ],
   sources: [
     {
@@ -46,15 +47,15 @@ ${QUERY}
       name: "React",
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
-import tables from "./books.sql?raw"; // the file's text, with Vite
+import tables from "./animals.sql?raw"; // the file's text, with Vite
 
 const query = \`${QUERY}\`;
 
-export function Books() {
+export function Hearts() {
   return <Playground language="sql" setup={tables} defaultValue={query} />;
 }`,
     },
   ],
-  note: "The database is SQLite in the reader's browser, not one of yours.",
+  note: "The database is SQLite in the reader's browser. It is not connected to a database on your server.",
   docs: ["notebooks", "outputs"],
 } satisfies ExampleContent;

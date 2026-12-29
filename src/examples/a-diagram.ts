@@ -1,25 +1,30 @@
 import type { ExampleContent } from "../lib/example";
 
-const CODE = `digraph {
-  rankdir=LR
-  node [shape=box, style=rounded]
+const CODE = `// Troubleshooting a lamp
+digraph {
+  node [shape=box, style="rounded,filled",
+        fontcolor=black, fillcolor="#ffd479"]
+  plug [label="Is the lamp plugged in?"]
+  bulb [label="Does a new bulb work?"]
 
-  code   [label="Code"]
-  tests  [label="Tests"]
-  review [label="Review"]
-  main   [label="Release"]
+  node [fillcolor="#9be7a5"]
+  put  [label="Plug it in"]
+  keep [label="Keep the new bulb"]
+  fix  [label="Repair the lamp"]
 
-  code -> tests -> review -> main
-  tests -> code  [label="red", style=dashed]
+  plug -> put  [label=" no"]
+  plug -> bulb [label=" yes"]
+  bulb -> keep [label=" yes"]
+  bulb -> fix  [label=" no"]
 }`;
 
 export default {
   description:
-    "A diagram that is written as text, in the language of Graphviz. The drawing follows as the reader types, and each part of it leads to its lines.",
-  play: { id: "release", language: "dot", code: CODE, precompute: true },
+    "A flowchart written as text in the language of Graphviz. The drawing follows as the reader types, and each part of it leads to its lines.",
+  play: { id: "lamp", language: "dot", code: CODE, precompute: true },
   tries: [
-    ["mouse-pointer-click", "Press a box: its places in the text are marked"],
-    ["pencil-line", "Add a line such as review -> code"],
+    ["mouse-pointer-click", "Press a box: its lines in the code are marked"],
+    ["pencil-line", "Add rankdir=LR below digraph {: the chart runs from left to right"],
   ],
   sources: [
     {
@@ -40,10 +45,10 @@ ${CODE}
       name: "React",
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
-import release from "./release.gv?raw"; // the file's text, with Vite
+import lamp from "./lamp.gv?raw"; // the file's text, with Vite
 
-export function Release() {
-  return <Playground language="dot" defaultValue={release} />;
+export function Lamp() {
+  return <Playground language="dot" defaultValue={lamp} />;
 }`,
     },
   ],

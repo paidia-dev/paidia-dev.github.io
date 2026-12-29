@@ -1,43 +1,58 @@
 import type { ExampleContent } from "../lib/example";
 
-const START = `def leap(year):
-    return year % 4 == 0 and year % 100 != 0`;
-const TESTS = `def test_2024():
-    assert leap(2024)
-def test_1900():
-    assert not leap(1900)
-def test_2000():
-    assert leap(2000)`;
-const HINT = "What is special about a year that 400 divides?";
-const SOLUTION = `def leap(year):
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)`;
+const START = `# Caesar cipher: decode a text whose letters
+# were shifted three places forward.
+def decode(text):
+    plain = ""
+    for letter in text:
+        if letter != " ":
+            letter = chr(ord(letter) - 3)
+        plain += letter
+    return plain
+
+print(decode("wkh txlfn eurzq ira"))`;
+const TESTS = `def test_shifts_letters_back():
+    assert decode("def") == "abc"
+def test_keeps_spaces():
+    assert decode("d d") == "a a"
+def test_wraps_from_a_to_z():
+    assert decode("abc") == "xyz"`;
+const HINTS = [
+  "x, y and z are encoded as a, b and c.",
+  "With `% 26` the positions wrap around from a to z.",
+];
+const SOLUTION = START.replace(
+  "chr(ord(letter) - 3)",
+  'chr((ord(letter) - ord("a") - 3) % 26 + ord("a"))',
+);
 
 export default {
   description:
-    "A Python exercise with hidden tests, a hint and a solution. The reader presses Check and sees which tests pass.",
+    "A Python exercise with hidden tests, hints and a solution. The reader presses Check and sees which tests pass.",
   play: {
-    id: "leap",
+    id: "caesar",
     language: "python",
+    tabs: "run check",
     code: START,
     tests: TESTS,
-    hints: [HINT],
+    hints: HINTS,
     solution: SOLUTION,
   },
   tries: [
-    ["list-checks", "Check runs tests that the reader does not see"],
-    ["lightbulb", "Hints open one at a time"],
-    ["eye", "Solution shows the changed lines"],
+    ["play", "Press Run: the last letter of the message is wrong"],
+    ["list-checks", "Press Check: two hidden tests pass and one fails"],
+    ["eye", "Press Solution to see the corrected line"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<paidia-playground id="leap" language="python">
+      code: `<paidia-playground id="caesar" language="python" tabs="run check">
   <pre><code>${START}</code></pre>
   <template data-tests>
 ${TESTS}
   </template>
-  <template data-hint>${HINT}</template>
+${HINTS.map((hint) => `  <template data-hint>${hint}</template>`).join("\n")}
   <template data-solution>
 ${SOLUTION}
   </template>
@@ -50,15 +65,13 @@ ${SOLUTION}
 ${TESTS}
 \`\`\`
 
-\`\`\`python hint
-${HINT}
-\`\`\`
+${HINTS.map((hint) => `\`\`\`python hint\n${hint}\n\`\`\``).join("\n\n")}
 
 \`\`\`python solution
 ${SOLUTION}
 \`\`\`
 
-\`\`\`python playground
+\`\`\`python playground tabs="run check"
 ${START}
 \`\`\``,
     },
@@ -66,13 +79,14 @@ ${START}
       name: "React",
       language: "tsx",
       code: `import { Playground } from "@paidia/react";
-import { hints, solution, start, tests } from "./leap.ts";
+import { hints, solution, start, tests } from "./caesar.ts";
 
-export function Leap() {
+export function Caesar() {
   return (
     <Playground
-      id="leap"
+      id="caesar"
       language="python"
+      tabs="run check"
       defaultValue={start}
       tests={tests}
       hints={hints}

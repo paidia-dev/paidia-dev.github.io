@@ -1,4 +1,5 @@
 // The examples for teaching and for articles: what their own scripts and controls do.
+import { playground } from "@paidia/core/testing";
 import { expect, test } from "./fixtures.ts";
 import { ready } from "./helpers.ts";
 
@@ -31,21 +32,21 @@ test("the homework shows what a server would get, once it has a name", async ({ 
 
 test("the work is still there after the page loads again, until Reset", async ({ page }) => {
   await page.goto("/examples/work-that-is-still-there-tomorrow/");
-  const project = page.locator("#project");
-  await ready(page, "#project");
-  await project.getByRole("textbox").click();
+  const words = page.locator("#words");
+  await ready(page, "#words");
+  await words.getByRole("textbox").click();
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.type("print(42)");
   await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage))).toContain("print(42)");
   await page.getByRole("link", { name: "Load this page again" }).click();
-  await expect(project.getByRole("textbox")).toHaveText("print(42)");
-  await project.getByRole("button", { name: "Reset" }).click();
-  await expect(project.getByRole("textbox")).toContainText("This is");
+  await expect(words.getByRole("textbox")).toHaveText("print(42)");
+  await words.getByRole("button", { name: "Reset" }).click();
+  await expect(words.getByRole("textbox")).toContainText("My Italian");
 });
 
 test("the worksheet has lines and no buttons on paper, and is printed alone", async ({ page }) => {
   await page.goto("/examples/a-worksheet-to-print/");
-  const run = page.locator("#list-1").getByRole("button", { name: /^Run/ });
+  const run = page.locator("#task-1").getByRole("button", { name: /^Run/ });
   const lines = page.locator(".lines").first();
   await expect(run).toBeVisible();
   await expect(lines).toBeHidden();
@@ -62,8 +63,8 @@ test("the worksheet has lines and no buttons on paper, and is printed alone", as
 
 test("the steps of the run are there without a press", async ({ page }) => {
   await page.goto("/examples/the-steps-of-a-run/");
-  await ready(page, "#fact");
-  const steps = page.locator("paidia-output");
+  await ready(page, "#sort");
+  const steps = page.locator("#sort [part~=output]");
   await expect(steps).toContainText("Step 1 of");
   await steps.getByRole("button", { name: "Next" }).click();
   await expect(steps).toContainText("Step 2 of");
@@ -78,13 +79,13 @@ test("a phrase of the text marks its place in the code", async ({ page }) => {
 
 test("the experiment runs with the noise that the reader sets", async ({ page }) => {
   await page.goto("/examples/an-experiment-with-settings/");
-  await ready(page, "#bell");
-  const noise = page.locator("#bell").getByLabel(/Noise/);
+  await ready(page, "#ghz");
+  const noise = page.locator("#ghz").getByLabel(/Noise/);
   await expect(noise).toHaveValue("5");
   await noise.fill("0");
-  await page.locator("#bell").getByRole("button", { name: /^Run/ }).click();
-  const output = page.locator("#bell [part~=output]");
-  await expect(output.getByRole("img", { name: /00/ })).toBeVisible();
+  await page.locator("#ghz").getByRole("button", { name: /^Run/ }).click();
+  const output = page.locator("#ghz [part~=output]");
+  await expect(output.getByRole("img", { name: /000/ })).toBeVisible();
 });
 
 test("a tune is drawn at once and sounds only on the reader's press", async ({ page }) => {
@@ -92,19 +93,39 @@ test("a tune is drawn at once and sounds only on the reader's press", async ({ p
   await ready(page, "#tune");
   const output = page.locator("#tune [part~=output]").first();
   await expect(output.getByRole("button", { name: "Play" })).toBeVisible();
-  await expect(page.locator("#tune").getByRole("button", { name: /^bar 1, beat 1/ })).toBeVisible();
+  await expect(
+    page.locator("#tune").getByRole("button", { name: /^Flute, bar 1, beat 1$/ }),
+  ).toBeVisible();
 });
 
-test("the result follows the sliders after the reader's first Run", async ({ page }) => {
+test("the drawing follows the sliders", async ({ page }) => {
   await page.goto("/examples/a-result-with-a-slider/");
-  const result = page.locator("paidia-output");
-  await expect(result).toContainText("14,009");
-  await page.getByRole("slider", { name: "Years" }).fill("20");
-  await expect(result).toContainText("14,009");
-  await result.getByRole("button", { name: /^Run/ }).click();
-  await expect(result).toContainText("32,912");
-  await page.getByRole("slider", { name: "Years" }).fill("10");
-  await expect(result).toContainText("14,009");
+  const drawing = page.locator("paidia-output [part~=output]").getByRole("img").first();
+  await expect(drawing).toBeVisible();
+  const flower = playground(page, "#sunflower");
+  const size = async () => JSON.stringify(await flower.output("run")).length;
+  const full = await size();
+  await page.getByRole("slider", { name: "Seeds" }).fill("10");
+  await expect.poll(size).toBeLessThan(full / 2);
+});
+
+test("the story goes on with the reader's choice", async ({ page }) => {
+  await page.goto("/examples/a-story-with-choices/");
+  await ready(page, "#flood");
+  const story = page.locator("paidia-output");
+  await story.getByRole("button", { name: /^Sound the siren/ }).click();
+  await story.getByRole("button", { name: /^Send the buses/ }).click();
+  await story.getByRole("button", { name: /^Fill sandbags/ }).click();
+  await expect(story).toContainText("All are safe.");
+});
+
+test("the chess game is in the page, and a move leads to its board", async ({ page }) => {
+  await page.goto("/examples/a-chess-game/");
+  await ready(page, "#immortal");
+  const board = page.locator("#immortal [part~=output]");
+  await expect(board).toContainText("Step 1 of 46");
+  await board.getByRole("button", { name: "Next" }).click();
+  await expect(board).toContainText("White's pawn goes from e2 to e4.");
 });
 
 test("the change is shown side by side or in one block", async ({ page }) => {
@@ -113,7 +134,7 @@ test("the change is shown side by side or in one block", async ({ page }) => {
   await page.getByRole("tab", { name: "In one block" }).click();
   await expect(page.locator("#after")).toBeHidden();
   await ready(page, "#change");
-  await expect(page.locator("#change")).toContainText("words.entries()");
+  await expect(page.locator("#change")).toContainText("const from =");
 });
 
 test("the code of an answer runs on the reader's press, and no script starts it before", async ({
@@ -126,5 +147,5 @@ test("the code of an answer runs on the reader's press, and no script starts it 
   await script.click();
   await expect(page.locator("[data-said]")).toHaveText("Refused: the code is not the page's own.");
   await answer.getByRole("button", { name: /^Run/ }).click();
-  await expect(answer).toContainText("'to': 2");
+  await expect(answer).toContainText("1,590 cm²");
 });

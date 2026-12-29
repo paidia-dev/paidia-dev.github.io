@@ -1,17 +1,18 @@
 import type { ExampleContent } from "../lib/example";
 
-export const CODE = `# 272 eruptions of a geyser. The data comes with R.
-hist(faithful$waiting,
-     breaks = 20, col = "steelblue", border = "white",
-     main = "Waiting for Old Faithful",
-     xlab = "Minutes between two eruptions")`;
+export const CODE = `# Waiting times between eruptions
+# of the Old Faithful geyser
+hist(faithful$waiting, breaks = 20,
+     col = "#ff7a45", border = "white",
+     main = "Old Faithful",
+     xlab = "Waiting time (minutes)")`;
 
 export default {
   description:
-    "An R program that draws a histogram. The chart is in the page from the start, and the reader can change it.",
+    "An R program that draws a histogram of the waiting times between eruptions of a geyser. The chart is in the page from the start, and the reader can change it.",
   tries: [
-    ["zap", "The chart was drawn when this site was built"],
-    ["sliders-horizontal", "Change the 20 to 40 or the colour, and press Run"],
+    ["zap", "The chart was drawn when the site was built"],
+    ["pencil-line", "Set breaks to 5 and press Run: the bars get wider"],
   ],
   sources: [
     {

@@ -2,14 +2,15 @@ import type { ExampleContent } from "../lib/example";
 
 // The framework's template of a language, templates/typescript/. Its source.json and its server
 // are shown short, with one output, no hover and no completion.
-const PROGRAM = `-- two applied to the identity
-id = \\x. x;
-two = \\f. \\x. f (f x);
-two id`;
+const PROGRAM = `-- Church booleans
+true = \\x. \\y. x;
+false = \\x. \\y. y;
+not = \\b. b false true;
+not true`;
 
 export default {
   description:
-    "The λ-calculus from Paidia's template, running: the commands to copy it, its description, its server and its page.",
+    "The λ-calculus from Paidia's template: the commands to copy it, its description, its server and its page.",
   play: {
     id: "terms",
     language: "lambda-template",
@@ -18,9 +19,9 @@ export default {
     start: "edit",
   },
   tries: [
-    ["delete", "Delete a dot, and the editor marks the error"],
+    ["delete", "Delete a dot: the editor marks the error"],
     ["footprints", "Press Run, then open Reduction to go through the steps"],
-    ["wand-sparkles", "Colours, errors and results are all the template's own"],
+    ["wand-sparkles", "The template defines the colours, the errors and the results"],
   ],
   sources: [
     {
@@ -138,6 +139,6 @@ serve({
 </paidia-playground>`,
     },
   ],
-  note: "An interpreter in JavaScript or TypeScript runs as it is. One in another language needs a build for WebAssembly, or a server.",
+  note: "An interpreter in JavaScript or TypeScript runs without changes. One in another language needs a WebAssembly build or a server.",
   docs: ["guide", "protocol"],
 } satisfies ExampleContent;

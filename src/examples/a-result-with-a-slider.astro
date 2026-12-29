@@ -1,24 +1,24 @@
 ---
-// Sliders and the result alone. The program is in the page and hidden: the reader's file savings.js
+// Sliders and the result alone. The program is in the page and hidden: the reader's file sunflower.js
 // writes the sliders' values into it. An output that names a playground loads it, so `load` is not needed here.
 // Without scripts the page shows the program and its result instead.
 import Play from "../components/Play.astro";
 import { CODE, SLIDERS } from "./a-result-with-a-slider";
 ---
 
-<div class="savings">
+<div class="flower">
   <div class="sliders only-scripts">
     {SLIDERS.map(({ label, ...slider }) => (
       <label><span>{label}</span><input type="range" autocomplete="off" {...slider} /><output>{slider.value}</output></label>
     ))}
   </div>
-  <paidia-output class="only-scripts" for="savings" output="run" controls></paidia-output>
+  <paidia-output class="only-scripts" for="sunflower" output="run"></paidia-output>
   <div class="program">
-    <Play id="savings" language="python" editor="none" code={CODE} precompute />
+    <Play id="sunflower" language="logo" editor="none" code={CODE} precompute />
   </div>
 </div>
 <script>
-  import "./files/savings.js";
+  import "./files/sunflower.js";
 
   // The part of the track before the knob has a colour of its own.
   for (const slider of document.querySelectorAll<HTMLInputElement>(".sliders input")) {
@@ -33,7 +33,7 @@ import { CODE, SLIDERS } from "./a-result-with-a-slider";
 
 <style>
   @layer components {
-    .savings {
+    .flower {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1.5rem;
@@ -44,7 +44,7 @@ import { CODE, SLIDERS } from "./a-result-with-a-slider";
     }
     label {
       display: grid;
-      grid-template-columns: 8.5rem minmax(0, 1fr) 3ch;
+      grid-template-columns: 3.5rem minmax(0, 1fr) 5ch;
       align-items: center;
       gap: 0.875rem;
       min-height: 2.75rem;
@@ -74,10 +74,17 @@ import { CODE, SLIDERS } from "./a-result-with-a-slider";
     input::-moz-range-track {
       background: none;
     }
-    /* The result's place, before the element draws it. */
+    paidia-output {
+      --pg-output-max-height: none;
+    }
+    /* The sliders change it: at its full size it would be out of their sight. */
+    paidia-output::part(full-size) {
+      display: none;
+    }
+    /* The picture's place, before the element draws it. */
     paidia-output:not(:state(mounted)) {
       display: block;
-      min-height: 8.6875rem;
+      aspect-ratio: 1;
       border: 1px solid var(--pg-border);
       border-radius: var(--radius-lg);
     }

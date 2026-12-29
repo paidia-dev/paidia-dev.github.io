@@ -1,15 +1,13 @@
 ---
 // The page and its style sheet, a playground each, and beside them the page as it is drawn.
 import Play from "../components/Play.astro";
-import PlayWith from "../components/PlayWith.astro";
 import { PAGE, STYLE } from "./a-web-page-beside-its-source";
 ---
 
 <div class="beside">
-  <PlayWith id="card" language="html" code={PAGE} files={[{ name: "card.css", from: "style" }]}
-    attributes={{ tabs: "none", precompute: true }} />
+  <Play id="ticket" language="html" code={PAGE} files={[{ name: "ticket.css", from: "style" }]} tabs="none" precompute />
   <Play id="style" language="css" code={STYLE} tabs="none" toolbar="reset" />
-  <paidia-output class="only-scripts" for="card" output="page"></paidia-output>
+  <paidia-output class="only-scripts" for="ticket" output="page"></paidia-output>
 </div>
 
 <style>

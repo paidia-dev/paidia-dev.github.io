@@ -10,10 +10,10 @@ console.log(prices);`,
 
 export default {
   description:
-    "A page of documentation in Markdown whose code blocks the reader can change and run, each with its result from the start.",
+    "A page of documentation in Markdown. The reader can change and run each code block, and each shows its result from the start.",
   tries: [
-    ["play", "Every block has a Run button"],
-    ["pencil", "Change a price, then run it again"],
+    ["play", "Every code block has a Run button"],
+    ["pencil", "Change a price and press Run"],
   ],
   sources: [
     {
@@ -21,13 +21,13 @@ export default {
       language: "md",
       code: `## toSorted()
 
-\`toSorted()\` gives a sorted copy. The list itself stays as it is.
+\`toSorted()\` returns a sorted copy. The array itself does not change.
 
 \`\`\`js playground precompute
 ${BLOCKS[0]}
 \`\`\`
 
-Without a function it compares the values as texts:
+Without a function, the values are compared as strings:
 
 \`\`\`js playground precompute
 ${BLOCKS[1]}
@@ -54,6 +54,6 @@ export default defineConfig({
   data-upgrade="pre > code[class*='language-']"></script>`,
     },
   ],
-  note: "With the script tag, the results come after Run. Those that are there from the start need the plugin or a step after the build.",
+  note: "With the script tag alone, a result shows after Run. Results from the start need the plugin or a step after the build.",
   docs: ["fences", "generators"],
 } satisfies ExampleContent;

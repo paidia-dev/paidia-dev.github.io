@@ -1,72 +1,43 @@
 import type { ExampleContent } from "../lib/example";
 
-export const CODE = `# 3! by recursion: each call keeps its number on the stack.
-        li   a0, 3
-        call fact
-        li   a7, 1          # print a0
-        ecall
-        li   a7, 10         # end
-        ecall
-
-fact:   addi sp, sp, -8
-        sw   ra, 4(sp)      # where to go on afterwards
-        sw   a0, 0(sp)
-        addi a0, a0, -1
-        beqz a0, last
-        call fact
-        lw   t0, 0(sp)
-        mul  a0, a0, t0
-        j    back
-last:   li   a0, 1
-back:   lw   ra, 4(sp)
-        addi sp, sp, 8
-        ret`;
+const CODE = `# Insertion sort
+numbers = [5, 2, 4, 1, 3]
+for i in range(1, len(numbers)):
+    number = numbers[i]
+    while i > 0 and numbers[i - 1] > number:
+        numbers[i] = numbers[i - 1]
+        i -= 1
+    numbers[i] = number
+print(numbers)`;
 
 export default {
   description:
-    "A RISC-V program that the reader goes through one instruction at a time, forward and back, with the registers and the stack after each.",
-  wide: true,
+    "A Python program that the reader goes through one step at a time, forward and back. A drawing shows the list and the variables at each step.",
+  play: { id: "sort", language: "python", tabs: "diagram", code: CODE, precompute: true },
   tries: [
-    ["footprints", "Press Next, and see each call put its number on the stack"],
-    ["highlighter", "The instruction is marked in the code, and what it changed in the registers"],
-    ["pencil-line", "Change 3 to 4 and press Run: the stack grows higher"],
+    [
+      "footprints",
+      "Press Next: the drawing shows the list after each line. This downloads no Python",
+    ],
+    ["highlighter", "The current line is marked in the code, and the changed value in the drawing"],
+    ["pencil-line", "Change the numbers and press Run to step through the new sort"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<link rel="stylesheet" href="/steps.css">
-<div class="steps">
-  <paidia-playground id="fact" language="riscv" tabs="none" autorun>
-    <pre><code>${CODE}</code></pre>
-  </paidia-playground>
-  <paidia-output for="fact" output="steps"></paidia-output>
-</div>`,
-    },
-    {
-      name: "steps.css",
-      language: "css",
-      code: `.steps {
-  display: grid;
-  gap: 1rem;
-}
-.steps > * {
-  margin: 0;
-}
-@media (min-width: 60rem) {
-  .steps {
-    grid-template-columns: 1fr 1fr;
-  }
-}`,
+      code: `<paidia-playground language="python" tabs="diagram" precompute>
+  <pre><code>${CODE}</code></pre>
+</paidia-playground>`,
     },
     {
       name: "Markdown",
       language: "md",
-      code: `\`\`\`riscv playground tabs="steps" autorun
+      code: `\`\`\`python playground tabs="diagram" precompute
 ${CODE}
 \`\`\``,
     },
   ],
-  note: `The assembly of <a href="/languages/mips/">MIPS</a>, <a href="/languages/arm64/">ARM</a> and <a href="/languages/x86-64/">x86-64</a> has such steps too.`,
-  docs: ["outputs"],
+  note: `Assembly languages have steps too, with registers and the stack: <a href="/languages/riscv/">RISC-V</a>, <a href="/languages/mips/">MIPS</a>, <a href="/languages/arm64/">ARM</a> and <a href="/languages/x86-64/">x86-64</a>.`,
+  docs: ["outputs", "results-before-run"],
 } satisfies ExampleContent;

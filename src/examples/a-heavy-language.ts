@@ -1,24 +1,29 @@
 import type { ExampleContent } from "../lib/example";
 
-export const PROGRAM = `isPrime :: Int -> Bool
-isPrime n = and [n \`mod\` d /= 0 | d <- [2 .. n - 1]]
-
+export const PROGRAM = `-- Pythagorean triples up to 30
 main :: IO ()
-main = print (take 10 (filter isPrime [2 ..]))`;
+main = mapM_ print triangles
+
+triangles :: [(Int, Int, Int)]
+triangles =
+  [ (a, b, c)
+  | c <- [1 .. 30], b <- [1 .. c], a <- [1 .. b]
+  , a * a + b * b == c * c
+  ]`;
 
 export default {
   description:
-    "A Haskell program with its result in the page. The Run button says how large the download is, and nothing loads before it.",
+    "A Haskell program with its result in the page. The Run button shows the size of the download, and nothing is loaded before the reader presses it.",
   tries: [
-    ["zap", "The result is there before anything of Haskell loads"],
-    ["download", "The Run button says how much it is going to load"],
-    ["save", "The browser keeps the files for the next page"],
+    ["zap", "The result is part of the page: Haskell is not loaded yet"],
+    ["download", "The Run button shows the size of the download"],
+    ["save", "The browser keeps the files for the next visit"],
   ],
   sources: [
     {
       name: "HTML",
       language: "html",
-      code: `<paidia-playground id="primes" language="haskell"
+      code: `<paidia-playground id="triangles" language="haskell"
   editor="basic" tabs="run" precompute>
   <pre><code>${PROGRAM.replaceAll("<", "&lt;")}</code></pre>
 </paidia-playground>
@@ -30,11 +35,11 @@ export default {
     {
       name: "Markdown",
       language: "md",
-      code: `\`\`\`haskell playground id="primes" editor="basic" tabs="run" precompute
+      code: `\`\`\`haskell playground id="triangles" editor="basic" tabs="run" precompute
 ${PROGRAM}
 \`\`\``,
     },
   ],
-  note: "Haskell takes about 1 GB of memory while it runs, perhaps too much for a phone.",
+  note: "Haskell needs about 1 GB of memory while it runs, which can be too much for a phone.",
   docs: ["results-before-run", "sizes"],
 } satisfies ExampleContent;

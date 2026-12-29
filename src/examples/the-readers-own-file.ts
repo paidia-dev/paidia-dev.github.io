@@ -2,14 +2,18 @@ import { escapeHtml } from "../lib/highlight";
 import type { ExampleContent } from "../lib/example";
 
 /** The table that the program reads until the reader picks one. */
-export const SAMPLE = `city,country,people
-Lagos,Nigeria,15400000
-Kano,Nigeria,4100000
-Lima,Peru,10100000
-Cusco,Peru,430000
-Porto,Portugal,240000`;
+export const SAMPLE = `mountain,continent,metres,first ascent
+Everest,Asia,8849,1953
+K2,Asia,8611,1954
+Aconcagua,South America,6961,1897
+Denali,North America,6190,1913
+Kilimanjaro,Africa,5895,1889
+Elbrus,Europe,5642,1874
+Vinson,Antarctica,4892,1966`;
 
-const CODE = `import csv
+const CODE = `# Summary of a CSV file, column by column
+import csv
+from statistics import mean
 
 with open("data.csv") as file:
     rows = list(csv.DictReader(file))
@@ -17,21 +21,22 @@ with open("data.csv") as file:
 print(len(rows), "rows")
 for name in rows[0]:
     values = [row[name] for row in rows]
-    if all(value.isdecimal() for value in values):
-        print(f"{name}: {sum(map(int, values)):,} in all")
-    else:
-        print(f"{name}: {len(set(values))} different")`;
+    try:
+        n = [float(value) for value in values]
+        print(f"{name}: {min(n):g} to {max(n):g},",
+              f"mean {mean(n):.4g}")
+    except ValueError:
+        print(f"{name}: {len(set(values))} different values")`;
 
 /** The program with the table as a file beside it, in the notation of the notes. */
 export const PROGRAM = `# @filename: data.csv\n${SAMPLE}\n# @filename: main.py\n${CODE}`;
 
 export default {
   description:
-    "The reader picks a table from their own disk and a Python program reads it. The file stays in their browser.",
+    "The reader chooses a CSV file from their computer, and a Python program summarizes its columns. The file stays in their browser.",
   tries: [
-    ["play", "Press Run to read the sample"],
-    ["file-up", "Then choose a table of your own"],
-    ["shield-check", "Your file stays in your browser"],
+    ["file-up", "Choose a CSV file: the program summarizes its columns"],
+    ["shield-check", "The file stays in your browser"],
   ],
   sources: [
     {
@@ -39,7 +44,7 @@ export default {
       language: "html",
       code: `<label>Your own table (CSV)
   <input id="file" type="file" accept=".csv,text/csv"></label>
-<paidia-playground id="table" language="python" notes>
+<paidia-playground id="table" language="python" tabs="run" notes>
   <pre><code>${escapeHtml(CODE).replaceAll("&quot;", '"')}</code></pre>
   <template data-file="data.csv">${SAMPLE}
 </template>
@@ -83,6 +88,7 @@ export function OwnTable() {
       </label>
       <Playground
         language="python"
+        tabs="run"
         defaultValue={program}
         files={[{ name: "data.csv", text }]}
       />
@@ -91,6 +97,6 @@ export function OwnTable() {
 }`,
     },
   ],
-  note: "The file has to be text. Save a spreadsheet as CSV first.",
+  note: "The program reads text files. Save a spreadsheet as CSV first.",
   docs: ["input-and-files"],
 } satisfies ExampleContent;

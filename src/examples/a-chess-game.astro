@@ -1,0 +1,50 @@
+---
+// The moves and the board, beside each other where there is room (Paidia's docs/styling.md,
+// "A wider or higher output").
+import Play from "../components/Play.astro";
+import { CODE } from "./a-chess-game";
+---
+
+<div class="chess">
+  <Play id="immortal" language="chess" code={CODE} tabs="game moves" precompute />
+</div>
+
+<style>
+  @layer components {
+    @container page (width >= 62.5rem) {
+      .chess {
+        --pg-output-max-height: none;
+      }
+      .chess :global(#immortal)::part(root),
+      .chess :global(#immortal:not(:state(mounted))) {
+        display: grid;
+        grid-template: 3.3125rem auto minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+        box-sizing: content-box;
+        height: 37rem;
+      }
+      .chess :global(#immortal)::part(toolbar),
+      .chess :global(#immortal:not(:state(mounted)))::before {
+        grid-column: 1 / -1;
+      }
+      .chess :global(#immortal)::part(editor),
+      .chess :global(#immortal:not(:state(mounted)) > pre) {
+        grid-area: 2 / 1 / 4;
+        border-right: 1px solid var(--pg-border);
+        background: var(--pg-code-bg);
+      }
+      .chess :global(#immortal)::part(tabs) {
+        grid-area: 2 / 2;
+        border-top: 0;
+      }
+      .chess :global(#immortal)::part(output) {
+        grid-area: 3 / 2;
+        min-height: 0;
+      }
+      .chess :global(#immortal:not(:state(mounted)) > .pg-static-output) {
+        grid-area: 2 / 2 / 4;
+        min-height: 0;
+        border-top: 0;
+      }
+    }
+  }
+</style>

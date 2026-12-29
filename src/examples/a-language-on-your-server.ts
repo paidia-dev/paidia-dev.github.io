@@ -25,11 +25,11 @@ export const ANSWERS: readonly Answer[] = [
 
 export default {
   description:
-    "A Lean proof whose engine runs on a server of your own: what the reader sees, the page, its script and the server's settings.",
+    "A Lean proof that is checked on a server of your own: what the reader sees, the page, its script and the settings of the server.",
   tries: [
-    ["mouse-pointer-click", "Choose a line to see what was left to prove there"],
-    ["server", "On your site the reader changes the proof, and Lean answers"],
-    ["download", "The reader's browser loads the editor, and none of Lean"],
+    ["mouse-pointer-click", "Choose a line to see the goals at that point of the proof"],
+    ["server", "On your site the reader can edit the proof, and Lean checks it"],
+    ["download", "The browser of the reader loads only the editor, not Lean"],
   ],
   sources: [
     {
@@ -89,6 +89,6 @@ in
 }`,
     },
   ],
-  note: "This site has no server, so nothing runs here: the goals above were recorded from Lean 4.37.1. A server for readers runs code of people you do not know. Give it a machine that holds nothing else of value.",
+  note: "This site has no server, so nothing runs here: the goals above were recorded from Lean 4.37.1. Such a server runs code from people you do not know. Give it a machine of its own, with no other data on it.",
   docs: ["remote"],
 } satisfies ExampleContent;
