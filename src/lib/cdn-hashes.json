@@ -1,334 +1,342 @@
 {
   "abella": {
-    "version": "1.1.0",
-    "integrity": "sha256-TKw3MPJJ184n4xWOjQP/pw+TOEp1NlM6/O1yhKvK22w="
+    "version": "1.2.0",
+    "integrity": "sha256-XalZxfxkDzHCbteMyb9qgHXRf6iLF8tlO8KdH7N/+Kg="
   },
   "agda": {
-    "version": "1.1.0",
-    "integrity": "sha256-RkdA5/iLJFPgM48LO1d+rRjRHF2vszYZ3up1Er63YH4="
+    "version": "1.2.0",
+    "integrity": "sha256-/VmU7N6KRrubdMNqc9QM9UWDTyfco7Kkh+ewLvs6zaQ="
   },
   "alphatex": {
-    "version": "1.0.0",
-    "integrity": "sha256-fSqo2MPFW9lzp4WvKaVBQr6EbK+hWXlm14uXjNONYCw="
+    "version": "1.1.0",
+    "integrity": "sha256-tfgY5jmCvgYNVrCQ3zv+kAvG2eUXM4tbcQoIN5zOLs8="
   },
   "arm64": {
-    "version": "1.1.0",
-    "integrity": "sha256-lKoOJULl1DylHKrvG/YZZo55qNQU5MK8oNBnp6WeKoc="
+    "version": "1.2.0",
+    "integrity": "sha256-gzsGPfsUfGn3qgHd37WaVBB2QyECbGe5Q/wSWX98I3c="
   },
   "beancount": {
-    "version": "1.0.0",
-    "integrity": "sha256-oySZp1tUY7QpwxrvquBLizoG45cYJbjoen61qWKJhrk="
+    "version": "1.1.0",
+    "integrity": "sha256-urmI+FQo8F6uiyZDMWv72huo8gT7BNobZZ60fKOg0M0="
   },
   "bqn": {
-    "version": "1.1.0",
-    "integrity": "sha256-g90bl0fdEis4xgzkHL51lf9Rtc/Jx1DrhR6Nd2a5s6U="
+    "version": "1.2.0",
+    "integrity": "sha256-Zc1DtXibSYkkwENwIqZylDwZjP0YJukCbo2KkS/84dw="
   },
   "c": {
-    "version": "1.1.0",
-    "integrity": "sha256-adlPJx8Um+NPJ9vp4IEoHQ4X54lh0POvk9VMbu+eWOI="
+    "version": "1.2.0",
+    "integrity": "sha256-5vga+yfZNznrqV+nfx9vYoSAwIud2MhA6nFkPdTD9lE="
   },
   "calculus": {
-    "version": "1.1.0",
-    "integrity": "sha256-V0+Sa1IJlem2MkYCPg/4oAAEORbCIR/ynrjV64LEo6I="
+    "version": "1.2.0",
+    "integrity": "sha256-RUCSPDsj84QQbRrjPnBYH1SqF/s883qEDnyFF5CNNvY="
   },
   "catala": {
-    "version": "1.0.0",
-    "integrity": "sha256-2bnDDZXLvONbGk/48grEsuZ/rHzV/FhwrxZQXHBD3Us="
+    "version": "1.1.0",
+    "integrity": "sha256-/3DBxRhN3Qx4X6qJ5te/kIi026p2VkINYGIDOLFI3hw="
   },
   "cedar": {
-    "version": "1.0.0",
-    "integrity": "sha256-Az1ew/NjVPoTAzirAX5hs54YQrO8NWttJ/xclwUm7No="
+    "version": "1.1.0",
+    "integrity": "sha256-Y8aeqLF3LKMRh1AHU5L8yb1B3Ob/24km17uNJOu/ozw="
   },
   "chess": {
-    "version": "1.0.0",
-    "integrity": "sha256-cpOe53YvnNEA5HpqZ4aA/2eV/AziK5yMQSy7XSmvAXs="
+    "version": "1.1.0",
+    "integrity": "sha256-n9RmdU3hvGylcz0qtMe6tuslnD2jhDOJMKXEIX9rkmU="
   },
   "clingo": {
-    "version": "1.1.0",
-    "integrity": "sha256-XDJ0rHi2V9e2Mlr37IJuaD9iICtlrigen/vL4HBBhfM="
+    "version": "1.2.0",
+    "integrity": "sha256-3PtFTw44SsZgWKBGhD8DyBziOqBsZRNrmTlBbqLGzpE="
   },
   "clojurescript": {
-    "version": "1.1.0",
-    "integrity": "sha256-jBc7lcmZ4PmG7Dm87RQWVzjdAoQqMM5mnjw0QKchnkU="
+    "version": "1.2.0",
+    "integrity": "sha256-2FqZMjKknXsLYgvRot00OZzMGYj6Wt+A/DkyvLy03Kc="
   },
   "common-lisp": {
-    "version": "1.1.0",
-    "integrity": "sha256-CdSaxE3T0dO7xmEe+/zY5VjrKwSfw1NdQeG/Ynm5xI8="
+    "version": "1.2.0",
+    "integrity": "sha256-Fpa0iiI2AcVsXQd1EwXuLfZUrRSEmrnT1FIfawbgLQ0="
   },
   "cpp": {
-    "version": "1.1.0",
-    "integrity": "sha256-yFDS86239XxrHSKCM+Grd9TTL419tENIDW3lgOtuAnk="
+    "version": "1.2.0",
+    "integrity": "sha256-Z8YuD/bOGsZK63K8kpdkinxOzf8rvcpMJGiAanX2z6g="
   },
   "csharp": {
-    "version": "1.1.0",
-    "integrity": "sha256-S3YpEZYI6gKYyNOxiCP5ZxSC0w6ULBNSicfL2Lks9d0="
+    "version": "1.2.0",
+    "integrity": "sha256-pChESXVO+0wVoWXPCOdCBwp3KdeRQXsWSdMaSFi6nwY="
   },
   "css": {
-    "version": "1.1.0",
-    "integrity": "sha256-YIYjbb4oqCQKr3ZpicaP6Nx4EzyGWYyiybw8N2XSctQ="
+    "version": "1.2.0",
+    "integrity": "sha256-q3vkL4SmmAIXZXuWFxUx/b/WT0lX+gw2YcuM0UfQUu8="
   },
   "d2": {
-    "version": "1.0.0",
-    "integrity": "sha256-9mRsVFi5gk/Vo0UsyXvsSqyplE3bhUuLQ7iXblYne9s="
+    "version": "1.1.0",
+    "integrity": "sha256-rx1IplMfxzKaACU1MmIZZlGHeHeMX1mrWFGBk8SVuYU="
   },
   "dart": {
-    "version": "1.1.0",
-    "integrity": "sha256-6iKYXEhrIRSmNM/OjyIFqjvXG6deUc6XuFcPOwOQTrE="
+    "version": "1.2.0",
+    "integrity": "sha256-DQ339v1Epp+9Ljo8MiUefNAh3TSzcYZ3CzNLoWsk+yI="
   },
   "dbml": {
-    "version": "1.0.0",
-    "integrity": "sha256-N7ob72W3zWSlA02qgXsbAWvzh/7UCE0yQnluH2h1CGU="
+    "version": "1.1.0",
+    "integrity": "sha256-YlZVVEGsjbuWdbLldUZaq8OLkktc+rKzTtI0qjxO3X0="
   },
   "dot": {
-    "version": "1.0.0",
-    "integrity": "sha256-2URyqFhsUHlUDC/aqgj7WqeKo434yoM06uh1TZeXP1s="
+    "version": "1.1.0",
+    "integrity": "sha256-7SzU6DZqvJHjWbjVy4fKulBgc3LTUDhrke0cVO4i70s="
   },
   "effekt": {
-    "version": "1.1.0",
-    "integrity": "sha256-k5HYElvUIVGscYtlJ4UFXm5RYe7SzjSVbIjpeP/bnrI="
+    "version": "1.2.0",
+    "integrity": "sha256-IX1Ot1S3YRdSCEyFDkqeI/MBgyxd5vgYj/tEJ74vdk0="
   },
   "egglog": {
-    "version": "1.1.0",
-    "integrity": "sha256-iG7QbyqA4i9YBRv4PncZF+kZ7MxeKttpKcbXyAlRsvM="
+    "version": "1.2.0",
+    "integrity": "sha256-2vQULnolu5ZOtrPKN5UZgT1NHaoIQnbk5NtaHR2XKxY="
   },
   "elixir": {
-    "version": "1.1.0",
-    "integrity": "sha256-sbMpPqreAmOGoBPpRFHD6nUjGo7c0NlJfRpPqt+YBus="
+    "version": "1.2.0",
+    "integrity": "sha256-XD556E9QpYBf7Ha2H0BP7KRDA7rlU0SUCrvRtKHBiuA="
   },
   "elpi": {
-    "version": "1.1.0",
-    "integrity": "sha256-fImyIUyn3n+0v778aZAxN5SOvmD2A1HT9m7njU1u+qE="
+    "version": "1.2.0",
+    "integrity": "sha256-BL3SYy4GQlr+PXLUmQWl4vJd9nUOLTm5kzOjuM+UN6g="
   },
   "english": {
-    "version": "1.0.0",
-    "integrity": "sha256-ym8qlg58PYhIsQ/dOeyuagR/AS3ZUKKt7Roc3jcPvNg="
+    "version": "1.1.0",
+    "integrity": "sha256-2qXv29SEm4ETNxde6pwBXmVlrHPPehhbf4tDmT0iQeQ="
   },
   "erlang": {
-    "version": "1.1.0",
-    "integrity": "sha256-pqlAKFyb+CvaSS2IBmRhqWv2eUk5acc2ilLmFmgzb/M="
+    "version": "1.2.0",
+    "integrity": "sha256-HT4Zbxv1HIL8TaChtyS62ayEny3p+gvJywBTiUx2yLU="
   },
   "forth": {
-    "version": "1.1.0",
-    "integrity": "sha256-icMUvLrg/R6ny71mY4/IaBVMQPxTS2A2qr0rVvj3FD4="
+    "version": "1.2.0",
+    "integrity": "sha256-8LsQzJ9mMyDupRTii1Y/dH+9Mtk8E6vU2Gf0PGAzdMg="
   },
   "fortran": {
-    "version": "1.1.0",
-    "integrity": "sha256-cHEz4ob7utBdaz06Son4Hvw2237Y1lnD3R8OMqOFcWU="
+    "version": "1.2.0",
+    "integrity": "sha256-RFRtXZcTsc5TJgU6+KsROdatZtvgkL5w4fw1RRx51aQ="
   },
   "fsharp": {
-    "version": "1.1.0",
-    "integrity": "sha256-3hZwQ3uvoNu3oEEZoxUb+RIEv/5hL9aSOg0zEskNRXM="
+    "version": "1.2.0",
+    "integrity": "sha256-ZXEvEsbhbwUwZH5+V7haDMKFEXa5QEFZN/SuE8qGj00="
   },
   "github-actions": {
-    "version": "1.0.0",
-    "integrity": "sha256-wJM8SxGSbPkp0FzxC0npwFGKcsGxWxal9hZjteCbZQA="
+    "version": "1.1.0",
+    "integrity": "sha256-FyW5eaQSjsx5IhwVzqztcWr95GlSMeDYSmk5l/4rt4A="
   },
   "gleam": {
-    "version": "1.1.0",
-    "integrity": "sha256-R2gXSRoivneye3D1jF86ZP2Sw+t3sh74wWIczA5Z5FE="
+    "version": "1.2.0",
+    "integrity": "sha256-xNUjy4vo9shb1wvKq6QwKnJO2m3PRcmBax6kdVmeii0="
+  },
+  "glsl": {
+    "version": "1.0.0",
+    "integrity": "sha256-o7Js8+mBnXIS4h/qhWf2PRQ0ooh+gzffta891y6h3hw="
   },
   "go": {
-    "version": "1.1.0",
-    "integrity": "sha256-sx/cD+RtjhhLz7DBUqpLOIsGyNDk0eOp+TyklWl4anc="
+    "version": "1.2.0",
+    "integrity": "sha256-Mvq39rOiJgW17KxsXZBXzyescv7g7zDyPAsrhI/SaXo="
   },
   "go-game": {
-    "version": "1.0.0",
-    "integrity": "sha256-4Cvi5V4ESg+3Psgy2hmHBjOk47f3x4trKm/SevmkeEY="
+    "version": "1.1.0",
+    "integrity": "sha256-MdswcKLcLNRV5VIg2F573/E2MLcgR8Zu0A00eojwDSU="
   },
   "haskell": {
-    "version": "1.1.0",
-    "integrity": "sha256-t3QZ1DryTxbgFaS/8wWZU8FaQrTKlAwcHiB4+nNqKCQ="
+    "version": "1.2.0",
+    "integrity": "sha256-XpJ0TUgXmiqG67NfuUhR7K6JqkWTP/JlwqvY09zQwaI="
   },
   "html": {
-    "version": "1.1.0",
-    "integrity": "sha256-3rZ3o9PupP/VvAScgHXLysx3fQbqmU0GyyJJqGTCtyY="
+    "version": "1.2.0",
+    "integrity": "sha256-3gYScgtM6xqRsn42XfKrN6BMrWQP11vEWPtN8JdT8s4="
   },
   "idris2": {
-    "version": "1.1.0",
-    "integrity": "sha256-N/C/hlXjmC/sUyKqKO69xi0aZ9CD4xwPuHp7d/sxPJ0="
+    "version": "1.2.0",
+    "integrity": "sha256-Hu1foHsCGUmILer/20mxFBbtP5EwyIZCC3IHO6YPrpc="
   },
   "ink": {
-    "version": "1.0.0",
-    "integrity": "sha256-v+hrFhQO9oAqc/jhbqCQsMsfIT57J+bzcTjVS64ETDc="
+    "version": "1.1.0",
+    "integrity": "sha256-7vF6dYlo51ltMuIRiJhb9kyODEEEU9RvktJVkrMReiQ="
   },
   "java": {
-    "version": "1.1.0",
-    "integrity": "sha256-kiXnCvJaPzZFGZSO7ZdkXrL+hVGn899gwwaAiwk23Yw="
+    "version": "1.2.0",
+    "integrity": "sha256-pUVjKr816jMbSr5PWiL6xK9dLevJOqhZJBv4jKpfn1w="
   },
   "javascript": {
-    "version": "1.1.0",
-    "integrity": "sha256-6txkste00vZMgiGme5K5SImfKaNmHanE9ZDBfizNvew="
+    "version": "1.2.0",
+    "integrity": "sha256-vCsnJlViASqur+ABAkJtd4gOlJkrGQW2ex4ShUOhpVM="
   },
   "jq": {
-    "version": "1.1.0",
-    "integrity": "sha256-Bp10A0iijkIaFCS6XxrCoIntt08Zc12HlonYmUg8SI0="
+    "version": "1.2.0",
+    "integrity": "sha256-RYjGbJdbjl5QRZ2yaqlijHVfF+xKLsjdeJOPWBzBVGw="
   },
   "koka": {
-    "version": "1.1.0",
-    "integrity": "sha256-pAxr+DAEun/R+w/Qxrz9pAp7VRbqvwuzNm/aQMRYQpg="
+    "version": "1.2.0",
+    "integrity": "sha256-WPgK41YzhiKJybqZwNIWow5AHnixiITA5++HameEK4o="
   },
   "lambda": {
-    "version": "1.1.0",
-    "integrity": "sha256-X23P14NQr5NgHJqfaC8hlAgioYkb9Q5P7SQx13jLT/g="
+    "version": "1.2.0",
+    "integrity": "sha256-jyyE43+o7UW/qJSnVeWYE4oUh5l5fsQIrZxptvFxcks="
   },
   "latex-math": {
-    "version": "1.0.0",
-    "integrity": "sha256-5VpQywA0RCxt5wfrOXMx28NaDIIxEu00b2+lyBfmwl4="
+    "version": "1.1.0",
+    "integrity": "sha256-ipSJDBLPffu06rBL2vyXzbkgCJzs0zgvgiXSQ2YIQFQ="
   },
   "linear-logic": {
-    "version": "1.1.0",
-    "integrity": "sha256-ydi9RaYR0Q37BDJsfrTo9qeToZxx0L+MPv6AfwlEZuo="
+    "version": "1.2.0",
+    "integrity": "sha256-e6x7bC5Vyh128OjX38A5nZRCBfpXenit3WDWKW99GOg="
   },
   "llvm-ir": {
-    "version": "1.1.0",
-    "integrity": "sha256-W0Agtr4lWOYqhnLJP1NcO0vk+x8AvRejZYHRPUX0nFQ="
+    "version": "1.2.0",
+    "integrity": "sha256-7XyfAw99V3HrCp8lSC+1Wbh+YMzxUuQiDOFqOvL6gd0="
   },
   "logic": {
-    "version": "1.1.0",
-    "integrity": "sha256-E7twRrTQWr29u9ZymY/g96vU8Ptc0qQp/lN6GwSxRCs="
+    "version": "1.2.0",
+    "integrity": "sha256-fI/hcmnthHjswbvZRh+irbBQ9bxPIvZ98eHaI3nRAtM="
   },
   "logo": {
-    "version": "1.1.0",
-    "integrity": "sha256-BBALtrb+J5Xiy++0YktY1cfLygDGwnjABeEU839uRkM="
+    "version": "1.2.0",
+    "integrity": "sha256-r+P9APAB9KfkClu+6IHJnHNbp127/H/Lcam5OEOms/0="
   },
   "lua": {
-    "version": "1.1.0",
-    "integrity": "sha256-y/gW9qi/sWc6S1PtCYiEWtb0LqG0mRPQuuWPN1yOC74="
+    "version": "1.2.0",
+    "integrity": "sha256-SefvPH63KlN6uHCxHcjgimBlukbttrTDn8Iu7ycpBPs="
   },
   "messageformat": {
-    "version": "1.0.0",
-    "integrity": "sha256-fSeol3j361PmV4yDNy1YixC6xm6LG2mILoanm86LmoA="
+    "version": "1.1.0",
+    "integrity": "sha256-Sm6s+z8NbxwTNO4EmbARVumSWg9zAQd1Q/mrm8HaBG0="
   },
   "minizinc": {
-    "version": "1.1.0",
-    "integrity": "sha256-/vhoyUH+bcC8oGfOC8p0wgBtt9uiWsColzO/qfIHWI8="
+    "version": "1.2.0",
+    "integrity": "sha256-a3X2fTy4IsLJo3dKOkwqKl+zdajGqITlF0dYO2ypAAE="
   },
   "mips": {
-    "version": "1.1.0",
-    "integrity": "sha256-Pgc66+hNHLCbomdx8cPJcbH4DvbugVozB2slJdxnBbA="
+    "version": "1.2.0",
+    "integrity": "sha256-MUnlVTW0vpJCRNUhyLn81c58dz3bVQCpW/93xLLM/UM="
   },
   "modal-logic": {
-    "version": "1.1.0",
-    "integrity": "sha256-g1jOOP7m+ipULbOO6/WFb1oSkAy05ho6aQRwZU++DhM="
+    "version": "1.2.0",
+    "integrity": "sha256-iDni3TC7p++Lo5FcyXL7k/0CFxxFNp1hanN0PxqFzT4="
   },
   "nix": {
-    "version": "1.1.0",
-    "integrity": "sha256-oJB4wkgL9l1y0G//4qGxPvkLLbp34TGjBkQmXd0admY="
+    "version": "1.2.0",
+    "integrity": "sha256-zodkDThpW//JG5+LiSUH3sk5nvFLTRPvSErw5HL3GW4="
   },
   "ocaml": {
-    "version": "1.1.0",
-    "integrity": "sha256-ovCsOFSv5t8gBoFIZ6kUuZqFFBIsbjhdMOP1wIr0ujA="
+    "version": "1.2.0",
+    "integrity": "sha256-Zqg3PstxVKUeF2JWOQhA5B640Y7T2qCHmcQj7fKHtPU="
   },
   "openqasm": {
-    "version": "1.0.0",
-    "integrity": "sha256-ZEvXg5YTyCADSpP6v159FmOUqPZkTgQWP1OWtGqVwpA="
+    "version": "1.1.0",
+    "integrity": "sha256-pL0TJJpGUNBajrMiCLWPQIj7kv2DQt81Nx6+Nlehqa4="
   },
   "oxcaml": {
-    "version": "1.1.0",
-    "integrity": "sha256-EBsJApOPGcnzhjtYGUs7LLsOpzv8L9Mq4Kb3ucY6lPo="
+    "version": "1.2.0",
+    "integrity": "sha256-vpyl0b9076YBZxhzr/0AlCN+j2Ruz6gc4AG1rWeRkzQ="
   },
   "php": {
-    "version": "1.1.0",
-    "integrity": "sha256-hgZjE/Jc7zKtNrrTt+IesFPpgvOHTFgFH+EQ03ZdYQU="
+    "version": "1.2.0",
+    "integrity": "sha256-UFkMJNqoSTFpiPMvn95LWVdJshi2PXKcoiM4NqOugps="
   },
   "prolog": {
-    "version": "1.1.0",
-    "integrity": "sha256-8rBOPyGtqoUg1ScZfWMDym5fGcmn/XVy/i64pX4O3Hg="
+    "version": "1.2.0",
+    "integrity": "sha256-JiD/7Zv8r5pt+y8KcIB+9x9+G/GBbTHfRttnQm2fV4A="
   },
   "python": {
-    "version": "1.1.0",
-    "integrity": "sha256-5qFJP6IwL96Qqu+p3e9at18wD0tpfpMMa8knFPQ1tE0="
+    "version": "1.2.0",
+    "integrity": "sha256-rRzwsD0aE3fsGWrZd1vKU2jqi0v3YBKg6feMMAhUvp0="
+  },
+  "python-manim": {
+    "version": "1.0.1",
+    "integrity": "sha256-pOMxC6aBaSm2wGL+UPZmP1U8vJXTZPrTUXIldfEPgPg="
   },
   "qsharp": {
-    "version": "1.0.0",
-    "integrity": "sha256-/kYAOFHHJcMsMdRcV2zXrPeOLpkknwmCruhq2fJlr+I="
+    "version": "1.1.0",
+    "integrity": "sha256-N3u63c1pWWh2ONDqAQgKHtBuXDk91PWSSBshEr76B9A="
   },
   "r": {
-    "version": "1.1.0",
-    "integrity": "sha256-EPVXqRod7PdcWgysaRpTjo5WzIjnA00VAWimNj14w1o="
+    "version": "1.2.0",
+    "integrity": "sha256-l3avZANHVHq5bfeQh2L+4RfFp9k3dDNS95xbnclvfPE="
   },
   "riscv": {
-    "version": "1.1.0",
-    "integrity": "sha256-Cgv3qc8Skis8X9rewJ1SLBNe5GKpqrsuOKpMwI6KXLE="
+    "version": "1.2.0",
+    "integrity": "sha256-Tq8Mjt4iyIPUdIa/PmVcQ58b5aZyZOtx8yhGBTKlC0Q="
   },
   "rocq": {
-    "version": "1.1.0",
-    "integrity": "sha256-GNkfkVmBZcwRL3G3l+NRmdi0Mfg3E0TBxE+97q3PJFQ="
+    "version": "1.2.0",
+    "integrity": "sha256-odkHnjuNwtLG8ywiOB2kvHZHPwq1FrM8FaNEqqco7yg="
   },
   "ruby": {
-    "version": "1.1.0",
-    "integrity": "sha256-apRz4t3rZAZLjRbHTczd9j7LlzEfu71j9wo9cXzeYBw="
+    "version": "1.2.0",
+    "integrity": "sha256-xWvzRC9yVoDfPp2RWtvKPpExFGINX/H+rKXiAbZGePo="
   },
   "rust": {
-    "version": "1.1.0",
-    "integrity": "sha256-bFZMbJDeUuIkMFTJ8YWO8Wyd0ZHcuXJP5AwU7BwvUi4="
+    "version": "1.2.0",
+    "integrity": "sha256-BkQXru+2YXbWgBXhzzwK0FlPfL7m3AAXDjjQe4e0ZyM="
   },
   "rzk": {
-    "version": "1.1.0",
-    "integrity": "sha256-1LNZbiQHfhzevf69/02okZWI8fZqqIhsojgBi3lI0x0="
+    "version": "1.2.0",
+    "integrity": "sha256-GL3QO3AhH4hZBFciWtTA0oTFAMTVQw+R5WLIXubKarY="
   },
   "scala": {
-    "version": "1.1.0",
-    "integrity": "sha256-wN6y4Vxf9FRJJARnGsHww0N2GNGvuTfOVHTjM3CURtc="
+    "version": "1.2.0",
+    "integrity": "sha256-o7OqZXR1pvr2cYdSkPD8nLpW1Jwpm+0wOU9b4s56tdY="
   },
   "scheme": {
-    "version": "1.1.0",
-    "integrity": "sha256-chk4BNd/+clKLgJCLxQk/+dRJ4kookUBtHYS0COfsEY="
+    "version": "1.2.0",
+    "integrity": "sha256-/HdF/Z7xcNiA78a4x7I0QwXfCBrV5NIAp+QRaAAXlF8="
   },
   "shell": {
-    "version": "1.1.0",
-    "integrity": "sha256-2+I0UYogiSvtQAh6cojT7gXAtfKz9iVAUHFmw+YtnLU="
+    "version": "1.2.0",
+    "integrity": "sha256-MvI9hUfwprbtedi5Wwx9CURdBaWRgD0LyFDOS1k9zzw="
   },
   "smiles": {
-    "version": "1.0.0",
-    "integrity": "sha256-9YJrAeiHL0+3EfhlFzV5ldzJOOgd2/Y77lOlaBYQ+SI="
+    "version": "1.1.0",
+    "integrity": "sha256-KpGFUYna8142GC0G9S+3y9P4LdaEbWwDXWsXMhX6Pbc="
   },
   "sml": {
-    "version": "1.1.0",
-    "integrity": "sha256-BsWyMy81QfgVtXRd0q9Zh9N+KFG4coQcxaHOXHYP/Kg="
+    "version": "1.2.0",
+    "integrity": "sha256-8ZK0frz7IS9G3N0FlxryUneLzI5+6QGSCREv5V+y0JE="
   },
   "smtlib": {
-    "version": "1.1.0",
-    "integrity": "sha256-cVTlBP62Tx4yvep17DibseUO5qpQF+jseK3CyrK/VQA="
+    "version": "1.2.0",
+    "integrity": "sha256-k0UJlG0pdx/YmoCWO1fIG5OeMspOmbHKJTIJLz39Gtg="
   },
   "sparql": {
-    "version": "1.0.0",
-    "integrity": "sha256-cw4S3RCpwAEgZfQNPVhCghlCHoCR6najISFhXLfnclc="
+    "version": "1.1.0",
+    "integrity": "sha256-AhteA/vl7OH79sOCM6TEmcNgWK+d3bMcSgBo1LLgsMM="
   },
   "sql": {
-    "version": "1.1.0",
-    "integrity": "sha256-urZ0T/SI14IeQBp6oAib+oMyvjlbq5E7V+jMhUKo4u8="
+    "version": "1.2.0",
+    "integrity": "sha256-orXbUvJP01T8ueyeMrlzPUrmu9TA/ITyJT7PFO+V1EQ="
   },
   "twelf": {
-    "version": "1.1.0",
-    "integrity": "sha256-Q1l8Fdin4MNEp39dKnwTuCSGUTdJe7Ogn67rn2X5IMY="
+    "version": "1.2.0",
+    "integrity": "sha256-nAHw1CB3wZq5g/pmI85QtOj2cDeV4oC8zZ3aSdNNeSg="
   },
   "typescript": {
-    "version": "1.1.0",
-    "integrity": "sha256-2Q3ZUpgCRBH7UB/5wGfuGIWGjANU25585/rbPXD136E="
+    "version": "1.2.0",
+    "integrity": "sha256-BBwUS8nIv9atq8Rb9ajKKTcSbmDJsA/NCd6RnVArg2A="
   },
   "typst": {
-    "version": "1.1.0",
-    "integrity": "sha256-AKyLW0Aw6Rjecw8Q719sI5o+SW3BxqzeEbH01+ePKHU="
+    "version": "1.2.0",
+    "integrity": "sha256-U9VJEusq1fevBR3TZ5wYPT9VlEKOikuBCD2k9OJROoc="
   },
   "uiua": {
-    "version": "1.1.0",
-    "integrity": "sha256-NkQZA9PHw+vmF35OlI4UgdTPdDHiRwRhmM7Ujd9FoZs="
+    "version": "1.2.0",
+    "integrity": "sha256-1kFMT+qkhi+dC/M0QuAFWqdQJVvurtFP4RJcWk5igm8="
   },
   "wat": {
-    "version": "1.1.0",
-    "integrity": "sha256-IsJC4aoK2YRO1F0yNlVaFG630a+9r/FKP0nyhgHPHnI="
+    "version": "1.2.0",
+    "integrity": "sha256-qjnfB+F1jKS6pu0xXcEEpMDQe1ILw7Db3Afm6dODBTg="
   },
   "x86-64": {
-    "version": "1.1.0",
-    "integrity": "sha256-kFmI5Fv3Xd2LEjROpzmGPhUvmQ4bc4SQBuL5OetiCEg="
+    "version": "1.2.0",
+    "integrity": "sha256-4kxahSUvQ1lx2/cjx97+fXqvoBusKvloPebnBxpmCWo="
   },
   "x86-64-gas": {
-    "version": "1.1.0",
-    "integrity": "sha256-8s4qIbMxBtf5mC08CIfUtFQtYTqlURlXtd3k8C5VWvw="
+    "version": "1.2.0",
+    "integrity": "sha256-0guUOU3uSjtSLhjYoLz07I6kncd6EIDYDYpDPWm53XE="
   },
   "zig": {
-    "version": "1.1.0",
-    "integrity": "sha256-S5f61dT3ErjCbqLEPZci9vGr8cqDDg6cDmARRtO7OQ0="
+    "version": "1.2.0",
+    "integrity": "sha256-AOQBdyUETcVAQc/ev+po3V4b7ijyBlIbq5dieNBnu3E="
   }
 }
