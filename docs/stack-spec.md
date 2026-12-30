@@ -145,7 +145,8 @@ rides through the front page once.
 
 `modules/checks.nix` adds to the spec's: `links` (every address of this site that a page,
 `/llms.txt` or a Markdown copy names exists, with the part it names), `pages-paths` (`404.html`,
-`.nojekyll`, no `_headers`, below 1 GB), `framework-version` (5.14), and an `e2e` check that
+`.nojekyll`, no `_headers`, below 1 GB), `results` (no page keeps an error as the result of its
+program, which a slow build can leave), `framework-version` (5.14), and an `e2e` check that
 runs the browser tests in Chromium, Firefox and WebKit, with the languages really running. The
 `csp` check skips `/paidia/`, whose frames have their own, looser policy by design.
 

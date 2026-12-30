@@ -22,6 +22,8 @@
 #               (modules/_checks/links.py)
 #   pages-paths 404.html and .nojekyll at the root, no _headers, and below the
 #               1 GB that Pages publishes (modules/_checks/pages_paths.py)
+#   results     no result that a page keeps from the build holds an error
+#               (modules/_checks/results.py)
 #   actionlint  the CI workflow is valid, its shell steps through shellcheck
 #   deadnix     no unused nix bindings or arguments
 {
@@ -123,6 +125,7 @@
           csp = ./_checks/csp.py;
           links = ./_checks/links.py;
           pages-paths = ./_checks/pages_paths.py;
+          results = ./_checks/results.py;
         }
         // {
           site = config.packages.default;
