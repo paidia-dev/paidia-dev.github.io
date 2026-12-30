@@ -164,7 +164,7 @@ export const SITES: readonly Site[] = [
       install("", "public/paidia --base /paidia/"),
       {
         title: "Paste into the page",
-        file: "index.html",
+        file: "public/index.html",
         language: "html",
         code: `${TAGS}
 
