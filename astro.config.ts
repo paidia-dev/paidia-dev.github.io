@@ -11,6 +11,8 @@ import paidia from "@paidia/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { createHash } from "node:crypto";
+import { realpathSync } from "node:fs";
+import { dirname } from "node:path";
 import { policyFirst } from "./src/lib/csp-first.ts";
 import { SANDBOX } from "./src/lib/sandbox.ts";
 import { FONTS } from "./src/lib/fonts.ts";
@@ -89,6 +91,8 @@ export default defineConfig({
       // Nothing is inlined as a data: URI: every asset is a file of its own.
       assetsInlineLimit: 0,
     },
-    server: { fs: { allow: [".", ".cache"] } },
+    // The dev shell links each package from the Nix store, and the dev server judges a file by its
+    // real path.
+    server: { fs: { allow: [".", ".cache", dirname(realpathSync("node_modules/astro"))] } },
   },
 });
