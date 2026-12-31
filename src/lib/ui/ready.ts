@@ -1,5 +1,5 @@
 // The front page's playgrounds are ready before the reader touches them. One marked `autorun` runs once it
-// comes near the window. Then its language server starts, an exercise is checked, and the other tabs of its
+// comes near the window. Then an exercise is checked, its language server starts, and the other tabs of its
 // group fetch their languages. One that has nothing to run starts once it is seen.
 import type { PaidiaPlaygroundElement } from "@paidia/core/element";
 
@@ -28,8 +28,9 @@ for (const playground of all) {
   playground.addEventListener(
     "playground-items",
     async () => {
-      await playground.activate();
+      // The check needs no language server, so the reader does not wait for one.
       if (playground.querySelector("template[data-tests]")) await playground.run("check");
+      await playground.activate();
       for (const other of playground
         .closest("paidia-tabs")
         ?.querySelectorAll<PaidiaPlaygroundElement>("paidia-playground") ?? [])

@@ -165,8 +165,8 @@ runs the browser tests in Chromium, Firefox and WebKit, with the languages reall
 - **Results before Run** (`precompute`, `states`) wherever a program's result is worth seeing at
   once: a page is not empty, and no engine loads before the reader asks for it.
 - **On the front page every playground is ready before the reader touches it** (the author,
-  2026-12-30; `src/lib/ui/ready.ts`). It runs once it comes near the window (`autorun`), its language
-  server starts, and the other tabs of its group fetch their languages. **Why:** the page shows what
+  2026-12-30; `src/lib/ui/ready.ts`). It runs once it comes near the window (`autorun`), an exercise is checked, its
+  language server starts, and the other tabs of its group fetch their languages. **Why:** the page shows what
   a playground does, and one that waits for a press looks broken, above all beside a slider. **What
   it costs:** a visitor who scrolls through all of it loads about 47 MB, one language after the other.
   With the browser's data saver on nothing runs before a press, and Rocq, the largest, loads when its
