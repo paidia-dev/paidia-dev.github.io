@@ -1,4 +1,5 @@
 // The front page: what its playgrounds and demos do when a reader uses them.
+import { playground } from "@paidia/core/testing";
 import { expect, test } from "./fixtures.ts";
 import { ready } from "./helpers.ts";
 
@@ -24,6 +25,8 @@ test("the first playground shows its result, and runs what the reader changes", 
 
 test("a challenge is checked by itself, and gives its hint and solution", async ({ page }) => {
   await page.goto("/");
+  // The programs that run by themselves take turns, from the top of the page.
+  await playground(page, "#first-python").settled("run");
   const challenge = page.locator("#brackets");
   await challenge.scrollIntoViewIfNeeded();
   await expect(challenge).toContainText("2 of 4");
@@ -45,7 +48,10 @@ for (const width of [390, 1440])
     await expect(groups).toHaveCount(4);
     for (const group of await groups.all()) {
       const sizes = new Set<string>();
-      for (const tab of await group.getByRole("tab").all()) {
+      const tabs = group.getByRole("tab");
+      // `all()` does not wait for the first one.
+      await expect(tabs.first()).toBeVisible();
+      for (const tab of await tabs.all()) {
         await tab.click();
         const { width, height } = (await group.boundingBox()) ?? { width: 0, height: 0 };
         sizes.add(`${width} x ${height}`);
