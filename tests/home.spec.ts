@@ -1,7 +1,6 @@
 // The front page: what its playgrounds and demos do when a reader uses them.
-import { playground } from "@paidia/core/testing";
 import { expect, test } from "./fixtures.ts";
-import { ready } from "./helpers.ts";
+import { ready, started } from "./helpers.ts";
 
 const tile = (title: string) => `[data-tile]:has(h3:text-is("${title}"))`;
 
@@ -10,7 +9,7 @@ test("the first playground shows its result, and runs what the reader changes", 
 }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveAccessibleName("Make code playable");
-  const python = await ready(page, "#first-python");
+  const python = await started(page, "#first-python");
   await expect(page.locator("#first-python")).toContainText("███████ 7");
   await python.setCode("print(6 * 7)");
   await page.locator("#first-python").getByRole("button", { name: /^Run/ }).click();
@@ -26,7 +25,7 @@ test("the first playground shows its result, and runs what the reader changes", 
 test("a challenge is checked by itself, and gives its hint and solution", async ({ page }) => {
   await page.goto("/");
   // The programs that run by themselves take turns, from the top of the page.
-  await playground(page, "#first-python").settled("run");
+  await started(page, "#first-python");
   const challenge = page.locator("#brackets");
   await challenge.scrollIntoViewIfNeeded();
   await expect(challenge).toContainText("2 of 4");
@@ -106,12 +105,9 @@ test("a preset, the slider, a drag and the proof change what is shown", async ({
   await page.locator("[data-slider]").fill("22");
   await expect(page.locator("#moon")).toContainText("51%");
 
-  const chart = await ready(page, "#chart");
+  const chart = await started(page, "#chart");
   const picture = page.locator("#chart [part~=item-svg]:visible");
   await picture.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() => page.locator("#chart").evaluate((el) => el.matches(":state(ready)")))
-    .toBe(true);
   await picture.hover();
   await page.mouse.down();
   const { x, y } = (await picture.boundingBox()) ?? { x: 0, y: 0 };

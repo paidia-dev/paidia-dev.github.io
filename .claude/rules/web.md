@@ -71,8 +71,8 @@ for the framework's users must have its place in the list: a unit test fails for
 - **Playgrounds draw their editors when scrolled into view:** `ready()` of `tests/helpers.ts`
   scrolls first.
 - **CI's machine is several times slower:** a test waits for each step by itself, not once for all of
-  them. Programs that run by themselves take turns from the top of the page
-  (`playground(page, "#id").settled("run")` waits for one), and `locator.all()` waits for nothing.
+  them. `started()` of `tests/helpers.ts` waits for an engine: a result that the build recorded is there before
+  it, so neither its text nor `settled("run")` says that a program ran. `locator.all()` waits for nothing.
 - The check runs the tests tagged `@first` before the others, which start only once those pass:
   tag what a slow machine or a new framework breaks most often.
 - Run the browser tests in the background (`e2e`, minutes), never in a pipe that hides the

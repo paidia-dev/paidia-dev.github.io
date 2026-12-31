@@ -1,7 +1,7 @@
 // Helpers the specs and scripts/screenshot.ts share. The playgrounds draw
 // their editors when scrolled into view, so a test brings an element into view
 // before it waits for it.
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import type { PaidiaPlaygroundElement } from "@paidia/core/element";
 import { playground } from "@paidia/core/testing";
 
@@ -10,6 +10,19 @@ export async function ready(page: Page, selector: string) {
   await page.locator(selector).first().scrollIntoViewIfNeeded();
   const handle = playground(page, selector);
   await handle.ready();
+  return handle;
+}
+
+/**
+ * As `ready`, and its engine runs and has run the program that runs by itself, whose result stays from then on. One
+ * that the build recorded is there before. The files, the start and the run have a limit each: a slow machine takes long.
+ */
+export async function started(page: Page, selector: string) {
+  const handle = await ready(page, selector);
+  const engine = async () => (await handle.state()).engine;
+  await expect.poll(engine).toMatch(/^(starting|ready)$/);
+  await expect.poll(engine).toBe("ready");
+  await expect.poll(async () => (await handle.state()).running).toEqual([]);
   return handle;
 }
 
